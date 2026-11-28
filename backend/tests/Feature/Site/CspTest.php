@@ -134,10 +134,13 @@ it('sert le script du formulaire depuis un fichier, pas depuis Laravel', functio
     // production, `/admin/article-form.js` a répondu 404 le 28 novembre 2026 :
     // la règle qui route `/admin` vers `index.php` passait avant « fichiers
     // réels », donc le navigateur ne recevait jamais le script et les boutons
-    // d'ajout de ligne restaient sans effet. La condition `!-f` l'empêche.
+    // d'ajout de ligne restaient sans effet. Une règle gardée par `-f` sert
+    // désormais les fichiers du préfixe sans détourner `/admin` de Laravel.
     $htaccess = (string) file_get_contents(dirname(__DIR__, 3).'/public/.htaccess');
 
-    expect($htaccess)->toMatch('/RewriteCond %\{REQUEST_FILENAME\} !-f\s*\R\s*RewriteRule \^\(api\|admin/');
+    expect($htaccess)->toMatch(
+        '/RewriteCond %\{REQUEST_FILENAME\} -f\s*\R\s*RewriteRule \^\(api\|admin[^\r\n]*\[L\]/'
+    );
 });
 
 it('ne laisse dans une page d’article que le bloc de données JSON-LD', function () {
