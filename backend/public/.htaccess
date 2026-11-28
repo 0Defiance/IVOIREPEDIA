@@ -34,6 +34,14 @@
     # API et panneau éditorial (/admin, écrans Blade) : requêtes traitées par
     # Laravel. `livewire` et `sanctum` restent dans le motif au cas où une page
     # du panneau les appellerait un jour ; aucun des deux n'est installé.
+    #
+    # `!-f` est indispensable : un fichier réel placé sous ce préfixe
+    # (`/admin/article-form.js`, le script du formulaire d'article) doit être
+    # servi tel quel, sinon Apache le confie à Laravel, qui n'a pas cette
+    # route, et répond 404 — constaté en production le 28 novembre 2026 : le
+    # script ne se chargeait pas et les boutons d'ajout de ligne restaient
+    # sans effet.
+    RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^(api|admin|livewire|sanctum|up)(/|$) index.php [L]
 
     # Pages d'articles pré-rendues et sitemap : Laravel produit le HTML et le

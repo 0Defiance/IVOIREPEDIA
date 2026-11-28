@@ -110,6 +110,36 @@ it('rend le formulaire d’article sans aucun script en ligne', function () {
     }
 });
 
+it('sert le script du formulaire depuis un fichier, pas depuis Laravel', function () {
+    $admin = User::factory()->admin()->create();
+
+    $html = (string) $this->actingAs($admin)
+        ->get('/admin/articles/nouveau')
+        ->assertOk()
+        ->getContent();
+
+    preg_match_all('/<script\b[^>]*\bsrc="([^"]+)"/i', $html, $matches);
+
+    expect($matches[1])->not->toBeEmpty();
+
+    // Le script annoncé par la page existe bien dans `public/` — l'adresse
+    // posée par `asset()` n'est pas une promesse en l'air.
+    foreach ($matches[1] as $src) {
+        $path = (string) parse_url($src, PHP_URL_PATH);
+
+        expect(file_exists(dirname(__DIR__, 3).'/public'.$path))->toBeTrue();
+    }
+
+    // ...et Apache doit le servir au lieu de le confier à Laravel. En
+    // production, `/admin/article-form.js` a répondu 404 le 28 novembre 2026 :
+    // la règle qui route `/admin` vers `index.php` passait avant « fichiers
+    // réels », donc le navigateur ne recevait jamais le script et les boutons
+    // d'ajout de ligne restaient sans effet. La condition `!-f` l'empêche.
+    $htaccess = (string) file_get_contents(dirname(__DIR__, 3).'/public/.htaccess');
+
+    expect($htaccess)->toMatch('/RewriteCond %\{REQUEST_FILENAME\} !-f\s*\R\s*RewriteRule \^\(api\|admin/');
+});
+
 it('ne laisse dans une page d’article que le bloc de données JSON-LD', function () {
     Article::factory()->published()->create(['title' => 'Daloa', 'slug' => 'daloa']);
 
