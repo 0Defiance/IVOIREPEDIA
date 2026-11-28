@@ -4,9 +4,9 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.12 · **Dernière mise à jour** : 28 novembre 2026
+**Version** : 1.13 · **Dernière mise à jour** : 28 novembre 2026
 
-**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; **restent l'éditeur d'article dans l'application (Sprint 2)**, les contributions et discussions (Sprint 3), et l'élargissement du contenu — le tout tenu par 170 tests backend (5 703 assertions) et 73 tests Flutter, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
+**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; **restent l'éditeur d'article dans l'application (Sprint 2)**, les contributions et discussions (Sprint 3), et l'élargissement du contenu — le tout tenu par 205 tests backend (5 843 assertions) et 79 tests Flutter, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
 
 ---
 
@@ -3213,6 +3213,31 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 **Vérifié** : `dart format --set-exit-if-changed lib test` → 68 fichiers, aucun écart ; `flutter analyze --no-pub` → « No issues found! » ; `flutter test --no-pub` → **76 tests verts** (73 + 3). Backend intact : aucun fichier PHP touché.
 
 **Reste** : la pagination des résultats de recherche, toujours à offrir. L'écran n'a pas été regardé dans un navigateur : il faudra reconstruire le site (`flutter build web`) pour que `/etiquettes/…` existe en production, et c'est à ce moment qu'une relecture visuelle aura du sens.
+
+---
+
+## Séance 143 — 28 novembre 2026 · Le formulaire d'article éprouvé sous la CSP bloquante
+
+**Demandé** : se connecter au panneau dans le navigateur de prévisualisation, puis contrôler le formulaire d'article sous la politique bloquante — ajout et suppression de lignes, numérotation des lignes d'infobox et de sources, console du navigateur — et corriger ce qui casse.
+
+**Constat** : la séance 142 n'avait pas pu ouvrir ce formulaire, faute de session d'administration en production (un seul compte, mot de passe inconnu). En local, `php artisan serve` ne lit pas `public/.htaccess` : la CSP bloquante n'y existe pas, donc un contrôle « au navigateur » aurait porté sur une page sans politique.
+
+**Fait** :
+- `.tmp-csp-server.php` (temporaire, jamais commité) : routeur du serveur intégré de PHP qui relit la politique dans `public/.htaccess` et pose l'en-tête avant `public/index.php` — le navigateur reçoit la chaîne de production au caractère près. Connexion avec le compte de développement (`admin@ivoirepedia.test`, `DevAdminSeeder`, refusé en production).
+- `backend/public/admin/article-form.js` : le numéro d'une nouvelle ligne se lit dans le DOM — le plus grand index présent, plus un — au lieu du nombre de lignes rendues.
+
+**Vérifié au navigateur**, serveur local servant `Content-Security-Policy` à l'identique de l'`.htaccess` :
+- `/admin/connexion` : formulaire peint, aucune erreur console ;
+- `/admin/articles/nouveau` : un seul `<script>`, `admin/article-form.js` en même origine (`200`, `application/javascript`), console vide ;
+- « Ajouter une ligne » → `infobox[1]`, « Ajouter une source » → `references[1]` ;
+- « Retirer » sur la première ligne : les index restants sont troués (`infobox[1]`, `references[0]`) et la page reste cohérente ;
+- soumission avec `https://fr.wikipedia.org` comme adresse de source : le serveur refuse (« L’adresse de la source doit pointer vers une page précise… »), la saisie revient avec `aria-invalid="true"` sur le champ fautif, la ligne d'infobox trouée est conservée, **aucune écriture en base**, console vide.
+
+**Défaut trouvé, reproduit et corrigé** : le compteur partait du **nombre** de lignes rendues. Après suppression d'une ligne, les index restants sont troués et le numéro suivant retombait sur un index existant. Constaté au navigateur — quatre champs portant `infobox[1]` — donc deux champs de même nom : le navigateur envoie deux fois le même champ et PHP ne garde que le dernier, si bien que la ligne saisie était écrasée sans bruit. Corrigé en lisant le plus grand index présent à chaque clic. Revérifié dans les deux sections : `infobox[1]` puis `[2]`, `references[1]` puis `[2]`, aucun doublon, aucun `__INDEX__` résiduel, console vide. Le `.htaccess` sert les `.js` en `Cache-Control: no-cache` : le correctif est pris dès la première visite après déploiement.
+
+**Vérifié, local** : `composer test` → **205 tests verts** (5 843 assertions), `composer format:check` et `composer analyse` propres ; `dart format --set-exit-if-changed lib test` → 70 fichiers, aucun écart ; `flutter analyze` → « No issues found! » ; `flutter test` → **79 tests verts** (aucun fichier Dart touché par cette séance).
+
+**Reste** : la collecte des rapports (`report-uri`/`report-to`), la tâche planifiée du panneau, la copie hors-site active, le nom du responsable de publication. Le formulaire n'a pas été manipulé en production — aucun compte d'administration n'y est accessible depuis ce poste ; le correctif y est déployé et son en-tête vérifié, la manipulation reste à faire avec un vrai compte.
 
 ---
 
