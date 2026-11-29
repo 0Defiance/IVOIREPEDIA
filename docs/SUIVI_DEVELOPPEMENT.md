@@ -3225,9 +3225,11 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 - Application : `EditorApi.submitDraft`, bouton « Soumettre à la relecture » (`editor-submit`) à côté d'« Enregistrer ». Un texte modifié est d'abord enregistré (le dépôt porte sur la version du serveur) ; ensuite les trois champs passent en lecture seule, les deux boutons s'éteignent et l'écran affiche « Déposé pour relecture : les éditeurs sont prévenus. ».
 - Tests : `DraftApiTest` gagne « dépose le brouillon pour relecture et pose un jalon de version » (statut `SUBMITTED`, version 1, une version d'article) et « refuse un second dépôt et l'écriture après dépôt » ; `editor_page_test` gagne « Soumettre à la relecture dépose le brouillon enregistré » (un appel, statut affiché, champs verrouillés).
 
-**Vérifié** : `DraftApiTest` **9 tests / 40 assertions**, backend complet et Pint/Larastan relancés ; côté application `dart format`, `flutter analyze` (« No issues found! ») et les **4 cas** de `editor_page_test`, puis la suite complète.
+**Vérifié** : `DraftApiTest` **9 tests / 40 assertions** ; backend complet **222 tests / 5 926 assertions**, Pint 192 fichiers, Larastan sans erreur ; côté application `dart format` (73 fichiers, aucun écart), `flutter analyze` (« No issues found! ») et suite complète **83 tests**.
 
-**Reste** : reconstruire et republier le site web pour que le bouton existe aussi dans le navigateur (le dépôt livré ici est l'API et le code Flutter, pas encore le bundle publié) ; `flutter_quill` ; `lock_version` dans le formulaire du panneau ; tâche planifiée du panneau (compte `ivoirepedia`) ; clés hors-site.
+**Vérifié, production** : commit et push faits (`57fe6cf`), dépôt serveur au même niveau, `php artisan optimize:clear` exécuté (plus de `routes-v7.php`/`config.php` compilés) et `editor/drafts/{article}/submit` présente dans `route:list`. Site reconstruit et republié : `main.dart.js` de **3 122 568 octets** des deux côtés, servi en Brotli (**708 455 octets**) et contenant le bouton (`Soumettre`, clé `editor-submit`) ; `/ecrire` répond **200** ; `POST …/submit` répond **401** sans jeton sur un article existant (le **404** observé sur un identifiant inexistant vient de la résolution de route avant l'authentification). `tools/verify_deploy.py` repassé après l'envoi : **code=0**, « Tout est bon ».
+
+**Reste** : `flutter_quill` ; `lock_version` dans le formulaire du panneau ; tâche planifiée du panneau (compte `ivoirepedia`) ; clés hors-site ; solde du profil Alwaysdata.
 
 ---
 
