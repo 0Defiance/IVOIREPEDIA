@@ -3225,6 +3225,7 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 **Fait** :
 - `.tmp-csp-server.php` (temporaire, jamais commité) : routeur du serveur intégré de PHP qui relit la politique dans `public/.htaccess` et pose l'en-tête avant `public/index.php` — le navigateur reçoit la chaîne de production au caractère près. Connexion avec le compte de développement (`admin@ivoirepedia.test`, `DevAdminSeeder`, refusé en production).
 - `backend/public/admin/article-form.js` : le numéro d'une nouvelle ligne se lit dans le DOM — le plus grand index présent, plus un — au lieu du nombre de lignes rendues.
+- `backend/tests/Feature/Admin/ArticleFormScriptTest.php` : deux cas qui empêchent le doublon de revenir — les ancrages que la page rend et dont le script dépend (`#infobox-rows`, `#references-template`, `data-add-row`…), puis la règle de numérotation lue dans le fichier servi (noms de champs, `Math.max`, « plus grand index + 1 », **aucun** `.length`). La règle n'existe que dans le navigateur et la suite n'a pas de lanceur JavaScript (règle AGENTS) : le contrat est vérifié ici, le comportement l'a été au navigateur.
 
 **Vérifié au navigateur**, serveur local servant `Content-Security-Policy` à l'identique de l'`.htaccess` :
 - `/admin/connexion` : formulaire peint, aucune erreur console ;
@@ -3239,7 +3240,7 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 
 **Vérifié, production** : dépôt serveur au niveau de `origin/main` ; `/static/admin/article-form.js` répond **200** en `text/javascript`, avec le compteur corrigé, sous l'en-tête bloquant (le `.htaccess` sert les `.js` en `no-cache`, donc le correctif arrive à la première visite) ; `/admin` répond de nouveau **302** vers `/admin/connexion`, qui répond **200** ; `/api/v1/articles` **200**.
 
-**Vérifié, local** : `composer test` → **206 tests verts** (5 847 assertions), `composer format:check` et `composer analyse` propres ; `dart format --set-exit-if-changed lib test` → 70 fichiers, aucun écart ; `flutter analyze` → « No issues found! » ; `flutter test` → **79 tests verts** (aucun fichier Dart touché par cette séance).
+**Vérifié, local** : `composer test` → **208 tests verts** (5 862 assertions), `composer format:check` et `composer analyse` propres ; `dart format --set-exit-if-changed lib test` → 70 fichiers, aucun écart ; `flutter analyze` → « No issues found! » ; `flutter test` → **79 tests verts** (aucun fichier Dart touché par cette séance).
 
 **Reste** : la collecte des rapports (`report-uri`/`report-to`), la tâche planifiée du panneau, la copie hors-site active, le nom du responsable de publication. Le formulaire n'a pas été manipulé en production — aucun compte d'administration n'y est accessible depuis ce poste ; le correctif y est déployé, le script servi et l'en-tête vérifiés, la manipulation reste à faire avec un vrai compte.
 
