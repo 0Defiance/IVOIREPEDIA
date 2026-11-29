@@ -4,7 +4,7 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.14 · **Dernière mise à jour** : 29 novembre 2026
+**Version** : 1.15 · **Dernière mise à jour** : 29 novembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; **restent l'éditeur d'article dans l'application (Sprint 2)**, les contributions et discussions (Sprint 3), et l'élargissement du contenu — le tout tenu par 205 tests backend (5 843 assertions) et 79 tests Flutter, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
 
@@ -3216,6 +3216,28 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 
 ---
 
+## Séance 145 — 29 novembre 2026 · Les transitions préviennent enfin quelqu'un
+
+**Demandé** : les courriels de workflow (soumission, révision demandée, publication), avec tests, doc, commit et push.
+
+**Constat** : une transition ne notifiait personne. Un article soumis attendait qu'un éditeur pense à ouvrir le panneau, une révision demandée restait invisible à son auteur, une publication ne laissait aucune trace dans sa boîte — seule la réinitialisation de mot de passe envoyait un courriel.
+
+**Fait** :
+- Trois Mailables (`ArticleSubmitted`, `ArticleRevisionRequested`, `ArticlePublished`) et leurs vues texte dans `resources/views/mail/`, sur le modèle de `BackupStale` : testables avec `Mail::fake()`, texte dans une vue, pas dans une chaîne.
+- `App\Services\WorkflowNotifier` : `submit` prévient les EDITOR et ADMIN **en activité**, hors auteur de l'action et hors comptes suspendus ; `request_revision` prévient l'auteur avec le commentaire obligatoire ; `publish` prévient l'auteur avec l'adresse `/articles/<slug>`. Personne n'est prévenu de sa propre action, un auteur absent ou suspendu n'est pas relancé.
+- `ArticleService::transition` appelle le notificateur **après** le commit de la transaction — un courriel annonce un fait accompli — et `WorkflowNotifier` attrape ses erreurs pour les journaliser : un SMTP muet ne défait pas une transition enregistrée.
+- Envoi **synchrone** (`send`) et non mis en file : la file du projet est en `database` sans travailleur, un `queue()` laisserait les messages dormir dans `jobs`.
+- `tests/Feature/Admin/ArticleWorkflowTest.php` : quatre cas passant par la route HTTP réelle — soumission (deux destinataires, ni auteur, ni suspendu, ni lecteur, sujet nommant l'article), révision (auteur, commentaire transmis, éditeur non relancé), publication (auteur), auto-publication (aucun courriel).
+- `docs/DEPLOIEMENT.md` §4.5 : destinataires, envoi synchrone, échec journalisé, contrôle réel avec deux comptes.
+
+**Vérifié, local** : `composer test` → **213 tests verts** (5 886 assertions), `composer format:check` et `composer analyse` propres.
+
+**Non vérifié, et pourquoi** : aucun courriel n'est réellement parti par Mailjet depuis ce poste — les tests sont faux-email et prouvent les destinataires et le contenu, pas l'acheminement. Le contrôle réel se fait en soumettant un brouillon depuis `/admin` avec un second compte (procédure §4.5).
+
+**Reste** : la vérification d'adresse email (Sprint 1), les courriels des transitions `approve`/`archive` (non demandés), `BACKUP_ALERT_EMAIL`, la tâche planifiée du panneau, le nom du responsable de publication — et les clés hors-site, toujours absentes du `.env` du serveur (voir séance 144).
+
+---
+
 ## Séance 144 — 29 novembre 2026 · La copie hors-site se vérifie par une commande
 
 **Demandé** : activer la copie hors-site des sauvegardes — préparer la configuration du disque S3, indiquer les clés à renseigner et où, puis vérifier par une commande qu'un dump quitte réellement l'hébergeur.
@@ -3232,7 +3254,7 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 
 **Vérifié, production (lecture)** : `php artisan backup:offsite` sur le serveur répond « Aucun disque hors-site configuré » ; `league/flysystem-aws-s3-v3` est installé ; quatre paires de dumps sont présentes jusqu'au 28 novembre 2026.
 
-**Non vérifié, et pourquoi** : aucun dump n'est encore parti — il faut le seau et ses clés, que ce poste n'a pas. La procédure et la commande de contrôle sont prêtes ; la preuve s'obtient après avoir renseigné `~/ivoirepedia/backend/.env`, par `backup:run` puis `backup:offsite --check` **sur le serveur**, et par l'ouverture du seau dans le navigateur.
+**Non vérifié, et pourquoi** : aucun dump n'est encore parti. La vérification a été retentée le 29 novembre 2026 après que les clés ont été annoncées en place : le `.env` du serveur ne contient **aucune** ligne `BACKUP_OFFSITE_*` (relevé des noms seuls), `getenv('BACKUP_OFFSITE_DISK')` est vide et `backup:offsite --dry-run` répond encore « Aucun disque hors-site configuré » (code 1). La procédure et la commande de contrôle sont prêtes ; la preuve s'obtient après avoir renseigné `~/ivoirepedia/backend/.env`, par `backup:run` puis `backup:offsite --check` **sur le serveur**, et par l'ouverture du seau dans le navigateur.
 
 **Reste** : les cinq valeurs du seau (`ENDPOINT`, `BUCKET`, `KEY`, `SECRET`, et `DISK=offsite`) à renseigner sur le serveur, puis `config:clear` et les deux commandes ci-dessus ; ensuite `BACKUP_ALERT_EMAIL`, la tâche planifiée du panneau et le nom du responsable de publication.
 

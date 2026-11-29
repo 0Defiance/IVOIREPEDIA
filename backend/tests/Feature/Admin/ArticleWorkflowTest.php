@@ -2,9 +2,13 @@
 
 use App\Enums\ArticleStatus;
 use App\Enums\EditorialActionType;
+use App\Mail\ArticlePublished;
+use App\Mail\ArticleRevisionRequested;
+use App\Mail\ArticleSubmitted;
 use App\Models\Article;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 
 /**
  * Workflow éditorial exécuté par le panneau.
@@ -173,6 +177,83 @@ it('archive puis restaure un article publié', function () {
 
     transition($article, 'restore');
     expect($article->refresh()->status)->toBe(ArticleStatus::PUBLISHED);
+});
+
+it('prévient les éditeurs et les administrateurs d’une soumission', function () {
+    Mail::fake();
+
+    $author = User::factory()->contributor()->create();
+    $editor = User::factory()->editor()->create();
+    $admin = User::factory()->admin()->create();
+    // Un compte suspendu ne peut pas se connecter : inutile de le prévenir.
+    $suspended = User::factory()->editor()->suspended()->create();
+    $reader = User::factory()->create();
+    $article = articleFor($author);
+
+    $this->actingAs($author);
+
+    transition($article, 'submit')->assertRedirect(route('admin.articles.show', $article));
+
+    // Le message part à la rédaction, jamais à l'auteur de l'action.
+    Mail::assertSent(ArticleSubmitted::class, 2);
+    Mail::assertSent(ArticleSubmitted::class, fn (ArticleSubmitted $mail) => $mail->hasTo($editor->email)
+        && str_contains($mail->envelope()->subject, $article->title));
+    Mail::assertSent(ArticleSubmitted::class, fn (ArticleSubmitted $mail) => $mail->hasTo($admin->email));
+
+    Mail::assertNotSent(ArticleSubmitted::class, fn (ArticleSubmitted $mail) => $mail->hasTo($author->email));
+    Mail::assertNotSent(ArticleSubmitted::class, fn (ArticleSubmitted $mail) => $mail->hasTo($suspended->email));
+    Mail::assertNotSent(ArticleSubmitted::class, fn (ArticleSubmitted $mail) => $mail->hasTo($reader->email));
+});
+
+it('transmet le commentaire à l’auteur quand une révision est demandée', function () {
+    Mail::fake();
+
+    $author = User::factory()->contributor()->create();
+    $editor = User::factory()->editor()->create();
+    $article = articleFor($author, ['status' => ArticleStatus::IN_REVIEW]);
+
+    $this->actingAs($editor);
+
+    transition($article, 'request_revision', 'Ajoutez la source du recensement.')
+        ->assertRedirect(route('admin.articles.show', $article));
+
+    Mail::assertSent(ArticleRevisionRequested::class, fn (ArticleRevisionRequested $mail) => $mail->hasTo($author->email)
+        && $mail->comment === 'Ajoutez la source du recensement.'
+        && $mail->article->is($article));
+
+    // L'éditeur n'a pas besoin de relire sa propre demande.
+    Mail::assertNotSent(ArticleRevisionRequested::class, fn (ArticleRevisionRequested $mail) => $mail->hasTo($editor->email));
+});
+
+it('prévient l’auteur que son article est en ligne', function () {
+    Mail::fake();
+
+    $author = User::factory()->contributor()->create();
+    $editor = User::factory()->editor()->create();
+    $article = withSource(articleFor($author, [
+        'status' => ArticleStatus::APPROVED,
+        'published_at' => null,
+    ]));
+
+    $this->actingAs($editor);
+
+    transition($article, 'publish')->assertRedirect(route('admin.articles.show', $article));
+
+    Mail::assertSent(ArticlePublished::class, fn (ArticlePublished $mail) => $mail->hasTo($author->email)
+        && str_contains($mail->envelope()->subject, $article->title));
+});
+
+it('n’envoie aucun courriel à l’éditeur qui publie son propre article', function () {
+    Mail::fake();
+
+    $editor = User::factory()->editor()->create();
+    $article = withSource(articleFor($editor, ['status' => ArticleStatus::APPROVED]));
+
+    $this->actingAs($editor);
+
+    transition($article, 'publish');
+
+    Mail::assertNothingSent();
 });
 
 it('réserve la suppression à l’administrateur', function () {

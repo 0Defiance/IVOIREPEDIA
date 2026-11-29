@@ -306,6 +306,30 @@ Message reçu = SMTP opérationnel. Un 401 signale une clé API/secrète invalid
 
 6 000 emails/mois, **200 par jour**, 1 000 contacts — suffisant pour la vérification d'adresse et les notifications du MVP ; à surveiller dès l'ouverture publique.
 
+### 4.5 Notifications du workflow éditorial
+
+Trois transitions envoient un courriel (séance 145), sans réglage supplémentaire :
+
+| Transition | Destinataires | Contenu |
+|---|---|---|
+| `submit` | EDITOR et ADMIN en activité, hors auteur de l'action | l'article attend une relecture, lien vers sa fiche du panneau |
+| `request_revision` | l'auteur | le commentaire de relecture obligatoire et le lien de reprise |
+| `publish` | l'auteur | l'adresse publique `/articles/<slug>` |
+
+L'envoi est **synchrone** (`Mail::send`, pas `queue`) : la file du projet est en
+`database` et aucun travailleur ne tourne sur l'hébergement, un message mis en
+file y dormirait indéfiniment. Une transition enregistrée n'est jamais défaite
+par un SMTP muet : l'échec part dans `storage/logs/laravel.log` avec l'article
+et l'action, l'action reste faite. Un compte suspendu n'est pas relancé, et
+personne ne reçoit de courriel pour sa propre action (un éditeur qui publie son
+article).
+
+**Contrôle réel** : avec deux comptes (un CONTRIBUTOR qui soumet, un EDITOR qui
+relit), soumettre un brouillon depuis `/admin` doit remplir la boîte de
+l'éditeur ; demander une révision remplit celle de l'auteur avec le
+commentaire. Les tests automatisés utilisent `Mail::fake()` : ils prouvent les
+destinataires et le contenu, pas l'acheminement Mailjet.
+
 ---
 
 ## 5. Déploiements suivants

@@ -21,8 +21,13 @@ use Illuminate\Support\Facades\DB;
  */
 final class ArticleService
 {
+    public function __construct(private readonly WorkflowNotifier $notifier) {}
+
     /**
      * Applique une action du workflow et renvoie l'article à jour.
+     *
+     * La transition est écrite dans une transaction ; les courriels partent
+     * ensuite seulement, une fois le statut réellement enregistré.
      *
      * @throws WorkflowException refus du workflow ou garde de publication
      */
@@ -32,7 +37,7 @@ final class ArticleService
         User $actor,
         ?string $comment = null,
     ): Article {
-        return DB::transaction(function () use ($article, $action, $actor, $comment): Article {
+        $updated = DB::transaction(function () use ($article, $action, $actor, $comment): Article {
             /** @var Article $fresh */
             $fresh = Article::query()->lockForUpdate()->findOrFail($article->getKey());
 
@@ -82,6 +87,12 @@ final class ArticleService
 
             return $fresh->refresh();
         });
+
+        // Après le commit : un courriel annonce un fait accompli. `WorkflowNotifier`
+        // avale ses propres erreurs — un SMTP muet ne défait pas la transition.
+        $this->notifier->notify($updated, $action, $actor, $comment);
+
+        return $updated;
     }
 
     /**
