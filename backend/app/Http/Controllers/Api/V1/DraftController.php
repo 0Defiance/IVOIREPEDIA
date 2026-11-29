@@ -5,14 +5,17 @@ namespace App\Http\Controllers\Api\V1;
 use App\Enums\ArticleStatus;
 use App\Enums\ArticleType;
 use App\Enums\EditorialActionType;
+use App\Exceptions\WorkflowException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\DraftRequest;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\EditorialAction;
 use App\Models\User;
+use App\Services\ArticleService;
 use App\Support\ArticleSlugs;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 /**
@@ -96,6 +99,32 @@ class DraftController extends Controller
         $this->journal($article, $user->getKey(), 'Enregistrement depuis l’application');
 
         return response()->json(['data' => $this->payload($article)]);
+    }
+
+    /**
+     * Dépose le brouillon pour relecture : même transition que le panneau
+     * (`ArticleService::transition`), donc mêmes règles d'auteur, même jalon
+     * de version et mêmes courriels aux éditeurs.
+     */
+    public function submit(Request $request, Article $article, ArticleService $service): JsonResponse
+    {
+        Gate::authorize('transition', [$article, 'submit']);
+
+        /** @var User $user */
+        $user = $request->user();
+
+        try {
+            $service->transition($article, 'submit', $user);
+        } catch (WorkflowException $exception) {
+            return response()->json([
+                'error' => [
+                    'code' => 'WORKFLOW_REFUSED',
+                    'message' => $exception->getMessage(),
+                ],
+            ], 422);
+        }
+
+        return response()->json(['data' => $this->payload($article->refresh())]);
     }
 
     private function categoryId(DraftRequest $request): string

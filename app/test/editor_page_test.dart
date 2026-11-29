@@ -62,6 +62,7 @@ class _FakeAuthApi implements AuthApi {
 class _RecordingEditor implements EditorApi {
   int creates = 0;
   int updates = 0;
+  int submits = 0;
   String? lastTitle;
   String? lastCategory;
   String? lastToken;
@@ -87,6 +88,19 @@ class _RecordingEditor implements EditorApi {
       slug: 'le-pont-de-bondoukou',
       status: 'DRAFT',
       lockVersion: 0,
+    );
+  }
+
+  @override
+  Future<Draft> submitDraft({required String token, required String id}) async {
+    submits++;
+    lastToken = token;
+
+    return Draft(
+      id: id,
+      slug: 'le-pont-de-bondoukou',
+      status: 'SUBMITTED',
+      lockVersion: 2,
     );
   }
 
@@ -242,6 +256,46 @@ void main() {
     expect(server.updates, 1);
     expect(server.lastLock, 0);
     expect(server.lastTitle, 'Le pont de Bondoukou, revisite');
+  });
+
+  testWidgets('« Soumettre à la relecture » dépose le brouillon enregistré', (
+    tester,
+  ) async {
+    useWideScreen(tester);
+
+    await openEditor(tester);
+    await fillDraft(tester);
+    await selectCategory(tester, 'histoire');
+    await tester.tap(find.byKey(const Key('editor-save')));
+    await tester.pumpAndSettle();
+
+    expect(server.submits, 0);
+
+    final submit = find.byKey(const Key('editor-submit'));
+    await tester.ensureVisible(submit);
+    await tester.pumpAndSettle();
+    await tester.tap(submit);
+    await tester.pumpAndSettle();
+
+    expect(server.submits, 1);
+    expect(server.lastToken, 'jeton-de-test');
+
+    final status = tester.widget<Text>(find.byKey(const Key('editor-status')));
+    expect(status.data, contains('Déposé pour relecture'));
+
+    // Une fois déposé, l'écran n'écrit plus : le serveur refuse aussi.
+    expect(
+      tester
+          .widget<FilledButton>(find.byKey(const Key('editor-save')))
+          .onPressed,
+      isNull,
+    );
+    expect(
+      tester
+          .widget<OutlinedButton>(find.byKey(const Key('editor-submit')))
+          .onPressed,
+      isNull,
+    );
   });
 
   testWidgets('un conflit d’édition est affiché, sans écraser', (tester) async {

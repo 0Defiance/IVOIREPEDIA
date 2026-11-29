@@ -107,8 +107,73 @@ class _EditorPageState extends State<EditorPage> {
     }
   }
 
+  /// Un article déposé (ou plus loin dans le workflow) n'est plus modifiable
+  /// depuis l'éditeur : le serveur refuse l'écriture, l'écran le dit aussi.
+  bool get _editable =>
+      _draft == null ||
+      _draft!.status == 'DRAFT' ||
+      _draft!.status == 'REVISION_REQUESTED';
+
   bool get _ready =>
-      _categories != null && _categorySlug != null && !_saving && !_conflict;
+      _categories != null &&
+      _categorySlug != null &&
+      _editable &&
+      !_saving &&
+      !_conflict;
+
+  bool get _canSubmit => _draft != null && _editable && !_saving && !_conflict;
+
+  /// Dépose le brouillon pour relecture via la transition `submit` du
+  /// workflow : mêmes règles d'auteur, même jalon de version, mêmes courriels
+  /// que depuis le panneau.
+  Future<void> _submit() async {
+    final store = AuthScope.of(context);
+    final token = store.token;
+    final draft = _draft;
+
+    if (token == null || draft == null) {
+      return;
+    }
+
+    // Le dépôt porte sur la version enregistrée : on sauve d'abord un texte
+    // modifié, sinon les éditeurs reliraient une version plus ancienne.
+    if (_dirty) {
+      await _save();
+    }
+
+    if (!mounted || _dirty || _conflict) {
+      return;
+    }
+
+    setState(() {
+      _saving = true;
+      _notice = 'Dépôt pour relecture…';
+    });
+
+    try {
+      final submitted = await _api.submitDraft(token: token, id: _draft!.id);
+
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        _draft = submitted;
+        _saving = false;
+        _notice = 'Déposé pour relecture : les éditeurs sont prévenus.';
+      });
+    } on ApiException catch (error) {
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        _saving = false;
+        _notice = error.message;
+        _conflict = error.statusCode == 409;
+      });
+    }
+  }
 
   Future<void> _save({bool silent = false}) async {
     final store = AuthScope.of(context);
@@ -230,6 +295,7 @@ class _EditorPageState extends State<EditorPage> {
       TextField(
         key: const Key('editor-title'),
         controller: _title,
+        readOnly: !_editable,
         textInputAction: TextInputAction.next,
         decoration: const InputDecoration(
           labelText: 'Titre',
@@ -240,6 +306,7 @@ class _EditorPageState extends State<EditorPage> {
       TextField(
         key: const Key('editor-summary'),
         controller: _summary,
+        readOnly: !_editable,
         maxLines: 3,
         decoration: const InputDecoration(
           labelText: 'Résumé',
@@ -297,6 +364,7 @@ class _EditorPageState extends State<EditorPage> {
       TextField(
         key: const Key('editor-body'),
         controller: _body,
+        readOnly: !_editable,
         minLines: 8,
         maxLines: 20,
         keyboardType: TextInputType.multiline,
@@ -316,6 +384,13 @@ class _EditorPageState extends State<EditorPage> {
             onPressed: _ready ? () => _save() : null,
             icon: const Icon(Icons.save_outlined),
             label: Text(_draft == null ? 'Créer le brouillon' : 'Enregistrer'),
+          ),
+          const SizedBox(width: 16),
+          OutlinedButton.icon(
+            key: const Key('editor-submit'),
+            onPressed: _canSubmit ? _submit : null,
+            icon: const Icon(Icons.outbox_outlined),
+            label: const Text('Soumettre à la relecture'),
           ),
           const SizedBox(width: 16),
           if (_saving)

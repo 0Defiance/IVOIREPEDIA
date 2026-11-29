@@ -86,5 +86,6 @@ Route::prefix('v1')->group(function () {
     Route::middleware(['auth.token', 'throttle:60,1'])->prefix('editor')->group(function () {
         Route::post('/drafts', [DraftController::class, 'store']);
         Route::patch('/drafts/{article}', [DraftController::class, 'update']);
+        Route::post('/drafts/{article}/submit', [DraftController::class, 'submit']);
     });
 });

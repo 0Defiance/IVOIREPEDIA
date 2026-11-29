@@ -34,6 +34,9 @@ class Draft {
 /// Contrat d'écriture utilisé par l'éditeur. Les tests fournissent une
 /// implémentation en mémoire : aucun réseau n'est nécessaire.
 abstract interface class EditorApi {
+  /// Dépose le brouillon pour relecture (transition `submit` du workflow).
+  Future<Draft> submitDraft({required String token, required String id});
+
   Future<Draft> createDraft({
     required String token,
     required String title,
@@ -105,6 +108,17 @@ class HttpEditorApi implements EditorApi {
           'category': category,
           'lock_version': lockVersion,
         }),
+      ),
+    );
+  }
+
+  @override
+  Future<Draft> submitDraft({required String token, required String id}) {
+    return _send(
+      () => _client.post(
+        Uri.parse('$_baseUrl/editor/drafts/$id/submit'),
+        headers: _headers(token),
+        body: jsonEncode(const <String, dynamic>{}),
       ),
     );
   }

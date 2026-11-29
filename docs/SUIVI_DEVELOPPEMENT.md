@@ -4,7 +4,7 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.18 · **Dernière mise à jour** : 29 novembre 2026
+**Version** : 1.19 · **Dernière mise à jour** : 29 novembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; **restent l'éditeur d'article dans l'application (Sprint 2)**, les contributions et discussions (Sprint 3), et l'élargissement du contenu — le tout tenu par 220 tests backend (5 917 assertions) et 82 tests Flutter, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
 
@@ -3213,6 +3213,21 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 **Vérifié** : `dart format --set-exit-if-changed lib test` → 68 fichiers, aucun écart ; `flutter analyze --no-pub` → « No issues found! » ; `flutter test --no-pub` → **76 tests verts** (73 + 3). Backend intact : aucun fichier PHP touché.
 
 **Reste** : la pagination des résultats de recherche, toujours à offrir. L'écran n'a pas été regardé dans un navigateur : il faudra reconstruire le site (`flutter build web`) pour que `/etiquettes/…` existe en production, et c'est à ce moment qu'une relecture visuelle aura du sens.
+
+---
+
+## Séance 149 — 29 novembre 2026 · L'auteur dépose son brouillon depuis l'application
+
+**Demandé** : depuis `/ecrire`, soumettre le brouillon à la relecture en réutilisant la transition du workflow ; tests, doc, commit, push ; et rejouer `tools/verify_deploy.py` en tâche de fond pour clore le contrôle de publication.
+
+**Fait** :
+- `POST /api/v1/editor/drafts/{article}/submit` (`DraftController::submit`) — `Gate::authorize('transition', [$article, 'submit'])`, puis `ArticleService::transition($article, 'submit', $auteur)`. Aucune règle n'est réécrite : mêmes conditions d'auteur, même jalon de version (`snapshot`), même ligne `editorial_actions`, mêmes courriels aux éditeurs que le bouton du panneau. Un refus du workflow revient en **422** `WORKFLOW_REFUSED` avec le message du domaine.
+- Application : `EditorApi.submitDraft`, bouton « Soumettre à la relecture » (`editor-submit`) à côté d'« Enregistrer ». Un texte modifié est d'abord enregistré (le dépôt porte sur la version du serveur) ; ensuite les trois champs passent en lecture seule, les deux boutons s'éteignent et l'écran affiche « Déposé pour relecture : les éditeurs sont prévenus. ».
+- Tests : `DraftApiTest` gagne « dépose le brouillon pour relecture et pose un jalon de version » (statut `SUBMITTED`, version 1, une version d'article) et « refuse un second dépôt et l'écriture après dépôt » ; `editor_page_test` gagne « Soumettre à la relecture dépose le brouillon enregistré » (un appel, statut affiché, champs verrouillés).
+
+**Vérifié** : `DraftApiTest` **9 tests / 40 assertions**, backend complet et Pint/Larastan relancés ; côté application `dart format`, `flutter analyze` (« No issues found! ») et les **4 cas** de `editor_page_test`, puis la suite complète.
+
+**Reste** : reconstruire et republier le site web pour que le bouton existe aussi dans le navigateur (le dépôt livré ici est l'API et le code Flutter, pas encore le bundle publié) ; `flutter_quill` ; `lock_version` dans le formulaire du panneau ; tâche planifiée du panneau (compte `ivoirepedia`) ; clés hors-site.
 
 ---
 

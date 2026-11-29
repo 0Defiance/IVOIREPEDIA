@@ -4,6 +4,7 @@ use App\Enums\ArticleStatus;
 use App\Enums\UserRole;
 use App\Models\ApiToken;
 use App\Models\Article;
+use App\Models\ArticleVersion;
 use App\Models\Category;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -112,6 +113,44 @@ it('renvoie les messages de validation en français', function () {
         ->assertStatus(422)
         ->assertJsonPath('errors.title.0', 'Donnez un titre à l’article.')
         ->assertJsonPath('errors.category.0', 'Cette catégorie n’existe pas.');
+});
+
+it('dépose le brouillon pour relecture et pose un jalon de version', function () {
+    $contributor = User::factory()->create(['role' => UserRole::CONTRIBUTOR]);
+    $token = ApiToken::issue($contributor);
+
+    $created = $this->withToken($token)->postJson('/api/v1/editor/drafts', draftPayload())->json('data');
+
+    $this->withToken($token)
+        ->postJson('/api/v1/editor/drafts/'.$created['id'].'/submit')
+        ->assertOk()
+        ->assertJsonPath('data.status', 'SUBMITTED')
+        ->assertJsonPath('data.lock_version', 1);
+
+    $article = Article::query()->firstOrFail();
+
+    expect($article->status)->toBe(ArticleStatus::SUBMITTED)
+        ->and(ArticleVersion::query()->where('article_id', $article->getKey())->count())->toBe(1);
+});
+
+it('refuse un second dépôt et l’écriture après dépôt', function () {
+    $contributor = User::factory()->create(['role' => UserRole::CONTRIBUTOR]);
+    $token = ApiToken::issue($contributor);
+
+    $created = $this->withToken($token)->postJson('/api/v1/editor/drafts', draftPayload())->json('data');
+
+    $this->withToken($token)
+        ->postJson('/api/v1/editor/drafts/'.$created['id'].'/submit')
+        ->assertOk();
+
+    $second = $this->withToken($token)->postJson('/api/v1/editor/drafts/'.$created['id'].'/submit');
+    expect($second->status())->toBeIn([403, 422]);
+
+    $this->withToken($token)
+        ->patchJson('/api/v1/editor/drafts/'.$created['id'], draftPayload(['lock_version' => 1]))
+        ->assertStatus(403);
+
+    expect(Article::query()->firstOrFail()->status)->toBe(ArticleStatus::SUBMITTED);
 });
 
 it('n’ouvre pas un brouillon soumis à la relecture', function () {
