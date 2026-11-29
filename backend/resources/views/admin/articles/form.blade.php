@@ -255,5 +255,5 @@
 @push('scripts')
     {{-- Fichier servi par la même origine : la CSP bloquante interdit les
          scripts en ligne, et `script-src 'self'` suffit (docs/SECURITE.md). --}}
-    <script src="{{ asset('admin/article-form.js') }}" defer></script>
+    <script src="{{ asset('static/admin/article-form.js') }}" defer></script>
 @endpush

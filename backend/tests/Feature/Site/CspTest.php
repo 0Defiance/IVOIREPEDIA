@@ -100,8 +100,8 @@ it('rend le formulaire d’article sans aucun script en ligne', function () {
 
     // Le script vit dans un fichier de la même origine, donc `script-src 'self'`
     // suffit : c'est ce que la CSP bloquante exige.
-    expect($html)->toContain('admin/article-form.js')
-        ->and(file_exists(dirname(__DIR__, 3).'/public/admin/article-form.js'))->toBeTrue();
+    expect($html)->toContain('static/admin/article-form.js')
+        ->and(file_exists(dirname(__DIR__, 3).'/public/static/admin/article-form.js'))->toBeTrue();
 
     preg_match_all('/<script\b[^>]*>/i', $html, $matches);
 
@@ -110,7 +110,7 @@ it('rend le formulaire d’article sans aucun script en ligne', function () {
     }
 });
 
-it('sert le script du formulaire depuis un fichier, pas depuis Laravel', function () {
+it('sert le script du formulaire depuis un fichier hors des préfixes routés', function () {
     $admin = User::factory()->admin()->create();
 
     $html = (string) $this->actingAs($admin)
@@ -122,25 +122,24 @@ it('sert le script du formulaire depuis un fichier, pas depuis Laravel', functio
 
     expect($matches[1])->not->toBeEmpty();
 
-    // Le script annoncé par la page existe bien dans `public/` — l'adresse
-    // posée par `asset()` n'est pas une promesse en l'air.
     foreach ($matches[1] as $src) {
         $path = (string) parse_url($src, PHP_URL_PATH);
 
+        // Le fichier annoncé existe dans `public/` : l'adresse posée par
+        // `asset()` n'est pas une promesse en l'air.
         expect(file_exists(dirname(__DIR__, 3).'/public'.$path))->toBeTrue();
+
+        // ...et il ne vit pas sous un préfixe que l'`.htaccess` confie à
+        // Laravel (`api|admin|livewire|sanctum|up`). En production,
+        // `/admin/article-form.js` a répondu 404 le 28 novembre 2026 : le
+        // fichier était routé vers `index.php`, donc le navigateur ne recevait
+        // jamais le script et les boutons d'ajout de ligne restaient sans
+        // effet. En plus, `public/admin/` étant un vrai dossier, mod_dir
+        // redirigeait `/admin` vers `/admin/` (301) avant que Laravel ne
+        // réponde son 302 vers la connexion. Le script est donc servi depuis
+        // `/static/admin/`.
+        expect($path)->not->toMatch('#^/(api|admin|livewire|sanctum|up)(/|$)#');
     }
-
-    // ...et Apache doit le servir au lieu de le confier à Laravel. En
-    // production, `/admin/article-form.js` a répondu 404 le 28 novembre 2026 :
-    // la règle qui route `/admin` vers `index.php` passait avant « fichiers
-    // réels », donc le navigateur ne recevait jamais le script et les boutons
-    // d'ajout de ligne restaient sans effet. Une règle gardée par `-f` sert
-    // désormais les fichiers du préfixe sans détourner `/admin` de Laravel.
-    $htaccess = (string) file_get_contents(dirname(__DIR__, 3).'/public/.htaccess');
-
-    expect($htaccess)->toMatch(
-        '/RewriteCond %\{REQUEST_FILENAME\} -f\s*\R\s*RewriteRule \^\(api\|admin[^\r\n]*\[L\]/'
-    );
 });
 
 it('ne laisse dans une page d’article que le bloc de données JSON-LD', function () {
