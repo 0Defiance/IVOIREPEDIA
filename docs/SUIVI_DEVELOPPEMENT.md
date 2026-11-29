@@ -3237,6 +3237,8 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 
 **Vérifié, local** : `composer test` → **220 tests verts** (5 917 assertions), `composer format:check` → 192 fichiers propres, `composer analyse` → « No errors » ; `dart format --set-exit-if-changed lib test` → 73 fichiers, aucun écart, `flutter analyze` → « No issues found! », `flutter test` → **82 tests verts** (79 avant la séance).
 
+**Vérifié, production** : dépôt serveur à `d4cd5e4`, `config:clear` rejoué ; `php artisan route:list --path=api/v1/editor` affiche `POST api/v1/editor/drafts` et `PATCH …/{article}` ; `POST https://ivoirepedia.alwaysdata.net/api/v1/editor/drafts` sans jeton répond **401** `UNAUTHENTICATED` ; `/api/v1/health` répond **200** ; `.env` porte `MAIL_MAILER=sendmail` et `MAIL_FROM_ADDRESS=ivoirepedia@alwaysdata.net`. **Défaut trouvé et corrigé** : `bootstrap/cache/routes-v7.php`, daté du 28 novembre, masquait les routes neuves (404) — `route:clear` les a rétablies, et `docs/DEPLOIEMENT.md` ajoute désormais `php artisan optimize:clear` avant de reconstruire les caches.
+
 **Non vérifié, et pourquoi** : l'arrivée du courriel de test dépend de la boîte du destinataire — le serveur l'a accepté, personne ne l'a encore ouvert ; la boîte `ivoirepedia@alwaysdata.net` reste inaccessible (mot de passe refusé). L'éditeur n'a pas été utilisé dans un navigateur ni déployé : le build web de production sert encore la version précédente, et l'écriture réelle demande un compte CONTRIBUTOR de production.
 
 **Reste** : `flutter_quill` (Delta JSON éditable) et la soumission à la relecture depuis l'application ; le build web à republier ; la tâche planifiée du panneau (session d'administration) ; les clés hors-site.

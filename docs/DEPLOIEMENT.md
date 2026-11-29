@@ -348,10 +348,18 @@ git pull --ff-only
 cd backend
 composer install --no-dev --optimize-autoloader
 php artisan migrate --force
+php artisan optimize:clear           # sinon un cache de routes périmé masque les routes neuves
 php artisan config:cache && php artisan route:cache && php artisan view:cache
 ```
 
 `--ff-only` échoue volontairement si le serveur a divergé : c'est le signal qu'un fichier a été modifié à la main en production.
+
+> **Pourquoi `optimize:clear` avant les caches** : le 29 novembre 2026, le fichier
+> `bootstrap/cache/routes-v7.php` datait de la veille et le déploiement ne
+> touchait que les vues. Les routes neuves de l'API d'écriture
+> (`/api/v1/editor/drafts`) existaient dans `routes/api.php` et répondaient
+> **404** : `php artisan route:list` lisait le cache, pas les fichiers. Vider
+> les caches avant de les reconstruire évite cette panne silencieuse.
 
 **Site Flutter (racine de `backend/public/`)** : le build Flutter ne contient **aucun** `.htaccess`. Celui du dépôt, `backend/public/.htaccess`, est versionné et reste la seule source de vérité pour la racine : il répartit les requêtes entre Laravel (`/api`, `/admin`, `/articles/{slug}`, `/sitemap.xml`) et `index.html`, et fixe les en-têtes de cache et de compression. L'extraction du `tar` du build dans `~/ivoirepedia/backend/public` ne le touche pas ; après un envoi, vérifier qu'il est toujours là : `ls -a ~/ivoirepedia/backend/public | grep htaccess` (le build n'apporte ni ne remplace ce fichier).
 
