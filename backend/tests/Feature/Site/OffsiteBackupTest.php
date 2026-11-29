@@ -162,6 +162,43 @@ it('n’écrit le repère de dernière copie que si un envoi a réellement réus
     dropOffsiteDir($dir);
 });
 
+it('confirme par une commande que les archives ont quitté le serveur', function () {
+    Storage::fake('offsite');
+    $dir = offsiteDir();
+    offsiteArchive($dir, 'db-ivoirepedia_prod-20261128-033000.sql.gz');
+    offsiteArchive($dir, 'media-ivoirepedia_prod-20261128-033000.tar.gz');
+
+    config([
+        'backup.directory' => $dir,
+        'backup.offsite.disk' => 'offsite',
+        'backup.offsite.prefix' => 'ivoirepedia',
+        'backup.offsite.keep' => 30,
+    ]);
+
+    // Rien n'est encore parti : la vérification nomme les deux absences et
+    // sort en échec — c'est ce qui distingue « configuré » de « copié ».
+    $this->artisan('backup:offsite', ['--check' => true])
+        ->expectsOutputToContain('absent=ivoirepedia/db-ivoirepedia_prod-20261128-033000.sql.gz')
+        ->expectsOutputToContain('absent=ivoirepedia/media-ivoirepedia_prod-20261128-033000.tar.gz')
+        ->assertExitCode(1);
+
+    $this->artisan('backup:offsite')->assertExitCode(0);
+
+    // Présence **et** taille : la preuve ne vient pas du rapport de l'envoi.
+    $this->artisan('backup:offsite', ['--check' => true])
+        ->expectsOutputToContain('remote=ivoirepedia/db-ivoirepedia_prod-20261128-033000.sql.gz 64 o')
+        ->assertExitCode(0);
+
+    // Une copie distante tronquée ne doit pas passer pour une sauvegarde.
+    Storage::disk('offsite')->put('ivoirepedia/media-ivoirepedia_prod-20261128-033000.tar.gz', 'court');
+
+    $this->artisan('backup:offsite', ['--check' => true])
+        ->expectsOutputToContain('taille=ivoirepedia/media-ivoirepedia_prod-20261128-033000.tar.gz local=64 distant=5')
+        ->assertExitCode(1);
+
+    dropOffsiteDir($dir);
+});
+
 it('dit clairement qu’aucun disque n’est configuré', function () {
     Storage::fake('offsite');
     config(['backup.offsite.disk' => null]);

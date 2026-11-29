@@ -504,9 +504,18 @@ dump local reste la seule copie — `php artisan backup:offsite` le dit alors
 explicitement (code de sortie 1).
 
 ```bash
-php artisan backup:offsite --dry-run        # ce qui partirait
+php artisan backup:offsite --dry-run        # ce qui partirait (interroge déjà le disque)
 php artisan backup:offsite                  # envoi + purge distante
+php artisan backup:offsite --check          # preuve : présence ET taille de chaque archive distante
 ```
+
+`--check` relit le disque objet, archive locale par archive locale : il affiche
+`remote=<clé> <octets>` quand la copie est là et de la bonne taille,
+`absent=<clé>` quand elle n'y est pas, `taille=<clé> local=… distant=…` quand
+elle est tronquée, et sort en **code 1** dès qu'une seule diffère. C'est la
+seule preuve qui ne passe pas par le rapport de l'envoi lui-même. Après un
+envoi réussi, il termine par « N archive(s) confirmée(s) hors-site, dernière
+copie datée du … UTC ».
 
 À la fin d'une sauvegarde réussie, `backup:run` l'appelle seul et **avant**
 d'écrire le repère du jour : une copie hors-site en échec laisse le repère en
@@ -515,10 +524,53 @@ jamais supprimé. L'envoi se fait en flux (`writeStream`) : une archive de 40 Mo
 ne passe pas en mémoire. Une archive déjà présente à la même taille n'est pas
 renvoyée ; une taille différente la renvoie.
 
-> **État au 28 novembre 2026** : le code est livré et testé, mais aucun compte
-> de stockage n'est encore ouvert — aucune copie n'existe donc hors du serveur
-> tant que les quatre clés ci-dessus ne sont pas renseignées. C'est la seule
-> étape qui reste sur ce chantier.
+### Ouvrir le compte de stockage (Cloudflare R2, offre gratuite)
+
+R2 convient à ce besoin : API compatible S3, 10 Go-mois, 1 million d'opérations
+d'écriture et 10 millions de lectures par mois, sortie de données gratuite —
+les quatre archives de production pèsent quelques mégaoctets. L'offre gratuite
+demande une carte enregistrée, sans facturation tant que les seuils ne sont pas
+dépassés.
+
+1. Créer un seau (`Storage & databases > R2 > Create bucket`), par exemple
+   `ivoirepedia-backups`, emplacement automatique.
+2. Créer un jeton d'API (`Manage` à côté de `API Tokens`) : permission
+   **Object Read & Write**, limité à ce seul seau. Noter l'`Access Key ID` et
+   la `Secret Access Key` — le secret ne s'affiche qu'une fois.
+3. Relever l'endpoint S3, visible sur la page du seau :
+   `https://<ACCOUNT_ID>.r2.cloudflarestorage.com` (un seau créé dans une
+   juridiction a son propre endpoint, par exemple `.eu.r2.…`).
+4. Renseigner ces valeurs dans `~/ivoirepedia/backend/.env` sur le serveur —
+   jamais dans le dépôt :
+
+```bash
+BACKUP_OFFSITE_DISK=offsite
+BACKUP_OFFSITE_ENDPOINT=https://<ACCOUNT_ID>.r2.cloudflarestorage.com
+BACKUP_OFFSITE_BUCKET=ivoirepedia-backups
+BACKUP_OFFSITE_KEY=<Access Key ID>
+BACKUP_OFFSITE_SECRET=<Secret Access Key>
+BACKUP_OFFSITE_REGION=auto
+BACKUP_OFFSITE_PREFIX=ivoirepedia
+BACKUP_OFFSITE_KEEP=30
+```
+
+5. `php artisan config:clear` (la configuration peut être en cache), puis
+
+```bash
+php artisan backup:offsite --dry-run   # les clés répondent, la liste des archives apparaît
+php artisan backup:run                 # dump du jour + envoi automatique
+php artisan backup:offsite --check     # remote=… pour chaque archive, code 0
+```
+
+> **Ne pas renseigner `BACKUP_OFFSITE_DISK` avant que les clés soient justes** :
+> un envoi en échec laisse `backup:run` en échec, donc une nouvelle tentative
+dans l'heure au lieu de la paire du jour considérée faite. Tant que le disque
+reste vide, la copie est simplement désactivée.
+
+> **État au 29 novembre 2026** : le code, les tests et la commande de contrôle
+> sont livrés ; le compte de stockage n'est pas encore ouvert au moment d'écrire
+> ces lignes. La vérification finale (`backup:run` puis `--check`, plus le seau
+> ouvert dans le navigateur) reste donc à faire avec les clés ci-dessus.
 
 ### 8.6 Alerte : plus aucun dump depuis 36 h
 
@@ -552,8 +604,8 @@ interroge le disque distant : deux `stat` par affichage.
 
 - **La tâche planifiée du panneau** (§3) : elle rendrait la sauvegarde nocturne
   indépendante des visites et supprimerait le déclencheur de secours.
-- **Renseigner les clés du disque hors-site** (§8.5) : le code est prêt, le
-  compte de stockage ne l'est pas.
+- **Renseigner les clés du disque hors-site** (§8.5) : le code, les tests et
+  `backup:offsite --check` sont prêts, le compte de stockage ne l'est pas.
 - Le **nettoyage des anciens dumps** (`db-<horodatage>.sql.gz`) une fois une
   paire au nouveau nom conservée.
 

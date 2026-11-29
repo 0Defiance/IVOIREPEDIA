@@ -83,6 +83,16 @@ final class OffsiteBackups
     }
 
     /**
+     * Taille de l'objet distant, ou null s'il n'existe pas. C'est la preuve
+     * qu'une archive a bien quitté l'hébergeur : un nom présent avec une autre
+     * taille est une copie tronquée, pas une sauvegarde.
+     */
+    public function remoteSize(string $key): ?int
+    {
+        return $this->disk->exists($key) ? (int) $this->disk->size($key) : null;
+    }
+
+    /**
      * Horodatage de la dernière copie confirmée, lu dans le dossier de
      * sauvegarde — aucun appel au disque distant, donc utilisable par une page.
      */

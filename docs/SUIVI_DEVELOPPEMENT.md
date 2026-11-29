@@ -4,7 +4,7 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.13 · **Dernière mise à jour** : 28 novembre 2026
+**Version** : 1.14 · **Dernière mise à jour** : 29 novembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; **restent l'éditeur d'article dans l'application (Sprint 2)**, les contributions et discussions (Sprint 3), et l'élargissement du contenu — le tout tenu par 205 tests backend (5 843 assertions) et 79 tests Flutter, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
 
@@ -3213,6 +3213,28 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 **Vérifié** : `dart format --set-exit-if-changed lib test` → 68 fichiers, aucun écart ; `flutter analyze --no-pub` → « No issues found! » ; `flutter test --no-pub` → **76 tests verts** (73 + 3). Backend intact : aucun fichier PHP touché.
 
 **Reste** : la pagination des résultats de recherche, toujours à offrir. L'écran n'a pas été regardé dans un navigateur : il faudra reconstruire le site (`flutter build web`) pour que `/etiquettes/…` existe en production, et c'est à ce moment qu'une relecture visuelle aura du sens.
+
+---
+
+## Séance 144 — 29 novembre 2026 · La copie hors-site se vérifie par une commande
+
+**Demandé** : activer la copie hors-site des sauvegardes — préparer la configuration du disque S3, indiquer les clés à renseigner et où, puis vérifier par une commande qu'un dump quitte réellement l'hébergeur.
+
+**Constat** : le disque `offsite` (`config/filesystems.php`), la procédure de `docs/DEPLOIEMENT.md` §8.5 et `.env.example` existaient depuis la séance 139, mais la production n'a **aucune** ligne `BACKUP_OFFSITE_*` (relevé des noms seuls dans le `.env` du serveur) : la copie est donc désactivée, et les quatre paires de dumps dorment toujours dans `~/backups`. Surtout, la seule façon de constater un envoi était de lire son rapport : la commande disait ce qu'elle avait envoyé, pas ce qui était **arrivé**.
+
+**Fait** :
+- `backup:offsite --check` : relit le disque objet, archive locale par archive locale, et affiche `remote=<clé> <octets>` quand la copie est là et entière, `absent=<clé>` quand elle manque, `taille=<clé> local=… distant=…` quand elle est tronquée ; code de sortie 1 à la moindre différence, et en succès la date de la dernière copie confirmée (repère `.last-offsite`).
+- `App\Support\OffsiteBackups::remoteSize()` : taille distante ou `null`, sans exposer le disque.
+- `docs/DEPLOIEMENT.md` §8.5 : ouverture du seau Cloudflare R2 pas à pas (seau, jeton **Object Read & Write** limité à ce seau, endpoint `<ACCOUNT_ID>.r2.cloudflarestorage.com`, région `auto`, offre gratuite 10 Go-mois), bloc `.env` à recopier, `config:clear`, puis les trois commandes de preuve. Avertissement explicite : ne pas renseigner `BACKUP_OFFSITE_DISK` avant des clés justes, sinon `backup:run` échoue et retente dans l'heure.
+- `tests/Feature/Site/OffsiteBackupTest.php` : avant envoi, deux `absent=` et code 1 ; après envoi, `remote=… 64 o` et code 0 ; archive distante tronquée, `taille=…` et code 1.
+
+**Vérifié, local** : `composer test` → **209 tests verts** (5 870 assertions), `composer format:check` et `composer analyse` propres.
+
+**Vérifié, production (lecture)** : `php artisan backup:offsite` sur le serveur répond « Aucun disque hors-site configuré » ; `league/flysystem-aws-s3-v3` est installé ; quatre paires de dumps sont présentes jusqu'au 28 novembre 2026.
+
+**Non vérifié, et pourquoi** : aucun dump n'est encore parti — il faut le seau et ses clés, que ce poste n'a pas. La procédure et la commande de contrôle sont prêtes ; la preuve s'obtient après avoir renseigné `~/ivoirepedia/backend/.env`, par `backup:run` puis `backup:offsite --check` **sur le serveur**, et par l'ouverture du seau dans le navigateur.
+
+**Reste** : les cinq valeurs du seau (`ENDPOINT`, `BUCKET`, `KEY`, `SECRET`, et `DISK=offsite`) à renseigner sur le serveur, puis `config:clear` et les deux commandes ci-dessus ; ensuite `BACKUP_ALERT_EMAIL`, la tâche planifiée du panneau et le nom du responsable de publication.
 
 ---
 
