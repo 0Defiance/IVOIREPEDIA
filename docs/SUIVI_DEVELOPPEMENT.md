@@ -4,9 +4,9 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.19 · **Dernière mise à jour** : 29 novembre 2026
+**Version** : 1.20 · **Dernière mise à jour** : 29 novembre 2026
 
-**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; **restent l'éditeur d'article dans l'application (Sprint 2)**, les contributions et discussions (Sprint 3), et l'élargissement du contenu — le tout tenu par 220 tests backend (5 917 assertions) et 82 tests Flutter, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
+**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **222 tests backend (5 926 assertions)** et **83 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
 
 ---
 
@@ -3213,6 +3213,34 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 **Vérifié** : `dart format --set-exit-if-changed lib test` → 68 fichiers, aucun écart ; `flutter analyze --no-pub` → « No issues found! » ; `flutter test --no-pub` → **76 tests verts** (73 + 3). Backend intact : aucun fichier PHP touché.
 
 **Reste** : la pagination des résultats de recherche, toujours à offrir. L'écran n'a pas été regardé dans un navigateur : il faudra reconstruire le site (`flutter build web`) pour que `/etiquettes/…` existe en production, et c'est à ce moment qu'une relecture visuelle aura du sens.
+
+---
+
+## Séance 150 — 29 novembre 2026 · Le dépôt en relecture prouvé en production, le modèle d'environnement remis au vrai
+
+**Demandé** : recréer un compte contributeur temporaire, soumettre un brouillon depuis `/ecrire` en production, montrer la capture de l'état « Déposé pour relecture », vérifier que le courriel de soumission part bien vers un éditeur, puis nettoyer compte et brouillons ; aligner ensuite `.deploy/env.production` sur la réalité du serveur (sendmail/msmtp, expéditeur `ivoirepedia@alwaysdata.net`) et consigner la séance.
+
+**Constat** : la séance 149 avait livré la route et le bouton, et republié le site ; il manquait l'épreuve du parcours réel, avec un vrai compte, dans l'interface servie. Le modèle local d'environnement, lui, datait du 3 novembre : `MAIL_MAILER=log` et expéditeur `no-reply@ivoirepedia.ci`, alors que le serveur envoie depuis la séance 147 par `/usr/sbin/sendmail -t -i`, sous `ivoirepedia@alwaysdata.net`. Ce fichier étant ignoré par Git (`.gitignore` l. 36), l'écart ne pouvait apparaître dans aucun commit.
+
+**Fait — parcours réel** :
+- Compte temporaire `verif-s150@ivoirepedia.test` (rôle CONTRIBUTOR, adresse vérifiée) créé par un script PHP déployé puis exécuté sur le serveur, avec un jeton Sanctum nominatif émis dans la même foulée : aucun mot de passe n'a circulé.
+- Session posée dans le navigateur par `localStorage['flutter.auth.token.v1']` — clé `AuthStore.tokenKey = 'auth.token.v1'`, préfixe `flutter.` — puis rechargement ; `/api/v1/auth/me` répond **200**. L'arbre d'accessibilité de Flutter (`flt-semantics-placeholder`) est activé pour piloter le canevas par les vrais champs et boutons, sans toucher au code.
+- Sur `https://ivoirepedia.alwaysdata.net/ecrire` : titre « Vérification du dépôt en relecture — séance 150 », résumé, catégorie « Patrimoine », corps ; « Créer le brouillon » répond « Brouillon enregistré à … », puis « Soumettre à la relecture » laisse l'écran sur « Déposé pour relecture : les éditeurs sont prévenus. », les trois champs en lecture seule et les deux boutons éteints. Capture : `captures/depose-relecture-150.png`, non versionnée comme toutes les captures.
+- Côté serveur : article `01a22880-1ec2-7cf5-afa8-c018cfc9b512` (`verification-du-depot-en-relecture-seance-150`) en `SUBMITTED`, `lock_version=1`, `current_version=1`, une ligne `editorial_actions` `SUBMIT DRAFT->SUBMITTED` et le jalon de version `v1` — exactement ce que produit le bouton du panneau.
+
+**Courriel** : `WorkflowNotifier::submitted()` résout un seul destinataire hors auteur, `my.fat.inc@gmail.com`, le seul EDITOR/ADMIN actif. Aucune ligne « Workflow : courriel non envoyé. » n'apparaît dans `storage/logs/laravel.log`, journal réécrit à 19:11 par une sonde juste avant l'essai : le sendmail local a donc rendu 0 sur ce message, comme à la séance 147 (§8.6 du guide). L'arrivée dans la boîte n'a **pas** été constatée — elle n'est pas accessible depuis le poste : la preuve s'arrête à l'acceptation par le relais et aux destinataires résolus.
+
+**Nettoyage** : brouillon, versions, action, jeton et compte supprimés ; `Article` utilisant `SoftDeletes`, la suppression passe par `forceDelete()`, sinon les clés étrangères `article_versions.author_id` et `editorial_actions.actor_id` retenaient le compte. Contrôles après coup : `users=0 articles=0` pour l'essai, `USERS TOTAL: 1` et un seul éditeur, `my.fat.inc@gmail.com` ; `GET /api/v1/auth/me` avec l'ancien jeton → **401** ; scripts de vérification retirés du serveur et du poste, jeton effacé du `localStorage`, onglet fermé. Les 479 articles publiés n'ont pas bougé.
+
+**Fait — environnement** :
+- `.deploy/env.production` : bloc Mailjet remplacé par le transport réel — `MAIL_MAILER=sendmail`, `MAIL_SENDMAIL_PATH="/usr/sbin/sendmail -t -i"`, `MAIL_FROM_ADDRESS="ivoirepedia@alwaysdata.net"` ; `MAIL_SCHEME`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` conservés mais annotés comme inactifs (retour au relais SMTP, guide §4).
+- `BACKUP_ALERT_EMAIL=ivoirepedia@alwaysdata.net` ajouté : le serveur le porte depuis la séance 146 et le modèle l'ignorait.
+
+**Vérifié** : comparaison clé par clé du `.env` du serveur (43 variables) et du modèle local — mêmes noms désormais, mêmes valeurs pour toutes les variables non secrètes (`APP_*`, `DB_DATABASE`/`DB_HOST`/`DB_PORT`, `LOG_LEVEL`, `SESSION_*`, `CACHE_STORE`, `QUEUE_CONNECTION`, `FILESYSTEM_DISK`, `BCRYPT_ROUNDS`, `BACKUP_ALERT_EMAIL`, bloc `MAIL_*`), `MAIL_USERNAME` et `MAIL_PASSWORD` vides des deux côtés, `MAIL_FROM_NAME="${APP_NAME}"` identique (interpolé en `IVOIREPEDIA` par Dotenv). Aucun code PHP ni Dart touché : les suites restent celles de la séance 149, **222 tests backend (5 926 assertions)** et **83 tests Flutter**. Le commit ne porte que ce journal — `.deploy/` est ignoré par Git, et c'est voulu : le fichier contient `DB_PASSWORD`.
+
+**Non vérifié, et pourquoi** : le modèle corrigé n'a **pas** été recopié sur le serveur — le `.env` déployé est déjà la vérité et un `scp` du modèle y réécrirait `APP_KEY`, vide dans le fichier, donc casserait le chiffrement des sessions ; aucun envoi de courriel refait pour la même raison (transport inchangé depuis la séance 147) ; aucune arrivée constatée dans une boîte, faute d'accès à celle de l'éditeur.
+
+**Reste** : `flutter_quill` ; `lock_version` dans le formulaire du panneau ; tâche planifiée du panneau (compte `ivoirepedia`) ; clés hors-site ; solde du profil Alwaysdata.
 
 ---
 
