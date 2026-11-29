@@ -140,6 +140,13 @@ Future<void> openEditor(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// Choisit une catégorie : rien n'est présélectionné, et sans choix
+/// l'enregistrement reste bloqué.
+Future<void> selectCategory(WidgetTester tester, String slug) async {
+  await tester.tap(find.byKey(Key('editor-category-$slug')));
+  await tester.pumpAndSettle();
+}
+
 Future<void> fillDraft(WidgetTester tester) async {
   await tester.enterText(
     find.byKey(const Key('editor-title')),
@@ -180,13 +187,25 @@ void main() {
       expect(find.byKey(const Key('editor-page')), findsOneWidget);
 
       await fillDraft(tester);
+
+      // Rien n'est présélectionné : le bouton reste inactif et l'écran demande
+      // une catégorie.
+      expect(
+        tester
+            .widget<FilledButton>(find.byKey(const Key('editor-save')))
+            .onPressed,
+        isNull,
+      );
+      expect(find.byKey(const Key('editor-category-required')), findsOneWidget);
+
+      await selectCategory(tester, 'histoire');
+      expect(find.byKey(const Key('editor-category-required')), findsNothing);
+
       await tester.tap(find.byKey(const Key('editor-save')));
       await tester.pumpAndSettle();
 
       expect(server.creates, 1);
       expect(server.lastTitle, 'Le pont de Bondoukou');
-      // La première catégorie de l'API est retenue par défaut : le brouillon
-      // part avec une catégorie, comme l'exige le serveur.
       expect(server.lastCategory, 'histoire');
       expect(server.lastToken, 'jeton-de-test');
 
@@ -204,6 +223,7 @@ void main() {
 
     await openEditor(tester);
     await fillDraft(tester);
+    await selectCategory(tester, 'histoire');
     await tester.tap(find.byKey(const Key('editor-save')));
     await tester.pumpAndSettle();
 
@@ -229,6 +249,7 @@ void main() {
 
     await openEditor(tester);
     await fillDraft(tester);
+    await selectCategory(tester, 'histoire');
     await tester.tap(find.byKey(const Key('editor-save')));
     await tester.pumpAndSettle();
 

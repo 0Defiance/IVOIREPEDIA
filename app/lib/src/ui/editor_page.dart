@@ -97,10 +97,9 @@ class _EditorPageState extends State<EditorPage> {
         return;
       }
 
-      setState(() {
-        _categories = categories;
-        _categorySlug ??= categories.isEmpty ? null : categories.first.slug;
-      });
+      // Aucune catégorie présélectionnée : le choix appartient à l'auteur, et
+      // l'enregistrement reste bloqué tant qu'il n'a pas tranché.
+      setState(() => _categories = categories);
     } on ApiException catch (error) {
       if (mounted) {
         setState(() => _notice = error.message);
@@ -254,16 +253,43 @@ class _EditorPageState extends State<EditorPage> {
           child: LinearProgressIndicator(),
         )
       else
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (final category in categories)
-              ChoiceChip(
-                label: Text(category.name),
-                selected: _categorySlug == category.slug,
-                onSelected: (_) =>
-                    setState(() => _categorySlug = category.slug),
+            Text(
+              'Catégorie',
+              style: TextStyle(
+                fontSize: 12.5,
+                color: IvoireColors.muted,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final category in categories)
+                  ChoiceChip(
+                    key: Key('editor-category-${category.slug}'),
+                    label: Text(category.name),
+                    selected: _categorySlug == category.slug,
+                    onSelected: (_) =>
+                        setState(() => _categorySlug = category.slug),
+                  ),
+              ],
+            ),
+            if (_categorySlug == null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  'Choisissez une catégorie pour enregistrer le brouillon.',
+                  key: const Key('editor-category-required'),
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    color: IvoireColors.terracotta,
+                  ),
+                ),
               ),
           ],
         ),

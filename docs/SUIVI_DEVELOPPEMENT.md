@@ -4,7 +4,7 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.17 · **Dernière mise à jour** : 29 novembre 2026
+**Version** : 1.18 · **Dernière mise à jour** : 29 novembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; **restent l'éditeur d'article dans l'application (Sprint 2)**, les contributions et discussions (Sprint 3), et l'élargissement du contenu — le tout tenu par 220 tests backend (5 917 assertions) et 82 tests Flutter, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
 
@@ -3213,6 +3213,23 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 **Vérifié** : `dart format --set-exit-if-changed lib test` → 68 fichiers, aucun écart ; `flutter analyze --no-pub` → « No issues found! » ; `flutter test --no-pub` → **76 tests verts** (73 + 3). Backend intact : aucun fichier PHP touché.
 
 **Reste** : la pagination des résultats de recherche, toujours à offrir. L'écran n'a pas été regardé dans un navigateur : il faudra reconstruire le site (`flutter build web`) pour que `/etiquettes/…` existe en production, et c'est à ce moment qu'une relecture visuelle aura du sens.
+
+---
+
+## Séance 148 — 29 novembre 2026 · La catégorie se choisit, le site est republié
+
+**Demandé** : ne pas présélectionner la première catégorie dans l'éditeur et bloquer l'enregistrement tant qu'aucune n'est choisie ; reconstruire le site Flutter web et le republier dans `backend/public` ; vérifier en production que `/ecrire` s'ouvre avec un compte contributeur.
+
+**Fait** :
+- `editor_page.dart` : plus aucune présélection (`_categorySlug` reste nul au chargement), libellé « Catégorie » au-dessus des choix, message `Choisissez une catégorie pour enregistrer le brouillon.` (`editor-category-required`) tant que rien n'est choisi, bouton d'enregistrement inactif — la garde serveur (`category` obligatoire) reste la seconde barrière.
+- `editor_page_test.dart` : le cas d'enregistrement vérifie d'abord le bouton inactif et le message, puis choisit « Histoire » avant d'enregistrer ; les deux autres cas sélectionnent la catégorie explicitement.
+- Site reconstruit (`flutter build web --release --base-href=/ --dart-define=API_BASE_URL=/api/v1 --no-web-resources-cdn`), JS/wasm précompressés en Brotli (`tools/precompress_web.py`) et envoyés dans `~/ivoirepedia/backend/public`.
+
+**Vérifié, production** : `main.dart.js` identique des deux côtés (3 120 697 octets) et servi en Brotli (708 067 octets) avec la nouvelle règle présente ; `/ecrire` répond **200** avec la coquille Flutter ; session contributeur réelle posée dans le navigateur (restauration `/api/v1/auth/me` → **200**), la capture montre le formulaire ouvert, aucune catégorie cochée et le message rouge de blocage ; l'API d'écriture répond **201** à la création, **200** à la mise à jour (`lock_version` 0 → 1) et **409 VERSION_CONFLICT** sur une version périmée. Le brouillon de vérification et le compte contributeur temporaire ont été supprimés ; les **479 articles publiés** sont inchangés.
+
+**Non vérifié, et pourquoi** : `tools/verify_deploy.py` n'a pas abouti — la commande a été coupée au bout de cinq minutes puis le poste s'est déconnecté. Le contrôle a donc été fait à la main (`curl` avec `Accept-Encoding: gzip, deflate, br, zstd`, présence de la règle dans le JS servi, capture d'écran de l'écran). Le script reste la référence pour la prochaine publication.
+
+**Reste** : `flutter_quill` et la soumission à la relecture depuis l'application ; `lock_version` dans le formulaire du panneau ; tâche planifiée du panneau (compte `ivoirepedia`) ; clés hors-site.
 
 ---
 
