@@ -131,7 +131,7 @@ chemin de fichier.
 | Suppression de compte en libre-service | Exigée par la loi 2013-450 citée au §13 ; aujourd'hui une demande passe par le panneau admin | Avant la bêta publique |
 | Identité nominative du responsable de publication | La page `/mentions-legales` nomme l’éditeur et l’hébergeur et dit qui répond des contenus, mais pas la personne ; le nom sera publié à la même place | Avant la bêta publique |
 | Déclaration ARTCI | Obligation juridique, pas technique ; à valider avec un juriste | Avant la bêta publique |
-| Copie hors-site des sauvegardes | Règle 3-2-1 non satisfaite par un seul serveur | Avant la bêta publique |
+| Copie hors-site des sauvegardes | L'hébergeur sauvegarde déjà fichiers, bases et courriels chaque jour dans un autre datacenter (`~/admin/backup`, 3 jours sur cette offre), mais **dans le même compte** : sa perte emporterait tout. `backup:offsite` est livré et testé ; aucun seau n'est ouvert au 29 novembre 2026, la copie reste donc désactivée | Avant la bêta publique |
 
 ---
 

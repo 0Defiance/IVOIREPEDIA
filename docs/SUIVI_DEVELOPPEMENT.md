@@ -4,9 +4,9 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.15 · **Dernière mise à jour** : 29 novembre 2026
+**Version** : 1.16 · **Dernière mise à jour** : 29 novembre 2026
 
-**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; **restent l'éditeur d'article dans l'application (Sprint 2)**, les contributions et discussions (Sprint 3), et l'élargissement du contenu — le tout tenu par 205 tests backend (5 843 assertions) et 79 tests Flutter, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
+**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; **restent l'éditeur d'article dans l'application (Sprint 2)**, les contributions et discussions (Sprint 3), et l'élargissement du contenu — le tout tenu par 213 tests backend (5 886 assertions) et 79 tests Flutter, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
 
 ---
 
@@ -3213,6 +3213,27 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 **Vérifié** : `dart format --set-exit-if-changed lib test` → 68 fichiers, aucun écart ; `flutter analyze --no-pub` → « No issues found! » ; `flutter test --no-pub` → **76 tests verts** (73 + 3). Backend intact : aucun fichier PHP touché.
 
 **Reste** : la pagination des résultats de recherche, toujours à offrir. L'écran n'a pas été regardé dans un navigateur : il faudra reconstruire le site (`flutter build web`) pour que `/etiquettes/…` existe en production, et c'est à ce moment qu'une relecture visuelle aura du sens.
+
+---
+
+## Séance 146 — 29 novembre 2026 · Les sauvegardes d'Alwaysdata prouvées de bout en bout
+
+**Demandé** : brancher la tâche planifiée du compte, renseigner `BACKUP_ALERT_EMAIL`, déclencher une exécution pour prouver qu'un dump part, faire un essai de restauration, puis aligner la documentation sur cette réalité.
+
+**Constat** : `crontab` est refusé au compte (« You (ivoirepedia) are not allowed to use this program »), `~/admin/logs/jobs` est vide et l'API `api.alwaysdata.com/v1/job` exige un jeton créé depuis le panneau : la tâche ne peut être créée qu'avec une session d'administration ouverte, ce que le serveur ne permet pas. Le `.env` de production porte `MAIL_MAILER=log` — les courriels de la séance 145 n'ont jamais quitté le serveur. Aucune clé `BACKUP_OFFSITE_*` n'existe (dépôt et historique Git, profil Windows, `.env` du serveur, `~/admin/config`, `~/www`), et l'hébergeur sauvegarde déjà tout le compte chaque jour dans un autre datacenter (`~/admin/backup`, 3 jours sur cette offre).
+
+**Fait** :
+- `BACKUP_ALERT_EMAIL=ivoirepedia@alwaysdata.net` ajouté au `.env` du serveur (seule boîte du compte), `config:clear` rejoué.
+- `php artisan backup:run --keep=7` lancé sur le serveur : `db-ivoirepedia_prod-20261129-145235.sql.gz` (463 Ko) et sa paire médias, rétention appliquée (paire du 28 novembre supprimée).
+- Essai de restauration complet : dump de `ivoirepedia_dev` pris avant l'essai (`db-ivoirepedia_dev-20261129-145302.sql.gz`, 151 Ko), dump de production restauré dans `ivoirepedia_dev` (**89 → 480 articles**, `users` 2 → 1), puis retour au dump de dev (**480 → 89**, `users` 1 → 2). Production intacte, catégories et étiquettes identiques.
+- `docs/DEPLOIEMENT.md` §3, §8.2, §8.3, §8.5, §8.6 et §8.7 alignés sur ces constats ; `docs/SECURITE.md` nuance la règle 3-2-1 ; `IVOIREPEDIA_CONTEXT.md` (historique 3.9, checklist du Sprint 5) mis à jour.
+- `backend/.tmp-alwaysdata-backup.sh` et `backend/.tmp-alwaysdata-mail.sh` : scripts temporaires de la séance, jamais commités.
+
+**Vérifié, production** : `backup:run` code 0 ; `backup:offsite --check` code 1 avec « Aucun disque hors-site configuré » ; `schedule:list` affiche `30 3 * * *` ; `~/admin/logs/jobs` vide ; compteurs de restauration lus dans MySQL distant ; test du relais SMTP Mailjet en surcharge de commande : `554 5.7.1 <ivoirepedia@alwaysdata.net>: Relay access denied`.
+
+**Non vérifié, et pourquoi** : la tâche planifiée du panneau n'est pas créée — elle demande une connexion à l'administration Alwaysdata, que ce poste n'a pas ; `BACKUP_ALERT_EMAIL` est renseigné, mais l'alerte reste dans `laravel.log` tant que `MAIL_MAILER=log` et le refus Mailjet n'ont pas été réglés depuis les comptes concernés.
+
+**Reste** : la tâche `schedule:run` du panneau (connexion requise), le transport des courriels (§8.6), les clés du seau hors-site, la vérification d'adresse email, le nom du responsable de publication.
 
 ---
 

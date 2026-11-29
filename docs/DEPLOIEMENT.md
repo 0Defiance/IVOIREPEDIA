@@ -200,12 +200,18 @@ Pour le premier administrateur de production, utiliser une commande ponctuelle v
 php /home/ivoirepedia/ivoirepedia/backend/artisan schedule:run
 ```
 
-**Statut au 28 novembre 2026 : cette tâche n'existe pas.** Le compte refuse
+**Statut au 29 novembre 2026 : cette tâche n'existe toujours pas.** Le compte refuse
 `crontab` (« You (ivoirepedia) are not allowed to use this program ») et rien ne
 déclenche `schedule:run` : une entrée planifiée peut être écrite dans
 `routes/console.php` et listée par `php artisan schedule:list`, elle ne se
-exécutera pas avant la création de cette tâche dans le panneau. La sauvegarde
-quotidienne ne dépend pas d'elle (§8.2).
+s'exécutera pas avant la création de cette tâche. Champs à remplir une fois
+connecté (`Advanced > Scheduled tasks > Add a scheduled task`) : type
+*Command*, environnement SSH par défaut, commande ci-dessus, fréquence
+« toutes les minutes » (syntaxe crontab `* * * * *`). L'API
+`api.alwaysdata.com/v1/job` exige un jeton créé depuis le panneau et
+`~/admin/logs/jobs` est vide : la tâche ne peut être enregistrée qu'avec une
+session d'administration ouverte, jamais en SSH. La sauvegarde quotidienne ne
+dépend pas d'elle (§8.2).
 
 ---
 
@@ -465,6 +471,14 @@ Vérifié le 28 novembre 2026, même jour :
 - latence des appels : 0,58 s en moyenne, identique à une journée où rien ne
   tourne (le dump synchrone coûtait auparavant ~1 s à l'appel qui le portait).
 
+Vérifié le 29 novembre 2026 : `php artisan schedule:list` affiche toujours
+`30 3 * * * php artisan backup:run --keep=7`, `crontab` est toujours refusé et
+`~/admin/logs/jobs` est vide — la nuit ne produit donc rien d'elle-même. Lancée
+à la main à 14 h 52, `php artisan backup:run --keep=7` a écrit
+`db-ivoirepedia_prod-20261129-145235.sql.gz` (463 Ko) et sa paire médias, et la
+rétention a supprimé la paire du 28 novembre (`…-022552`) : sept paires par base
+au maximum.
+
 Créer la tâche du panneau supprime ce déclencheur de secours sans autre
 changement.
 
@@ -488,6 +502,15 @@ Essai réel du 28 novembre 2026, dump de production restauré dans
 `GET /api/v1/search?q=a` sur l'API locale passe de 89 à **479** résultats, les
 chiffres de la production. Le dump de dev pris avant l'essai a ensuite été
 restauré : retour à 89 articles et 2 comptes. La production n'a pas été touchée.
+
+Essai rejoué le 29 novembre 2026 avec la paire du jour
+(`db-ivoirepedia_prod-20261129-145235.sql.gz`, 463 Ko) : dump de
+`ivoirepedia_dev` pris avant l'essai (`db-ivoirepedia_dev-20261129-145302.sql.gz`,
+151 Ko), restauration du dump de production dans `ivoirepedia_dev` — **89 → 480
+articles**, `users` 2 → 1 — puis retour par le dump de dev : **480 → 89
+articles**, `users` 1 → 2. Catégories (8) et étiquettes (37) identiques avant,
+pour et après. La production n'a pas été touchée ; les deux dumps et le déroulé
+sont dans `backups/20261129-drill/` (ignoré par Git).
 
 ### 8.4 En cas d'incident en production
 
@@ -592,9 +615,21 @@ dans l'heure au lieu de la paire du jour considérée faite. Tant que le disque
 reste vide, la copie est simplement désactivée.
 
 > **État au 29 novembre 2026** : le code, les tests et la commande de contrôle
-> sont livrés ; le compte de stockage n'est pas encore ouvert au moment d'écrire
-> ces lignes. La vérification finale (`backup:run` puis `--check`, plus le seau
-> ouvert dans le navigateur) reste donc à faire avec les clés ci-dessus.
+> sont livrés ; **aucune clé n'existe**, et ce n'est pas une clé égarée. Une
+> recherche exhaustive ce jour-là — dépôt et historique Git, profil Windows,
+> `.env` du serveur, `~/admin/config`, `~/www` — n'a trouvé que les mentions de
+> `.env.example`, de la présente page et de `config/filesystems.php`. Le compte
+> de stockage reste donc à ouvrir ; `backup:offsite --check` répond « Aucun
+> disque hors-site configuré » (code 1) et la copie est simplement désactivée.
+>
+> **Ce que la règle 3-2-1 couvre déjà** : Alwaysdata sauvegarde chaque jour
+> l'ensemble du compte (fichiers, bases MySQL, courriels) dans un datacenter
+> distinct de celui qui sert le site, accessible en lecture dans
+> `~/admin/backup/` — 3 jours de rétention visibles sur cette offre. Ce qui
+> manque au disque hors-site, c'est une copie **sortie du compte** : la perte ou
+> la suspension du compte emporterait `~/backup` comme `~/ivoirepedia`. D'où la
+> décision de garder la copie désactivée jusqu'à des clés justes, sans jamais
+> renseigner `BACKUP_OFFSITE_DISK` par avance.
 
 ### 8.6 Alerte : plus aucun dump depuis 36 h
 
@@ -617,6 +652,19 @@ lancer (`backup:run`, `backup:offsite`, lecture du journal). Le repère
 produit pas un courriel par visite. Sans destinataire, l'alerte reste dans
 `laravel.log` (`Sauvegarde : le dernier dump de … a N h`) et rien n'est envoyé.
 
+**État au 29 novembre 2026** : `BACKUP_ALERT_EMAIL=ivoirepedia@alwaysdata.net`
+est renseigné sur le serveur (seule boîte du compte, visible dans
+`~/admin/backup/latest/mails/`) et `config:clear` a été rejoué. Mais
+`MAIL_MAILER=log` : **aucun courriel ne quitte le serveur**, ni l'alerte ni les
+messages de workflow de la séance 145 — ils s'écrivent dans
+`storage/logs/laravel.log`. Le relais Mailjet a été interrogé le même jour avec
+`MAIL_MAILER=smtp` en surcharge de commande (le `.env` n'a pas été modifié) :
+`554 5.7.1 <ivoirepedia@alwaysdata.net>: Relay access denied`. Faire partir
+l'alerte demande donc de valider l'expéditeur `no-reply@ivoirepedia.ci` et ses
+clés chez Mailjet, ou de basculer sur le SMTP d'Alwaysdata
+(`smtp-<compte>.alwaysdata.net`, boîte `ivoirepedia@alwaysdata.net` et son mot
+de passe) — deux réglages qui ne s'obtiennent que depuis ces comptes.
+
 Le panneau `/admin` montre le même état, sans SSH : carte « Sauvegardes » du
 tableau de bord, avec la date du dernier dump (UTC) et son ancienneté, la date
 de la dernière copie hors-site (repère `.last-offsite`, écrit par le premier
@@ -627,9 +675,16 @@ interroge le disque distant : deux `stat` par affichage.
 ### 8.7 Ce qui reste à faire
 
 - **La tâche planifiée du panneau** (§3) : elle rendrait la sauvegarde nocturne
-  indépendante des visites et supprimerait le déclencheur de secours.
+  indépendante des visites et supprimerait le déclencheur de secours. Elle ne
+  peut être créée qu'avec une session d'administration ouverte ; le 29 novembre
+  2026, `~/admin/logs/jobs` était vide et `crontab` toujours refusé.
+- **Faire partir les courriels** (§8.6) : le destinataire d'alerte est renseigné,
+  mais `MAIL_MAILER=log` garde tout dans le journal et Mailjet refuse le relais
+  (`554 Relay access denied`). Tant que ce n'est pas réglé, ni l'alerte ni les
+  courriels de workflow n'atteignent une boîte.
 - **Renseigner les clés du disque hors-site** (§8.5) : le code, les tests et
-  `backup:offsite --check` sont prêts, le compte de stockage ne l'est pas.
+  `backup:offsite --check` sont prêts ; aucune clé n'existe et le compte de
+  stockage reste à ouvrir.
 - Le **nettoyage des anciens dumps** (`db-<horodatage>.sql.gz`) une fois une
   paire au nouveau nom conservée.
 
