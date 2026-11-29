@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\ArticleController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\ContactController;
+use App\Http\Controllers\Api\V1\DraftController;
 use App\Http\Controllers\Api\V1\HistoryController;
 use App\Http\Controllers\Api\V1\PlaceController;
 use App\Http\Controllers\Api\V1\SearchController;
@@ -78,4 +79,12 @@ Route::prefix('v1')->group(function () {
 
     // Formulaire de contact : le message est stocké pour le panneau éditorial.
     Route::middleware('throttle:5,1')->post('/contact', ContactController::class);
+
+    // Écriture d'un brouillon depuis l'application (Sprint 2). Le jeton porte
+    // l'identité, la policy décide du droit ; `lock_version` fait échouer en
+    // 409 l'enregistrement d'une version périmée au lieu d'écraser.
+    Route::middleware(['auth.token', 'throttle:60,1'])->prefix('editor')->group(function () {
+        Route::post('/drafts', [DraftController::class, 'store']);
+        Route::patch('/drafts/{article}', [DraftController::class, 'update']);
+    });
 });

@@ -18,11 +18,11 @@ use App\Models\Tag;
 use App\Models\User;
 use App\Services\ArticleService;
 use App\Services\Workflow;
+use App\Support\ArticleSlugs;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 /**
@@ -278,18 +278,7 @@ class ArticleController extends Controller
     /** Slug lisible et unique, sans toucher à celui d'un article publié. */
     private function uniqueSlug(string $title, ?string $ignoreId = null): string
     {
-        $base = Str::slug($title) ?: 'article';
-        $slug = $base;
-        $suffix = 1;
-
-        while (Article::withTrashed()
-            ->where('slug', $slug)
-            ->when($ignoreId !== null, fn ($query) => $query->whereKeyNot($ignoreId))
-            ->exists()) {
-            $slug = $base.'-'.(++$suffix);
-        }
-
-        return $slug;
+        return ArticleSlugs::unique($title, $ignoreId);
     }
 
     /**

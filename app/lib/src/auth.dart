@@ -298,6 +298,10 @@ class AuthStore extends ChangeNotifier {
 
   AuthUser? get user => _user;
 
+  /// Jeton porteur de la session, pour les écritures authentifiées (éditeur
+  /// d'article, Sprint 2). Il ne quitte jamais l'appareil.
+  String? get token => _token;
+
   bool get signedIn => _user != null;
 
   bool get restoring => _restoring;

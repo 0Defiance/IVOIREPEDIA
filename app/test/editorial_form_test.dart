@@ -114,7 +114,7 @@ void main() {
     expect(find.byKey(const Key('auth-page')), findsOneWidget);
   });
 
-  testWidgets('un compte de contributeur ouvre le formulaire éditorial', (
+  testWidgets('un compte de contributeur ouvre l’éditeur de l’application', (
     tester,
   ) async {
     useWideScreen(tester);
@@ -126,14 +126,15 @@ void main() {
       return true;
     };
 
-    // CONTRIBUTOR est le premier rôle qui écrit : c'est la frontière que le
-    // middleware `editorial` du backend applique aussi.
+    // CONTRIBUTOR est le premier rôle qui écrit : c'est la frontière que la
+    // policy `ArticlePolicy::create` applique aussi côté serveur.
     await openSignedIn(tester, 'CONTRIBUTOR');
     await tapCreateArticle(tester);
 
-    // Le formulaire vit hors du SPA : l'adresse est celle du site, sur la même
-    // origine que l'API, et l'application ne change pas de page.
-    expect(opened.toString(), 'http://localhost:8000/admin/articles/nouveau');
+    // Depuis le Sprint 2, l'écriture se fait dans l'application : le brouillon
+    // part par l'API avec le jeton du compte, sans quitter le site.
+    expect(find.byKey(const Key('editor-page')), findsOneWidget);
+    expect(opened, isNull);
     expect(find.byKey(const Key('auth-page')), findsNothing);
   });
 

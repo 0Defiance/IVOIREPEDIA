@@ -4,9 +4,9 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.16 · **Dernière mise à jour** : 29 novembre 2026
+**Version** : 1.17 · **Dernière mise à jour** : 29 novembre 2026
 
-**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; **restent l'éditeur d'article dans l'application (Sprint 2)**, les contributions et discussions (Sprint 3), et l'élargissement du contenu — le tout tenu par 213 tests backend (5 886 assertions) et 79 tests Flutter, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
+**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; **restent l'éditeur d'article dans l'application (Sprint 2)**, les contributions et discussions (Sprint 3), et l'élargissement du contenu — le tout tenu par 220 tests backend (5 917 assertions) et 82 tests Flutter, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
 
 ---
 
@@ -3213,6 +3213,33 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 **Vérifié** : `dart format --set-exit-if-changed lib test` → 68 fichiers, aucun écart ; `flutter analyze --no-pub` → « No issues found! » ; `flutter test --no-pub` → **76 tests verts** (73 + 3). Backend intact : aucun fichier PHP touché.
 
 **Reste** : la pagination des résultats de recherche, toujours à offrir. L'écran n'a pas été regardé dans un navigateur : il faudra reconstruire le site (`flutter build web`) pour que `/etiquettes/…` existe en production, et c'est à ce moment qu'une relecture visuelle aura du sens.
+
+---
+
+## Séance 147 — 29 novembre 2026 · Les courriels partent, l'éditeur arrive dans l'application
+
+**Demandé** : basculer l'envoi sur le sendmail local d'Alwaysdata (sans mot de passe, expéditeur `ivoirepedia@alwaysdata.net`), envoyer un test à une adresse lue par le propriétaire, documenter ; puis attaquer l'éditeur d'article Flutter (Sprint 2).
+
+**Constat** : `MAIL_MAILER=log` gardait tout dans `laravel.log` ; le relais Mailjet refusait le message (`554 5.7.1 … Relay access denied`) et l'authentification de la boîte du compte échouait en SMTP comme en IMAP (`535 Incorrect authentication data`). Le compte dispose en revanche de `/usr/sbin/sendmail` et `mail()` y est accepté : aucun mot de passe n'est nécessaire. Côté application, « Créer un article » ouvrait encore le formulaire du panneau dans un onglet, et l'API n'avait aucune route d'écriture.
+
+**Fait — courriels** :
+- `.env` du serveur : `MAIL_MAILER=sendmail`, `MAIL_SENDMAIL_PATH="/usr/sbin/sendmail -t -i"`, `MAIL_FROM_ADDRESS=ivoirepedia@alwaysdata.net`, `config:clear` rejoué ; l'ancienne configuration a été restaurée entre-temps, elle n'a donc jamais servi en production.
+- Message de test envoyé par `Mail::raw` à l'adresse indiquée par le propriétaire ; le transport accepte, aucune erreur au journal.
+- `docs/DEPLOIEMENT.md` §8.6 documente le transport retenu, le refus Mailjet et la commande de test.
+
+**Fait — éditeur (Sprint 2, première tranche)** :
+- `App\Support\ArticleBody` : le texte saisi devient du Delta Quill, partagé par le panneau (`Admin\ArticleRequest`) et l'API — un seul endroit décide du format.
+- `App\Support\ArticleSlugs` : slug unique partagé (panneau + API), `withTrashed` compris.
+- `POST /api/v1/editor/drafts` et `PATCH /api/v1/editor/drafts/{article}` (`auth.token`, throttle 60/min, `ArticlePolicy`) : création et mise à jour d'un brouillon, `lock_version` comparé — une version périmée répond **409** au lieu d'écraser, et chaque écriture laisse une ligne `editorial_actions`.
+- `app/lib/src/editor_api.dart` : client d'écriture (jeton porteur, `ApiException` avec code HTTP).
+- `app/lib/src/ui/editor_page.dart` : route `/ecrire`, titre, résumé, catégorie (choix par étiquettes), corps ; enregistrement manuel **et** automatique toutes les 60 s ; conflit 409 affiché sans écrasement. « Créer un article » mène désormais à cet écran pour un contributeur, et non plus au panneau.
+- Tests : `tests/Feature/Api/DraftApiTest.php` (7 cas : création + journal, mise à jour, 409, lecteur refusé, jeton exigé, messages de validation, brouillon soumis fermé) ; `app/test/editor_page_test.dart` (3 cas : enregistrement, sauvegarde automatique à 60 s, conflit) ; `editorial_form_test.dart` mis à jour vers l'éditeur.
+
+**Vérifié, local** : `composer test` → **220 tests verts** (5 917 assertions), `composer format:check` → 192 fichiers propres, `composer analyse` → « No errors » ; `dart format --set-exit-if-changed lib test` → 73 fichiers, aucun écart, `flutter analyze` → « No issues found! », `flutter test` → **82 tests verts** (79 avant la séance).
+
+**Non vérifié, et pourquoi** : l'arrivée du courriel de test dépend de la boîte du destinataire — le serveur l'a accepté, personne ne l'a encore ouvert ; la boîte `ivoirepedia@alwaysdata.net` reste inaccessible (mot de passe refusé). L'éditeur n'a pas été utilisé dans un navigateur ni déployé : le build web de production sert encore la version précédente, et l'écriture réelle demande un compte CONTRIBUTOR de production.
+
+**Reste** : `flutter_quill` (Delta JSON éditable) et la soumission à la relecture depuis l'application ; le build web à republier ; la tâche planifiée du panneau (session d'administration) ; les clés hors-site.
 
 ---
 

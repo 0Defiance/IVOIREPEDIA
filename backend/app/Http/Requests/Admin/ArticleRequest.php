@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use App\Enums\ArticleType;
+use App\Support\ArticleBody;
 use App\Support\ReferenceUrl;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
@@ -97,28 +98,7 @@ class ArticleRequest extends FormRequest
      */
     public function content(): array
     {
-        $ops = [];
-
-        foreach (preg_split('/\R{2,}/u', (string) $this->input('body')) ?: [] as $block) {
-            $block = trim($block);
-
-            if ($block === '') {
-                continue;
-            }
-
-            if (str_starts_with($block, '## ')) {
-                $ops[] = [
-                    'insert' => mb_substr(ltrim(substr($block, 3)), 0, 200)."\n",
-                    'attributes' => ['header' => 2],
-                ];
-
-                continue;
-            }
-
-            $ops[] = ['insert' => str_replace("\n", ' ', $block)."\n"];
-        }
-
-        return ['ops' => $ops];
+        return ArticleBody::fromText((string) $this->input('body'));
     }
 
     /**

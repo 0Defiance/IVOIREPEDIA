@@ -71,11 +71,14 @@ Future<bool> openSiteInSameTab(Uri url) async {
 /// : un test de widget lit ainsi l'adresse visée sans navigateur.
 Future<bool> Function(Uri url) openSiteTab = openSiteInSameTab;
 
-/// « Créer un article » : le formulaire éditorial pour l'équipe de rédaction,
-/// la page de connexion pour un visiteur, et un mot clair pour un lecteur.
+/// « Créer un article » : l'éditeur de l'application pour l'équipe de
+/// rédaction, la page de connexion pour un visiteur, et un mot clair pour un
+/// lecteur.
 ///
-/// Le panneau n'ouvre ses portes qu'aux CONTRIBUTOR et au-dessus : envoyer un
-/// compte de lecteur à `/admin/articles/nouveau` ne le mènerait qu'à un 403.
+/// Depuis le Sprint 2, l'écriture se fait dans l'application (`/ecrire`) : le
+/// brouillon part par l'API avec le jeton du compte, sans quitter le site. Un
+/// lecteur n'a rien à y faire, et un visiteur est d'abord invité à se
+/// connecter.
 Future<void> wikiOpenEditorialForm(BuildContext context) async {
   final store = AuthScope.of(context);
 
@@ -101,16 +104,5 @@ Future<void> wikiOpenEditorialForm(BuildContext context) async {
     return;
   }
 
-  final opened = await openSiteTab(editorialFormUri());
-
-  if (!opened && context.mounted) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        const SnackBar(
-          content: Text('Le formulaire n’a pas pu s’ouvrir.'),
-          duration: Duration(seconds: 3),
-        ),
-      );
-  }
+  wikiGo(context, '/ecrire');
 }

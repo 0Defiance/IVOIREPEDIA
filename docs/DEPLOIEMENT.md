@@ -665,6 +665,19 @@ clés chez Mailjet, ou de basculer sur le SMTP d'Alwaysdata
 (`smtp-<compte>.alwaysdata.net`, boîte `ivoirepedia@alwaysdata.net` et son mot
 de passe) — deux réglages qui ne s'obtiennent que depuis ces comptes.
 
+**Transport retenu au 29 novembre 2026 : le sendmail local du compte.**
+`MAIL_MAILER=sendmail`, `MAIL_SENDMAIL_PATH="/usr/sbin/sendmail -t -i"`,
+expéditeur `ivoirepedia@alwaysdata.net` (la seule boîte du compte). Aucun mot
+de passe, aucun relais externe : le serveur d'Alwaysdata prend le message en
+charge. Le relais Mailjet, lui, refusait le message (`554 5.7.1 … Relay access
+denied`) et la boîte du compte refusait aussi l'authentification SMTP/IMAP
+(`535 Incorrect authentication data`) avec le mot de passe essayé. Le même
+transport sert aux courriels de workflow du §4.5.
+
+```bash
+php artisan tinker --execute='Mail::raw("Test", fn ($m) => $m->to("…")->subject("Test"));'
+```
+
 Le panneau `/admin` montre le même état, sans SSH : carte « Sauvegardes » du
 tableau de bord, avec la date du dernier dump (UTC) et son ancienneté, la date
 de la dernière copie hors-site (repère `.last-offsite`, écrit par le premier
@@ -687,6 +700,10 @@ interroge le disque distant : deux `stat` par affichage.
   stockage reste à ouvrir.
 - Le **nettoyage des anciens dumps** (`db-<horodatage>.sql.gz`) une fois une
   paire au nouveau nom conservée.
+- Le **build Flutter** de l'éditeur d'article (Sprint 2) : le code et l'API sont
+  livrés, mais la production sert encore le build précédent tant que
+  `flutter build web --base-href=/` n'a pas été republié dans
+  `backend/public/`.
 
 ---
 

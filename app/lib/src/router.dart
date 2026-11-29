@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'ui/article_page.dart';
 import 'ui/auth_page.dart';
 import 'ui/category_page.dart';
+import 'ui/editor_page.dart';
 import 'ui/history_page.dart';
 import 'ui/home_page.dart';
 import 'ui/library_page.dart';
@@ -133,6 +134,12 @@ GoRouter buildRouter() {
       GoRoute(
         path: '/ma-bibliotheque',
         pageBuilder: (context, state) => _page(const LibraryPage()),
+      ),
+      // Écriture d'un brouillon depuis l'application (Sprint 2).
+      GoRoute(
+        path: '/ecrire',
+        pageBuilder: (context, state) =>
+            _page(EditorPage(editorApi: editorApiOverride)),
       ),
       GoRoute(
         path: '/connexion',
