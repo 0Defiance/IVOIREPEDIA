@@ -4,7 +4,7 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.21 · **Dernière mise à jour** : 30 novembre 2026
+**Version** : 1.22 · **Dernière mise à jour** : 30 novembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **234 tests backend (5 986 assertions)** et **85 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
 
@@ -3213,6 +3213,38 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 **Vérifié** : `dart format --set-exit-if-changed lib test` → 68 fichiers, aucun écart ; `flutter analyze --no-pub` → « No issues found! » ; `flutter test --no-pub` → **76 tests verts** (73 + 3). Backend intact : aucun fichier PHP touché.
 
 **Reste** : la pagination des résultats de recherche, toujours à offrir. L'écran n'a pas été regardé dans un navigateur : il faudra reconstruire le site (`flutter build web`) pour que `/etiquettes/…` existe en production, et c'est à ce moment qu'une relecture visuelle aura du sens.
+
+---
+
+## Séance 152 — 30 novembre 2026 · Premier lot de jalons : dix biographies, trente dates vérifiées, et ce que les fiches anciennes disent du seuil
+
+**Demandé** : poser un premier lot de jalons de presse sur une dizaine de biographies très documentées, en vérifiant chaque adresse et chaque date **avant** saisie via le panneau, puis dire ce que ce lot révèle sur la règle des trois jalons pour les fiches anciennes.
+
+**Fait — le lot** : dix biographies publiées portent chacune **trois jalons** saisis par le formulaire du panneau (`/admin/articles/{uuid}/modifier`), soit **trente références `PRESS`** ajoutées :
+- `alassane-ouattara` — Fraternité Matin 12 août 2010, Le Nouveau Réveil 21 mai 2011, APA 3 novembre 2015 ;
+- `felix-houphouet-boigny` — APA 7 décembre 2013, APA 8 décembre 2015, AIP 8 décembre 2022 ;
+- `guillaume-soro` — L'Inter 13 mars 2012, Abidjan.net 24 décembre 2019, APA 28 avril 2020 ;
+- `charles-konan-banny` — IRIN 8 décembre 2005, APA 10 septembre 2021, APA 7 octobre 2021 ;
+- `hamed-bakayoko` — Le360 Afrique 30 juillet 2020, AIP 14 mars 2021, Abidjan.net 17 mars 2021 ;
+- `simone-gbagbo` — Fraternité Matin 16 mars 2015, Jeune Afrique 29 mars 2017, APA 31 décembre 2018 ;
+- `tidjane-thiam` — franceinfo 11 mars 2015, Afrique-sur7 7 février 2020, Abidjan.net 11 mai 2023 ;
+- `didier-drogba` — L'Inter 19 mai 2012, Afrik.com 22 mai 2012, BBC Sport 21 novembre 2018 ;
+- `robert-guei` — Nord-Sud 3 octobre 2009, Le Patriote 12 septembre 2012, Le Sursaut 19 décembre 2015 ;
+- `alpha-blondy` — Le Patriote 14 juin 2010, Le Patriote 10 mars 2014, Notre Voie 28 décembre 2017.
+
+**Vérification avant saisie** : les trente adresses ont été ouvertes au `curl` (HTTP 200) et la date de parution lue **dans la page**, jamais déduite de l'adresse ni du résultat de recherche. Les pages Abidjan.net affichent « Publié le … | journal » ; ReliefWeb, franceinfo, Le360, Afrique-sur7 et BBC exposent leur date en métadonnée ou en tête d'article. L'éditeur saisi est le **journal ou l'agence** imprimé par la page (APA, AIP, Fraternité Matin, L'Inter, Le Patriote, Nord-Sud, Le Sursaut, Notre Voie, Jeune Afrique, IRIN, BBC Sport…), pas l'hébergeur Abidjan.net. Deux sources ont été écartées parce que le site bloque les requêtes automatisées (RFI : 403 ; Le Monde : page « Client Challenge ») : elles existent, mais la date n'a pas pu être prouvée.
+
+**Défaut rencontré** : `didier-drogba` refusait tout enregistrement — sa source héritée `https://www.fifa.com` est l'accueil du site, que `ReferenceUrl::isHomePage` refuse désormais. Elle a été remplacée par la page de joueur `https://www.fifa.com/en/players/didier-drogba`, même éditeur, et la fiche a pu être enregistrée. Le même cas existe donc probablement ailleurs dans le corpus initial : **aucune des 479 fiches n'est éditable tant que ses adresses d'accueil n'ont pas été précisées**.
+
+**Vérifié, production** : `PRESS` passe de **3 à 33** références, le total de **573 à 603** ; chaque fiche contrôlée garde ses sources antérieures et gagne trois lignes (`refs` 5, ou 4 pour Guéï et Blondy qui en avaient une), les listes d'infobox `nationalities` et `occupations` restent des **tableaux** après enregistrement. Côté API, `press` = 3 pour les dix fiches, dates, journaux et citations renseignés, `references` toujours dans l'ordre `[n]` ; la frise n'a pas été rouverte au navigateur dans cette séance. La session d'administration (compte ADMIN existant, aucun mot de passe lu, aucune ligne créée) et les scripts de saisie ont été supprimés après usage.
+
+**Ce que le lot révèle sur la règle des trois jalons** :
+1. **Les fiches anciennes atteignent le compte sans documenter la vie.** Pour Houphouët-Boigny (mort en 1993), les trois seuls articles datés trouvés sont des commémorations de 2013, 2015 et 2022 — aucun article contemporain de son action. Pour Robert Guéï (mort en 2002), ce sont les obsèques (2009), l'enquête (2012) et le procès (2015). Le seuil « 3 » est donc satisfait, mais la frise raconte la **mémoire** du personnage, pas son parcours : compter des dates ne mesure pas la couverture.
+2. **Avant 2006, la presse ivoirienne en ligne n'existe pas.** La nomination de Charles Konan Banny en décembre 2005 n'est prouvable que par une dépêche internationale (IRIN, hébergée par ReliefWeb) ; aucun titre ivoirien numérisé ne la porte. Exiger trois jalons ivoiriens pour une figure du XXe siècle revient à exiger des sources qui n'ont jamais été mises en ligne.
+3. **La règle des années est fragile même sur les fiches récentes.** Hamed Bakayoko a trois jalons mais tous datés de 2020-2021 (nomination, décès, hommage) : un an d'écart. Le critère `years => 2` (années distinctes) passe de justesse ; une vie courte ou une mort récente ne produit pas naturellement l'étalement attendu.
+4. **Le corpus initial n'est pas prêt pour la garde.** Une seule adresse d'accueil a bloqué une fiche sur dix ; il faut auditer les 479 avant d'allumer `guard_publication`.
+
+**Reste** : 393 biographies n'ont aucun jalon (403 au total). À trois sources par fiche, il faudra environ **1 200 adresses** vérifiées une à une, sans import automatique : les dates ne sont pas dans les métadonnées d'Abidjan.net, et les moteurs de recherche indexent des dates qui ne correspondent pas toujours à la page (un article daté du 28 décembre 2017 était annoncé au 23 décembre). Les décisions à prendre avant de généraliser : accepter ou non les jalons **posthumes** (commémorations, procès), abaisser le seuil ou le nombre d'années pour les personnes mortes avant 2000, et auditer les adresses d'accueil héritées. `guard_publication` reste **éteint**.
 
 ---
 
