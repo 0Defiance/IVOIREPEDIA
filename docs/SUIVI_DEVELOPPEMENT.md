@@ -4,7 +4,7 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.25 · **Dernière mise à jour** : 30 novembre 2026
+**Version** : 1.26 · **Dernière mise à jour** : 30 novembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **234 tests backend (5 986 assertions)** et **85 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
 
@@ -3213,6 +3213,24 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 **Vérifié** : `dart format --set-exit-if-changed lib test` → 68 fichiers, aucun écart ; `flutter analyze --no-pub` → « No issues found! » ; `flutter test --no-pub` → **76 tests verts** (73 + 3). Backend intact : aucun fichier PHP touché.
 
 **Reste** : la pagination des résultats de recherche, toujours à offrir. L'écran n'a pas été regardé dans un navigateur : il faudra reconstruire le site (`flutter build web`) pour que `/etiquettes/…` existe en production, et c'est à ce moment qu'une relecture visuelle aura du sens.
+
+---
+
+## Séance 156 — 30 novembre 2026 · Yamoussoukro par le guide officiel, et le lot `gouv.ci` : cinq fiches, dix références
+
+**Demandé** : débloquer `yamoussoukro` en trouvant une page vérifiable sur la Fondation Félix Houphouët-Boigny ou une source officielle équivalente, puis traiter le lot `gouv.ci` des fiches `bouake`, `korhogo`, `man` et `le-bandama`, chaque cible vérifiée avant saisie.
+
+**Fait — la source de remplacement** : `fondation-fhb.org` répond toujours 403 au `curl` et ne sert qu'un défi Cloudflare, y compris au navigateur. La Fondation est en revanche décrite dans le **guide officiel « Bienvenue en Côte d'Ivoire »** publié par le gouvernement (`www.gouv.ci/uploads/publications/1705065321AKWABA12012024.pdf`, HTTP 200, `application/pdf`, 23 067 529 octets, 45 pages) : la section de Yamoussoukro présente « La Fondation Félix Houphouët-Boigny pour la Recherche de la Paix, 60 000 m², amphithéâtres de 2 000 et 400 places ». Le même document consacre une double page à **Bouaké** (p. 20-21), une à **Korhogo** (p. 25-26) et mentionne la région du Bandama ; le texte extrait au `pdftotext` a été relu avant saisie, pas seulement le code HTTP.
+
+**Fait — les cinq fiches, dix références** :
+- `yamoussoukro` — n°1 PDF du RGPH 2021, n°3 guide officiel (éditeur passé de « Fondation FHB » à « Gouvernement de Côte d'Ivoire », puisque c'est le document cité) ;
+- `bouake` et `korhogo` — n°1 RGPH, n°2 guide officiel, intitulé ajusté en « Bienvenue en Côte d'Ivoire — guide officiel » ;
+- `man` — n°1 RGPH, n°2 page « District Autonome des Montagnes » de `presidence.ci` (HTTP 200, 77 476 octets, « chef-lieu la ville de Man »), éditeur « Présidence de la République » ;
+- `le-bandama` — n°1 RGPH, n°2 page « District Autonome de la Vallée du Bandama » (HTTP 200, 78 630 octets), qui décrit le cours du fleuve et sa fonction de frontière ouest du district.
+
+**Vérifié** : relecture de l'API après enregistrement — les cinq fiches ne portent plus aucune adresse d'accueil, le nombre de références est inchangé (3 pour Yamoussoukro, 2 pour les quatre autres), les autres champs intacts. Les accueils passent de **34 à 24**, répartis sur **16 fiches**. Aucune cible n'a été saisie sans avoir été ouverte et lue ; le guide a été téléchargé et son texte extrait pour vérifier que chaque ville y figure vraiment.
+
+**Reste** : les 24 adresses ; les portails `gouv.ci` génériques restants (autres fiches), `archivesnationales.ci` (DNS mort), `pasp.ci` et `ins.ci` (certificat), `anstat.ci` (robots), `fondation-fhb.org` (Cloudflare), et les pages à préciser sur `oipr.ci`, `bceao.int`, `brvm.org`, `tourisme.gouv.ci`, `agriculture.gouv.ci`, `portabidjan.ci`, `apromac.ci`, `conseilcafecacao.ci`, `cei.ci`, `assnat.ci`, `senat.ci`. `guard_publication` reste **éteint**.
 
 ---
 
