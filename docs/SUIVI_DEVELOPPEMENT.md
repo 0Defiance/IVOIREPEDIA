@@ -4,7 +4,7 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.24 · **Dernière mise à jour** : 30 novembre 2026
+**Version** : 1.25 · **Dernière mise à jour** : 30 novembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **234 tests backend (5 986 assertions)** et **85 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
 
@@ -3213,6 +3213,27 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 **Vérifié** : `dart format --set-exit-if-changed lib test` → 68 fichiers, aucun écart ; `flutter analyze --no-pub` → « No issues found! » ; `flutter test --no-pub` → **76 tests verts** (73 + 3). Backend intact : aucun fichier PHP touché.
 
 **Reste** : la pagination des résultats de recherche, toujours à offrir. L'écran n'a pas été regardé dans un navigateur : il faudra reconstruire le site (`flutter build web`) pour que `/etiquettes/…` existe en production, et c'est à ce moment qu'une relecture visuelle aura du sens.
+
+---
+
+## Séance 155 — 30 novembre 2026 · Trois fiches débloquées (CEI, Sénat, Assemblée), Yamoussoukro retenue par le défi Cloudflare de la Fondation FHB
+
+**Demandé** : reprendre les adresses d'accueil là où la séance 154 s'est arrêtée — vérifier les pages précises de `cei.ci`, `assnat.ci`, `senat.ci` et `fondation-fhb.org`, puis enregistrer par le panneau les fiches `constitution-ivoirienne-de-2016`, `assemblee-nationale`, `senat` et `yamoussoukro`, une seule page manquante suffisant à chacune.
+
+**Fait — les pages vérifiées** :
+- `cei.ci` — le PDF national des résultats de la présidentielle 2025 (`/wp-content/uploads/2025/10/EPR_2025_RESULTAT_NATIONAL.pdf`, HTTP 200, `application/pdf`, 307 038 octets), lié par la page « Résultats » de la commission ;
+- `senat.ci` — `/connaitre-le-senat` (HTTP 200, page « Connaître le Sénat » du site officiel) ;
+- `assnat.ci` — **aucune page de présentation ne fonctionne** : les entrées « Histoire de l'Assemblée » et « Bureau » du menu renvoient 404 (adresse propres `/l-historique-de-l-assemblee-nationale` comprise, testée au `curl` et au navigateur, page d'erreur ISPConfig), `?historique` répond 200 mais rend une zone de contenu vide. Le seul document précis et stable est le **Règlement officiel** (`/reglement-assembleenationaledecotedivoire.pdf`, HTTP 200, 719 484 octets) ; la référence a donc été retournée en « Règlement de l'Assemblée nationale de Côte d'Ivoire », titre affiché par la page, plutôt que de laisser un intitulé générique sur un document qui ne l'est pas ;
+- `fondation-fhb.org` — **non vérifiable** : 403 au `curl`, puis défi Cloudflare « Vérification de sécurité en cours » au navigateur, toujours affiché après deux attentes ; le site refuse tout accès automatisé comme la session du navigateur de travail.
+
+**Fait — les enregistrements** : trois fiches, **7 références** précisées par le formulaire du panneau, toutes enregistrées :
+- `constitution-ivoirienne-de-2016` — n°1 Constitution de 2016, n°2 décision EP-007 du 4 novembre 2025, n°3 PDF des résultats provisoires de la CEI ; la séance 154 avait préparé la décision pour le n°1 par erreur, la fiche cite en réalité deux documents distincts ;
+- `assemblee-nationale` — n°1 Règlement officiel (titre ajusté), n°2 Constitution de 2016 ;
+- `senat` — n°1 « Connaître le Sénat », n°2 Constitution de 2016.
+
+**Vérifié** : relecture de l'API après chaque enregistrement — les trois fiches ne portent plus **aucune** adresse d'accueil, titres et éditeurs conservés (sauf le titre du Règlement, volontairement aligné sur le document). Le total des accueils passe de **41 à 34**, répartis sur **21 fiches** ; `yamoussoukro` reste bloquée avec ses deux adresses (ANStat et Fondation FHB), la première étant déjà remplaçable par le PDF du RGPH.
+
+**Reste** : `yamoussoukro` et les dix autres fiches de la séance 154 ; les 34 adresses, dont `fondation-fhb.org` à traiter depuis un navigateur non bloqué, `archivesnationales.ci` (DNS mort), `pasp.ci` et `ins.ci` (certificat), `anstat.ci` (robots), et les portails génériques `gouv.ci`. `guard_publication` reste **éteint**.
 
 ---
 
