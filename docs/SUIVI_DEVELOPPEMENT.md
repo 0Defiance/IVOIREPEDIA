@@ -4,7 +4,7 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.22 · **Dernière mise à jour** : 30 novembre 2026
+**Version** : 1.23 · **Dernière mise à jour** : 30 novembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **234 tests backend (5 986 assertions)** et **85 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
 
@@ -3213,6 +3213,68 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 **Vérifié** : `dart format --set-exit-if-changed lib test` → 68 fichiers, aucun écart ; `flutter analyze --no-pub` → « No issues found! » ; `flutter test --no-pub` → **76 tests verts** (73 + 3). Backend intact : aucun fichier PHP touché.
 
 **Reste** : la pagination des résultats de recherche, toujours à offrir. L'écran n'a pas été regardé dans un navigateur : il faudra reconstruire le site (`flutter build web`) pour que `/etiquettes/…` existe en production, et c'est à ce moment qu'une relecture visuelle aura du sens.
+
+---
+
+## Séance 153 — 30 novembre 2026 · L'audit des adresses d'accueil : 36 fiches bloquées, pas 479 ; la frise vérifiée sur trois biographies
+
+**Demandé** : auditer les références des 479 articles pour lister celles qui pointent vers l'accueil d'un site et bloquent l'édition du panneau, puis ouvrir deux ou trois des nouvelles biographies en production pour confirmer que la frise « Presse » s'affiche bien.
+
+**Fait — l'audit** : un script PHP temporaire exécuté sur le serveur (Laravel amorcé, appelant le même `App\Support\ReferenceUrl::isHomePage` que la validation du formulaire) a parcouru les **479 articles** et leurs **602 références**, `url` et `archive_url` comprises, puis a été supprimé du serveur. Résultat : **55 adresses d'accueil sur 36 fiches publiées** ; aucune `archive_url` fautive, aucune page source d'image. La crainte exprimée en séance 152 (« aucune des 479 fiches n'est éditable ») était donc trop large : **443 fiches s'enregistrent déjà** sans retouche.
+
+**Par domaine** : `anstat.ci` 14 ; `gouv.ci` 9 ; `conseil-constitutionnel.ci` 8 ; `whc.unesco.org` 3 ; `fondation-fhb.org` 2 ; `oipr.ci` 2 ; `archivesnationales.ci` 2 ; `bceao.int` 2 ; `ins.ci`, `cei.ci`, `conseilcafecacao.ci`, `pasp.ci`, `presidence.ci`, `assnat.ci`, `senat.ci`, `ich.unesco.org`, `tourisme.gouv.ci`, `agriculture.gouv.ci`, `portabidjan.ci`, `brvm.org`, `apromac.ci` 1 chacun.
+
+**Les 36 fiches à préciser** (numéro = position de la référence) :
+
+| Fiche | Références d'accueil |
+|---|---|
+| `abidjan` | n°1 `https://www.ins.ci` ; n°3 `https://www.gouv.ci` |
+| `yamoussoukro` | n°1 `https://www.anstat.ci` ; n°3 `https://www.fondation-fhb.org` |
+| `constitution-ivoirienne-de-2016` | n°1 et n°2 `https://www.conseil-constitutionnel.ci` ; n°3 `https://www.cei.ci` |
+| `les-akan` | n°2 `https://www.anstat.ci` |
+| `le-baoule` | n°2 `https://www.anstat.ci` |
+| `parc-national-du-banco` | n°2 `https://www.oipr.ci` |
+| `basilique-notre-dame-de-la-paix` | n°2 `https://www.fondation-fhb.org` |
+| `le-cacao-en-cote-d-ivoire` | n°1 `https://www.gouv.ci` ; n°2 `https://www.conseilcafecacao.ci` ; n°3 `https://www.anstat.ci` |
+| `bouake` | n°1 `https://www.anstat.ci` ; n°2 `https://www.gouv.ci` |
+| `san-pedro` | n°1 `https://www.anstat.ci` ; n°2 `https://www.pasp.ci` |
+| `korhogo` | n°1 `https://www.anstat.ci` ; n°2 `https://www.gouv.ci` |
+| `man` | n°1 `https://www.anstat.ci` ; n°2 `https://www.gouv.ci` |
+| `le-bandama` | n°1 `https://www.anstat.ci` ; n°2 `https://www.gouv.ci` |
+| `independance-de-la-cote-d-ivoire` | n°1 `https://www.conseil-constitutionnel.ci` ; n°2 `https://www.archivesnationales.ci` ; n°3 `https://www.gouv.ci` |
+| `coup-d-etat-de-1999` | n°2 `https://www.gouv.ci` |
+| `samory-toure` | n°2 `https://www.archivesnationales.ci` |
+| `royaume-de-kong` | n°2 `https://www.gouv.ci` |
+| `president-de-la-republique` | n°1 `https://www.conseil-constitutionnel.ci` ; n°2 `https://www.presidence.ci` |
+| `assemblee-nationale` | n°1 `https://www.assnat.ci` ; n°2 `https://www.conseil-constitutionnel.ci` |
+| `senat` | n°1 `https://www.senat.ci` ; n°2 `https://www.conseil-constitutionnel.ci` |
+| `conseil-constitutionnel` | n°1 et n°2 `https://www.conseil-constitutionnel.ci` |
+| `le-dioula` | n°2 `https://www.anstat.ci` |
+| `le-senoufo` | n°2 `https://www.anstat.ci` |
+| `le-bete` | n°2 `https://www.anstat.ci` |
+| `le-dan` | n°2 `https://www.anstat.ci` |
+| `le-zaouli` | n°1 `https://ich.unesco.org` |
+| `le-kedjenou` | n°2 `https://www.tourisme.gouv.ci` |
+| `grand-bassam` | n°1 `https://whc.unesco.org` |
+| `parc-national-de-tai` | n°1 `https://whc.unesco.org` |
+| `parc-national-de-la-comoe` | n°1 `https://whc.unesco.org` |
+| `mont-nimba` | n°2 `https://www.oipr.ci` |
+| `l-anacarde` | n°2 `https://www.agriculture.gouv.ci` |
+| `le-port-d-abidjan` | n°1 `https://www.portabidjan.ci` |
+| `le-franc-cfa` | n°1 `https://www.anstat.ci` ; n°2 `https://www.bceao.int` |
+| `la-brvm` | n°1 `https://www.brvm.org` ; n°2 `https://www.bceao.int` |
+| `l-hevea` | n°2 `https://www.apromac.ci` |
+
+**Vérifié, navigateur (production)** : trois biographies du lot ouvertes sur `https://ivoirepedia.alwaysdata.net/articles/…`, arbre d'accessibilité de l'application activé :
+- `didier-drogba` — « Presse · 2012 – 2018 · 3 jalons · 3 journaux » : L'Inter 19 mai 2012, Afrik.com 22 mai 2012, BBC Sport 21 novembre 2018 ;
+- `alassane-ouattara` — « Presse · 2010 – 2015 · 3 jalons · 3 journaux » : Fraternité Matin 12 août 2010, Le Nouveau Réveil 21 mai 2011, APA 3 novembre 2015 ;
+- `guillaume-soro` — « Presse · 2012 – 2020 · 3 jalons · 3 journaux » : L'Inter 13 mars 2012, Abidjan.net 24 décembre 2019, APA 28 avril 2020.
+
+Sur les trois, la frise précède « Catégories », « Notes et références » ne contient que les sources non-presse (Wikipédia, présidence, primature, FIFA) et le compteur annonce « Références 5 ». Aucune erreur console, aucune requête en échec ; la fiche est chargée par `GET /api/v1/articles/{slug}`.
+
+**Défaut vu, non corrigé** : sur les trois fiches, les citations de la frise s'ouvrent sur **« «** — les extraits saisis portent déjà leur guillemet ouvrant alors que `_PressSection` encadre lui-même le texte de « … ». Les neuf citations contrôlées sont concernées ; il faut retirer le guillemet initial des extraits en base (saisie, pas de changement de code), et vérifier les 21 autres du lot.
+
+**Reste** : préciser les 55 adresses (page de recensement, de loi, de monument ou de rapport réellement citée) avant d'activer `guard_publication` ; la liste ci-dessus est la feuille de route. Les décisions de fond de la séance 152 (jalons posthumes, seuil des fiches anciennes) restent ouvertes.
 
 ---
 
