@@ -286,7 +286,9 @@ class ArticleController extends Controller
      *
      * Un article sans source reste possible en brouillon (la garde de
      * publication le refuse plus tard), mais l'ordre du formulaire devient
-     * l'ordre des appels `[1]`, `[2]`… dans la fiche publique.
+     * l'ordre des appels `[1]`, `[2]`… dans la fiche publique. Le registre
+     * (`kind`) vient de la ligne saisie : la presse n'est plus confondue avec
+     * une page web quelconque (séance 151).
      */
     private function syncReferences(Article $article, ArticleRequest $request): void
     {
@@ -296,7 +298,6 @@ class ArticleController extends Controller
             ArticleReference::create($reference + [
                 'article_id' => $article->getKey(),
                 'position' => $index + 1,
-                'kind' => 'WEBSITE',
             ]);
         }
     }

@@ -1,7 +1,7 @@
 # IVOIREPEDIA — Fichier de contexte (équipe dev + assistants IA)
 
 > **À placer à la racine du dépôt.** Peut être renommé `CONTEXT.md`, `CLAUDE.md` ou `AGENTS.md` selon l'outil IA utilisé.
-> Dernière mise à jour : 27 novembre 2026 · Statut : **en ligne, développement solo** — Sprints 0 et 1 réalisés, panneau éditorial `/admin` en service, contenu publié ; Sprint 2 (éditeur dans l'app) en cours
+> Dernière mise à jour : 30 novembre 2026 · Statut : **en ligne, développement solo** — Sprints 0 et 1 réalisés, panneau éditorial `/admin` en service, contenu publié ; Sprint 2 (éditeur dans l'app) en cours
 
 ---
 
@@ -473,15 +473,20 @@ CREATE TABLE article_references (     -- « references » est un mot réservé M
   id          CHAR(36)      NOT NULL PRIMARY KEY,
   article_id  CHAR(36)      NOT NULL,
   position    INT           NOT NULL,          -- ex. « order » (mot réservé)
-  kind        VARCHAR(10)   NOT NULL DEFAULT 'OTHER',  -- enum PHP ReferenceKind
+  kind        VARCHAR(10)   NOT NULL DEFAULT 'OTHER',  -- enum PHP ReferenceKind (PRESS | BOOK | REPORT | DATA | OFFICIAL | ARCHIVE | WEB | OTHER)
   authors     VARCHAR(255)  NULL,
   title       VARCHAR(255)  NOT NULL,
-  publisher   VARCHAR(255)  NULL,
+  publisher   VARCHAR(255)  NULL,             -- journal pour un jalon de presse
   year        SMALLINT      NULL,
+  published_on DATE         NULL,             -- date exacte de parution (jalon de presse)
+  page        VARCHAR(20)   NULL,
   url         VARCHAR(500)  NULL,
+  archive_url VARCHAR(500)  NULL,             -- copie archivée : facultative
+  excerpt     VARCHAR(300)  NULL,             -- courte citation, jamais le texte
   accessed_at DATE          NULL,
   note        TEXT          NULL,
   KEY idx_references_article (article_id, position),
+  KEY idx_references_kind (article_id, kind),
   CONSTRAINT fk_references_article FOREIGN KEY (article_id) REFERENCES articles (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -1159,6 +1164,7 @@ jobs:
 
 | Date | Version | Changement |
 |---|---|---|
+| 2026-11-30 | 4.3 | **Presse datée** : un jalon de presse est une référence de registre `PRESS` portant sa date exacte (`published_on`), sa page, une archive facultative et une courte citation — `article_references` gagne quatre colonnes et l'index `(article_id, kind)` ; `DATA` rejoint `ReferenceKind` et `WEBSITE` devient `WEB` (normalisé par la migration). Seuils **3** (biographie) / **2** (autres) dans `config/press.php`, garde de publication **éteinte** tant que les 479 articles publiés n'ont aucun jalon. L'API sert `press` trié dans le temps à côté de `references` resté dans l'ordre `[n]` ; la page article affiche la frise « Presse » et ne duplique plus les jalons dans les notes, les appels de note continuant d'y défiler. Trois titres ivoiriens vérifiés au `curl` : date exacte retrouvable partout, aucune archive Wayback. |
 | 2026-11-02 | 1.0 | Création : consolidation du cahier des charges, de la conception UML et de la roadmap ; décisions ADR-001 à 008 ; backlog MVP. |
 | 2026-11-02 | 1.1 | **Adaptation de la stack au modèle Flutter + Laravel** : Flutter (`app/`) + Laravel (`backend/`) + MySQL/Filament/Sanctum remplacent Next.js + Prisma + PostgreSQL + Auth.js. Schéma converti en MySQL (§8.2), workflow traduit en PHP (§9), API versionnée `/api/v1` (§11), CI à deux jobs (§15.4), divergences D9 et nouveaux risques R-05/R-08/R-09. |
 | 2026-11-03 | 1.2 | **Hébergement et emails tranchés** : Alwaysdata remplace XAMPP dès le développement (ADR-002 révisé, ADR-008 réécrit) et Mailjet devient le relais SMTP (ADR-009). §5 stack, §7 installation (base distante, ports), §7.5 variables d'environnement, R-10, Q3/Q9 mis à jour. Guides `docs/INSTALLATION.md` et `docs/DEPLOIEMENT.md`. |

@@ -271,7 +271,7 @@ it('remplace les sources à l’enregistrement, dans l’ordre saisi', function 
     $editor = User::factory()->editor()->create();
     $article = Article::factory()->create();
     $article->references()->create([
-        'position' => 1, 'kind' => 'WEBSITE', 'title' => 'Ancienne source',
+        'position' => 1, 'kind' => 'WEB', 'title' => 'Ancienne source',
     ]);
 
     $this->actingAs($editor)
@@ -329,7 +329,7 @@ it('filtre les articles sans source ou sans image, et par catégorie', function 
         'cover_image_url' => 'https://example.test/couverture.jpg',
     ]);
     $sourced->references()->create([
-        'position' => 1, 'kind' => 'WEBSITE', 'title' => 'Source vérifiée',
+        'position' => 1, 'kind' => 'WEB', 'title' => 'Source vérifiée',
     ]);
 
     Article::factory()->create([

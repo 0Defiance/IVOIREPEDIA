@@ -2,6 +2,7 @@
 
 use App\Enums\ArticleStatus;
 use App\Enums\ArticleType;
+use App\Enums\ReferenceKind;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\Tag;
@@ -173,7 +174,7 @@ it('ne supprime pas les références ajoutées depuis le panneau', function () {
     $daloa = Article::query()->where('slug', 'daloa')->firstOrFail();
     $daloa->references()->create([
         'position' => 2,
-        'kind' => 'WEBSITE',
+        'kind' => 'WEB',
         'title' => 'Monographie locale',
         'url' => 'https://example.test/monographie-daloa',
     ]);
@@ -215,7 +216,7 @@ it('cite la monographie régionale qui porte ses projections', function () {
     $daloa = Article::query()->where('slug', 'daloa')->firstOrFail();
     $monograph = $daloa->references()->where('url', $monographs['regions']['Haut-Sassandra']['url'])->firstOrFail();
 
-    expect($monograph->kind)->toBe('REPORT')
+    expect($monograph->kind)->toBe(ReferenceKind::REPORT)
         ->and($monograph->publisher)->toBe('ANStat')
         ->and($monograph->position)->toBe(2);
 });

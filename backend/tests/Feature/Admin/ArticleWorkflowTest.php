@@ -28,7 +28,7 @@ function withSource(Article $article): Article
 {
     $article->references()->create([
         'position' => 1,
-        'kind' => 'WEBSITE',
+        'kind' => 'WEB',
         'title' => 'RGPH 2021, résultats globaux',
         'publisher' => 'INS',
         'year' => 2022,

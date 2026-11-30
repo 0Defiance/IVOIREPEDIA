@@ -3,11 +3,13 @@
 namespace App\Http\Requests\Admin;
 
 use App\Enums\ArticleType;
+use App\Enums\ReferenceKind;
 use App\Support\ArticleBody;
 use App\Support\ReferenceUrl;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 /**
  * Création et modification d'un article depuis le panneau.
@@ -44,11 +46,16 @@ class ArticleRequest extends FormRequest
                 'max:500',
                 $this->precisePageRule('L’adresse de la page source de l’image doit pointer vers une page précise, pas vers l’accueil d’un site.'),
             ],
-            'references' => ['nullable', 'array', 'max:20'],
+            'references' => ['nullable', 'array', 'max:30'],
             'references.*.title' => ['nullable', 'string', 'max:255'],
             'references.*.authors' => ['nullable', 'string', 'max:255'],
             'references.*.publisher' => ['nullable', 'string', 'max:255'],
+            'references.*.kind' => ['nullable', Rule::enum(ReferenceKind::class)],
             'references.*.year' => ['nullable', 'integer', 'min:1800', 'max:2100'],
+            'references.*.published_on' => ['nullable', 'date_format:Y-m-d', 'before_or_equal:today'],
+            'references.*.page' => ['nullable', 'string', 'max:20'],
+            'references.*.archive_url' => ['nullable', 'url', 'max:500'],
+            'references.*.excerpt' => ['nullable', 'string', 'max:300'],
             'references.*.url' => [
                 'nullable',
                 'url',
@@ -81,9 +88,14 @@ class ArticleRequest extends FormRequest
             'cover_image_url.url' => 'L’adresse de l’image n’est pas valide.',
             'cover_image_alt.required_with' => 'Un texte alternatif est obligatoire avec une image.',
             'cover_image_source_url.url' => 'L’adresse de la page source de l’image n’est pas valide.',
-            'references.max' => 'Vingt sources suffisent pour un article.',
+            'references.max' => 'Trente sources suffisent pour un article.',
             'references.*.url.url' => 'L’adresse de la source n’est pas valide.',
             'references.*.year.integer' => 'L’année de la source doit être un nombre.',
+            'references.*.kind.enum' => 'Ce registre de source n’existe pas.',
+            'references.*.published_on.date_format' => 'La date de parution s’écrit AAAA-MM-JJ.',
+            'references.*.published_on.before_or_equal' => 'Une parution ne peut pas être datée dans le futur.',
+            'references.*.archive_url.url' => 'L’adresse de l’archive n’est pas valide.',
+            'references.*.excerpt.max' => 'Une citation de source ne dépasse pas 300 caractères.',
             'infobox.*.label.max' => 'Un libellé d’infobox ne dépasse pas 60 caractères.',
             'infobox.*.value.max' => 'Une valeur d’infobox ne dépasse pas 255 caractères.',
             'tags.max' => 'Douze étiquettes suffisent pour un article.',
@@ -102,9 +114,38 @@ class ArticleRequest extends FormRequest
     }
 
     /**
+     * Un jalon de presse se cite au jour près et nomme son journal.
+     *
+     * La règle vit ici, ligne par ligne, parce qu'elle dépend de deux champs
+     * de la même ligne : `required_if` ne sait pas regarder `publisher` quand
+     * c'est `kind` qui décide. L'archive, elle, reste facultative — les sites
+     * de presse ivoiriens n'en ont pas tous (séance 151).
+     *
+     * @return array<int, callable>
+     */
+    public function after(): array
+    {
+        return [function (Validator $validator): void {
+            foreach ((array) $this->input('references', []) as $index => $row) {
+                if (! is_array($row) || ($row['kind'] ?? '') !== ReferenceKind::PRESS->value) {
+                    continue;
+                }
+
+                if (trim((string) ($row['publisher'] ?? '')) === '') {
+                    $validator->errors()->add("references.$index.publisher", 'Un jalon de presse nomme son journal.');
+                }
+
+                if (trim((string) ($row['published_on'] ?? '')) === '') {
+                    $validator->errors()->add("references.$index.published_on", 'Un jalon de presse porte sa date de parution exacte.');
+                }
+            }
+        }];
+    }
+
+    /**
      * Sources saisies, dans l'ordre du formulaire — les lignes vides tombent.
      *
-     * @return list<array{title: string, authors: string|null, publisher: string|null, year: int|null, url: string|null}>
+     * @return list<array{title: string, authors: string|null, publisher: string|null, kind: ReferenceKind, year: int|null, published_on: string|null, page: string|null, url: string|null, archive_url: string|null, excerpt: string|null}>
      */
     public function references(): array
     {
@@ -128,13 +169,24 @@ class ArticleRequest extends FormRequest
             }
 
             $year = trim((string) ($row['year'] ?? ''));
+            $publishedOn = $this->nullable($row['published_on'] ?? null);
 
             $references[] = [
                 'title' => mb_substr($title, 0, 255),
                 'authors' => $this->nullable($row['authors'] ?? null),
                 'publisher' => $this->nullable($row['publisher'] ?? null),
-                'year' => $year === '' ? null : (int) $year,
+                'kind' => ReferenceKind::tryFrom((string) ($row['kind'] ?? '')) ?? ReferenceKind::OTHER,
+                // La date exacte porte l'année : la liste publique et la
+                // bibliothèque gardent un tri lisible même quand seule
+                // `published_on` a été saisie.
+                'year' => $year !== ''
+                    ? (int) $year
+                    : ($publishedOn !== null ? (int) substr($publishedOn, 0, 4) : null),
+                'published_on' => $publishedOn,
+                'page' => $this->nullable($row['page'] ?? null),
                 'url' => $this->nullable($row['url'] ?? null),
+                'archive_url' => $this->nullable($row['archive_url'] ?? null),
+                'excerpt' => $this->nullable($row['excerpt'] ?? null),
             ];
         }
 

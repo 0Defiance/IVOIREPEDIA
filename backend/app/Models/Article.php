@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\ArticleStatus;
 use App\Enums\ArticleType;
+use App\Enums\ReferenceKind;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -159,6 +160,21 @@ class Article extends Model
     public function references(): HasMany
     {
         return $this->hasMany(ArticleReference::class)->orderBy('position');
+    }
+
+    /**
+     * Jalons de presse, du plus ancien au plus récent : la trajectoire du
+     * sujet, lue dans l'ordre du temps (séance 151).
+     *
+     * @return HasMany<ArticleReference, $this>
+     */
+    public function pressReferences(): HasMany
+    {
+        return $this->hasMany(ArticleReference::class)
+            ->where('kind', ReferenceKind::PRESS->value)
+            ->orderBy('published_on')
+            ->orderBy('year')
+            ->orderBy('position');
     }
 
     /**

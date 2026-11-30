@@ -87,6 +87,11 @@ class ArticleReference {
     this.year,
     this.url,
     this.sourceId,
+    this.kind = 'OTHER',
+    this.publishedOn,
+    this.page,
+    this.archiveUrl,
+    this.excerpt,
   });
 
   final int position;
@@ -100,7 +105,26 @@ class ArticleReference {
   final int? year;
   final String? url;
 
+  /// Registre de la source : `PRESS`, `BOOK`, `REPORT`, `OFFICIAL`,
+  /// `ARCHIVE`, `WEB` ou `OTHER` (API, séance 151).
+  final String kind;
+
+  /// Date de parution exacte d'un jalon de presse : c'est elle qui fait de la
+  /// section Presse un parcours, et non une liste d'années.
+  final DateTime? publishedOn;
+
+  /// Page du journal (« p. 12 ») et copie archivée, quand elles existent.
+  final String? page;
+  final String? archiveUrl;
+
+  /// Courte citation (300 caractères au plus) — jamais un paragraphe recopié.
+  final String? excerpt;
+
+  bool get isPress => kind == 'PRESS';
+
   factory ArticleReference.fromJson(Map<String, dynamic> json) {
+    final publishedOn = json['published_on'] as String?;
+
     return ArticleReference(
       position: (json['position'] as num).toInt(),
       title: json['title'] as String,
@@ -109,6 +133,11 @@ class ArticleReference {
       year: (json['year'] as num?)?.toInt(),
       url: json['url'] as String?,
       sourceId: json['source_id'] as String?,
+      kind: json['kind'] as String? ?? 'OTHER',
+      publishedOn: publishedOn == null ? null : DateTime.tryParse(publishedOn),
+      page: json['page'] as String?,
+      archiveUrl: json['archive_url'] as String?,
+      excerpt: json['excerpt'] as String?,
     );
   }
 }
@@ -123,6 +152,7 @@ class ArticleDetail extends ArticleSummary {
     required this.contentOps,
     this.infobox,
     this.references = const <ArticleReference>[],
+    this.press = const <ArticleReference>[],
     this.tags = const <ArticleTag>[],
     this.updatedAt,
     super.categoryName,
@@ -142,7 +172,13 @@ class ArticleDetail extends ArticleSummary {
   /// Opérations Delta Quill (`content.ops`) : source de vérité du texte.
   final List<Map<String, dynamic>> contentOps;
   final Map<String, dynamic>? infobox;
+
+  /// Toutes les références, dans l'ordre des appels `[n]` du corps.
   final List<ArticleReference> references;
+
+  /// Les seuls jalons de presse, déjà triés dans l'ordre du temps par l'API.
+  final List<ArticleReference> press;
+
   final List<ArticleTag> tags;
 
   /// Dernière modification enregistrée par l'API (`updated_at`), distincte
@@ -156,6 +192,29 @@ class ArticleDetail extends ArticleSummary {
     final tags = (json['tags'] as List<dynamic>?) ?? const <dynamic>[];
     final references =
         (json['references'] as List<dynamic>?) ?? const <dynamic>[];
+    final parsedReferences = references
+        .map((ref) => ArticleReference.fromJson(ref as Map<String, dynamic>))
+        .toList(growable: false);
+    // L'API sert `press` à part ; une réponse plus ancienne n'en a pas, et
+    // les jalons se déduisent alors du registre de chaque référence.
+    final press = json['press'] as List<dynamic>?;
+    final servedPress = press
+        ?.map((ref) => ArticleReference.fromJson(ref as Map<String, dynamic>))
+        .toList(growable: false);
+    // Une réponse plus ancienne ne sert pas `press` : les jalons se déduisent
+    // alors du registre de chaque référence. Dans les deux cas la section est
+    // chronologique — c'est un parcours, pas l'ordre des appels `[n]`.
+    final sourcePress =
+        servedPress ??
+        parsedReferences
+            .where((reference) => reference.isPress)
+            .toList(growable: false);
+    final orderedPress = [...sourcePress]
+      ..sort((a, b) {
+        final left = a.publishedOn ?? DateTime(a.year ?? 0);
+        final right = b.publishedOn ?? DateTime(b.year ?? 0);
+        return left.compareTo(right);
+      });
     final updated = json['updated_at'] as String?;
 
     return ArticleDetail(
@@ -181,9 +240,8 @@ class ArticleDetail extends ArticleSummary {
           .map((tag) => ArticleTag.fromJson(tag as Map<String, dynamic>))
           .toList(growable: false),
       updatedAt: updated == null ? null : DateTime.tryParse(updated),
-      references: references
-          .map((ref) => ArticleReference.fromJson(ref as Map<String, dynamic>))
-          .toList(growable: false),
+      references: parsedReferences,
+      press: orderedPress,
     );
   }
 }

@@ -78,8 +78,40 @@
                                 {{ $reference->authors ? $reference->authors.' — ' : '' }}{{ $reference->title }}
                                 @if ($reference->publisher) · {{ $reference->publisher }} @endif
                                 @if ($reference->year) ({{ $reference->year }}) @endif
+                                @if ($reference->kind->isPress())
+                                    <span class="pill draft">Presse</span>
+                                @endif
                                 @if ($reference->url)
                                     · <a href="{{ $reference->url }}" target="_blank" rel="noopener">source en ligne</a>
+                                @endif
+                            </li>
+                        @endforeach
+                    </ol>
+                @endif
+            </div>
+
+            @php($press = $article->references->filter(fn ($reference) => $reference->kind->isPress()))
+            <div class="card">
+                <h2>Presse ({{ $press->count() }})</h2>
+                <p class="meta" style="margin-top:-6px">
+                    Le parcours du sujet, du plus ancien au plus récent. Un jalon ne devient public
+                    qu’avec l’article, donc après publication par un éditeur.
+                </p>
+                @if ($press->isEmpty())
+                    <div class="empty">
+                        <strong>Aucun jalon de presse</strong>
+                        La couverture attendue est de {{ config('press.minimum.'.$article->type->value, config('press.minimum.TOPIC')) }}
+                        jalons pour un article de type « {{ $article->type->label() }} ».
+                    </div>
+                @else
+                    <ol class="refs">
+                        @foreach ($press->sortBy(fn ($reference) => $reference->published_on?->timestamp ?? 0) as $reference)
+                            <li>
+                                {{ $reference->published_on?->format('d/m/Y') ?? $reference->year }}
+                                · {{ $reference->publisher }} — {{ $reference->title }}
+                                @if ($reference->page) · {{ $reference->page }} @endif
+                                @if ($reference->archive_url)
+                                    · <a href="{{ $reference->archive_url }}" target="_blank" rel="noopener">archive</a>
                                 @endif
                             </li>
                         @endforeach

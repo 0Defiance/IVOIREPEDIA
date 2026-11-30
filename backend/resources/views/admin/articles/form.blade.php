@@ -1,6 +1,7 @@
 @extends('admin.layout')
 
 @use('App\Enums\ArticleType')
+@use('App\Enums\ReferenceKind')
 
 @php
     $editing = $article->exists;
@@ -12,13 +13,22 @@
                 'title' => $reference->title,
                 'authors' => $reference->authors,
                 'publisher' => $reference->publisher,
+                'kind' => $reference->kind->value,
                 'year' => $reference->year,
+                'published_on' => $reference->published_on?->toDateString(),
+                'page' => $reference->page,
                 'url' => $reference->url,
+                'archive_url' => $reference->archive_url,
+                'excerpt' => $reference->excerpt,
             ])->values()->all()
             : [];
     }
     if ($referenceRows === []) {
-        $referenceRows = [['title' => '', 'authors' => '', 'publisher' => '', 'year' => '', 'url' => '']];
+        $referenceRows = [[
+            'title' => '', 'authors' => '', 'publisher' => '', 'kind' => 'OTHER',
+            'year' => '', 'published_on' => '', 'page' => '', 'url' => '',
+            'archive_url' => '', 'excerpt' => '',
+        ]];
     }
 
     $infoboxRows = old('infobox');
@@ -155,6 +165,30 @@
                                 <span class="error" id="{{ $urlErrorId }}">{{ $message }}</span>
                             @enderror
                         </div>
+                        <div class="ref-extra">
+                            <select name="references[{{ $index }}][kind]" aria-label="Registre de la source">
+                                @foreach (ReferenceKind::labels() as $value => $label)
+                                    <option value="{{ $value }}" @selected(($row['kind'] ?? 'OTHER') === $value)>{{ $label }}</option>
+                                @endforeach
+                            </select>
+                            @php($dateErrorId = 'references-'.$index.'-published-on-error')
+                            <input type="date" name="references[{{ $index }}][published_on]"
+                                   value="{{ $row['published_on'] ?? '' }}" aria-label="Date de parution"
+                                   @if ($errors->has("references.$index.published_on")) aria-invalid="true" aria-describedby="{{ $dateErrorId }}" @endif>
+                            <input type="text" name="references[{{ $index }}][page]" maxlength="20"
+                                   value="{{ $row['page'] ?? '' }}" placeholder="p. 12" aria-label="Page">
+                            <input type="url" name="references[{{ $index }}][archive_url]" maxlength="500"
+                                   value="{{ $row['archive_url'] ?? '' }}" placeholder="Copie archivée (facultatif)" aria-label="Adresse de la copie archivée">
+                            <input type="text" name="references[{{ $index }}][excerpt]" maxlength="300"
+                                   value="{{ $row['excerpt'] ?? '' }}" placeholder="Courte citation (300 car. au plus)" aria-label="Courte citation">
+                            <span class="hint">Presse : le journal va dans « Éditeur », la date exacte et la page ici. L’archive reste facultative.</span>
+                            @error("references.$index.published_on")
+                                <span class="error" id="{{ $dateErrorId }}">{{ $message }}</span>
+                            @enderror
+                            @error("references.$index.publisher")
+                                <span class="error">{{ $message }}</span>
+                            @enderror
+                        </div>
                         <button type="button" class="btn ghost small" data-remove-row>Retirer</button>
                     </div>
                 @endforeach
@@ -246,6 +280,18 @@
             <div class="ref-url">
                 <input type="url" name="references[__INDEX__][url]" maxlength="500" placeholder="https://…" aria-label="Adresse en ligne">
                 <span class="hint">Une page précise, pas l’accueil d’un site.</span>
+            </div>
+            <div class="ref-extra">
+                <select name="references[__INDEX__][kind]" aria-label="Registre de la source">
+                    @foreach (ReferenceKind::labels() as $value => $label)
+                        <option value="{{ $value }}">{{ $label }}</option>
+                    @endforeach
+                </select>
+                <input type="date" name="references[__INDEX__][published_on]" aria-label="Date de parution">
+                <input type="text" name="references[__INDEX__][page]" maxlength="20" placeholder="p. 12" aria-label="Page">
+                <input type="url" name="references[__INDEX__][archive_url]" maxlength="500" placeholder="Copie archivée (facultatif)" aria-label="Adresse de la copie archivée">
+                <input type="text" name="references[__INDEX__][excerpt]" maxlength="300" placeholder="Courte citation (300 car. au plus)" aria-label="Courte citation">
+                <span class="hint">Presse : le journal va dans « Éditeur », la date exacte et la page ici.</span>
             </div>
             <button type="button" class="btn ghost small" data-remove-row>Retirer</button>
         </div>

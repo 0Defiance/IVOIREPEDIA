@@ -547,6 +547,21 @@ class _ArticleBodyState extends State<_ArticleBody> {
               )
             : null;
 
+        // Un jalon de presse vit dans la frise, pas dans les notes : la même
+        // référence affichée deux fois se lirait comme deux sources. Quand
+        // l'API ne sert pas de `press` (article ancien), rien n'est retiré et
+        // toutes les références restent dans la liste numérotée.
+        final pressPositions = {
+          for (final jalon in _article.press) jalon.position,
+        };
+        final notes = _article.press.isEmpty
+            ? _article.references
+            : _article.references
+                  .where(
+                    (reference) => !pressPositions.contains(reference.position),
+                  )
+                  .toList(growable: false);
+
         final content = ConstrainedBox(
           key: _textTop,
           constraints: const BoxConstraints(maxWidth: 720),
@@ -561,13 +576,15 @@ class _ArticleBodyState extends State<_ArticleBody> {
                 onCopySectionLink: _copySectionLink,
                 onFootnote: _openReference,
               ),
-              if (_article.references.isNotEmpty)
+              if (notes.isNotEmpty)
                 _References(
-                  references: _article.references,
+                  references: notes,
                   keys: _referenceKeys,
                   onBack: _scrollToText,
                   onOpenSource: _openReference,
                 ),
+              if (_article.press.isNotEmpty)
+                _PressSection(jalons: _article.press, keys: _referenceKeys),
               _CategoryBar(article: _article),
               const SizedBox(height: 22),
               Container(height: 1, color: tone.line),
@@ -862,6 +879,165 @@ class _Sommaire extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// La presse de l'article, lue comme un parcours : un jalon par parution
+/// datée, dans l'ordre du temps (séance 151).
+///
+/// Les appels `[n]` du corps renvoient toujours à la liste numérotée ; cette
+/// section ne renumérote rien, elle raconte la trajectoire du sujet.
+class _PressSection extends StatelessWidget {
+  const _PressSection({required this.jalons, required this.keys});
+
+  final List<ArticleReference> jalons;
+
+  /// Clés des appels `[n]` : un jalon reste la cible de son renvoi de note,
+  /// même s'il n'apparaît plus dans la liste numérotée.
+  final Map<int, GlobalKey> keys;
+
+  @override
+  Widget build(BuildContext context) {
+    final tone = ToneColors.from(context);
+    final years = jalons
+        .map((jalon) => jalon.publishedOn?.year ?? jalon.year)
+        .whereType<int>()
+        .toList(growable: false);
+    final first = years.isEmpty ? null : years.reduce((a, b) => a < b ? a : b);
+    final last = years.isEmpty ? null : years.reduce((a, b) => a > b ? a : b);
+    final journals = jalons
+        .map((jalon) => jalon.publisher)
+        .whereType<String>()
+        .toSet();
+
+    final coverage = [
+      if (first != null && last != null)
+        first == last ? '$first' : '$first – $last',
+      '${jalons.length} jalon${jalons.length > 1 ? 's' : ''}',
+      if (journals.length > 1) '${journals.length} journaux',
+    ].join(' · ');
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 26, bottom: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Presse',
+                style: titleStyle(
+                  size: 21,
+                  weight: FontWeight.w600,
+                  letterSpacing: -0.3,
+                  color: tone.ink,
+                ),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                coverage,
+                key: const ValueKey('press-coverage'),
+                style: TextStyle(fontSize: 12.5, color: tone.muted),
+              ),
+              const SizedBox(height: 7),
+              Divider(height: 1, color: tone.lineSoft),
+            ],
+          ),
+        ),
+        for (final jalon in jalons)
+          Padding(
+            key: ValueKey('press-jalon-${jalon.position}'),
+            padding: const EdgeInsets.only(bottom: 14),
+            child: KeyedSubtree(
+              key: keys[jalon.position],
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: 46,
+                    child: Text(
+                      '${jalon.publishedOn?.year ?? jalon.year ?? ""}',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: tone.ink,
+                      ),
+                    ),
+                  ),
+                  Container(
+                    width: 6,
+                    height: 6,
+                    margin: const EdgeInsets.only(top: 6, right: 10),
+                    decoration: const BoxDecoration(
+                      color: IvoireColors.orange,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text.rich(
+                          TextSpan(
+                            children: [
+                              if (jalon.publisher != null)
+                                TextSpan(
+                                  text: '${jalon.publisher}, ',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              TextSpan(
+                                text: jalon.publishedOn != null
+                                    ? formatDate(jalon.publishedOn)
+                                    : '${jalon.year ?? ""}',
+                              ),
+                              TextSpan(text: ' — ${jalon.title}'),
+                              if (jalon.page != null && jalon.page!.isNotEmpty)
+                                TextSpan(text: ' · ${jalon.page}'),
+                            ],
+                          ),
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            height: 1.5,
+                            color: tone.ink,
+                          ),
+                        ),
+                        if (jalon.excerpt != null && jalon.excerpt!.isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: Text(
+                              '« ${jalon.excerpt} »',
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                height: 1.5,
+                                fontStyle: FontStyle.italic,
+                                color: tone.muted,
+                              ),
+                            ),
+                          ),
+                        if (jalon.archiveUrl != null &&
+                            jalon.archiveUrl!.isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 3),
+                            child: Text(
+                              'Archive : ${jalon.archiveUrl}',
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                color: IvoireColors.green,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

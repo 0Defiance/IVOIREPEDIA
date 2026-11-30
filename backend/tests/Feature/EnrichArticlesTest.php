@@ -2,6 +2,7 @@
 
 use App\Enums\ArticleStatus;
 use App\Enums\ArticleType;
+use App\Enums\ReferenceKind;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\User;
@@ -181,7 +182,7 @@ it('reprend la monographie de sa région depuis cities-monographs.php', function
         $monograph = $references->firstWhere('url', $monographs['regions'][$region]['url']);
 
         expect($monograph)->not->toBeNull()
-            ->and($monograph->kind)->toBe('REPORT')
+            ->and($monograph->kind)->toBe(ReferenceKind::REPORT)
             ->and($monograph->title)->toBe($monographs['regions'][$region]['title']);
     }
 });

@@ -4,9 +4,9 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.20 · **Dernière mise à jour** : 29 novembre 2026
+**Version** : 1.21 · **Dernière mise à jour** : 30 novembre 2026
 
-**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **222 tests backend (5 926 assertions)** et **83 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
+**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **232 tests backend (5 979 assertions)** et **85 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
 
 ---
 
@@ -3213,6 +3213,44 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 **Vérifié** : `dart format --set-exit-if-changed lib test` → 68 fichiers, aucun écart ; `flutter analyze --no-pub` → « No issues found! » ; `flutter test --no-pub` → **76 tests verts** (73 + 3). Backend intact : aucun fichier PHP touché.
 
 **Reste** : la pagination des résultats de recherche, toujours à offrir. L'écran n'a pas été regardé dans un navigateur : il faudra reconstruire le site (`flutter build web`) pour que `/etiquettes/…` existe en production, et c'est à ce moment qu'une relecture visuelle aura du sens.
+
+---
+
+## Séance 151 — 30 novembre 2026 · La presse entre dans les références, datée au jour et lue comme un parcours
+
+**Demandé** : lancer l'étape 1 de la mesure « presse » — trois jalons exigés pour une biographie, deux ailleurs, un jalon validé par l'éditeur — après avoir vérifié sur trois sites de presse ivoiriens qu'on peut réellement retrouver la date exacte d'un article et une archive stable.
+
+**Constat — la date existe, l'archive presque jamais** (relevé au `curl` avec un agent de navigateur) :
+- **AIP** (`aip.ci`) : date à la minute, portée deux fois — `article:published_time` en métadonnée et `datePublished` dans le JSON-LD. Aucun instantané Wayback (CDX rend **0**), et Save Page Now répond **520**.
+- **Abidjan.net** (`news.abidjan.net`) : aucune métadonnée de publication ; la date est dans le texte (« Publié le samedi 28 novembre 2026 »), au jour près. Aucun instantané Wayback.
+- **Koaci** (`koaci.com`) : date dans l'adresse (`/article/2026/11/18/…`) et rappelée dans le texte. Aucun instantané Wayback.
+- **Fraternité Matin** (`fratmat.ci`) : application Angular servie sans contenu dans le HTML, inexploitable sans navigateur — écarté.
+
+Deux conséquences tenues dans le code : `published_on` est **exigée** pour un jalon de presse, `archive_url` reste **facultative** — exiger une archive écartait les trois titres vérifiés. « Validation par l'éditeur » ne crée aucun statut nouveau : un jalon n'est public qu'avec son article, donc il passe par la publication, réservée aux rôles qui relisent (`canReview()`).
+
+**Fait — le registre** :
+- `App\Enums\ReferenceKind` : `PRESS`, `BOOK`, `REPORT`, `DATA`, `OFFICIAL`, `ARCHIVE`, `WEB`, `OTHER`, avec `label()` (libellé français), `isPress()` et `labels()` pour le formulaire. `DATA` est ajouté parce que `database/data/article-enrichment.php` porte déjà des références FAOSTAT de ce type ; `WEBSITE` disparaît au profit de `WEB`.
+- Migration `2026_11_29_000001_add_press_fields_to_article_references` : colonnes `published_on` (date), `page` (20), `archive_url` (500), `excerpt` (300), index `idx_references_kind` sur `(article_id, kind)`, et normalisation des lignes existantes `WEBSITE` → `WEB`. C'est la **seule** occurrence de `WEBSITE` qui reste dans le dépôt : plus aucun code n'en crée.
+- `ArticleReference` : cast `kind` en énumération et `published_on` en date, `scopePress()` (du plus ancien au plus récent, `published_on`, puis `year`, puis `position`) ; `Article::pressReferences()`.
+- `ArticleRequest` : un jalon exige un journal (`publisher`) et une date exacte (`published_on`), contrôlés en `after()` pour que le message nomme la ligne fautive ; `Rule::enum(ReferenceKind::class)` remplace la liste de chaînes.
+- `ArticleResource` : `references` garde l'ordre des appels `[n]` du corps et `press` sert les seuls jalons triés dans le temps, chacun avec `published_on`, `page`, `archive_url` et `excerpt`.
+- `config/press.php` : seuils **3** (biographie) et **2** (autres types), et `guard_publication => false` — la garde existe mais reste éteinte, les 479 articles publiés n'ayant encore aucun jalon ; l'allumer maintenant rendrait la publication impossible.
+
+**Fait — le panneau** : le formulaire d'article gagne les quatre champs de presse (date exacte, page, archive, citation courte) sous le registre choisi ; la carte « Presse » est fusionnée dans « Sources » — une ligne par registre, l'ordre `position` et les appels `[n]` sont conservés ; la page de l'article affiche une carte « Presse (n) ».
+
+**Fait — la page article (Flutter)** : `ArticleReference` porte `kind`, `publishedOn`, `page`, `archiveUrl`, `excerpt` ; `ArticleDetail.press` reçoit le parcours chronologique ; `_PressSection` affiche la frise — année en marge, pastille, journal et date au jour près, citation, lien d'archive — avec une ligne de couverture (`press-coverage` : « 1957 – 1993 · 2 jalons · 2 journaux ») et une clé par jalon (`press-jalon-N`).
+
+**Défaut trouvé et corrigé** : un jalon s'affichait **deux fois**, dans « Notes et références » et dans la frise — la même source comptée double. Les jalons sont désormais retirés de la liste numérotée, mais les clés des appels `[n]` les suivent dans la frise (`KeyedSubtree`) : un renvoi de note vers un jalon continue de défiler jusqu'à lui. Quand l'API ne sert pas `press` (article ancien), rien n'est retiré et toutes les références restent numérotées.
+
+**Test** :
+- `tests/Feature/Admin/ArticlePressTest.php` : saisie d'un jalon complet, refus sans journal, refus sans date exacte, cardinalités 3 / 2, ordre de la carte « Sources ».
+- `tests/Feature/Api/V1/ArticlePressTest.php` : `press` trié dans le temps alors que `references` garde l'ordre `[n]` (1957 avant 1993 alors que le jalon de 1957 porte le numéro 3), et liste `press` vide pour un article documentaire. Les assertions lisent sous `data.`, l'enveloppe de la ressource.
+- `app/test/article_press_test.dart` : la frise affiche les deux jalons dans l'ordre du temps (positions écran comparées), la notice encyclopédique reste dans les notes ; un article sans jalon n'affiche ni section ni ligne de couverture.
+- Les créations de références qui écrivaient encore `WEBSITE` (`CityArticlesTest`, `AdminContentTest` ×2, `ArticleWorkflowTest`) passent par `ReferenceKind::REPORT`, et les assertions comparent à l'énumération plutôt qu'à une chaîne.
+
+**Vérifié** : `composer test` → **232 tests verts, 5 979 assertions** ; `composer format:check` → 197 fichiers, aucun écart ; `composer analyse` → « No errors » (le tri de `press` compare les dates ISO plutôt que `?->timestamp ?? 0`, que Larastan refusait). Côté application : `dart format --set-exit-if-changed lib test` → 74 fichiers, aucun écart ; `flutter analyze` → « No issues found! » ; `flutter test` → **85 tests verts**. Les trois cas de `tests/Feature/Site/OffsiteBackupTest.php` qui échouaient en cours de séance ont été rejoués isolément : **3 verts, 16 assertions** — ils étaient déjà réparés par le commit `169113f`, l'échec lu venait d'une exécution antérieure.
+
+**Reste** : exécuter la migration en production ; saisir les jalons des articles déjà publiés avant d'allumer `guard_publication` ; la couverture presse n'est donc encore qu'une promesse côté éditorial. Aucune recherche d'archive rétrospective n'a été faite au-delà des trois titres vérifiés.
 
 ---
 

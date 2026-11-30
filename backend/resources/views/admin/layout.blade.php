@@ -198,6 +198,9 @@
 
         .pair-row { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 10px; margin-bottom: 10px; }
         .ref-row { display: grid; grid-template-columns: 1.35fr .85fr .85fr 78px 2.1fr auto; gap: 10px; margin-bottom: 10px; align-items: start; }
+        /* Deuxième ligne d'une source : registre, date exacte, page, archive, citation. */
+        .ref-extra { grid-column: 1 / -1; display: grid; grid-template-columns: 170px 170px 90px 1.7fr 1.4fr; gap: 10px; }
+        .ref-extra .hint { grid-column: 1 / -1; }
         .check { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; margin: 0 16px 8px 0; }
         .check input { width: auto; }
         .diff-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 0; }
@@ -225,6 +228,7 @@
             .main { padding: 20px 18px 48px; }
             .form-row.two { grid-template-columns: 1fr; }
             .pair-row, .ref-row { grid-template-columns: 1fr; }
+            .ref-extra { grid-template-columns: 1fr; }
         }
     </style>
 </head>
