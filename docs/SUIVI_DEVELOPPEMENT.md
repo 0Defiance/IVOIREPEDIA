@@ -4,7 +4,7 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.23 · **Dernière mise à jour** : 30 novembre 2026
+**Version** : 1.24 · **Dernière mise à jour** : 30 novembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **234 tests backend (5 986 assertions)** et **85 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124.
 
@@ -3213,6 +3213,27 @@ Leçon à retenir pour les prochains déploiements : la compression à la volée
 **Vérifié** : `dart format --set-exit-if-changed lib test` → 68 fichiers, aucun écart ; `flutter analyze --no-pub` → « No issues found! » ; `flutter test --no-pub` → **76 tests verts** (73 + 3). Backend intact : aucun fichier PHP touché.
 
 **Reste** : la pagination des résultats de recherche, toujours à offrir. L'écran n'a pas été regardé dans un navigateur : il faudra reconstruire le site (`flutter build web`) pour que `/etiquettes/…` existe en production, et c'est à ce moment qu'une relecture visuelle aura du sens.
+
+---
+
+## Séance 154 — 30 novembre 2026 · Les trente citations de la frise corrigées, quatorze adresses d'accueil précisées, onze fiches encore bloquées par leurs voisines
+
+**Demandé** : retirer le guillemet initial des citations de la frise sur les dix fiches du lot, par le panneau, puis commencer à préciser les adresses d'accueil des 36 fiches auditées en vérifiant chaque page cible.
+
+**Fait — les citations** : les **30 extraits** des dix fiches (3 par fiche) ont été relus par l'API, corrigés puis réenregistrés par le formulaire `/admin/articles/{uuid}/modifier` : **25** portaient un `«` initial, **4** finissaient par un `»` (Banny n°4 et n°5, Simone Gbagbo n°4, Thiam n°4), **5** n'avaient déjà pas de guillemet ouvrant (Houphouët-Boigny n°5, Bakayoko n°4, Simone Gbagbo n°5, Thiam n°5, Blondy n°2). Aucune autre référence n'a été touchée : les dix fiches ont gardé 5 références (4 pour Guéï et Blondy) et toujours 3 extraits `PRESS`.
+
+**Fait — les adresses, première vague** : **14 références sur 12 fiches** remplacées par des pages précises, après contrôle `curl` (HTTP 200) de chacune des **11 adresses cibles** :
+- `plan.gouv.ci` — PDF « RGPH 2021, résultats globaux » (6 fiches : `les-akan`, `le-baoule`, `le-dioula`, `le-senoufo`, `le-bete`, `le-dan`) ; `anstat.ci` bloque les requêtes automatisées (403), le PDF officiel du Plan porte le même recensement ;
+- `whc.unesco.org` — Ville historique de Grand-Bassam (`/fr/list/1322`), Parc national de Taï (`/195`), Parc national de la Comoé (`/227`) ; le site répond 403 à un `curl` nu et 200 avec l'en-tête d'un navigateur ;
+- `conseil-constitutionnel.ci` — la Constitution de 2016 (`/la-troisieme-constitution`, fiche `president-de-la-republique` n°1), la présentation de l'institution (`conseil-constitutionnel` n°1) et la décision EP-007 du 4 novembre 2025 portant proclamation des résultats définitifs (`conseil-constitutionnel` n°2) ;
+- `presidence.ci/presidence/le-president` (`president-de-la-republique` n°2) ;
+- `ich.unesco.org` — fiche du zaouli sur la liste représentative (`le-zaouli` n°1).
+
+**Défaut rencontré — la validation refuse la fiche entière** : `ArticleRequest::precisePageRule` échoue dès qu'**une seule** référence de l'article pointe encore un accueil. Douze remplacements pourtant prêts n'ont donc pas pu être enregistrés, sur onze fiches qui gardent une autre adresse d'accueil : `yamoussoukro` (RGPH), `bouake`, `korhogo`, `man`, `le-bandama` (RGPH + portail `gouv.ci`), `san-pedro` (RGPH + `pasp.ci`), `constitution-ivoirienne-de-2016` (deux fois la Constitution de 2016 + `cei.ci`), `assemblee-nationale` (Constitution + `assnat.ci`), `senat` (Constitution + `senat.ci`), `independance-de-la-cote-d-ivoire` (Constitution de 1960 + `archivesnationales.ci` + `gouv.ci`) et `le-cacao-en-cote-d-ivoire` (article `gouv.ci` + `conseilcafecacao.ci` + `anstat.ci`). Les tentatives ont été refusées sans rien écrire, ce que l'API confirme.
+
+**Vérifié** : comparaison de l'API avant/après sur les 23 fiches travaillées — **0 champ inattendu** modifié (seules les URL visées changent, titres, éditeurs et types intacts) ; le compteur d'accueils de ces fiches passe de **38 à 25**, soit **41 restants sur les 36 fiches** (55 − 14). Un enregistrement à blanc complet de `didier-drogba` (rechargement puis soumission sans modification) a rendu un JSON identique à l'octet près avant d'écrire quoi que ce soit. Frise de `didier-drogba` rouverte au navigateur en production : « « Drogba qui la porté à bout de bras… à 34 ans. » », un seul couple de guillemets, trois jalons, compteur « Références 5 ». Détail technique utile : le POST du panneau renouvelle le cookie de session à chaque réponse, il faut donc le conserver entre l'appel GET et l'appel POST.
+
+**Reste** : les **41 adresses** d'accueil, dont les 12 remplacements déjà préparés qui attendent leurs voisines sur la même fiche ; les sites à traiter autrement que par `curl` (`archivesnationales.ci` ne résout plus, `fondation-fhb.org` répond 403, `pasp.ci` et `ins.ci` ont un certificat invalide, `anstat.ci` bloque les robots) ; les quatre portails `gouv.ci` génériques et les pages `assnat.ci`, `senat.ci`, `cei.ci`, `conseilcafecacao.ci`, `oipr.ci`, `bceao.int`, `brvm.org`, `tourisme.gouv.ci`, `agriculture.gouv.ci`, `portabidjan.ci`, `apromac.ci` restent à préciser. `guard_publication` reste **éteint**.
 
 ---
 
