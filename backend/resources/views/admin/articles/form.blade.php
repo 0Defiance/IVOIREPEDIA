@@ -33,8 +33,19 @@
 
     $infoboxRows = old('infobox');
     if ($infoboxRows === null) {
+        // Une valeur peut être une liste (`nationalities`, `occupations`) : la
+        // fiche l'affiche jointe par des virgules. La forme d'origine voyage
+        // dans `list` pour que l'enregistrement ne l'aplatisse pas.
         $infoboxRows = collect($article->infobox ?? [])
-            ->map(fn ($value, $label) => ['label' => (string) $label, 'value' => (string) $value])
+            ->map(fn ($value, $label) => [
+                'label' => (string) $label,
+                'value' => is_array($value)
+                    ? implode(', ', array_map('strval', $value))
+                    : (string) $value,
+                'list' => is_array($value)
+                    ? (string) json_encode(array_values($value), JSON_UNESCAPED_UNICODE)
+                    : '',
+            ])
             ->values()
             ->all();
     }
@@ -128,6 +139,8 @@
                     <div class="pair-row">
                         <input type="text" name="infobox[{{ $index }}][label]" maxlength="60"
                                value="{{ $row['label'] ?? '' }}" placeholder="Population" aria-label="Libellé">
+                        <input type="hidden" name="infobox[{{ $index }}][list]"
+                               value="{{ $row['list'] ?? '' }}">
                         <input type="text" name="infobox[{{ $index }}][value]" maxlength="255"
                                value="{{ $row['value'] ?? '' }}" placeholder="8 200 000 habitants" aria-label="Valeur">
                         <button type="button" class="btn ghost small" data-remove-row>Retirer</button>

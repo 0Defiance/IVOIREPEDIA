@@ -196,7 +196,7 @@ class ArticleRequest extends FormRequest
     /**
      * Infobox sous la forme stockée : libellé => valeur.
      *
-     * @return array<string, string>|null
+     * @return array<string, string|list<string>>|null
      */
     public function infobox(): ?array
     {
@@ -222,7 +222,20 @@ class ArticleRequest extends FormRequest
                 continue;
             }
 
-            $pairs[mb_substr($label, 0, 60)] = mb_substr($value, 0, 255);
+            $key = mb_substr($label, 0, 60);
+
+            // Une valeur venue d'une liste (`nationalities`, `occupations`)
+            // garde sa forme tant que le texte affiché n'a pas changé :
+            // enregistrer une référence ne doit pas aplatir la fiche.
+            $list = json_decode((string) ($row['list'] ?? ''), true);
+
+            if (is_array($list) && $value === implode(', ', array_map('strval', $list))) {
+                $pairs[$key] = $list;
+
+                continue;
+            }
+
+            $pairs[$key] = mb_substr($value, 0, 255);
         }
 
         return $pairs === [] ? null : $pairs;

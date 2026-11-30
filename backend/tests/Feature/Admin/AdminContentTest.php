@@ -432,3 +432,63 @@ it('signale ce qui a changé depuis le dernier jalon', function () {
         ->assertOk()
         ->assertSee('Modifié depuis : titre');
 });
+
+it('ouvre une fiche dont l’infobox porte des listes et les garde telles quelles', function () {
+    $editor = User::factory()->editor()->create();
+    $article = Article::factory()->create([
+        'infobox' => [
+            'fullName' => 'Amadou Gon Coulibaly',
+            'nationalities' => ['Côte d’Ivoire'],
+            'occupations' => ['Homme d’État', 'Premier ministre'],
+        ],
+    ]);
+
+    // La fiche s'ouvrait en erreur : une liste était convertie en chaîne.
+    $this->actingAs($editor)
+        ->get(route('admin.articles.edit', $article))
+        ->assertOk()
+        ->assertSee('Homme d’État, Premier ministre');
+
+    $this->actingAs($editor)
+        ->put(route('admin.articles.update', $article), [
+            'title' => $article->title,
+            'summary' => $article->summary,
+            'body' => 'Un corps suffisamment long pour passer la validation.',
+            'type' => $article->type->value,
+            'category_id' => $article->category_id,
+            // Le formulaire renvoie le texte affiché et la forme d'origine :
+            // une référence ajoutée ne doit pas aplatir la fiche.
+            'infobox' => [
+                ['label' => 'fullName', 'value' => 'Amadou Gon Coulibaly', 'list' => ''],
+                ['label' => 'occupations', 'value' => 'Homme d’État, Premier ministre', 'list' => '["Homme d’État","Premier ministre"]'],
+            ],
+        ])
+        ->assertRedirect();
+
+    $infobox = $article->refresh()->infobox;
+
+    expect($infobox['occupations'])->toBe(['Homme d’État', 'Premier ministre'])
+        ->and($infobox['fullName'])->toBe('Amadou Gon Coulibaly');
+});
+
+it('garde en chaîne une liste que la rédaction a réécrite', function () {
+    $editor = User::factory()->editor()->create();
+    $article = Article::factory()->create([
+        'infobox' => ['occupations' => ['Homme d’État', 'Premier ministre']],
+    ]);
+
+    $this->actingAs($editor)
+        ->put(route('admin.articles.update', $article), [
+            'title' => $article->title,
+            'summary' => $article->summary,
+            'body' => 'Un corps suffisamment long pour passer la validation.',
+            'type' => $article->type->value,
+            'category_id' => $article->category_id,
+            'infobox' => [
+                ['label' => 'occupations', 'value' => 'Premier ministre (2017-2020)', 'list' => '["Homme d’État","Premier ministre"]'],
+            ],
+        ])
+        ->assertRedirect();
+
+    expect($article->refresh()->infobox['occupations'])->toBe('Premier ministre (2017-2020)');
+});
