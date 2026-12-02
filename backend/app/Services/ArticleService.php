@@ -149,7 +149,10 @@ final class ArticleService
         if (! is_array($types)) {
             throw new WorkflowException(
                 'PRESS_GUARD_CONFIG',
-                'press.guard_types doit être une liste de types d’article (BIOGRAPHY, REGION, INSTITUTION, TOPIC).',
+                sprintf(
+                    'press.guard_types doit être une liste de types d’article (%s).',
+                    implode(', ', PressGuardTypes::known()),
+                ),
             );
         }
 

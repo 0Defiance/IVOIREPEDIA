@@ -210,6 +210,26 @@ it('refuse de publier quand guard_types contient un type inconnu', function () {
         ->and($article->versions()->count())->toBe(0);
 });
 
+it('refuse une guard_types qui n’est pas une liste, en rappelant les types admis', function () {
+    config(['press.guard_publication' => false, 'press.guard_types' => 'INSTITUTION']);
+
+    $editor = User::factory()->editor()->create();
+    $article = Article::factory()->by(User::factory()->contributor()->create())->create([
+        'status' => ArticleStatus::APPROVED,
+        'published_at' => null,
+    ]);
+    $article->references()->create([
+        'position' => 1, 'kind' => 'WEB', 'title' => 'Notice', 'url' => 'https://example.test/notice',
+    ]);
+
+    $this->actingAs($editor)
+        ->post(route('admin.articles.transition', $article), ['action' => 'publish'])
+        ->assertSessionHas('error', fn (string $message): bool => str_contains($message, 'liste de types')
+            && str_contains($message, 'BIOGRAPHY, REGION, INSTITUTION, TOPIC'));
+
+    expect($article->refresh()->status)->toBe(ArticleStatus::APPROVED);
+});
+
 it('refuse aussi quand la garde est éteinte mais que guard_types est mal orthographié', function () {
     config(['press.guard_publication' => false, 'press.guard_types' => ['INSTITUTIONS']]);
 
