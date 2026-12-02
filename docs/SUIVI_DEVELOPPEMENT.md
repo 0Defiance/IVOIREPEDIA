@@ -28,7 +28,9 @@
 
 ---
 
-## Séance 158 — 2 décembre 2026 · `guard_publication` allumée : publier exige des pages précises, les 479 articles publiés passent
+## Séance 158 — 2 décembre 2026 · Publier exige des pages précises, les 479 articles publiés passent
+
+> **Note (séance 159)** — cette séance avait fait porter la garde des pages précises par `guard_publication`. Depuis la séance 159, les deux contrôles sont séparés : les pages précises vivent dans **`press.guard_precise_pages`** (allumée), et **`guard_publication` a retrouvé son sens documenté — les jalons de presse — et reste éteinte**. Les mentions de `guard_publication` ci-dessous décrivent l'état de la séance 158, pas la configuration actuelle.
 
 **Demandé** : activer `guard_publication` maintenant que les adresses d'accueil sont corrigées, et vérifier en production que les 479 articles publiés passent la validation.
 
