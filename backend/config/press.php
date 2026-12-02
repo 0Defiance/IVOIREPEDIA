@@ -8,10 +8,12 @@
  * pour une biographie, qui a une trajectoire à documenter, que pour un lieu,
  * une institution ou un thème.
  *
- * Les seuils sont posés ici avant d'être appliqués : la garde de publication
- * (`ArticleService::assertPublishable`) les lira quand le corpus portera des
- * jalons. Les activer aujourd'hui bloquerait la republication des 479
- * articles existants, dont aucun n'a encore de jalon de presse.
+ * Les seuils restent posés ici avant d'être appliqués : la couverture de
+ * presse n'est pas encore une condition de publication (séance 158). Mesuré
+ * en production le 2 décembre 2026 : **10 articles sur 479** portent leurs
+ * jalons (les dix biographies de la séance 152), 469 n'en ont aucun — les
+ * exiger aujourd'hui bloquerait leur republication. La garde de publication
+ * vérifie donc, elle, que chaque source est une page précise (séance 158).
  *
  * Validation : un jalon de presse n'est public qu'avec l'article, donc après
  * la publication par un éditeur — c'est le rôle `canReview()` qui tranche.
@@ -27,6 +29,11 @@ return [
     /** Nombre d'années distinctes attendues entre le premier et le dernier jalon. */
     'years' => 2,
 
-    /** Exiger des jalons de presse pour publier (activé en séance 155 au plus tôt). */
-    'guard_publication' => false,
+    /**
+     * Refuser la publication d'un article dont une source (ou l'adresse de
+     * l'image de couverture) pointe vers l'accueil d'un site, et non vers une
+     * page précise (séance 158). Les 479 articles publiés passent cette
+     * vérification ; les seuils de presse ci-dessus restent à part.
+     */
+    'guard_publication' => true,
 ];

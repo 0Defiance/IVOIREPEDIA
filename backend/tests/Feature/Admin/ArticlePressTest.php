@@ -177,7 +177,8 @@ it('fixe les seuils de couverture décidés : trois jalons par biographie, deux 
         ->and(config('press.minimum.INSTITUTION'))->toBe(2)
         ->and(config('press.minimum.TOPIC'))->toBe(2)
         ->and(config('press.years'))->toBe(2)
-        // La garde de publication attend que le corpus porte des jalons :
-        // l'activer aujourd'hui bloquerait la republication des 479 articles.
-        ->and(config('press.guard_publication'))->toBeFalse();
+        // La couverture de presse reste une mesure à part : seuls dix articles
+        // sur 479 portent leurs jalons (séance 158). La garde de publication
+        // active, elle, vérifie les pages précises.
+        ->and(config('press.guard_publication'))->toBeTrue();
 });

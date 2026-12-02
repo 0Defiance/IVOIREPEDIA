@@ -9,6 +9,7 @@ use App\Models\Article;
 use App\Models\ArticleVersion;
 use App\Models\EditorialAction;
 use App\Models\User;
+use App\Support\ReferenceUrl;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -121,6 +122,41 @@ final class ArticleService
             throw new WorkflowException(
                 'ALT_REQUIRED',
                 "L'image de couverture doit avoir un texte alternatif.",
+            );
+        }
+
+        if ((bool) config('press.guard_publication', false)) {
+            $this->assertPrecisePages($article);
+        }
+    }
+
+    /**
+     * Chaque source renvoie à une page précise, pas à l'accueil d'un site.
+     *
+     * Le formulaire le refuse déjà à la saisie ; la garde le revérifie à la
+     * publication, parce que la restauration d'un article publié repasse par
+     * la même porte (séance 158).
+     *
+     * @throws WorkflowException
+     */
+    private function assertPrecisePages(Article $article): void
+    {
+        foreach ($article->references as $reference) {
+            foreach ([$reference->url, $reference->archive_url] as $url) {
+                if ($url !== null && ReferenceUrl::isHomePage($url)) {
+                    throw new WorkflowException(
+                        'REFERENCE_HOME_PAGE',
+                        "Chaque référence doit pointer vers une page précise, pas vers l'accueil d'un site.",
+                    );
+                }
+            }
+        }
+
+        if ($article->cover_image_source_url !== null
+            && ReferenceUrl::isHomePage($article->cover_image_source_url)) {
+            throw new WorkflowException(
+                'IMAGE_SOURCE_HOME_PAGE',
+                "L'adresse de l'image doit pointer vers une page précise, pas vers l'accueil d'un site.",
             );
         }
     }

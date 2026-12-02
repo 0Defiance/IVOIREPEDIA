@@ -4,9 +4,29 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.27 · **Dernière mise à jour** : 2 décembre 2026
+**Version** : 1.28 · **Dernière mise à jour** : 2 décembre 2026
 
-**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **234 tests backend (5 986 assertions)** et **85 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 602 références des 479 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises).
+**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **239 tests backend (6 004 assertions)** et **85 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 602 références des 479 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises) ; la **garde de publication est allumée** depuis la séance 158 — publier ou restaurer un article refuse toute source (ou adresse d'image) qui pointe l'accueil d'un site, et les **479 articles publiés passent cette vérification**.
+
+---
+
+## Séance 158 — 2 décembre 2026 · `guard_publication` allumée : publier exige des pages précises, les 479 articles publiés passent
+
+**Demandé** : activer `guard_publication` maintenant que les adresses d'accueil sont corrigées, et vérifier en production que les 479 articles publiés passent la validation.
+
+**Constat — deux mesures distinctes** : la garde existait dans `config/press.php` (`guard_publication => false`) mais **aucun code ne la lisait** ; à côté, les seuils de couverture de presse (3 jalons par biographie, 2 ailleurs) restaient posés sans être appliqués. L'audit de production du 2 décembre 2026 donne les deux chiffres : **0 accueil sur 479** (validé sur `url`, `archive_url` et page source d'image), mais **10 articles sur 479** seulement portent leurs jalons de presse — les exiger aujourd'hui bloquerait la republication des 469 autres. La garde activée vérifie donc les **pages précises**, et les seuils de presse restent une mesure à part, documentée comme telle dans `config/press.php`.
+
+**Fait** : `ArticleService::assertPublishable` lit `press.guard_publication` et, à la publication (restauration comprise), refuse :
+- une référence dont `url` ou `archive_url` pointe l'accueil d'un site (`REFERENCE_HOME_PAGE`) ;
+- une image de couverture dont `cover_image_source_url` pointe l'accueil (`IMAGE_SOURCE_HOME_PAGE`).
+
+Le contrôle réutilise `App\Support\ReferenceUrl::isHomePage`, la même règle que le formulaire, donc le panneau et la garde ne peuvent pas diverger. `config/press.php` passe à `guard_publication => true` et son commentaire dit ce qui est appliqué (pages) et ce qui reste à part (couverture de presse, 10/479).
+
+**Test** : `tests/Feature/Admin/ArticlePublicationGuardTest.php` (5 cas, route réelle de transition) : publication avec pages précises acceptée ; refus d'une source en accueil ; refus d'une copie archivée en accueil ; refus de la source d'image ; refus à la restauration d'un article archivé. `ArticlePressTest` vérifie la garde allumée à côté des seuils inchangés.
+
+**Vérifié, production** : après déploiement, un script a appelé `ArticleService::assertPublishable` sur les **479 articles publiés** : **479 acceptés, 0 refusé** (aucune exception). L'audit API confirme 0 accueil sur `url` et `archive_url`. `composer test`, `composer format:check` (198 fichiers) et `composer analyse` (93 fichiers) verts.
+
+**Reste** : la couverture de presse n'est pas une condition de publication — 469 articles n'ont aucun jalon (10 biographies en ont trois) ; les seuils de `config/press.php` restent posés pour une mesure ultérieure. Aucun code Flutter touché.
 
 ---
 
