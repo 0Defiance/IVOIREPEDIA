@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\ArticleStatus;
 use App\Enums\ReferenceKind;
 use App\Models\Article;
 use App\Models\Category;
@@ -177,8 +178,58 @@ it('fixe les seuils de couverture décidés : trois jalons par biographie, deux 
         ->and(config('press.minimum.INSTITUTION'))->toBe(2)
         ->and(config('press.minimum.TOPIC'))->toBe(2)
         ->and(config('press.years'))->toBe(2)
-        // La couverture de presse reste une mesure à part : seuls dix articles
-        // sur 479 portent leurs jalons (séance 158). La garde de publication
-        // active, elle, vérifie les pages précises.
-        ->and(config('press.guard_publication'))->toBeTrue();
+        // La garde de presse garde son sens : elle est éteinte, car seuls dix
+        // articles sur 479 portent leurs jalons (séance 159). Les pages
+        // précises ont leur propre clé, allumée.
+        ->and(config('press.guard_publication'))->toBeFalse()
+        ->and(config('press.guard_precise_pages'))->toBeTrue();
+});
+
+it('refuse de publier une biographie sans jalons quand la garde de presse est allumée', function () {
+    config(['press.guard_publication' => true]);
+
+    $editor = User::factory()->editor()->create();
+    $article = Article::factory()->by(User::factory()->contributor()->create())->create([
+        'status' => ArticleStatus::APPROVED,
+        'published_at' => null,
+    ]);
+    $article->references()->create([
+        'position' => 1, 'kind' => 'WEB', 'title' => 'Notice', 'url' => 'https://example.test/notice',
+    ]);
+
+    $this->actingAs($editor)
+        ->post(route('admin.articles.transition', $article), ['action' => 'publish'])
+        ->assertSessionHas('error');
+
+    expect($article->refresh()->status)->toBe(ArticleStatus::APPROVED)
+        ->and($article->published_at)->toBeNull()
+        ->and($article->versions()->count())->toBe(0);
+});
+
+it('publie une biographie qui porte ses trois jalons sur deux années', function () {
+    config(['press.guard_publication' => true]);
+
+    $editor = User::factory()->editor()->create();
+    $article = Article::factory()->by(User::factory()->contributor()->create())->create([
+        'status' => ArticleStatus::APPROVED,
+        'published_at' => null,
+    ]);
+
+    foreach ([
+        ['1946-10-18', 'Le RDA est fondé à Bamako'],
+        ['1960-08-07', 'La Côte d’Ivoire indépendante'],
+        ['1993-12-07', 'Mort du président fondateur'],
+    ] as $position => [$date, $title]) {
+        $article->references()->create([
+            'position' => $position + 1, 'kind' => 'PRESS', 'title' => $title,
+            'publisher' => 'Fraternité Matin', 'published_on' => $date,
+        ]);
+    }
+
+    $this->actingAs($editor)
+        ->post(route('admin.articles.transition', $article), ['action' => 'publish'])
+        ->assertRedirect(route('admin.articles.show', $article));
+
+    expect($article->refresh()->status)->toBe(ArticleStatus::PUBLISHED)
+        ->and($article->published_at)->not->toBeNull();
 });

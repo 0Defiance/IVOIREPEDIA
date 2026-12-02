@@ -25,7 +25,8 @@ class WorkflowException extends RuntimeException
     {
         return match ($this->errorCode) {
             'FORBIDDEN' => 403,
-            'INVALID_TRANSITION', 'COMMENT_REQUIRED', 'SOURCES_REQUIRED', 'ALT_REQUIRED', 'INCOMPLETE' => 422,
+            'INVALID_TRANSITION', 'COMMENT_REQUIRED', 'SOURCES_REQUIRED', 'ALT_REQUIRED', 'INCOMPLETE',
+            'PRESS_COVERAGE_REQUIRED', 'REFERENCE_HOME_PAGE', 'IMAGE_SOURCE_HOME_PAGE' => 422,
             'CONFLICT' => 409,
             default => 400,
         };

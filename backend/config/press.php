@@ -8,12 +8,13 @@
  * pour une biographie, qui a une trajectoire à documenter, que pour un lieu,
  * une institution ou un thème.
  *
- * Les seuils restent posés ici avant d'être appliqués : la couverture de
- * presse n'est pas encore une condition de publication (séance 158). Mesuré
- * en production le 2 décembre 2026 : **10 articles sur 479** portent leurs
- * jalons (les dix biographies de la séance 152), 469 n'en ont aucun — les
- * exiger aujourd'hui bloquerait leur republication. La garde de publication
- * vérifie donc, elle, que chaque source est une page précise (séance 158).
+ * Deux gardes distinctes, réunies ici parce qu'elles portent toutes deux sur
+ * les sources d'un article (séance 159) :
+ * - `guard_publication` : exiger les jalons de presse (seuils ci-dessous) ;
+ *   éteinte, car **10 articles sur 479** seulement portent leurs jalons
+ *   (les dix biographies de la séance 152) et 469 n'en ont aucun ;
+ * - `guard_precise_pages` : refuser une source ou une image qui pointe
+ *   l'accueil d'un site ; allumée, les 479 articles publiés la passent.
  *
  * Validation : un jalon de presse n'est public qu'avec l'article, donc après
  * la publication par un éditeur — c'est le rôle `canReview()` qui tranche.
@@ -29,11 +30,13 @@ return [
     /** Nombre d'années distinctes attendues entre le premier et le dernier jalon. */
     'years' => 2,
 
+    /** Exiger des jalons de presse pour publier (sens de la séance 151). */
+    'guard_publication' => false,
+
     /**
      * Refuser la publication d'un article dont une source (ou l'adresse de
      * l'image de couverture) pointe vers l'accueil d'un site, et non vers une
-     * page précise (séance 158). Les 479 articles publiés passent cette
-     * vérification ; les seuils de presse ci-dessus restent à part.
+     * page précise (séance 159). Vérifié sur les 479 articles publiés.
      */
-    'guard_publication' => true,
+    'guard_precise_pages' => true,
 ];

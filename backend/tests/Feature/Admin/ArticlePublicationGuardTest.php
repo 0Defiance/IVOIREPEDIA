@@ -6,11 +6,12 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 /**
- * Garde de publication — séance 158.
+ * Garde des pages précises — `press.guard_precise_pages`, séance 159.
  *
  * Les adresses d'accueil sont refusées à la saisie par le formulaire ; la
  * garde les refuse aussi au moment de publier, parce que la publication
  * repasse par `ArticleService::assertPublishable` (restauration comprise).
+ * Elle est distincte de `guard_publication`, qui exige les jalons de presse.
  * Chaque cas suit le parcours réel : la route de transition du panneau.
  */
 uses(RefreshDatabase::class);
@@ -113,6 +114,26 @@ it('refuse de publier une image dont la source pointe vers l’accueil d’un si
     expect($article->refresh()->status)->toBe(ArticleStatus::APPROVED)
         ->and($article->published_at)->toBeNull()
         ->and($article->versions()->count())->toBe(0);
+});
+
+it('laisse passer une adresse d’accueil quand la garde des pages précises est éteinte', function () {
+    config(['press.guard_precise_pages' => false]);
+
+    $editor = User::factory()->editor()->create();
+    $article = guardArticle(User::factory()->contributor()->create(), [
+        'status' => ArticleStatus::APPROVED,
+        'published_at' => null,
+    ]);
+    $article->references()->create([
+        'position' => 1, 'kind' => 'WEB', 'title' => 'Site officiel',
+        'url' => 'https://example.test',
+    ]);
+
+    $this->actingAs($editor);
+
+    guardPublish($article)->assertRedirect(route('admin.articles.show', $article));
+
+    expect($article->refresh()->status)->toBe(ArticleStatus::PUBLISHED);
 });
 
 it('revérifie les pages précises en restaurant un article archivé', function () {

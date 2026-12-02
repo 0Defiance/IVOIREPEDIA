@@ -126,7 +126,45 @@ final class ArticleService
         }
 
         if ((bool) config('press.guard_publication', false)) {
+            $this->assertPressCoverage($article);
+        }
+
+        if ((bool) config('press.guard_precise_pages', false)) {
             $this->assertPrecisePages($article);
+        }
+    }
+
+    /**
+     * Couverture de presse : assez de jalons datés, sur assez d'années.
+     *
+     * La garde est éteinte en production (séance 159) : 469 des 479 articles
+     * publiés n'ont aucun jalon, l'exiger bloquerait leur republication.
+     *
+     * @throws WorkflowException
+     */
+    private function assertPressCoverage(Article $article): void
+    {
+        $minimum = (int) config('press.minimum.'.$article->type->value, (int) config('press.minimum.TOPIC', 2));
+        $years = (int) config('press.years', 2);
+
+        $press = $article->references
+            ->filter(fn ($reference): bool => $reference->kind->isPress()
+                && $reference->published_on !== null);
+
+        $coveredYears = $press
+            ->map(fn ($reference): int => (int) $reference->published_on->year)
+            ->unique()
+            ->count();
+
+        if ($press->count() < $minimum || $coveredYears < $years) {
+            throw new WorkflowException(
+                'PRESS_COVERAGE_REQUIRED',
+                sprintf(
+                    'Un article publié cite au moins %d jalons de presse datés, répartis sur %d années.',
+                    $minimum,
+                    $years,
+                ),
+            );
         }
     }
 
