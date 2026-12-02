@@ -11,8 +11,9 @@
  * Deux gardes distinctes, réunies ici parce qu'elles portent toutes deux sur
  * les sources d'un article (séance 159) :
  * - `guard_publication` : exiger les jalons de presse (seuils ci-dessous) ;
- *   éteinte, car **10 articles sur 479** seulement portent leurs jalons
- *   (les dix biographies de la séance 152) et 469 n'en ont aucun ;
+ *   allumée depuis la séance 163 pour les seuls types de `guard_types` —
+ *   les cinq institutions portent leurs dix jalons, les autres types
+ *   restent hors garde tant que leur campagne n'est pas faite ;
  * - `guard_precise_pages` : refuser une source ou une image qui pointe
  *   l'accueil d'un site ; allumée, les 479 articles publiés la passent.
  *
@@ -30,8 +31,11 @@ return [
     /** Nombre d'années distinctes attendues entre le premier et le dernier jalon. */
     'years' => 2,
 
-    /** Exiger des jalons de presse pour publier (sens de la séance 151). */
-    'guard_publication' => false,
+    /**
+     * Exiger des jalons de presse pour publier (sens de la séance 151),
+     * pour les types couverts par `guard_types` (campagne, séance 163).
+     */
+    'guard_publication' => true,
 
     /**
      * Types déjà couverts pendant la campagne de jalons (séance 160).
@@ -42,9 +46,10 @@ return [
      * d'allumer la garde au fur et à mesure de la campagne, sans bloquer les
      * types encore incomplets. Seules les valeurs de `ArticleType` sont
      * admises : une faute de frappe refuse la publication au lieu de retirer
-     * un type de la garde en silence (séance 161).
+     * un type de la garde en silence (séance 161). Les institutions sont
+     * entrées dans la campagne le 2 décembre 2026 (séance 163).
      */
-    'guard_types' => [],
+    'guard_types' => ['INSTITUTION'],
 
     /**
      * Refuser la publication d'un article dont une source (ou l'adresse de

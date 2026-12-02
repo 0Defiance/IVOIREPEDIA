@@ -179,11 +179,11 @@ it('fixe les seuils de couverture décidés : trois jalons par biographie, deux 
         ->and(config('press.minimum.INSTITUTION'))->toBe(2)
         ->and(config('press.minimum.TOPIC'))->toBe(2)
         ->and(config('press.years'))->toBe(2)
-        // La garde de presse garde son sens : elle est éteinte, car seuls dix
-        // articles sur 479 portent leurs jalons (séance 159). Les pages
+        // La garde de presse est allumée pour les seules institutions, dont
+        // les cinq fiches portent leurs dix jalons (séance 163). Les pages
         // précises ont leur propre clé, allumée.
-        ->and(config('press.guard_publication'))->toBeFalse()
-        ->and(config('press.guard_types'))->toBe([])
+        ->and(config('press.guard_publication'))->toBeTrue()
+        ->and(config('press.guard_types'))->toBe(['INSTITUTION'])
         ->and(config('press.guard_precise_pages'))->toBeTrue()
         ->and(PressGuardTypes::known())->toBe(['BIOGRAPHY', 'REGION', 'INSTITUTION', 'TOPIC']);
 });
@@ -319,12 +319,13 @@ it('publie une institution entrée dans la campagne dès qu’elle porte ses deu
 });
 
 it('refuse de publier une biographie sans jalons quand la garde de presse est allumée', function () {
-    config(['press.guard_publication' => true]);
+    config(['press.guard_publication' => true, 'press.guard_types' => ['BIOGRAPHY']]);
 
     $editor = User::factory()->editor()->create();
     $article = Article::factory()->by(User::factory()->contributor()->create())->create([
         'status' => ArticleStatus::APPROVED,
         'published_at' => null,
+        'type' => 'BIOGRAPHY',
     ]);
     $article->references()->create([
         'position' => 1, 'kind' => 'WEB', 'title' => 'Notice', 'url' => 'https://example.test/notice',
@@ -340,7 +341,7 @@ it('refuse de publier une biographie sans jalons quand la garde de presse est al
 });
 
 it('publie une biographie qui porte ses trois jalons sur deux années', function () {
-    config(['press.guard_publication' => true]);
+    config(['press.guard_publication' => true, 'press.guard_types' => ['BIOGRAPHY']]);
 
     $editor = User::factory()->editor()->create();
     $article = Article::factory()->by(User::factory()->contributor()->create())->create([
