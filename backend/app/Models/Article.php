@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\ArticleStatus;
 use App\Enums\ArticleType;
 use App\Enums\ReferenceKind;
+use App\Support\ArticleBody;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -260,6 +261,15 @@ class Article extends Model
             $best,
             $origin[3],
         );
+    }
+
+    /**
+     * Texte du formulaire d'édition : blocs séparés par une ligne vide, titres
+     * préfixés de « ## », pour que l'enregistrement ne les fusionne pas.
+     */
+    public function editableBody(): string
+    {
+        return ArticleBody::toText($this->content);
     }
 
     /** Texte brut du contenu : aperçu dans le panneau, jamais publié tel quel. */

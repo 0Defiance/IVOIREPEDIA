@@ -121,7 +121,7 @@
             <h2>Corps de l’article</h2>
             <div class="form-row">
                 <label for="body">Texte</label>
-                <textarea id="body" name="body" required>{{ old('body', $article->plainText()) }}</textarea>
+                <textarea id="body" name="body" required>{{ old('body', $article->editableBody()) }}</textarea>
                 <span class="hint">
                     Un paragraphe par bloc, séparés par une ligne vide. Une ligne commençant par « ## » devient un titre de section.
                 </span>

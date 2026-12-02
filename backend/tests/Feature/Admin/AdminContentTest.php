@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\EditorialAction;
 use App\Models\Tag;
 use App\Models\User;
+use App\Support\ArticleBody;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 /**
@@ -491,4 +492,36 @@ it('garde en chaîne une liste que la rédaction a réécrite', function () {
         ->assertRedirect();
 
     expect($article->refresh()->infobox['occupations'])->toBe('Premier ministre (2017-2020)');
+});
+
+it('conserve les blocs du corps quand on enregistre la fiche depuis le panneau', function () {
+    $editor = User::factory()->editor()->create();
+    $article = Article::factory()->by($editor)->create([
+        'content' => ArticleBody::fromText("Premier paragraphe.\n\n## Une section\n\nDeuxième paragraphe."),
+    ]);
+
+    $response = $this->actingAs($editor)
+        ->get(route('admin.articles.edit', $article))
+        ->assertOk();
+
+    preg_match('/<textarea id="body"[^>]*>(.*?)<\/textarea>/s', $response->getContent(), $matches);
+    $body = html_entity_decode($matches[1] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+    expect($body)->toContain("Premier paragraphe.\n\n## Une section");
+
+    $this->actingAs($editor)
+        ->put(route('admin.articles.update', $article), [
+            'title' => $article->title,
+            'summary' => $article->summary,
+            'body' => $body,
+            'type' => $article->type->value,
+            'category_id' => $article->category_id,
+        ])
+        ->assertRedirect(route('admin.articles.show', $article));
+
+    $ops = $article->refresh()->content['ops'];
+
+    expect($ops)->toHaveCount(3)
+        ->and($ops[1]['attributes']['header'])->toBe(2)
+        ->and(trim($ops[2]['insert']))->toBe('Deuxième paragraphe.');
 });
