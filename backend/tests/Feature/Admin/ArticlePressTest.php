@@ -182,7 +182,76 @@ it('fixe les seuils de couverture décidés : trois jalons par biographie, deux 
         // articles sur 479 portent leurs jalons (séance 159). Les pages
         // précises ont leur propre clé, allumée.
         ->and(config('press.guard_publication'))->toBeFalse()
+        ->and(config('press.guard_types'))->toBe([])
         ->and(config('press.guard_precise_pages'))->toBeTrue();
+});
+
+it('n’applique pas la garde de presse à un type encore hors campagne', function () {
+    config(['press.guard_publication' => true, 'press.guard_types' => ['INSTITUTION']]);
+
+    $editor = User::factory()->editor()->create();
+    $article = Article::factory()->by(User::factory()->contributor()->create())->create([
+        'status' => ArticleStatus::APPROVED,
+        'published_at' => null,
+        'type' => 'BIOGRAPHY',
+    ]);
+    $article->references()->create([
+        'position' => 1, 'kind' => 'WEB', 'title' => 'Notice', 'url' => 'https://example.test/notice',
+    ]);
+
+    $this->actingAs($editor)
+        ->post(route('admin.articles.transition', $article), ['action' => 'publish'])
+        ->assertRedirect(route('admin.articles.show', $article));
+
+    expect($article->refresh()->status)->toBe(ArticleStatus::PUBLISHED);
+});
+
+it('applique la garde de presse au type entré dans la campagne', function () {
+    config(['press.guard_publication' => true, 'press.guard_types' => ['INSTITUTION']]);
+
+    $editor = User::factory()->editor()->create();
+    $article = Article::factory()->by(User::factory()->contributor()->create())->create([
+        'status' => ArticleStatus::APPROVED,
+        'published_at' => null,
+        'type' => 'INSTITUTION',
+    ]);
+    $article->references()->create([
+        'position' => 1, 'kind' => 'WEB', 'title' => 'Notice', 'url' => 'https://example.test/notice',
+    ]);
+
+    $this->actingAs($editor)
+        ->post(route('admin.articles.transition', $article), ['action' => 'publish'])
+        ->assertSessionHas('error');
+
+    expect($article->refresh()->status)->toBe(ArticleStatus::APPROVED)
+        ->and($article->versions()->count())->toBe(0);
+});
+
+it('publie une institution entrée dans la campagne dès qu’elle porte ses deux jalons', function () {
+    config(['press.guard_publication' => true, 'press.guard_types' => ['INSTITUTION']]);
+
+    $editor = User::factory()->editor()->create();
+    $article = Article::factory()->by(User::factory()->contributor()->create())->create([
+        'status' => ArticleStatus::APPROVED,
+        'published_at' => null,
+        'type' => 'INSTITUTION',
+    ]);
+
+    foreach ([
+        ['1960-08-07', 'La Banque centrale voit le jour'],
+        ['1962-04-04', 'Première émission de monnaie'],
+    ] as $position => [$date, $title]) {
+        $article->references()->create([
+            'position' => $position + 1, 'kind' => 'PRESS', 'title' => $title,
+            'publisher' => 'Fraternité Matin', 'published_on' => $date,
+        ]);
+    }
+
+    $this->actingAs($editor)
+        ->post(route('admin.articles.transition', $article), ['action' => 'publish'])
+        ->assertRedirect(route('admin.articles.show', $article));
+
+    expect($article->refresh()->status)->toBe(ArticleStatus::PUBLISHED);
 });
 
 it('refuse de publier une biographie sans jalons quand la garde de presse est allumée', function () {

@@ -4,9 +4,33 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.29 · **Dernière mise à jour** : 2 décembre 2026
+**Version** : 1.30 · **Dernière mise à jour** : 2 décembre 2026
 
-**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **242 tests backend (6 016 assertions)** et **85 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 602 références des 479 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **479 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 479 portent encore.
+**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **245 tests backend (6 026 assertions)** et **85 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 602 références des 479 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **479 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 479 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne.
+
+---
+
+## Séance 160 — 2 décembre 2026 · `press.guard_types` : allumer la garde de presse type par type pendant la campagne
+
+**Demandé** : ajouter `press.guard_types` pour activer la garde de presse au fur et à mesure de la campagne, sans bloquer les types encore incomplets.
+
+**Fait** : `config/press.php` porte la nouvelle clé `guard_types` (liste vide = tous les types dès que `guard_publication` est allumée, comportement global d'origine ; liste non vide = seuls les types listés sont gardés). `ArticleService::pressGuardApplies` applique cette règle avant `assertPressCoverage` : l'interrupteur général reste `guard_publication`, la liste ne fait que restreindre la portée. Aucune donnée n'a été saisie ; les seuils (3/2, deux années distinctes) sont inchangés.
+
+**Test** : `ArticlePressTest` gagne trois cas — un type hors campagne publie sans jalons, un type entré dans la campagne est refusé sans jalons, une institution entrée dans la campagne publie dès ses deux jalons datés sur deux années — et vérifie `guard_types === []` dans la configuration. Suite : **245 tests, 6 026 assertions** ; `format:check` (198 fichiers) et `analyse` réussis.
+
+**Effet mesuré sur les 479 articles publiés** (lecture seule, 2 décembre 2026) :
+
+| `guard_types` | Acceptés | Refusés (`PRESS_COVERAGE_REQUIRED`) |
+|---|---:|---:|
+| `[]` (tous, simulation) | 10 | 469 |
+| `["INSTITUTION"]` | 474 | 5 |
+| `["INSTITUTION","TOPIC"]` | 444 | 35 |
+| `["INSTITUTION","TOPIC","REGION"]` | 403 | 76 |
+| `["BIOGRAPHY"]` | 86 | 393 |
+
+En production, la clé est déployée avec `guard_publication=false` et `guard_types=[]` : les 479 articles restent publiables (479 acceptés / 0 refusé). L'effet type par type a été vérifié avec le service réel en forçant `guard_publication` en mémoire, sans modifier la configuration.
+
+**Reste** : la campagne de jalons elle-même (1 328 jalons à ajouter : 10 institutions, 60 thèmes, 82 territoires, 1 176 biographies). Première bascule possible : `guard_publication => true` avec `guard_types => ['INSTITUTION']`, dès que les cinq institutions portent leurs dix jalons.
 
 ---
 

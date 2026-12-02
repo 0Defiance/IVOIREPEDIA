@@ -34,6 +34,17 @@ return [
     'guard_publication' => false,
 
     /**
+     * Types déjà couverts pendant la campagne de jalons (séance 160).
+     *
+     * Liste vide : dès que `guard_publication` est allumée, tous les types
+     * sont gardés (comportement global d'origine). Liste non vide : seuls les
+     * types listés le sont ; les autres restent publiables, ce qui permet
+     * d'allumer la garde au fur et à mesure de la campagne, sans bloquer les
+     * types encore incomplets.
+     */
+    'guard_types' => [],
+
+    /**
      * Refuser la publication d'un article dont une source (ou l'adresse de
      * l'image de couverture) pointe vers l'accueil d'un site, et non vers une
      * page précise (séance 159). Vérifié sur les 479 articles publiés.

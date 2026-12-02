@@ -125,13 +125,35 @@ final class ArticleService
             );
         }
 
-        if ((bool) config('press.guard_publication', false)) {
+        if ($this->pressGuardApplies($article)) {
             $this->assertPressCoverage($article);
         }
 
         if ((bool) config('press.guard_precise_pages', false)) {
             $this->assertPrecisePages($article);
         }
+    }
+
+    /**
+     * La garde de presse s'applique-t-elle à cet article ?
+     *
+     * `guard_publication` reste l'interrupteur général ; `guard_types` limite
+     * la garde aux types déjà couverts pendant la campagne (séance 160). Une
+     * liste vide garde tous les types, comme avant l'ajout de la clé.
+     */
+    private function pressGuardApplies(Article $article): bool
+    {
+        if (! (bool) config('press.guard_publication', false)) {
+            return false;
+        }
+
+        $types = config('press.guard_types', []);
+
+        if (! is_array($types) || $types === []) {
+            return true;
+        }
+
+        return in_array($article->type->value, array_map('strval', $types), true);
     }
 
     /**
