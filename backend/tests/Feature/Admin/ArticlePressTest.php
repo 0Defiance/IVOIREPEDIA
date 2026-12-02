@@ -5,6 +5,7 @@ use App\Enums\ReferenceKind;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\User;
+use App\Support\PressGuardTypes;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -183,7 +184,50 @@ it('fixe les seuils de couverture décidés : trois jalons par biographie, deux 
         // précises ont leur propre clé, allumée.
         ->and(config('press.guard_publication'))->toBeFalse()
         ->and(config('press.guard_types'))->toBe([])
-        ->and(config('press.guard_precise_pages'))->toBeTrue();
+        ->and(config('press.guard_precise_pages'))->toBeTrue()
+        ->and(PressGuardTypes::known())->toBe(['BIOGRAPHY', 'REGION', 'INSTITUTION', 'TOPIC']);
+});
+
+it('refuse de publier quand guard_types contient un type inconnu', function () {
+    config(['press.guard_publication' => true, 'press.guard_types' => ['BIOGRAPHIE']]);
+
+    $editor = User::factory()->editor()->create();
+    $article = Article::factory()->by(User::factory()->contributor()->create())->create([
+        'status' => ArticleStatus::APPROVED,
+        'published_at' => null,
+        'type' => 'BIOGRAPHY',
+    ]);
+    $article->references()->create([
+        'position' => 1, 'kind' => 'WEB', 'title' => 'Notice', 'url' => 'https://example.test/notice',
+    ]);
+
+    $this->actingAs($editor)
+        ->post(route('admin.articles.transition', $article), ['action' => 'publish'])
+        ->assertSessionHas('error', fn (string $message): bool => str_contains($message, 'BIOGRAPHIE')
+            && str_contains($message, 'BIOGRAPHY, REGION, INSTITUTION, TOPIC'));
+
+    expect($article->refresh()->status)->toBe(ArticleStatus::APPROVED)
+        ->and($article->versions()->count())->toBe(0);
+});
+
+it('refuse aussi quand la garde est éteinte mais que guard_types est mal orthographié', function () {
+    config(['press.guard_publication' => false, 'press.guard_types' => ['INSTITUTIONS']]);
+
+    $editor = User::factory()->editor()->create();
+    $article = Article::factory()->by(User::factory()->contributor()->create())->create([
+        'status' => ArticleStatus::APPROVED,
+        'published_at' => null,
+        'type' => 'INSTITUTION',
+    ]);
+    $article->references()->create([
+        'position' => 1, 'kind' => 'WEB', 'title' => 'Notice', 'url' => 'https://example.test/notice',
+    ]);
+
+    $this->actingAs($editor)
+        ->post(route('admin.articles.transition', $article), ['action' => 'publish'])
+        ->assertSessionHas('error', fn (string $message): bool => str_contains($message, 'INSTITUTIONS'));
+
+    expect($article->refresh()->status)->toBe(ArticleStatus::APPROVED);
 });
 
 it('n’applique pas la garde de presse à un type encore hors campagne', function () {

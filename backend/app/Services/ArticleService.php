@@ -9,6 +9,7 @@ use App\Models\Article;
 use App\Models\ArticleVersion;
 use App\Models\EditorialAction;
 use App\Models\User;
+use App\Support\PressGuardTypes;
 use App\Support\ReferenceUrl;
 use Illuminate\Support\Facades\DB;
 
@@ -143,13 +144,22 @@ final class ArticleService
      */
     private function pressGuardApplies(Article $article): bool
     {
+        $types = config('press.guard_types', []);
+
+        if (! is_array($types)) {
+            throw new WorkflowException(
+                'PRESS_GUARD_CONFIG',
+                'press.guard_types doit être une liste de types d’article (BIOGRAPHY, REGION, INSTITUTION, TOPIC).',
+            );
+        }
+
+        PressGuardTypes::assertValid($types);
+
         if (! (bool) config('press.guard_publication', false)) {
             return false;
         }
 
-        $types = config('press.guard_types', []);
-
-        if (! is_array($types) || $types === []) {
+        if ($types === []) {
             return true;
         }
 

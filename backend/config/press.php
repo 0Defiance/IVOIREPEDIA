@@ -40,7 +40,9 @@ return [
      * sont gardés (comportement global d'origine). Liste non vide : seuls les
      * types listés le sont ; les autres restent publiables, ce qui permet
      * d'allumer la garde au fur et à mesure de la campagne, sans bloquer les
-     * types encore incomplets.
+     * types encore incomplets. Seules les valeurs de `ArticleType` sont
+     * admises : une faute de frappe refuse la publication au lieu de retirer
+     * un type de la garde en silence (séance 161).
      */
     'guard_types' => [],
 

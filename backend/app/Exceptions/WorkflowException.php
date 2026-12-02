@@ -28,6 +28,7 @@ class WorkflowException extends RuntimeException
             'INVALID_TRANSITION', 'COMMENT_REQUIRED', 'SOURCES_REQUIRED', 'ALT_REQUIRED', 'INCOMPLETE',
             'PRESS_COVERAGE_REQUIRED', 'REFERENCE_HOME_PAGE', 'IMAGE_SOURCE_HOME_PAGE' => 422,
             'CONFLICT' => 409,
+            'PRESS_GUARD_CONFIG' => 500,
             default => 400,
         };
     }
