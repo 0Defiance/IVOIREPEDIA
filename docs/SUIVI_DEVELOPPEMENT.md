@@ -4,9 +4,23 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.38 · **Dernière mise à jour** : 2 décembre 2026
+**Version** : 1.39 · **Dernière mise à jour** : 2 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **261 tests backend (6 084 assertions)** et **85 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 602 références des 479 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **479 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 479 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 169 — 2 décembre 2026 · Superficies vérifiées : Plateau plus petit qu'Attécoubé, district à 2 119 km²
+
+**Demandé** : vérifier avec des sources officielles les superficies d'Attécoubé et du Plateau pour justifier le retrait de « la plus petite par la superficie », puis contrôler la superficie du district (2 140 km² dans la fiche contre 2 119 km² sur les pages officielles) et corriger la fiche au panneau si nécessaire.
+
+**Superficies communales** : la commune du Plateau couvre **394,5 ha, soit 3,945 km²** (rapport de la République de Côte d'Ivoire pour la Banque mondiale, 2019) ; la page officielle du District autonome d'Abidjan la présente comme « la plus petite et la moins peuplée des communes qui composent Abidjan ». Attécoubé couvre **68,2 km²**, dont 40 km² de forêt du Banco, 5 km² de lagune et 23,2 km² habitables (fiche UVICOCI, rapport de la Banque mondiale, étude d'impact du ministère de la Salubrité, 2025). Attécoubé n'est donc pas la plus petite commune : le retrait de cette mention de la fiche d'Abidjan est justifié, et Le Plateau est la plus petite.
+
+**Superficie du district** : la Présidence de la Côte d'Ivoire, le District autonome d'Abidjan, le portail économique ivoirien et le rapport JICA donnent tous **2 119 km²**. La valeur de 2 140 km² de la fiche était isolée et fausse. Correction au panneau : le texte passe à « Le district couvre 2 119 kilomètres carrés [4] » et l'infobox `areaKm2` de `2140` à `2119`. L'appel `[4]` renvoie à la fiche officielle de la Présidence déjà citée.
+
+**Vérifié après correction** : API — 32 blocs, 4 références, 2 étiquettes, 5 lignes d'infobox ; `areaKm2 = 2119`, aucune occurrence de 2 140 ; HTML public avec 2 119 et sans 2 140 ; rendu Flutter contrôlé, infobox « Superficie 2 119 km² » et texte concordants. Le reste de la fiche est inchangé. Aucun code modifié.
+
+**Reste** : aucune correction de superficie à faire sur les autres fiches, la valeur officielle du district étant désormais alignée.
 
 ---
 
