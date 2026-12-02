@@ -4,9 +4,21 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.40 · **Dernière mise à jour** : 2 décembre 2026
+**Version** : 1.41 · **Dernière mise à jour** : 2 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **479 articles publiés** (403 biographies, 41 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **261 tests backend (6 084 assertions)** et **85 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 602 références des 479 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **479 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 479 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 171 — 2 décembre 2026 · Aucune fiche de commune distincte à corriger
+
+**Demandé** : vérifier les populations, superficies et dates des fiches des autres communes d'Abidjan avec des sources officielles, puis corriger au panneau celles qui sont fausses.
+
+**Constat** : il n'existe aucune fiche distincte pour les autres communes. L'API publique renvoie 404 pour les treize slugs testés (Abobo, Adjamé, Attécoubé, Cocody, Koumassi, Marcory, Plateau, Port-Bouët, Treichville, Yopougon, Anyama, Bingerville, Songon) ; le sitemap public (580 adresses) n'en contient aucune ; l'inventaire en base, brouillons compris, des articles dont le titre contient l'un de ces treize noms renvoie **0 résultat**. La seule fiche géographique est **Abidjan**, dont les sections décrivent les communes sans y rattacher de population ni de superficie. Les seules dates communales de cette fiche (cathédrale Saint-Paul en 1985, zouglou à la fin des années 1980) ont déjà été vérifiées en séance 170.
+
+**Conclusion** : aucune valeur de population, de superficie ou de date communale n'est présente dans une fiche à corriger ; aucune écriture au panneau n'a donc été faite. Les chiffres officiels du RGPH 2021 et les pages du District restent disponibles pour le jour où ces fiches seront créées.
+
+**Reste** : créer les fiches des communes si elles sont souhaitées, en repartant du RGPH 2021 et des pages officielles du District autonome d'Abidjan.
 
 ---
 
