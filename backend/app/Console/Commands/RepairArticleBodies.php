@@ -51,6 +51,7 @@ class RepairArticleBodies extends Command
 
         $counts = [];
         $restored = [];
+        $divergent = [];
 
         foreach ($targets as $article) {
             $before = $this->fingerprint($article);
@@ -59,6 +60,10 @@ class RepairArticleBodies extends Command
 
             if ($status === ArticleBodyRepair::RESTORED || $status === ArticleBodyRepair::PLANNED) {
                 $restored[] = $article->slug;
+            }
+
+            if ($status === ArticleBodyRepair::DIVERGENT) {
+                $divergent[] = $article->slug;
             }
 
             if ($status === ArticleBodyRepair::RESTORED) {
@@ -75,7 +80,11 @@ class RepairArticleBodies extends Command
         }
 
         $this->line(($dry ? 'Simulation : ' : 'Restauration : ').count($restored).' fiches concernées.');
-        $this->line('Slugs : '.implode(', ', $restored));
+        $this->line('Slugs restaurés : '.implode(', ', $restored));
+
+        if ($divergent !== []) {
+            $this->warn('Texte divergent, laissés en l’état (revue manuelle) : '.implode(', ', $divergent));
+        }
 
         return self::SUCCESS;
     }
