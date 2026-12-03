@@ -142,8 +142,14 @@ class InfoboxTable extends StatelessWidget {
       return formatDate(DateTime.tryParse('$value'));
     }
 
-    if (key == 'population' && value is num) {
-      return '${_groupThousands(value.toInt())} hab.';
+    if (key == 'population') {
+      final count = _populationCount(value);
+
+      if (count != null) {
+        return '${_groupThousands(count)} hab.';
+      }
+
+      return '$value';
     }
 
     if (key == 'areaKm2') {
@@ -151,6 +157,25 @@ class InfoboxTable extends StatelessWidget {
     }
 
     return '$value';
+  }
+
+  /// Les fiches écrites au panneau stockent la population en texte
+  /// (« 7186 ») : on regroupe les chiffres dès que la valeur n'est qu'un
+  /// nombre, et on laisse tel quel un libellé (« environ 1 500 »).
+  int? _populationCount(dynamic value) {
+    if (value is num) {
+      return value.toInt();
+    }
+
+    final text = '$value'.trim();
+
+    if (!RegExp(r'^[0-9\s\u00A0\u202F]+$').hasMatch(text)) {
+      return null;
+    }
+
+    final digits = text.replaceAll(RegExp(r'[^0-9]'), '');
+
+    return digits.isEmpty ? null : int.tryParse(digits);
   }
 
   String _groupThousands(int value) {

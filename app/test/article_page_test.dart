@@ -17,6 +17,7 @@ import 'package:ivoirepedia/src/ui/widgets/ivorian_patterns.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:ivoirepedia/src/ui/article_page.dart';
+import 'package:ivoirepedia/src/ui/widgets/infobox_table.dart';
 
 import 'support/fake_api.dart';
 
@@ -134,6 +135,32 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Catégories :'), findsOneWidget);
+  });
+
+  testWidgets('la population de l’infobox est groupée même écrite en texte', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildIvoireTheme(),
+        home: const Scaffold(
+          body: InfoboxTable(
+            infobox: {
+              'level': 'CITY',
+              'population': '7186',
+              'areaKm2': '3,945',
+            },
+            typeLabel: 'Territoire',
+            title: 'Le Plateau',
+          ),
+        ),
+      ),
+    );
+
+    // Les fiches du panneau envoient la population en texte : elle doit
+    // s'afficher groupée comme les nombres, pas telle quelle.
+    expect(find.text('7\u202F186 hab.'), findsOneWidget);
+    expect(find.text('3,945 km²'), findsOneWidget);
   });
 
   testWidgets(
