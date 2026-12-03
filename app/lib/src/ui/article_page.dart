@@ -1289,7 +1289,10 @@ class _ArticleStats extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tone = ToneColors.from(context);
-    final sections = articleSections(articleBlocks(article.contentOps)).length;
+    // Le sommaire et le compteur lisent la même source : deux découpages
+    // différents affichaient 12 sections là où le sommaire en montrait 6
+    // (le paragraphe qui suit un titre était pris pour un second titre).
+    final sections = deltaSections(article.contentOps).length;
 
     return Container(
       key: const ValueKey('article-stats'),

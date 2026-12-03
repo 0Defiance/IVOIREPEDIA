@@ -37,7 +37,24 @@ final class ArticleBody
                 }
 
                 $isHeader = ($op['attributes']['header'] ?? null) === 2;
-                $blocks[] = ($isHeader ? '## ' : '').$text;
+
+                if (! $isHeader) {
+                    $blocks[] = $text;
+
+                    continue;
+                }
+
+                // Un titre peut avoir gardé le paragraphe qui le suit dans la
+                // même opération (fiches écrites avant la séance 175) : le
+                // formulaire les présente en deux blocs.
+                [$title, $rest] = array_pad(preg_split('/\R/u', $text, 2) ?: [], 2, '');
+                $blocks[] = '## '.trim((string) $title);
+
+                $rest = trim((string) $rest);
+
+                if ($rest !== '') {
+                    $blocks[] = trim(preg_replace('/\R/u', ' ', $rest) ?? $rest);
+                }
             }
         }
 
@@ -58,16 +75,32 @@ final class ArticleBody
                 continue;
             }
 
-            if (str_starts_with($block, '## ')) {
-                $ops[] = [
-                    'insert' => mb_substr(ltrim(substr($block, 3)), 0, 200)."\n",
-                    'attributes' => ['header' => 2],
-                ];
+            $lines = preg_split('/\R/u', $block) ?: [];
+
+            // Un titre saisi avec son paragraphe sur la ligne suivante reste
+            // deux blocs : le titre n'avale plus le texte qui le suit, et
+            // rien n'est coupé (la limite de 200 caractères de la séance 175
+            // retirait la fin du titre et du paragraphe).
+            if (str_starts_with($lines[0], '## ')) {
+                $title = trim(ltrim(substr($lines[0], 3)));
+
+                if ($title !== '') {
+                    $ops[] = [
+                        'insert' => $title."\n",
+                        'attributes' => ['header' => 2],
+                    ];
+                }
+
+                $rest = trim(implode(' ', array_map('trim', array_slice($lines, 1))));
+
+                if ($rest !== '') {
+                    $ops[] = ['insert' => $rest."\n"];
+                }
 
                 continue;
             }
 
-            $ops[] = ['insert' => str_replace("\n", ' ', $block)."\n"];
+            $ops[] = ['insert' => (preg_replace('/\R/u', ' ', $block) ?? $block)."\n"];
         }
 
         return ['ops' => $ops];

@@ -525,3 +525,41 @@ it('conserve les blocs du corps quand on enregistre la fiche depuis le panneau',
         ->and($ops[1]['attributes']['header'])->toBe(2)
         ->and(trim($ops[2]['insert']))->toBe('Deuxième paragraphe.');
 });
+
+it('garde le paragraphe placé sous un titre, sans couper le texte', function () {
+    $editor = User::factory()->editor()->create();
+    $paragraph = rtrim(str_repeat('Le corps de la section reste entier. ', 12));
+    $article = Article::factory()->by($editor)->create([
+        'content' => ArticleBody::fromText("## Une section\n\n".$paragraph),
+    ]);
+
+    // Le titre ne prend plus le paragraphe qui le suit, et rien n'est coupé :
+    // la limite de 200 caractères retirait la fin du titre et du paragraphe.
+    $ops = $article->refresh()->content['ops'];
+
+    expect($ops)->toHaveCount(2)
+        ->and($ops[0]['insert'])->toBe("Une section\n")
+        ->and($ops[1]['insert'])->toBe($paragraph."\n");
+
+    $response = $this->actingAs($editor)
+        ->get(route('admin.articles.edit', $article))
+        ->assertOk();
+
+    preg_match('/<textarea id="body"[^>]*>(.*?)<\/textarea>/s', $response->getContent(), $matches);
+    $body = html_entity_decode($matches[1] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+    expect($body)->toBe("## Une section\n\n".$paragraph);
+
+    $this->actingAs($editor)
+        ->put(route('admin.articles.update', $article), [
+            'title' => $article->title,
+            'summary' => $article->summary,
+            'body' => $body,
+            'type' => $article->type->value,
+            'category_id' => $article->category_id,
+        ])
+        ->assertRedirect(route('admin.articles.show', $article));
+
+    expect(ArticleBody::toText($article->refresh()->content))
+        ->toBe("## Une section\n\n".$paragraph);
+});

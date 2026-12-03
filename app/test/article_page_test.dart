@@ -100,6 +100,41 @@ class _MissingApi extends _ArticleApi {
       );
 }
 
+/// Contenu où un titre a gardé dans la même opération le paragraphe qui le
+/// suit : le sommaire compte deux sections, le compteur doit dire deux.
+class _MergedSectionApi extends _ArticleApi {
+  @override
+  Future<ArticleDetail> fetchArticle(String slug) async {
+    final article = await super.fetchArticle(slug);
+
+    return ArticleDetail(
+      slug: article.slug,
+      title: article.title,
+      summary: article.summary,
+      typeLabel: article.typeLabel,
+      categoryName: article.categoryName,
+      categorySlug: article.categorySlug,
+      authorName: article.authorName,
+      publishedAt: article.publishedAt,
+      readingMinutes: article.readingMinutes,
+      contentOps: const [
+        {'insert': 'Il est né à N’Gokro, devenu Yamoussoukro.\n'},
+        {
+          'insert': 'La présidence\nIl dirige le pays de 1960 à 1993.\n',
+          'attributes': {'header': 2},
+        },
+        {
+          'insert': 'Le RDA et la loi-cadre\nIl fonde le RDA en 1946.\n',
+          'attributes': {'header': 2},
+        },
+      ],
+      infobox: article.infobox,
+      tags: article.tags,
+      references: article.references,
+    );
+  }
+}
+
 Widget _wrap(Widget child, {IvoirepediaApi? api}) {
   return AuthScope(
     store: AuthStore(),
@@ -296,6 +331,24 @@ void main() {
     expect(value('stat-references'), '1');
     expect(value('stat-reading'), '6 min');
     expect(value('stat-published'), '2 novembre 2026');
+  });
+
+  testWidgets('le compteur de sections rejoint le sommaire', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        const ArticlePage(slug: 'felix-houphouet-boigny'),
+        api: _MergedSectionApi(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    String? value(String key) =>
+        tester.widget<Text>(find.byKey(ValueKey(key))).data;
+
+    // Le sommaire compte deux titres ; le compteur les compte comme lui.
+    // Avant la correction, le paragraphe qui suit chaque titre passait pour
+    // un second titre : le compteur affichait 4.
+    expect(value('stat-sections'), '2');
   });
 
   test('les URL partagées sont propres, sans dièse', () {
