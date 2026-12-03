@@ -24,7 +24,15 @@
 
 **Rendu public** : la page `/articles/le-plateau` en production affiche « Population **7 186 hab.** », avec son statut de ville, son recensement 2021, sa superficie de 3,945 km² et sa fondation en 1980 — aux côtés des six sections, du sommaire numéroté, de l'image de couverture créditée et des cinq références.
 
-**Reste** : le contrôle visuel des douze autres communes (Abobo, Adjamé, Anyama, Attécoubé, Bingerville, Cocody, Koumassi, Marcory, Port-Bouët, Songon, Treichville, Yopougon) — aperçu du navigateur indisponible pendant la séance ; à reprendre page par page.
+**Contrôle des treize pages** : chaque fiche a été ouverte à son adresse publique et lue dans son arbre d'accessibilité rendu, puis recoupée avec `GET /api/v1/articles/{slug}`. Les treize affichent la population groupée et suivie de « hab. » — Abobo 1 340 083, Adjamé 340 892, Anyama 389 592, Attécoubé 313 135, Bingerville 204 656, Cocody 692 583, Koumassi 412 282, Marcory 214 061, Le Plateau 7 186, Port-Bouët 618 795, Songon 89 778, Treichville 106 552, Yopougon 1 571 065 — avec le statut « Ville », le recensement 2021, la superficie et la fondation conformes à la séance 173, quatre références (cinq pour Bingerville et Le Plateau), la catégorie Géographie, le partage et le pied de page. Le haut de la page d'Abobo a en outre été capturé : titre, bandeau de type, image de couverture créditée « Photo : Attreman — CC BY-SA 4.0 » et actions de lecture s'y affichent normalement.
+
+**Deux anomalies relevées, non corrigées dans cette séance**.
+
+1. **Corps tronqué en pleine phrase sur les douze nouvelles fiches.** Le contenu stocké s'arrête au milieu d'un mot, sur trois à six blocs par fiche : « … par Angré-Cocody à l'e » et « Gérard Koutouan » pour Abobo, « … 1 210 hectares, soit » pour Adjamé, « … Saint-Michel, Village Ébrié, Da » pour Adjamé encore, « … Moustapha Doukouré (1985-19 » pour Yopougon. Les douze articles comptent 220 à 277 mots, contre 770 pour Le Plateau, dont le corps est complet : la troncature est dans les données (`content.ops`), pas au rendu.
+
+2. **Compteur « Sections » incohérent avec le sommaire.** Il affiche 12 à 15 sur ces douze fiches alors que leur sommaire n'énumère que cinq ou six titres ; Le Plateau affiche 6 pour 6 titres. Le découpage en blocs de ces fiches réunit titre et texte dans un même op, ce que `articleBlocks` ne compte pas de la même façon que `deltaSections`.
+
+**Reste** : réécrire au panneau le corps complet des douze fiches (reprendre le texte de la séance 173), puis aligner le découpage des blocs pour que le compteur « Sections » rejoigne le sommaire.
 
 ---
 
