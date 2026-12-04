@@ -20,6 +20,7 @@ class ArticleBlock {
     this.list,
     this.blockquote = false,
     this.bold = false,
+    this.italic = false,
   });
 
   final String text;
@@ -32,6 +33,7 @@ class ArticleBlock {
 
   final bool blockquote;
   final bool bold;
+  final bool italic;
 
   bool get isHeading => headerLevel != null;
 }
@@ -66,6 +68,7 @@ List<ArticleBlock> articleBlocks(List<Map<String, dynamic>> ops) {
         list: list is String ? list : null,
         blockquote: attributes?['blockquote'] == true,
         bold: attributes?['bold'] == true,
+        italic: attributes?['italic'] == true,
       ),
     );
   }
@@ -81,12 +84,21 @@ List<ArticleBlock> articleBlocks(List<Map<String, dynamic>> ops) {
         : null;
     final lines = insert.split('\n');
 
+    // Une opération porte un seul bloc : ses attributs s'appliquent à la
+    // première ligne qu'elle termine, jamais aux suivantes. Sinon un titre
+    // qui garde son paragraphe dans la même opération passait pour deux
+    // titres — le sommaire n'en comptait qu'un (séance 176).
+    var attributed = false;
+
     for (var i = 0; i < lines.length; i++) {
       buffer.write(lines[i]);
 
       if (i < lines.length - 1) {
-        if (attributes != null) {
+        if (attributes != null &&
+            !attributed &&
+            buffer.toString().trim().isNotEmpty) {
           pendingAttributes = attributes;
+          attributed = true;
         }
         flush();
       } else if (attributes != null && lines[i].isNotEmpty) {

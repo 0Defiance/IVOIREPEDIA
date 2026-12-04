@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
+import '../../article_text.dart';
 import '../../theme.dart';
 import '../display_settings.dart';
 import '../wiki_actions.dart';
@@ -48,76 +49,37 @@ class DeltaContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final blocks = <Widget>[];
-    final buffer = StringBuffer();
-    Map<String, dynamic>? pendingAttributes;
     var inLead = true;
     var orderedIndex = 0;
 
-    void flush() {
-      final text = buffer.toString().trimRight();
-      buffer.clear();
+    // Le corps se rend à partir de `articleBlocks`, le seul analyseur du
+    // Delta : le sommaire (`deltaSections`) et le texte copié partent du même
+    // découpage, donc les titres affichés sont exactement ceux annoncés
+    // (séance 176).
+    for (final block in articleBlocks(ops)) {
+      final ordered = block.list == 'ordered';
 
-      final attributes = pendingAttributes;
-      pendingAttributes = null;
-
-      if (text.isEmpty) {
-        return;
-      }
-
-      final isHeader = attributes?['header'] is int;
-      final isOrdered = attributes?['list'] == 'ordered';
-      final isLead = inLead;
-
-      if (!isOrdered) {
+      if (!ordered) {
         orderedIndex = 0;
       }
+
+      final lead = inLead && !block.isHeading;
 
       blocks.add(
         _block(
           context,
-          text,
-          attributes,
-          lead: isLead && !isHeader,
-          orderedIndex: isOrdered ? orderedIndex++ : 0,
+          block,
+          lead: lead,
+          orderedIndex: ordered ? orderedIndex++ : 0,
         ),
       );
 
-      if (isLead && !isHeader && afterLead != null) {
+      if (lead && afterLead != null) {
         blocks.add(afterLead!);
       }
 
       inLead = false;
     }
-
-    for (final op in ops) {
-      final insert = op['insert'];
-      if (insert is! String) {
-        continue; // les embeds ne sont pas rendus au MVP
-      }
-
-      final attributes = op['attributes'] is Map<String, dynamic>
-          ? op['attributes'] as Map<String, dynamic>
-          : null;
-      final lines = insert.split('\n');
-
-      for (var i = 0; i < lines.length; i++) {
-        buffer.write(lines[i]);
-
-        if (i < lines.length - 1) {
-          // Fin de bloc : les attributs de l'op s'appliquent à ce bloc,
-          // puis sont oubliés pour ne pas contaminer le suivant.
-          if (attributes != null) {
-            pendingAttributes = attributes;
-          }
-          flush();
-        } else if (attributes != null && lines[i].isNotEmpty) {
-          // Bloc non terminé : les attributs courent jusqu'au prochain saut.
-          pendingAttributes = attributes;
-        }
-      }
-    }
-
-    flush();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -127,17 +89,17 @@ class DeltaContent extends StatelessWidget {
 
   Widget _block(
     BuildContext context,
-    String text,
-    Map<String, dynamic>? attributes, {
+    ArticleBlock block, {
     required bool lead,
     required int orderedIndex,
   }) {
     final tone = ToneColors.from(context);
-    final header = attributes?['header'];
-    final list = attributes?['list'];
-    final quote = attributes?['blockquote'] == true;
+    final text = block.text;
+    final header = block.headerLevel;
+    final list = block.list;
+    final quote = block.blockquote;
 
-    if (header is int) {
+    if (header != null) {
       final key = sectionKeys?[text];
       return KeyedSubtree(
         key: key,
@@ -184,8 +146,8 @@ class DeltaContent extends StatelessWidget {
       );
     }
 
-    final bold = attributes?['bold'] == true;
-    final italic = attributes?['italic'] == true;
+    final bold = block.bold;
+    final italic = block.italic;
 
     return Padding(
       padding: EdgeInsets.only(bottom: lead ? 18 : 14),
@@ -483,20 +445,9 @@ class _ListRow extends StatelessWidget {
 }
 
 /// Titres de sections d'un contenu Delta, dans l'ordre d'apparition.
-List<String> deltaSections(List<Map<String, dynamic>> ops) {
-  final titles = <String>[];
-
-  for (final op in ops) {
-    final attributes = op['attributes'];
-    final insert = op['insert'];
-
-    if (insert is String && attributes is Map && attributes['header'] is int) {
-      final title = insert.trim();
-      if (title.isNotEmpty) {
-        titles.add(title);
-      }
-    }
-  }
-
-  return titles;
-}
+///
+/// Le sommaire doit énumérer exactement les titres que le corps affiche :
+/// ce sont les blocs de `articleBlocks`, seul analyseur du Delta (ADR-003),
+/// et non un second découpage fait pour l'occasion (séance 176).
+List<String> deltaSections(List<Map<String, dynamic>> ops) =>
+    articleSections(articleBlocks(ops));

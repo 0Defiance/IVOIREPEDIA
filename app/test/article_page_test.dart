@@ -17,6 +17,7 @@ import 'package:ivoirepedia/src/ui/widgets/ivorian_patterns.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:ivoirepedia/src/ui/article_page.dart';
+import 'package:ivoirepedia/src/ui/widgets/delta_content.dart';
 import 'package:ivoirepedia/src/ui/widgets/infobox_table.dart';
 
 import 'support/fake_api.dart';
@@ -345,10 +346,41 @@ void main() {
     String? value(String key) =>
         tester.widget<Text>(find.byKey(ValueKey(key))).data;
 
-    // Le sommaire compte deux titres ; le compteur les compte comme lui.
+    // Le sommaire, le corps et le compteur comptent les deux mêmes titres.
     // Avant la correction, le paragraphe qui suit chaque titre passait pour
-    // un second titre : le compteur affichait 4.
+    // un second titre : quatre en-têtes de section, et « 4 » au compteur.
+    expect(find.text('copier'), findsNWidgets(2));
     expect(value('stat-sections'), '2');
+  });
+
+  test('le sommaire et le corps découpent les mêmes titres', () {
+    final ops = <Map<String, dynamic>>[
+      {'insert': 'Chapeau.\n'},
+      {
+        'insert': 'La présidence\nIl dirige le pays de 1960 à 1993.\n',
+        'attributes': {'header': 2},
+      },
+      {
+        'insert': 'Le RDA et la loi-cadre\nIl fonde le RDA en 1946.\n',
+        'attributes': {'header': 2},
+      },
+    ];
+
+    final blocks = articleBlocks(ops);
+
+    expect(articleSections(blocks), [
+      'La présidence',
+      'Le RDA et la loi-cadre',
+    ]);
+    expect(deltaSections(ops), articleSections(blocks));
+    expect(blocks.map((block) => block.text), [
+      'Chapeau.',
+      'La présidence',
+      'Il dirige le pays de 1960 à 1993.',
+      'Le RDA et la loi-cadre',
+      'Il fonde le RDA en 1946.',
+    ]);
+    expect(blocks[2].isHeading, isFalse);
   });
 
   test('les URL partagées sont propres, sans dièse', () {
