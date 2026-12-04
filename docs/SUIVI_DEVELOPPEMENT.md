@@ -24,7 +24,11 @@
 
 **Vérifié** : `cd app && dart format --set-exit-if-changed lib test` (74 fichiers, aucun écart), `flutter analyze` (aucun problème), `flutter test` (**88 tests**) ; `cd backend && composer test` (**262 tests, 6 092 assertions**), `composer format:check` (208 fichiers), `composer analyse` (aucune erreur). Relecture par l'API des douze fiches : sections 6/6/5/5/5/5/6/6/5/5/6/5, mots 575/505/406/454/430/418/446/462/409/348/526/452, quatre références (cinq pour Bingerville), toutes les corrections présentes et toutes les affirmations retirées absentes. Build web précompressé : 34 546 490 → 10 528 697 octets (69,5 % plus petit), `main.dart.js` 3 126 130 → 709 291 ; **envoi confirmé** par des empreintes identiques entre le build local et `backend/public` (`main.dart.js`, `index.html`, `flutter_bootstrap.js`), avec les fichiers `.br` en place.
 
-**Reste** : `tools/verify_deploy.py` et la relecture des douze pages au navigateur avec le nouveau bundle ont buté sur le lien de l'ordinateur, tombé à quelques kilo-octets par seconde (réinitialisations de connexion sur les gros fichiers) ; ces deux contrôles restent à passer.
+**Vérifié, déploiement** : `python tools/verify_deploy.py` — page `GET /` 200 (3 231 o, 0,9 s), puis `main.dart.js` (709 291 o brotli, 53 s, décompressé à 3 126 130 o identiques), `main.dart.js_1.part.js` (189 757 → 969 974 o), `canvaskit.wasm` (2 257 085 → 7 284 602 o) et `logo.webp` servi non compressé : « Tout est bon : le navigateur reçoit du code exécutable ». Les deux premiers essais étaient tombés sur le lien, pas sur le site (résolution DNS puis réinitialisations de connexion).
+
+**Vérifié, pages publiées** : les douze fiches ont été ouvertes à leur adresse publique avec le nouveau bundle et lues dans leur arbre d'accessibilité. Chacune affiche exactement autant de titres dans le corps que de sections annoncées — **6** pour Abobo, Adjamé, Koumassi, Marcory et Treichville, **5** pour les six autres —, avec le texte réécrit, ses références (4, 5 pour Bingerville) et la population groupée : Abobo 1 340 083, Adjamé 340 892, Anyama 389 592, Attécoubé 313 135, Bingerville 204 656, Cocody 692 583, Koumassi 412 282, Marcory 214 061, Port-Bouët 618 795, Songon 89 778, Treichville 106 552, Yopougon 1 571 065 habitants. Les mots relevés à l'écran (575/505/406/454/430/418/446/462/409/348/526/452) sont ceux de la relecture API.
+
+**Reste** : rien de bloquant pour cette séance. Les douze corps restent réécrits, non restaurés — la version d'origine n'existe plus — et une relecture éditoriale peut encore les enrichir.
 
 ---
 
