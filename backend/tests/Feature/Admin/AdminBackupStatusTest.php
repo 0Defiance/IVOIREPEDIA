@@ -34,10 +34,14 @@ function dropBackupStatusDir(string $dir): void
 it('affiche la date du dernier dump et celle de la dernière copie hors-site', function () {
     $dir = backupStatusDir();
     $at = time() - 7200;
+    // L'horodatage de la copie hors-site est figé une fois : recalculé au
+    // moment de l'assertion, il changeait de minute en cours de test et
+    // faisait échouer la suite au hasard du passage à la minute suivante.
+    $offsiteAt = time() - 3600;
     $name = 'db-ivoirepedia_prod-'.gmdate('Ymd-His', $at).'.sql.gz';
 
     file_put_contents($dir.'/'.$name, 'dump');
-    @touch($dir.'/.last-offsite', time() - 3600);
+    @touch($dir.'/.last-offsite', $offsiteAt);
 
     config([
         'backup.directory' => $dir,
@@ -52,7 +56,7 @@ it('affiche la date du dernier dump et celle de la dernière copie hors-site', f
         ->assertSee('Dernier dump')
         ->assertSee(gmdate('d/m/Y H:i', $at).' UTC')
         ->assertSee('Copie hors-site')
-        ->assertSee(gmdate('d/m/Y H:i', time() - 3600).' UTC')
+        ->assertSee(gmdate('d/m/Y H:i', $offsiteAt).' UTC')
         ->assertDontSee('Aucune sauvegarde depuis');
 
     dropBackupStatusDir($dir);
