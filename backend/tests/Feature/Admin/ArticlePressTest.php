@@ -105,6 +105,66 @@ it('refuse un jalon de presse qui ne nomme pas son journal', function () {
     expect(Article::query()->count())->toBe(0);
 });
 
+it('refuse un jalon de presse intercalé au milieu des notes', function () {
+    $editor = User::factory()->editor()->create();
+
+    $this->actingAs($editor)
+        ->from('/admin/articles/create')
+        ->post('/admin/articles', pressArticle(['references' => [
+            [
+                'kind' => 'WEB',
+                'title' => 'Notice',
+                'url' => 'https://example.test/notice',
+            ],
+            [
+                'kind' => 'PRESS',
+                'title' => 'Kandia Camara élue maire d’Abobo',
+                'publisher' => 'Abidjan.net',
+                'published_on' => '2021-07-12',
+            ],
+            [
+                'kind' => 'REPORT',
+                'title' => 'Recensement général de la population 2021',
+                'year' => 2022,
+            ],
+        ]]))
+        ->assertRedirect('/admin/articles/create')
+        ->assertSessionHasErrors([
+            'references.1.kind' => 'Une source de presse ferme la liste : elle ne peut pas précéder une autre note.',
+        ]);
+
+    expect(Article::query()->count())->toBe(0);
+});
+
+it('accepte un jalon de presse en dernière position des notes', function () {
+    $editor = User::factory()->editor()->create();
+
+    $this->actingAs($editor)
+        ->post('/admin/articles', pressArticle(['references' => [
+            [
+                'kind' => 'WEB',
+                'title' => 'Notice',
+                'url' => 'https://example.test/notice',
+            ],
+            [
+                'kind' => 'PRESS',
+                'title' => 'Kandia Camara élue maire d’Abobo',
+                'publisher' => 'Abidjan.net',
+                'published_on' => '2021-07-12',
+            ],
+            // Une ligne laissée vide après le jalon ne compte pas comme une
+            // note : le formulaire en ajoute toujours une (séance 178).
+            ['title' => ''],
+        ]]))
+        ->assertRedirect();
+
+    $references = Article::query()->firstOrFail()->references()->orderBy('position')->get();
+
+    expect($references)->toHaveCount(2)
+        ->and($references->last()->kind)->toBe(ReferenceKind::PRESS)
+        ->and($references->last()->position)->toBe(2);
+});
+
 it('refuse une parution datée dans le futur', function () {
     $editor = User::factory()->editor()->create();
 

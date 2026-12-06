@@ -126,17 +126,38 @@ class ArticleRequest extends FormRequest
     public function after(): array
     {
         return [function (Validator $validator): void {
-            foreach ((array) $this->input('references', []) as $index => $row) {
-                if (! is_array($row) || ($row['kind'] ?? '') !== ReferenceKind::PRESS->value) {
+            $rows = array_filter(
+                (array) $this->input('references', []),
+                fn (mixed $row): bool => is_array($row) && trim((string) ($row['title'] ?? '')) !== '',
+            );
+
+            $lastPress = null;
+
+            foreach ($rows as $index => $row) {
+                if (($row['kind'] ?? '') === ReferenceKind::PRESS->value) {
+                    $lastPress = $index;
+
+                    if (trim((string) ($row['publisher'] ?? '')) === '') {
+                        $validator->errors()->add("references.$index.publisher", 'Un jalon de presse nomme son journal.');
+                    }
+
+                    if (trim((string) ($row['published_on'] ?? '')) === '') {
+                        $validator->errors()->add("references.$index.published_on", 'Un jalon de presse porte sa date de parution exacte.');
+                    }
+
                     continue;
                 }
 
-                if (trim((string) ($row['publisher'] ?? '')) === '') {
-                    $validator->errors()->add("references.$index.publisher", 'Un jalon de presse nomme son journal.');
-                }
+                // La page numérote les notes par `position` et sort la presse
+                // dans une frise séparée : un jalon intercalé laisserait un
+                // trou dans la liste (séance 178).
+                if ($lastPress !== null) {
+                    $validator->errors()->add(
+                        "references.$lastPress.kind",
+                        'Une source de presse ferme la liste : elle ne peut pas précéder une autre note.',
+                    );
 
-                if (trim((string) ($row['published_on'] ?? '')) === '') {
-                    $validator->errors()->add("references.$index.published_on", 'Un jalon de presse porte sa date de parution exacte.');
+                    break;
                 }
             }
         }];
