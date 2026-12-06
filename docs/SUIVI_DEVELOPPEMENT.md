@@ -4,9 +4,29 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.47 · **Dernière mise à jour** : 4 décembre 2026
+**Version** : 1.48 · **Dernière mise à jour** : 6 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **262 tests backend (6 092 assertions)** et **88 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 656 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 178 — 6 décembre 2026 · Convention « presse en dernier », l’élection de Kandia Camara datée
+
+**Demandé** : appliquer la convention « presse en dernier » pour pouvoir dater l’élection de Kandia Camara — ajouter la référence de presse du 12 juillet 2021 en dernière position des références d’Abobo, l’appeler dans la phrase de 2025, et ajouter la garde de validation qui empêche une source de presse de venir s’insérer au milieu des notes.
+
+**La source** : la dépêche APA publiée par Abidjan.net le 12 juillet 2021, « District d’Abidjan : Kandia Camara élue maire d’Abobo » — « 44 voix sur 44 conseillers municipaux votants », un vote à l’unanimité du Conseil municipal. L’adresse a été ouverte en HTTP 200 avant la saisie, et le texte de la dépêche relu dans la page.
+
+**Le texte** : la phrase de 2025 devient « Kandia Camara lui succède le 12 juillet 2021 `[7]` et est, en 2025, la maire de la commune `[2][6]`. » L’appel `[7]` renvoie à la source de presse ; le reste de la fiche est inchangé (12 blocs, 5 titres).
+
+**La garde** : `ArticleRequest::after()` parcourt les sources dans l’ordre du formulaire en ignorant les lignes sans titre — celle qu’ajoute le bouton « Ajouter une source » —, retient le dernier jalon de presse et refuse dès qu’une autre note le suit, sur le champ `references.{index}.kind` : « Une source de presse ferme la liste : elle ne peut pas précéder une autre note. » La raison est celle qui a bloqué la séance 177 : la page numérote les notes par `position` et sort la presse dans la frise « Presse », si bien qu’un jalon intercalé laisserait un trou dans la liste (1, 2, 4…). Placer la presse en dernier rend la numérotation continue sur les deux surfaces.
+
+**Publication** : enregistrement par le formulaire d’édition (`PUT /admin/articles/{id}`), session ouverte par un mot de passe provisoire et **hash d’origine restauré aussitôt** (vérifié à 60 caractères), sans aucune écriture SQL sur les données. La couverture, l’infobox, le type, la catégorie et l’étiquette sont conservés ; `lock_version` passe de 7 à 8, `updated_at` à 2026-12-06 00:24:58.
+
+**Vérifié** : API — 7 références aux positions 1 à 7, la septième `PRESS` datée du 2021-07-12 (Abidjan.net, extrait « 44 voix sur 44 conseillers municipaux votants »), `press` la sert seule, les appels `[1]` à `[7]` sont tous cités, la phrase datée est présente, 5 titres. Page pré-rendue (`/articles/abobo?html=1`) : HTTP 200, phrase datée, appel `[7]` et référence 7 avec son adresse. Dans l’application, la frise « Presse » porte le jalon à sa date et la liste des notes reste continue de 1 à 6.
+
+**Tests** : `ArticlePressTest` — « refuse un jalon de presse intercalé au milieu des notes » (WEB, PRESS, REPORT : erreur sur `references.1.kind`, aucun article créé) et « accepte un jalon de presse en dernière position des notes » (la ligne vide finale est ignorée, la position 2 est conservée) ; 18 tests dans le fichier.
+
+**Reste** : la garde n’est active en production qu’au prochain déploiement du backend, le serveur servant encore la version précédente ; les onze autres communes attendent la même passe ; la page HTML pré-rendue affiche le jalon de presse dans la liste numérotée comme les autres — seule l’application le sépare —, ce qui reste sans trou tant qu’il est dernier.
 
 ---
 
