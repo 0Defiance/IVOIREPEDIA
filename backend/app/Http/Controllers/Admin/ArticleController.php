@@ -193,6 +193,23 @@ class ArticleController extends Controller
         /** @var User $user */
         $user = $request->user();
 
+        // Deux onglets sur la même fiche : le formulaire dit sur quelle
+        // version il a travaillé. Une autre valeur signifie qu'un tiers a
+        // enregistré entre-temps — l'application répond 409, le panneau
+        // revient au formulaire sans rien perdre du texte saisi (séance 180).
+        $expected = $request->input('lock_version');
+
+        if ($expected !== null && (int) $expected !== (int) $article->lock_version) {
+            return redirect()
+                ->route('admin.articles.edit', $article)
+                ->withInput($request->except('lock_version'))
+                ->with(
+                    'error',
+                    'Cet article a été modifié ailleurs entre-temps : rien n’a été enregistré. '
+                    .'Le texte saisi reste affiché ci-dessous ; enregistrer à nouveau remplacera la version en ligne.',
+                );
+        }
+
         $titleChanged = $article->title !== (string) $request->input('title');
 
         $article->fill([

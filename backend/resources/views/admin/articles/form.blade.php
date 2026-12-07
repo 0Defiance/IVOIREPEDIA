@@ -71,6 +71,9 @@
         @csrf
         @if ($editing)
             @method('put')
+            {{-- Version affichée par ce formulaire : le serveur refuse
+                 d'écrire si une autre fenêtre a enregistré entre-temps. --}}
+            <input type="hidden" name="lock_version" value="{{ old('lock_version', $article->lock_version) }}">
         @endif
 
         <div class="card">

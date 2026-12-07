@@ -563,3 +563,50 @@ it('garde le paragraphe placé sous un titre, sans couper le texte', function ()
     expect(ArticleBody::toText($article->refresh()->content))
         ->toBe("## Une section\n\n".$paragraph);
 });
+
+it('refuse l’enregistrement d’une fiche modifiée depuis un autre onglet', function () {
+    $editor = User::factory()->editor()->create();
+    $article = Article::factory()->create(['title' => 'Titre d’origine']);
+
+    $firstTab = [
+        'title' => 'Ce qu’a écrit le premier onglet',
+        'summary' => $article->summary,
+        'body' => 'Un corps suffisamment long pour passer la validation.',
+        'type' => $article->type->value,
+        'category_id' => $article->category_id,
+        'lock_version' => 0,
+    ];
+
+    // Le premier onglet enregistre : la version passe de 0 à 1.
+    $this->actingAs($editor)
+        ->put(route('admin.articles.update', $article), $firstTab)
+        ->assertRedirect(route('admin.articles.show', $article));
+
+    expect($article->refresh()->lock_version)->toBe(1);
+
+    // Le second onglet travaillait encore sur la version 0 : son texte ne
+    // doit pas écraser celui qui vient d’être enregistré.
+    $secondTab = ['title' => 'Ce qu’a écrit le second onglet'] + $firstTab;
+
+    $this->actingAs($editor)
+        ->put(route('admin.articles.update', $article), $secondTab)
+        ->assertRedirect(route('admin.articles.edit', $article))
+        ->assertSessionHas(
+            'error',
+            fn (string $message): bool => str_contains($message, 'modifié ailleurs'),
+        );
+
+    $article->refresh();
+
+    expect($article->title)->toBe('Ce qu’a écrit le premier onglet')
+        ->and($article->lock_version)->toBe(1)
+        ->and($article->actions()->where('type', EditorialActionType::EDIT->value)->count())->toBe(1);
+
+    // Le formulaire réaffiché garde le texte du second onglet, avec la version
+    // réellement en base : enregistrer à nouveau devient un choix explicite.
+    $this->actingAs($editor)
+        ->get(route('admin.articles.edit', $article))
+        ->assertOk()
+        ->assertSee('Ce qu’a écrit le second onglet')
+        ->assertSee('name="lock_version" value="1"', false);
+});
