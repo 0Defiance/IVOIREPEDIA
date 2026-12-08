@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Enums\UserRole;
+use App\Exceptions\EmailVerificationException;
 use App\Exceptions\ResetLinkException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ForgotPasswordRequest;
@@ -11,6 +12,7 @@ use App\Http\Requests\RegisterRequest;
 use App\Http\Requests\ResetPasswordRequest;
 use App\Models\ApiToken;
 use App\Models\User;
+use App\Services\EmailVerificationService;
 use App\Services\PasswordResetService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -26,8 +28,10 @@ use Illuminate\Support\Facades\Hash;
 class AuthController extends Controller
 {
     /** `POST /api/v1/auth/register` */
-    public function register(RegisterRequest $request): JsonResponse
-    {
+    public function register(
+        RegisterRequest $request,
+        EmailVerificationService $verification,
+    ): JsonResponse {
         $data = $request->validated();
 
         $user = User::create([
@@ -36,6 +40,9 @@ class AuthController extends Controller
             'password_hash' => Hash::make((string) $data['password']),
             'role' => UserRole::READER,
         ]);
+
+        // Le compte s'ouvre immédiatement ; seule l'adresse reste à confirmer.
+        $verification->send($user);
 
         return response()->json([
             'data' => [
@@ -153,6 +160,76 @@ class AuthController extends Controller
         return response()->json([
             'data' => [
                 'message' => 'Votre mot de passe est changé. Vous pouvez vous connecter.',
+            ],
+        ]);
+    }
+
+    /**
+     * `POST /api/v1/auth/email/verification` — renvoie le lien de confirmation.
+     *
+     * La réponse ne dit pas si un courriel vient de partir (une demande trop
+     * rapprochée est ignorée) : elle invite simplement à regarder la boîte.
+     */
+    public function sendVerification(
+        Request $request,
+        EmailVerificationService $verification,
+    ): JsonResponse {
+        $user = $request->user();
+
+        if (! $user instanceof User) {
+            return response()->json([
+                'error' => [
+                    'code' => 'UNAUTHENTICATED',
+                    'message' => 'Connectez-vous pour confirmer votre adresse.',
+                ],
+            ], 401);
+        }
+
+        if ($user->email_verified_at !== null) {
+            return response()->json([
+                'data' => [
+                    'message' => 'Votre adresse est déjà vérifiée.',
+                    'email_verified' => true,
+                ],
+            ]);
+        }
+
+        $verification->send($user);
+
+        return response()->json([
+            'data' => [
+                'message' => 'Le lien de confirmation part vers votre boîte : vérifiez aussi les indésirables.',
+                'email_verified' => false,
+            ],
+        ]);
+    }
+
+    /** `POST /api/v1/auth/email/verify` — consomme le lien reçu par courriel. */
+    public function verifyEmail(
+        Request $request,
+        EmailVerificationService $verification,
+    ): JsonResponse {
+        $request->validate([
+            'token' => ['required', 'string', 'max:128'],
+        ], [
+            'token.required' => 'Le lien de confirmation est incomplet.',
+        ]);
+
+        try {
+            $user = $verification->verify((string) $request->input('token'));
+        } catch (EmailVerificationException $exception) {
+            return response()->json([
+                'error' => [
+                    'code' => 'INVALID_VERIFICATION_TOKEN',
+                    'message' => $exception->getMessage(),
+                ],
+            ], 422);
+        }
+
+        return response()->json([
+            'data' => [
+                'user' => $this->payload($user),
+                'message' => 'Votre adresse est vérifiée : merci.',
             ],
         ]);
     }

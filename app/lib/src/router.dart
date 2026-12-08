@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'ui/article_page.dart';
 import 'ui/auth_page.dart';
 import 'ui/category_page.dart';
+import 'ui/email_verification_page.dart';
 import 'ui/editor_page.dart';
 import 'ui/history_page.dart';
 import 'ui/home_page.dart';
@@ -130,6 +131,14 @@ GoRouter buildRouter() {
       GoRoute(
         path: '/mentions-legales',
         pageBuilder: (context, state) => _page(const LegalPage()),
+      ),
+      // Le courriel d'inscription pointe ici avec son jeton ; sans jeton, le
+      // menu du compte y renvoie pour redemander le lien.
+      GoRoute(
+        path: '/verifier-email',
+        pageBuilder: (context, state) => _page(
+          EmailVerificationPage(token: state.uri.queryParameters['token']),
+        ),
       ),
       GoRoute(
         path: '/ma-bibliotheque',

@@ -55,6 +55,12 @@ class _FakeAuthApi implements AuthApi {
     required String token,
     required String password,
   }) async => '';
+
+  @override
+  Future<String> sendVerificationEmail({required String token}) async => '';
+
+  @override
+  Future<AuthUser> verifyEmail({required String token}) async => user;
 }
 
 /// Écran large : la colonne de navigation est dans la page, pas dans le tiroir.

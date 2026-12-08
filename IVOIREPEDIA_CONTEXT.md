@@ -793,8 +793,9 @@ Base : `/api/v1`. Format JSON. Authentification : session Sanctum (cookie) côt�
 
 | Méthode | Route | Accès | Description | EF |
 |---|---|---|---|---|
-| POST | `/api/v1/register` | public | Inscription (crée `READER`, envoie email de vérification) | AUTH-01/02 |
-| POST | `/api/v1/verify-email` | public | Valide le token email | AUTH-02 |
+| POST | `/api/v1/auth/register` | public | Inscription (crée `READER`, envoie l'email de vérification) | AUTH-01/02 |
+| POST | `/api/v1/auth/email/verify` | public | Consomme le lien de confirmation (`{ token }`, 24 h, usage unique) | AUTH-02 |
+| POST | `/api/v1/auth/email/verification` | authentifié | Renvoie le lien de confirmation (un envoi par minute au plus) | AUTH-02 |
 | POST | `/api/v1/auth/forgot-password` | public | Envoie un lien de réinitialisation (réponse identique que l'email existe ou non) | AUTH-05 |
 | POST | `/api/v1/auth/reset-password` | public | Définit un nouveau mot de passe | AUTH-05 |
 | POST | `/api/v1/login` | public | Connexion (session web / jeton Android) | AUTH-03 |
@@ -896,12 +897,12 @@ Durées **indicatives** pour un développeur seul à temps partiel ; ajuster sel
 
 ### Sprint 1 — Authentification (≈ 2 semaines) · EF-AUTH-01→05
 - [x] Inscription + hash du mot de passe — `POST /api/v1/auth/register` (`Hash::make`, rôle READER forcé) ; refus de validation vérifié en production (422), couvert par `tests/Feature/Api/AuthTest.php`
-- [ ] Vérification email (token haché, expiration) — le schéma a bien `verification_tokens` et `users.email_verified_at`, mais aucune route ni envoi ne les renseigne : `email_verified` est seulement lu, jamais écrit
+- [x] Vérification email (token haché, expiration) — `EmailVerificationService` écrit `verification_tokens` (type `EMAIL_VERIFY`, empreinte SHA-256 seule, 24 h, usage unique) et `users.email_verified_at` ; le courriel `VerifyEmailNotification` mène à `/verifier-email?token=…`, que l'application consomme par `POST /api/v1/auth/email/verify` (public : le lien peut s'ouvrir sans session) ; le renvoi exige le jeton et se limite à un envoi par minute. Séance 185
 - [x] Connexion / déconnexion + `GET /api/v1/auth/me` — jeton porteur (modèle `ApiToken`, pas Sanctum — écart d'ADR-004 noté ci-dessus), 401 sans jeton en production ; le panneau `/admin` ouvre en plus une session par cookie
 - [x] Reset du mot de passe — `POST /auth/forgot-password` et `/auth/reset-password`, réponse identique quel que soit le compte, `PasswordResetService` et `ResetPasswordNotification`
 - [x] Rate-limiting sur routes sensibles — `throttle:5,1` (inscription, demande de reset) et `throttle:10,1` (connexion, consommation du jeton)
 - [x] Middleware d'authentification + Policies — `AuthenticateApiToken`, `EnsureEditorialAccess`, `ArticlePolicy`, `UserPolicy`
-- **Critère de sortie** : **presque atteint** — inscription, connexion et reset fonctionnent, et la promotion d'un compte se fait depuis le panneau `/admin` (séance 60), plus par phpMyAdmin ; il manque la vérification d'adresse email.
+- **Critère de sortie** : **atteint** — inscription, vérification d'adresse, connexion, reset et rôles fonctionnent ; la promotion d'un compte se fait depuis le panneau `/admin` (séance 60), plus par phpMyAdmin. La confirmation ne conditionne pas l'accès en lecture (le compte s'ouvre à l'inscription) : elle prouve l'adresse, pour les courriels de compte et la rédaction.
 
 ### Sprint 2 — Articles & éditeur (≈ 2-3 semaines) · EF-ART-01→09
 - [x] Génération de slug (`Str::slug` + suffixe anti-doublon) — `uniqueSlug()` sur articles, catégories et étiquettes, suffixes `-2`, `-3`…, et slug figé dès qu'un article quitte le brouillon
@@ -1164,6 +1165,7 @@ jobs:
 
 | Date | Version | Changement |
 |---|---|---|
+| 2026-12-08 | 4.28 | **Vérification d'adresse électronique** — schéma prêt depuis le Sprint 0 mais jamais branché : `email_verified` était lu, jamais écrit. `EmailVerificationService` émet un jeton `EMAIL_VERIFY` dans `verification_tokens` (empreinte SHA-256, 24 h, usage unique, un envoi par minute) et `VerifyEmailNotification` porte le lien `/verifier-email?token=…` ; `POST /api/v1/auth/email/verify` le consomme sans session, `POST /api/v1/auth/email/verification` le renvoie depuis le compte. L'application gagne l'écran `/verifier-email` (consommation du lien et renvoi) et l'entrée « Confirmer mon adresse » dans le menu du compte tant que l'adresse n'est pas confirmée. 4 cas backend (30 assertions), 2 parcours de widgets ; le critère de sortie du Sprint 1 est atteint. |
 | 2026-12-08 | 4.27 | **Le dépôt en relecture est verrouillé en production** : le serveur est à `b9e0441` (garde `lock_version` sur `POST /api/v1/editor/drafts/{id}/submit`) et le site a été reconstruit puis republié (`main.dart.js` 3 126 186 o, servi en Brotli à 709 046 o, vérifié identique par `verify_deploy.py`), de sorte que `/ecrire` envoie la version de la fiche. Preuve sur la route réelle : création 201, `PATCH` 200 (version 1), dépôt avec la version 0 → 409 `VERSION_CONFLICT`, dépôt avec la version 1 → 200 `SUBMITTED` + un jalon ; le refus n'écrit rien. Jeton de vérification révoqué et fiche de contrôle retirée par la transition `delete` du panneau (`DELETED`). Piège consigné : `py` est absent du poste, la précompression doit passer par `python`, sinon les `.br` périmés continuent d'être servis. |
 | 2026-12-08 | 4.26 | **Verrou optimiste au dépôt de l'application, garde des transitions déployée** : `POST /api/v1/editor/drafts/{id}/submit` changeait le statut sans lire la version que l'écran affichait — un autre onglet ayant enregistré entre-temps, le dépôt faisait relire aux éditeurs un texte que l'auteur n'avait pas vu. Le contrôleur compare maintenant `lock_version` après `Gate::authorize` et avant `ArticleService::transition` : 409 `VERSION_CONFLICT` avec la version réelle, statut, version et jalons intacts ; l'écran `/ecrire` envoie la version renvoyée par le serveur et affiche le conflit. La garde des transitions du panneau est en production (serveur à `bcd3b79`) : la fiche réelle rendue sur le serveur porte `name="lock_version" value="8"`, identique à la base. 1 cas backend, 1 cas de widget ; suite backend à **267 tests (6 138 assertions)**, application à **89 tests**. |
 | 2026-12-08 | 4.25 | **Verrou optimiste sur les transitions** : `transition()` appliquait l'action sur la fiche en base sans lire la version que la page avait affichée — publier depuis un onglet périmé publiait un texte non relu. Le formulaire « Décision éditoriale » porte maintenant `lock_version` en champ caché, et le contrôleur compare après `Gate::authorize`, avant d'appeler `ArticleService::transition` : refus sur la fiche avec « Cet article a été modifié ailleurs entre-temps : l'action n'a pas été appliquée », statut, `published_at`, journal et jalons inchangés, version réelle réaffichée. 1 cas de test, dont l'échec sans la garde a été constaté ; suite backend à **266 tests**. |

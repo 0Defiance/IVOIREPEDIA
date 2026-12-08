@@ -420,6 +420,8 @@ class _AccountMenu extends StatelessWidget {
           AuthScope.of(context).signOut();
         } else if (value == 'library') {
           wikiGo(context, '/ma-bibliotheque');
+        } else if (value == 'verify') {
+          wikiGo(context, '/verifier-email');
         }
       },
       itemBuilder: (context) => [
@@ -449,6 +451,11 @@ class _AccountMenu extends StatelessWidget {
           ),
         ),
         const PopupMenuDivider(),
+        if (!user.emailVerified)
+          const PopupMenuItem<String>(
+            value: 'verify',
+            child: Text('Confirmer mon adresse'),
+          ),
         const PopupMenuItem<String>(
           value: 'library',
           child: Text('Ma bibliothèque'),
@@ -531,6 +538,16 @@ void _openAccount(BuildContext context) {
               style: TextStyle(fontSize: 12.5, color: tone.muted),
             ),
             const SizedBox(height: 16),
+            if (!user.emailVerified)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.mark_email_unread_outlined, size: 20),
+                title: const Text('Confirmer mon adresse'),
+                onTap: () {
+                  Navigator.of(sheetContext).pop();
+                  wikiGo(context, '/verifier-email');
+                },
+              ),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.bookmarks_outlined, size: 20),

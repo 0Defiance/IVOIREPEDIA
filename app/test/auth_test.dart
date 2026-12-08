@@ -21,7 +21,13 @@ class FakeAuthApi implements AuthApi {
   final Map<String, String> _names = {};
   final Map<String, String> _tokens = {};
   final Map<String, String> _resetTokens = {};
+  final Set<String> _verified = {};
   int _sequence = 0;
+
+  /// Nombre de liens de confirmation renvoyés depuis le compte.
+  int sentVerifications = 0;
+
+  static const verifyToken = 'jeton-verification-1234567890';
 
   /// Dernière adresse pour laquelle un lien a été demandé, connue ou non.
   String? lastResetRequest;
@@ -103,6 +109,30 @@ class FakeAuthApi implements AuthApi {
     return 'Votre mot de passe est changé. Vous pouvez vous connecter.';
   }
 
+  @override
+  Future<String> sendVerificationEmail({required String token}) async {
+    if (!_tokens.containsKey(token)) {
+      throw const AuthException('Connectez-vous pour confirmer votre adresse.');
+    }
+
+    sentVerifications++;
+
+    return 'Le lien de confirmation part vers votre boîte : vérifiez aussi les indésirables.';
+  }
+
+  @override
+  Future<AuthUser> verifyEmail({required String token}) async {
+    if (token != verifyToken) {
+      throw const AuthException(
+        'Ce lien de vérification n’est plus valable. Demandez-en un nouveau depuis votre compte.',
+      );
+    }
+
+    _verified.add('awa@example.test');
+
+    return _user('awa@example.test');
+  }
+
   AuthSession _issue(String email) {
     final token = 'jeton-${++_sequence}';
     _tokens[token] = email;
@@ -115,6 +145,7 @@ class FakeAuthApi implements AuthApi {
     name: _names[email] ?? 'Lecteur',
     email: email,
     role: 'READER',
+    emailVerified: _verified.contains(email),
   );
 }
 
@@ -397,5 +428,76 @@ void main() {
 
     expect(store.signedIn, isFalse);
     expect(find.text('Se connecter'), findsWidgets);
+  });
+
+  testWidgets('le menu du compte mène à la confirmation de l’adresse', (
+    tester,
+  ) async {
+    final api = FakeAuthApi();
+    final store = AuthStore(api: api);
+    await openSignIn(tester, store);
+
+    await tester.enterText(
+      find.byKey(const Key('auth-email')),
+      'awa@example.test',
+    );
+    await tester.enterText(
+      find.byKey(const Key('auth-password')),
+      'motdepasse123',
+    );
+    await tester.tap(find.byKey(const Key('auth-submit')));
+    await tester.pumpAndSettle();
+
+    // Un compte neuf n'a pas encore confirmé son adresse.
+    expect(store.emailVerified, isFalse);
+
+    await revealHeader(tester);
+    await tester.tap(find.byTooltip('Mon compte'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(PopupMenuItem<String>),
+        matching: find.text('Confirmer mon adresse'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('email-verify-page')), findsOneWidget);
+    expect(find.textContaining('Adresse à confirmer'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('email-verify-resend')));
+    await tester.pumpAndSettle();
+
+    expect(api.sentVerifications, 1);
+    expect(find.textContaining('Le lien de confirmation part'), findsOneWidget);
+  });
+
+  testWidgets('le lien du courriel confirme l’adresse du compte', (
+    tester,
+  ) async {
+    final api = FakeAuthApi();
+    final store = AuthStore(api: api);
+    await openSignIn(tester, store);
+
+    await tester.enterText(
+      find.byKey(const Key('auth-email')),
+      'awa@example.test',
+    );
+    await tester.enterText(
+      find.byKey(const Key('auth-password')),
+      'motdepasse123',
+    );
+    await tester.tap(find.byKey(const Key('auth-submit')));
+    await tester.pumpAndSettle();
+
+    // Le courriel arrive avec le jeton en paramètre et ouvre cette adresse.
+    GoRouter.of(tester.element(find.byType(Scaffold).first))
+        .go('/verifier-email?token=${FakeAuthApi.verifyToken}');
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('email-verify-done')), findsOneWidget);
+    expect(find.text('Votre adresse est vérifiée : merci.'), findsOneWidget);
+    expect(store.emailVerified, isTrue);
   });
 }

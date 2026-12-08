@@ -43,9 +43,16 @@ Route::prefix('v1')->group(function () {
         Route::post('/reset-password', [AuthController::class, 'resetPassword'])
             ->middleware('throttle:10,1');
 
+        // Confirmation de l'adresse : le lien se consomme sans être connecté
+        // (on peut l'ouvrir depuis un autre appareil), le renvoi exige le jeton.
+        Route::post('/email/verify', [AuthController::class, 'verifyEmail'])
+            ->middleware('throttle:10,1');
+
         Route::middleware('auth.token')->group(function () {
             Route::get('/me', [AuthController::class, 'me']);
             Route::post('/logout', [AuthController::class, 'logout']);
+            Route::post('/email/verification', [AuthController::class, 'sendVerification'])
+                ->middleware('throttle:5,1');
         });
     });
 

@@ -89,6 +89,12 @@ abstract interface class AuthApi {
     required String token,
     required String password,
   });
+
+  /// Renvoie le lien de confirmation sur l'adresse du compte connecté.
+  Future<String> sendVerificationEmail({required String token});
+
+  /// Consomme le lien de confirmation reçu par courriel.
+  Future<AuthUser> verifyEmail({required String token});
 }
 
 /// Client HTTP des routes `/api/v1/auth`.
@@ -175,6 +181,33 @@ class HttpAuthApi implements AuthApi {
       payload,
       'Votre mot de passe est changé. Vous pouvez vous connecter.',
     );
+  }
+
+  @override
+  Future<String> sendVerificationEmail({required String token}) async {
+    final payload = await _post(
+      '/auth/email/verification',
+      const {},
+      token: token,
+    );
+
+    return _notice(
+      payload,
+      'Le lien de confirmation part vers votre boîte : vérifiez aussi les indésirables.',
+    );
+  }
+
+  @override
+  Future<AuthUser> verifyEmail({required String token}) async {
+    final payload = await _post('/auth/email/verify', {'token': token});
+    final data = payload['data'] as Map<String, dynamic>?;
+    final user = data?['user'] as Map<String, dynamic>?;
+
+    if (user == null) {
+      throw const AuthException('Réponse inattendue du serveur.');
+    }
+
+    return AuthUser.fromJson(user);
   }
 
   AuthSession _session(Map<String, dynamic> payload) {
@@ -359,6 +392,34 @@ class AuthStore extends ChangeNotifier {
       token: token,
       password: password,
     );
+  }
+
+  /// Adresse confirmée par le lecteur (voir le courriel d'inscription).
+  bool get emailVerified => _user?.emailVerified ?? false;
+
+  /// Renvoie le lien de confirmation : le serveur seul décide si un courriel
+  /// part, la réponse ne dit jamais si la boîte en contient déjà un.
+  Future<String> resendVerification() {
+    final token = _token;
+
+    if (token == null) {
+      throw const AuthException('Connectez-vous pour confirmer votre adresse.');
+    }
+
+    return _api.sendVerificationEmail(token: token);
+  }
+
+  /// Consomme le lien du courriel ; la session ouverte est rafraîchie pour que
+  /// le bandeau cesse d'annoncer une adresse non confirmée.
+  Future<AuthUser> verifyEmail(String token) async {
+    final user = await _api.verifyEmail(token: token.trim());
+
+    if (_token != null && _user?.id == user.id) {
+      _user = user;
+      _notify();
+    }
+
+    return user;
   }
 
   Future<void> signOut() async {
