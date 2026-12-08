@@ -165,6 +165,10 @@
                 @else
                     <form method="post" action="{{ route('admin.articles.transition', $article) }}">
                         @csrf
+                        {{-- Version affichée par cette fiche : une action venue d’un
+                             onglet périmé est refusée plutôt que d’agir sur un état
+                             que personne n’a relu (séance 182). --}}
+                        <input type="hidden" name="lock_version" value="{{ old('lock_version', $article->lock_version) }}">
                         <div class="form-row">
                             <label for="action">Action</label>
                             <select id="action" name="action">

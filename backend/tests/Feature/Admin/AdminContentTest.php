@@ -610,3 +610,70 @@ it('refuse l’enregistrement d’une fiche modifiée depuis un autre onglet', f
         ->assertSee('Ce qu’a écrit le second onglet')
         ->assertSee('name="lock_version" value="1"', false);
 });
+
+it('refuse une transition lancée depuis une fiche périmée', function () {
+    $editor = User::factory()->editor()->create();
+    $article = Article::factory()->by(User::factory()->contributor()->create())->create([
+        'title' => 'Titre d’origine',
+        'status' => ArticleStatus::APPROVED,
+    ]);
+    $article->references()->create([
+        'position' => 1,
+        'kind' => 'WEB',
+        'title' => 'RGPH 2021, résultats globaux',
+        'publisher' => 'INS',
+        'year' => 2022,
+        'url' => 'https://example.test/rgph-2021.pdf',
+    ]);
+
+    // La fiche ouverte par cet onglet annonce la version 0 : elle est prête à
+    // publier, et la publication réussirait sans cette garde.
+    $this->actingAs($editor)
+        ->get(route('admin.articles.show', $article))
+        ->assertOk()
+        ->assertSee('name="lock_version" value="0"', false);
+
+    // Un autre onglet enregistre le texte entre-temps : la fiche passe en 1.
+    $this->actingAs($editor)
+        ->put(route('admin.articles.update', $article), [
+            'title' => 'Ce qu’a écrit l’autre onglet',
+            'summary' => $article->summary,
+            'body' => 'Un corps suffisamment long pour passer la validation.',
+            'type' => $article->type->value,
+            'category_id' => $article->category_id,
+            'lock_version' => 0,
+        ])
+        ->assertRedirect(route('admin.articles.show', $article));
+
+    expect($article->refresh()->lock_version)->toBe(1);
+
+    // Le premier onglet publie avec la version qu’il affichait encore : rien
+    // ne doit être publié, et le journal éditorial ne doit rien recevoir.
+    $this->actingAs($editor)
+        ->from(route('admin.articles.show', $article))
+        ->post(route('admin.articles.transition', $article), [
+            'action' => 'publish',
+            'lock_version' => 0,
+        ])
+        ->assertRedirect(route('admin.articles.show', $article))
+        ->assertSessionHas(
+            'error',
+            fn (string $message): bool => str_contains($message, 'modifié ailleurs'),
+        );
+
+    $article->refresh();
+
+    expect($article->status)->toBe(ArticleStatus::APPROVED)
+        ->and($article->published_at)->toBeNull()
+        ->and($article->lock_version)->toBe(1)
+        ->and($article->title)->toBe('Ce qu’a écrit l’autre onglet')
+        ->and($article->versions()->count())->toBe(0)
+        ->and($article->actions()->where('type', EditorialActionType::PUBLISH->value)->count())->toBe(0);
+
+    // La fiche réaffichée porte la version réellement en base : la relancer
+    // devient un choix explicite, sur un état qu’on a maintenant sous les yeux.
+    $this->actingAs($editor)
+        ->get(route('admin.articles.show', $article))
+        ->assertOk()
+        ->assertSee('name="lock_version" value="1"', false);
+});

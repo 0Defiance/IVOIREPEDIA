@@ -22,6 +22,10 @@ class TransitionRequest extends FormRequest
         return [
             'action' => ['required', 'string', Rule::in(array_keys(Workflow::RULES))],
             'comment' => ['nullable', 'string', 'max:1000'],
+            // Version sur laquelle la fiche était ouverte : comparée par le
+            // contrôleur, comme à l'enregistrement. Facultative pour les pages
+            // ouvertes avant le déploiement (séance 182).
+            'lock_version' => ['nullable', 'integer', 'min:0'],
         ];
     }
 
@@ -34,6 +38,8 @@ class TransitionRequest extends FormRequest
             'action.required' => 'Aucune action demandée.',
             'action.in' => 'Cette action n’existe pas.',
             'comment.max' => 'Le commentaire ne peut pas dépasser 1 000 caractères.',
+            'lock_version.integer' => 'La version de l’article est invalide.',
+            'lock_version.min' => 'La version de l’article est invalide.',
         ];
     }
 }

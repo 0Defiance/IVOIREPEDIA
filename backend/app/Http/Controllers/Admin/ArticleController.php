@@ -262,6 +262,23 @@ class ArticleController extends Controller
 
         Gate::authorize('transition', [$article, $action]);
 
+        // Même verrou que l'enregistrement : une fiche ouverte avant le dernier
+        // enregistrement annonce une autre version, et publier depuis cet onglet
+        // agirait sur un état que personne n'a relu. Le refus est un conflit,
+        // pas une erreur de saisie — d'où le contrôle ici et non dans la requête
+        // (séance 182).
+        $expected = $request->input('lock_version');
+
+        if ($expected !== null && (int) $expected !== (int) $article->lock_version) {
+            return back()
+                ->withInput($request->except('lock_version'))
+                ->with(
+                    'error',
+                    'Cet article a été modifié ailleurs entre-temps : l’action n’a pas été appliquée. '
+                    .'La fiche affichée est la version en ligne ; relancez l’action si elle reste juste.',
+                );
+        }
+
         try {
             $service->transition(
                 $article,
