@@ -4,9 +4,31 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.62 · **Dernière mise à jour** : 8 décembre 2026
+**Version** : 1.63 · **Dernière mise à jour** : 8 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **279 tests backend (6 235 assertions)** et **93 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 656 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 193 — 8 décembre 2026 · Le changement d'adresse est en production
+
+**Demandé** : déployer le changement d'adresse — jouer la migration, reconstruire le web, et vérifier les deux routes et le parcours complet sur le serveur.
+
+**Le serveur** : déjà à `ab5af2e`, puis `composer install --no-dev --optimize-autoloader`, `php artisan migrate --force` — la migration `2026_12_08_120000_add_email_to_verification_tokens` passe en **batch 13** et `migrate:status` ne laisse aucune « Pending » —, `optimize:clear` puis `config:cache`, `route:cache`, `view:cache`. `route:list --path=auth/email` montre bien **les quatre routes**, dont `auth/email/change` et `auth/email/change/confirm`.
+
+**Le site** : `flutter build web --release --base-href=/ --dart-define=API_BASE_URL=/api/v1 --no-web-resources-cdn` — **`main.dart.js` 3 141 084 o** —, `precompress_web.py` (34,6 Mo → 10,5 Mo, **69,5 % de moins**), envoi du `tar` dans `backend/public`, `.htaccess` toujours en place. `verify_deploy.py` : `page 200 OK`, `main.dart.js` servi en `br` à 711 386 o qui **se décompresse identique** à l'original, idem pour `main.dart.js_1.part.js` et `canvaskit.wasm`, `logo.webp` non compressé — « Tout est bon : le navigateur reçoit du code exécutable. »
+
+**Les deux routes en ligne** : `POST /api/v1/auth/email/change` sans jeton porteur → **401** `UNAUTHENTICATED` ; `POST /api/v1/auth/email/change/confirm` avec un jeton inconnu → **422** `INVALID_CHANGE_TOKEN` (« Ce lien de changement d'adresse n'est plus valable »). `GET /api/v1/health` répond `ok`.
+
+**Le parcours complet, par les routes HTTP réelles**, avec un compte de contrôle temporaire : inscription → **201**, connexion → **200** (jeton de 64 caractères), profil → adresse d'origine non confirmée, demande de changement → **200** « Un lien de confirmation part vers sonde-change-b@example.test. Votre adresse actuelle reste en place jusqu'à ce clic. », **l'ancienne adresse est toujours celle du compte** dans `/me`, et la base porte **une** ligne `EMAIL_CHANGE` en attente avec la nouvelle adresse. Confirmation par le lien → **200**, `email` = `sonde-change-b@example.test` et `email_verified` = **true** ; **le même lien rejoué → 422** `INVALID_CHANGE_TOKEN` ; la session déjà ouverte voit la nouvelle adresse ; **la connexion passe avec la nouvelle et échoue avec l'ancienne** (422 `INVALID_CREDENTIALS`).
+
+**Nettoyage** : les comptes de contrôle et leurs jetons supprimés — `users=1`, `sondes=0`, `tokens=0` —, la sonde PHP effacée du serveur, aucun article touché.
+
+**Ce que la preuve ne couvre pas** : le jeton n'a pas été lu dans une boîte — `example.test` n'existe pas, le MTA rejette le message. La sonde a réécrit l'**empreinte** de la demande réellement créée par la route (adresse visée, expiration et reste de la ligne inchangés) ; le lien entre le jeton du courriel et cette empreinte est prouvé par `EmailChangeTest`. Aucun clic dans un navigateur ni dans l'application installée : `GET /changer-email` renvoie bien le HTML du bootstrap (200), et le bundle publié contient `changer-email` et le libellé **« Changer mon adresse »**.
+
+**Incident** : le réseau a lâché deux fois pendant les parcours (DNS, puis port 22 coupé) — chaque tentative interrompue a été nettoyée par la reprise suivante, qui commence par supprimer les comptes de contrôle. Le build local exige `MSYS_NO_PATHCONV=1` : sans lui, Git Bash transforme `--base-href=/` en chemin Windows et Flutter refuse le build.
+
+**Reste** : purge des jetons et tâche planifiée (accès au compte d'hébergement) ; copie hors-site des sauvegardes (disque objet) ; campagne des onze communes (session au panneau).
 
 ---
 
