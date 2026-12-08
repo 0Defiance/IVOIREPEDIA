@@ -4,9 +4,31 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.59 · **Dernière mise à jour** : 8 décembre 2026
+**Version** : 1.60 · **Dernière mise à jour** : 8 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **274 tests backend (6 182 assertions)** et **91 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 656 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 190 — 8 décembre 2026 · Le refus de promotion est prouvé en production
+
+**Demandé** : déployer la règle en production (backend seulement) et vérifier sur le serveur qu’une promotion d’un compte non confirmé est bien refusée.
+
+**Déploiement** : `git pull --ff-only` fait passer le serveur de `f25b9ec` à **`8623368`**, puis `composer install --no-dev --optimize-autoloader`, `optimize:clear`, `config:cache`, `route:cache`, `view:cache` — code 0 partout. Le contrôle est bien dans le code servi (`grep` sur `UserController.php` : 1 occurrence). **Aucun rebuild Flutter** : le panneau est en Blade.
+
+**La preuve, par le vrai parcours HTTP** : deux comptes de contrôle temporaires (un ADMIN confirmé avec mot de passe connu de la sonde, un READER non confirmé), puis `curl` avec le pot à cookies du panneau.
+
+1. `POST /admin/connexion` → **302 vers `/admin`** : session ouverte.
+2. `GET /admin/utilisateurs?q=sonde-role-cible` → la ligne de la cible affiche **« Adresse non confirmée »** et son rôle sélectionné est **Lecteur**.
+3. `POST /admin/utilisateurs/{id}/role` avec `role=CONTRIBUTOR` (jeton CSRF et `_method=PATCH` du formulaire réel) → 302 vers la liste, qui affiche **« Sonde Role Cible doit confirmer son adresse avant de recevoir un rôle éditorial. »** ; aucun message de succès.
+4. En base : **`target_role=READER`** — le refus n’a rien écrit.
+5. Adresse confirmée par `forceFill(['email_verified_at' => now()])`, puis **la même requête** → 302 et **« Sonde Role Cible est désormais Contributeur. »** ; en base **`target_role=CONTRIBUTOR`**. Le refus tient donc bien à l’adresse, et à elle seule.
+
+**Nettoyage** : les deux comptes de contrôle supprimés — `users=1` (l’ADMIN), `verifies=1`, `restes=0` —, les deux sondes PHP effacées du serveur, aucun article touché.
+
+**Non vérifié** : aucun clic dans un navigateur — la preuve est le HTML et les redirections servis par la production, lus par `curl`.
+
+**Reste** : un bouton « Renvoyer le lien » dans la liste des comptes si le besoin apparaît ; les onze communes de la campagne éditoriale (session au panneau) et la copie hors-site (compte de stockage).
 
 ---
 
