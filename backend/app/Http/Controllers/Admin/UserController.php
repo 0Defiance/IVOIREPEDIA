@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\EmailVerificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -71,6 +72,31 @@ class UserController extends Controller
         $user->update(['role' => $role]);
 
         return back()->with('status', "{$user->name} est désormais {$role->label()}.");
+    }
+
+    /**
+     * Renvoie le lien de confirmation d'adresse d'un compte non confirmé.
+     *
+     * Le service applique son propre délai d'une minute entre deux envois :
+     * le panneau dit lequel des deux cas s'est produit plutôt que de laisser
+     * croire qu'un courriel part à chaque clic.
+     */
+    public function resendVerification(User $user, EmailVerificationService $verification): RedirectResponse
+    {
+        Gate::authorize('resendVerification', $user);
+
+        if ($user->email_verified_at !== null) {
+            return back()->with('status', "L’adresse de {$user->name} est déjà confirmée : aucun lien n’est envoyé.");
+        }
+
+        if (! $verification->send($user)) {
+            return back()->with(
+                'status',
+                "Un lien est déjà parti vers {$user->email} il y a moins d’une minute : laissez-le arriver avant d’en redemander un.",
+            );
+        }
+
+        return back()->with('status', "Un lien de confirmation part vers {$user->email}.");
     }
 
     public function suspend(User $user): RedirectResponse

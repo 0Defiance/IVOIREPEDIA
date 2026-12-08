@@ -48,6 +48,17 @@ class UserPolicy
         return $user->role->canManageUsers() && ! $user->is($target);
     }
 
+    /**
+     * Renvoyer le lien de confirmation d'adresse.
+     *
+     * Pas de garde-fou sur le dernier ADMIN : l'action n'envoie qu'un courriel
+     * et ne touche ni au rôle ni à la suspension.
+     */
+    public function resendVerification(User $user, User $target): bool
+    {
+        return $user->role->canManageUsers();
+    }
+
     /** Le compte visé est-il le dernier ADMIN actif ? */
     private function otherAdminExists(User $target): bool
     {

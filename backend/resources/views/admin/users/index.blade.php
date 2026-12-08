@@ -71,6 +71,15 @@
                         @endif
                     </td>
                     <td>
+                        @if ($user->email_verified_at === null)
+                            @can('resendVerification', $user)
+                                <form method="post" action="{{ route('admin.users.email-verification', $user) }}"
+                                      style="margin-bottom:6px">
+                                    @csrf
+                                    <button class="btn ghost small" type="submit">Renvoyer le lien</button>
+                                </form>
+                            @endcan
+                        @endif
                         @if ($user->isSuspended())
                             @can('reinstate', $user)
                                 <form method="post" action="{{ route('admin.users.reinstate', $user) }}">

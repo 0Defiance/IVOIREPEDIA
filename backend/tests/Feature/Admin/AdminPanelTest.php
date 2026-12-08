@@ -6,8 +6,11 @@ use App\Models\ApiToken;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\User;
+use App\Notifications\VerifyEmailNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 
 /**
  * Panneau éditorial : accès, listes filtrées par rôle, rédaction, comptes.
@@ -194,6 +197,49 @@ it('refuse un rôle éditorial sans adresse confirmée', function () {
     expect($reader->refresh()->role)->toBe(UserRole::CONTRIBUTOR);
 });
 
+it('renvoie le lien de confirmation d’un compte non confirmé', function () {
+    Notification::fake();
+
+    $admin = User::factory()->admin()->create();
+    $reader = User::factory()->unverified()->create();
+
+    // Le bouton n’apparaît que sur une adresse non confirmée.
+    $this->actingAs($admin)
+        ->get('/admin/utilisateurs?q='.urlencode($reader->name))
+        ->assertOk()
+        ->assertSee('Renvoyer le lien');
+
+    $this->actingAs($admin)
+        ->post(route('admin.users.email-verification', $reader))
+        ->assertRedirect()
+        ->assertSessionHas('status', "Un lien de confirmation part vers {$reader->email}.");
+
+    Notification::assertSentTo($reader, VerifyEmailNotification::class);
+    expect(DB::table('verification_tokens')->where('type', 'EMAIL_VERIFY')->whereNull('used_at')->count())->toBe(1);
+
+    // Deuxième clic immédiat : le délai d’une minute tient, rien de plus ne part.
+    $this->actingAs($admin)
+        ->post(route('admin.users.email-verification', $reader))
+        ->assertRedirect();
+
+    Notification::assertSentToTimes($reader, VerifyEmailNotification::class, 1);
+
+    // Adresse confirmée : le bouton disparaît et plus rien n’est envoyé.
+    $reader->forceFill(['email_verified_at' => now()])->save();
+
+    $this->actingAs($admin)
+        ->get('/admin/utilisateurs?q='.urlencode($reader->name))
+        ->assertOk()
+        ->assertDontSee('Renvoyer le lien');
+
+    $this->actingAs($admin)
+        ->post(route('admin.users.email-verification', $reader))
+        ->assertRedirect()
+        ->assertSessionHas('status', "L’adresse de {$reader->name} est déjà confirmée : aucun lien n’est envoyé.");
+
+    Notification::assertSentToTimes($reader, VerifyEmailNotification::class, 1);
+});
+
 it('laisse rétrograder un compte éditorial non confirmé', function () {
     $admin = User::factory()->admin()->create();
     $editor = User::factory()->editor()->unverified()->create();
@@ -208,11 +254,16 @@ it('laisse rétrograder un compte éditorial non confirmé', function () {
 it('ferme la gestion des comptes aux éditeurs', function () {
     $editor = User::factory()->editor()->create();
     $contributor = User::factory()->contributor()->create();
+    $pending = User::factory()->unverified()->create();
 
     $this->actingAs($editor)->get('/admin/utilisateurs')->assertForbidden();
 
     $this->actingAs($editor)
         ->patch(route('admin.users.role', $contributor), ['role' => 'EDITOR'])
+        ->assertForbidden();
+
+    $this->actingAs($editor)
+        ->post(route('admin.users.email-verification', $pending))
         ->assertForbidden();
 
     expect($contributor->refresh()->role)->toBe(UserRole::CONTRIBUTOR);
