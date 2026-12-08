@@ -4,9 +4,33 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.55 · **Dernière mise à jour** : 8 décembre 2026
+**Version** : 1.56 · **Dernière mise à jour** : 8 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **271 tests backend (6 168 assertions)** et **91 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 656 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 186 — 8 décembre 2026 · La vérification d’adresse est en production
+
+**Demandé** : déployer la vérification d’adresse en production (backend et build web), puis vérifier sur le serveur qu’un lien de confirmation part, se consomme et qu’il est refusé une seconde fois.
+
+**Le serveur** : `3f1c9c1` → **`7b30f6a`** en `--ff-only`, puis `composer install --no-dev --optimize-autoloader`. `migrate --force` répond « Nothing to migrate » : la vérification réutilise `verification_tokens`, aucune migration neuve. `optimize:clear` puis `config:cache`, `route:cache`, `view:cache` ; `route:list --path=auth/email` montre les deux routes neuves, donc le cache de routes n’a pas masqué la livraison.
+
+**Les routes en ligne** : `GET /api/v1/health` → 200 ; `POST /api/v1/auth/email/verify` avec un jeton inconnu → **422 `INVALID_VERIFICATION_TOKEN`** ; `POST /api/v1/auth/email/verification` sans jeton porteur → **401 `UNAUTHENTICATED`**.
+
+**Un lien part vraiment** : une inscription réelle par `POST /api/v1/auth/register` (compte de contrôle `my.fat.inc+verif-prod@gmail.com`, rôle READER) répond **201** et laisse **une** ligne `EMAIL_VERIFY` en base — l’empreinte seule (`hash=66ee088f…`), expiration à 24 h, `used_at` nul — sans aucune `TransportException` dans `laravel.log`. Le transport est `sendmail` (`/usr/sbin/sendmail -t -i`, expéditeur `ivoirepedia@alwaysdata.net`) : le message est remis au MTA local, une remise en échec aurait fait échouer la requête.
+
+**Le message composé** : capturé en mémoire sur le serveur (transport `array`, rien ne quitte la machine) — objet « Confirmer votre adresse — Ivoirepedia », destinataire le compte de contrôle, lien `https://ivoirepedia.alwaysdata.net/verifier-email?token=…` avec un jeton de **48 caractères**, exactement la forme attendue par l’application.
+
+**Consommation et refus** : ce jeton, posté sur `/api/v1/auth/email/verify` → **200**, `email_verified` passe à vrai ; le **même** jeton reposté → **422 `INVALID_VERIFICATION_TOKEN`** ; en base `used_at=2026-12-08 05:32:38` et `email_verified_at` renseigné. Un seul usage, comme prévu.
+
+**Nettoyage** : les deux comptes de contrôle et leurs jetons ont été supprimés — `users=1` (l’ADMIN), `tokens=0` —, la sonde PHP temporaire a été effacée du serveur, et aucun article n’a été touché (aucune écriture SQL sur les données éditoriales).
+
+**Le build web** : `flutter build web --release --base-href=/ --dart-define=API_BASE_URL=/api/v1 --no-web-resources-cdn` (277 s), puis `precompress_web.py` — `main.dart.js` 3 133 099 o → **`.br` 710 454 o**. Envoi par `tar` dans `backend/public`, puis `python ../tools/verify_deploy.py` : **code 0**, « Tout est bon », JS et wasm décompressés identiques octet à octet. `/verifier-email` répond **200 text/html** (8 851 o) avec `flutter_bootstrap.js`, le marqueur `email-verify-page` est présent dans le JS servi, et `backend/public/.htaccess` est toujours en place.
+
+**Non vérifié** : aucune boîte de réception n’a été ouverte — l’arrivée du courriel chez un lecteur reste à constater côté destinataire ; l’écran `/verifier-email` n’a pas été ouvert dans un navigateur ; le panneau `/admin` n’affiche toujours pas l’état « adresse confirmée ».
+
+**Reste** : afficher l’état de vérification dans la liste des utilisateurs du panneau ; trancher si une écriture éditoriale exige une adresse confirmée (rien ne le fait aujourd’hui) ; les onze communes de la campagne éditoriale (session au panneau) et la copie hors-site (compte de stockage).
 
 ---
 
@@ -30,7 +54,7 @@
 
 **Non vérifié** : aucun courriel réel n’a été ouvert — il n’y a pas d’accès à la boîte de réception ; l’envoi est prouvé par la notification et par la ligne `verification_tokens`, pas par une arrivée. Le panneau `/admin` n’affiche pas encore l’état de vérification d’un compte.
 
-**Reste** : déployer la livraison (serveur à `3f1c9c1`, aucun build republié depuis ce commit) ; afficher l’état « adresse confirmée » dans la liste des utilisateurs du panneau ; trancher si une écriture éditoriale exige une adresse confirmée (rien ne le fait aujourd’hui).
+**Reste** : déployer la livraison (serveur à `3f1c9c1`, aucun build republié depuis ce commit — **fait en séance 186**) ; afficher l’état « adresse confirmée » dans la liste des utilisateurs du panneau ; trancher si une écriture éditoriale exige une adresse confirmée (rien ne le fait aujourd’hui).
 
 ---
 
