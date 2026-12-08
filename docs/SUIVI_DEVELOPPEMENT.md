@@ -4,9 +4,29 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.57 · **Dernière mise à jour** : 8 décembre 2026
+**Version** : 1.58 · **Dernière mise à jour** : 8 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **272 tests backend (6 174 assertions)** et **91 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 656 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 188 — 8 décembre 2026 · L’état d’adresse se lit sur le serveur
+
+**Demandé** : déployer la livraison du panneau en production et vérifier sur le serveur que la liste des utilisateurs affiche l’état d’adresse de chaque compte.
+
+**Déploiement** : `git pull --ff-only` fait passer le serveur de `20b3f5a` à **`b3a8f1d`** (4 fichiers, +54/−5), puis `composer install --no-dev --optimize-autoloader` et `optimize:clear` suivi de `config:cache`, `route:cache`, `view:cache` — code 0 partout. **Aucun rebuild Flutter** : le panneau est en Blade, `backend/public` reste le build du 8 décembre.
+
+**La route en ligne** : `GET /admin/utilisateurs` sans session → **302 vers `/admin/connexion`**, comme attendu.
+
+**La preuve** : la liste rendue **sur le serveur** par le vrai contrôleur et le vrai gabarit (sonde PHP autonome, session ADMIN ouverte, effacée après usage). Un compte neuf non confirmé affiche **« Adresse non confirmée »** et pas « Adresse confirmée » ; le compte ADMIN `my.fat.inc@gmail.com` affiche **« Adresse confirmée »** et pas l’inverse — la date de confirmation se rend donc aussi, sans erreur. Au passage, le tri `CASE` s’exécute sans faute sur le **MySQL de production**, là où `FIELD()` était natif : le remplacement ne change rien pour le serveur.
+
+**Détail rencontré** : la première sonde a échoué sur « Undefined variable $errors » — le gabarit du panneau lit `$errors`, partagée par `ShareErrorsFromSession`, middleware qui ne tourne pas quand on appelle le contrôleur hors pile HTTP — et, levant avant son nettoyage, elle avait laissé le compte temporaire en base. La seconde version partage un `ViewErrorBag` vide et supprime le compte dans un `finally` : elle a repris et effacé la ligne restée.
+
+**État après nettoyage** : `users=1` (l’ADMIN), `verifies=1`, `restes_sonde=0`, sonde absente du serveur, `git status` propre dans `~/ivoirepedia`.
+
+**Non vérifié** : le panneau n’a pas été ouvert dans un navigateur — le mot de passe d’administration n’est pas connu ici ; la preuve est le HTML rendu par le code servi, pas une session réelle.
+
+**Reste** : trancher si une écriture éditoriale exige une adresse confirmée (rien ne le fait aujourd’hui) ; les onze communes de la campagne éditoriale (session au panneau) et la copie hors-site (compte de stockage).
 
 ---
 
