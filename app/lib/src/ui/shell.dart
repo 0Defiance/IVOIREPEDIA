@@ -422,6 +422,8 @@ class _AccountMenu extends StatelessWidget {
           wikiGo(context, '/ma-bibliotheque');
         } else if (value == 'verify') {
           wikiGo(context, '/verifier-email');
+        } else if (value == 'changeEmail') {
+          wikiGo(context, '/changer-email');
         }
       },
       itemBuilder: (context) => [
@@ -456,6 +458,10 @@ class _AccountMenu extends StatelessWidget {
             value: 'verify',
             child: Text('Confirmer mon adresse'),
           ),
+        const PopupMenuItem<String>(
+          value: 'changeEmail',
+          child: Text('Changer mon adresse'),
+        ),
         const PopupMenuItem<String>(
           value: 'library',
           child: Text('Ma bibliothèque'),
@@ -548,6 +554,15 @@ void _openAccount(BuildContext context) {
                   wikiGo(context, '/verifier-email');
                 },
               ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.alternate_email, size: 20),
+              title: const Text('Changer mon adresse'),
+              onTap: () {
+                Navigator.of(sheetContext).pop();
+                wikiGo(context, '/changer-email');
+              },
+            ),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.bookmarks_outlined, size: 20),

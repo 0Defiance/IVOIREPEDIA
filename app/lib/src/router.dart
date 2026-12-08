@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'ui/article_page.dart';
 import 'ui/auth_page.dart';
 import 'ui/category_page.dart';
+import 'ui/email_change_page.dart';
 import 'ui/email_verification_page.dart';
 import 'ui/editor_page.dart';
 import 'ui/history_page.dart';
@@ -139,6 +140,13 @@ GoRouter buildRouter() {
         pageBuilder: (context, state) => _page(
           EmailVerificationPage(token: state.uri.queryParameters['token']),
         ),
+      ),
+      // Le lien de changement d'adresse arrive ici avec son jeton ; le menu
+      // du compte y renvoie sans jeton pour demander le changement.
+      GoRoute(
+        path: '/changer-email',
+        pageBuilder: (context, state) =>
+            _page(EmailChangePage(token: state.uri.queryParameters['token'])),
       ),
       GoRoute(
         path: '/ma-bibliotheque',

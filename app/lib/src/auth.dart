@@ -95,6 +95,17 @@ abstract interface class AuthApi {
 
   /// Consomme le lien de confirmation reçu par courriel.
   Future<AuthUser> verifyEmail({required String token});
+
+  /// Demande un changement d'adresse : le lien de confirmation part vers la
+  /// nouvelle adresse, l'ancienne reste celle du compte jusque-là.
+  Future<String> requestEmailChange({
+    required String token,
+    required String email,
+    required String password,
+  });
+
+  /// Consomme le lien reçu sur la nouvelle adresse.
+  Future<AuthUser> confirmEmailChange({required String changeToken});
 }
 
 /// Client HTTP des routes `/api/v1/auth`.
@@ -200,6 +211,38 @@ class HttpAuthApi implements AuthApi {
   @override
   Future<AuthUser> verifyEmail({required String token}) async {
     final payload = await _post('/auth/email/verify', {'token': token});
+    final data = payload['data'] as Map<String, dynamic>?;
+    final user = data?['user'] as Map<String, dynamic>?;
+
+    if (user == null) {
+      throw const AuthException('Réponse inattendue du serveur.');
+    }
+
+    return AuthUser.fromJson(user);
+  }
+
+  @override
+  Future<String> requestEmailChange({
+    required String token,
+    required String email,
+    required String password,
+  }) async {
+    final payload = await _post('/auth/email/change', {
+      'email': email.trim(),
+      'password': password,
+    }, token: token);
+
+    return _notice(
+      payload,
+      'Un lien de confirmation part vers la nouvelle adresse.',
+    );
+  }
+
+  @override
+  Future<AuthUser> confirmEmailChange({required String changeToken}) async {
+    final payload = await _post('/auth/email/change/confirm', {
+      'token': changeToken,
+    });
     final data = payload['data'] as Map<String, dynamic>?;
     final user = data?['user'] as Map<String, dynamic>?;
 
@@ -413,6 +456,39 @@ class AuthStore extends ChangeNotifier {
   /// le bandeau cesse d'annoncer une adresse non confirmée.
   Future<AuthUser> verifyEmail(String token) async {
     final user = await _api.verifyEmail(token: token.trim());
+
+    if (_token != null && _user?.id == user.id) {
+      _user = user;
+      _notify();
+    }
+
+    return user;
+  }
+
+  /// Demande un changement d'adresse : le lien part vers la nouvelle, et
+  /// l'ancienne reste celle du compte jusqu'au clic (donc rien à perdre si
+  /// l'adresse saisie comporte une faute).
+  Future<String> requestEmailChange({
+    required String email,
+    required String password,
+  }) {
+    final token = _token;
+
+    if (token == null) {
+      throw const AuthException('Connectez-vous pour changer d’adresse.');
+    }
+
+    return _api.requestEmailChange(
+      token: token,
+      email: email,
+      password: password,
+    );
+  }
+
+  /// Confirme la nouvelle adresse ; la session ouverte est rafraîchie, sans
+  /// reconnexion.
+  Future<AuthUser> confirmEmailChange(String changeToken) async {
+    final user = await _api.confirmEmailChange(changeToken: changeToken.trim());
 
     if (_token != null && _user?.id == user.id) {
       _user = user;

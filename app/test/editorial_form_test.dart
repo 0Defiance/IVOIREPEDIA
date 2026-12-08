@@ -61,6 +61,17 @@ class _FakeAuthApi implements AuthApi {
 
   @override
   Future<AuthUser> verifyEmail({required String token}) async => user;
+
+  @override
+  Future<String> requestEmailChange({
+    required String token,
+    required String email,
+    required String password,
+  }) async => '';
+
+  @override
+  Future<AuthUser> confirmEmailChange({required String changeToken}) async =>
+      user;
 }
 
 /// Écran large : la colonne de navigation est dans la page, pas dans le tiroir.

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Enums\UserRole;
+use App\Exceptions\EmailChangeException;
 use App\Exceptions\EmailVerificationException;
 use App\Exceptions\ResetLinkException;
 use App\Http\Controllers\Controller;
@@ -12,6 +13,7 @@ use App\Http\Requests\RegisterRequest;
 use App\Http\Requests\ResetPasswordRequest;
 use App\Models\ApiToken;
 use App\Models\User;
+use App\Services\EmailChangeService;
 use App\Services\EmailVerificationService;
 use App\Services\PasswordResetService;
 use Illuminate\Http\JsonResponse;
@@ -230,6 +232,86 @@ class AuthController extends Controller
             'data' => [
                 'user' => $this->payload($user),
                 'message' => 'Votre adresse est vérifiée : merci.',
+            ],
+        ]);
+    }
+
+    /**
+     * `POST /api/v1/auth/email/change` — demande un changement d'adresse.
+     *
+     * Le mot de passe confirme l'identité, le lien part vers la **nouvelle**
+     * adresse : l'ancienne reste celle du compte jusqu'au clic, si bien qu'une
+     * faute de frappe ne peut pas fermer le compte.
+     */
+    public function requestEmailChange(Request $request, EmailChangeService $change): JsonResponse
+    {
+        $user = $request->user();
+
+        if (! $user instanceof User) {
+            return response()->json([
+                'error' => [
+                    'code' => 'UNAUTHENTICATED',
+                    'message' => 'Connectez-vous pour changer d’adresse.',
+                ],
+            ], 401);
+        }
+
+        $data = $request->validate([
+            'email' => ['required', 'string', 'email', 'max:255'],
+            'password' => ['required', 'string'],
+        ], [
+            'email.required' => 'Indiquez la nouvelle adresse.',
+            'email.email' => 'Cette adresse n’est pas valide.',
+            'password.required' => 'Confirmez avec votre mot de passe.',
+        ]);
+
+        try {
+            $sent = $change->request($user, (string) $data['email'], (string) $data['password']);
+        } catch (EmailChangeException $exception) {
+            return response()->json([
+                'error' => [
+                    'code' => 'EMAIL_CHANGE_REFUSED',
+                    'message' => $exception->getMessage(),
+                ],
+            ], 422);
+        }
+
+        $email = mb_strtolower(trim((string) $data['email']));
+
+        return response()->json([
+            'data' => [
+                'message' => $sent
+                    ? "Un lien de confirmation part vers {$email}. Votre adresse actuelle reste en place jusqu’à ce clic."
+                    : 'Un lien vous a déjà été envoyé il y a moins d’une minute : laissez-le arriver.',
+                'email_verified' => false,
+            ],
+        ]);
+    }
+
+    /** `POST /api/v1/auth/email/change/confirm` — consomme le lien reçu. */
+    public function confirmEmailChange(Request $request, EmailChangeService $change): JsonResponse
+    {
+        $request->validate([
+            'token' => ['required', 'string', 'max:128'],
+        ], [
+            'token.required' => 'Le lien de changement d’adresse est incomplet.',
+        ]);
+
+        try {
+            $user = $change->confirm((string) $request->input('token'));
+        } catch (EmailChangeException $exception) {
+            return response()->json([
+                'error' => [
+                    'code' => 'INVALID_CHANGE_TOKEN',
+                    'message' => $exception->getMessage(),
+                ],
+            ], 422);
+        }
+
+        return response()->json([
+            'data' => [
+                'user' => $this->payload($user),
+                'message' => 'Votre nouvelle adresse est confirmée : elle remplace la précédente.',
             ],
         ]);
     }

@@ -48,10 +48,18 @@ Route::prefix('v1')->group(function () {
         Route::post('/email/verify', [AuthController::class, 'verifyEmail'])
             ->middleware('throttle:10,1');
 
+        // Changement d'adresse : la demande exige le jeton porteur et le mot de
+        // passe, la confirmation se fait depuis le lien envoyé à la nouvelle
+        // adresse — donc sans session, comme la vérification d'inscription.
+        Route::post('/email/change/confirm', [AuthController::class, 'confirmEmailChange'])
+            ->middleware('throttle:10,1');
+
         Route::middleware('auth.token')->group(function () {
             Route::get('/me', [AuthController::class, 'me']);
             Route::post('/logout', [AuthController::class, 'logout']);
             Route::post('/email/verification', [AuthController::class, 'sendVerification'])
+                ->middleware('throttle:5,1');
+            Route::post('/email/change', [AuthController::class, 'requestEmailChange'])
                 ->middleware('throttle:5,1');
         });
     });

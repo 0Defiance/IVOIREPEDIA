@@ -61,6 +61,17 @@ class _FakeAuthApi implements AuthApi {
 
   @override
   Future<AuthUser> verifyEmail({required String token}) async => user;
+
+  @override
+  Future<String> requestEmailChange({
+    required String token,
+    required String email,
+    required String password,
+  }) async => '';
+
+  @override
+  Future<AuthUser> confirmEmailChange({required String changeToken}) async =>
+      user;
 }
 
 /// Serveur d'écriture en mémoire : il note ce que l'écran envoie et peut

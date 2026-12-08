@@ -1,0 +1,136 @@
+<?php
+
+namespace App\Services;
+
+use App\Exceptions\EmailChangeException;
+use App\Models\User;
+use App\Notifications\ConfirmEmailChangeNotification;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
+
+/**
+ * Changement de l'adresse électronique d'un compte.
+ *
+ * Même table que la vérification et la réinitialisation (`verification_tokens`),
+ * type `EMAIL_CHANGE` : seule l'empreinte SHA-256 du jeton est conservée, et la
+ * ligne porte l'adresse visée. L'ancienne adresse reste celle du compte tant
+ * que le lien envoyé à la nouvelle n'a pas été cliqué — une faute de frappe ne
+ * peut donc pas fermer le compte.
+ */
+final class EmailChangeService
+{
+    public const TYPE = 'EMAIL_CHANGE';
+
+    public const TTL_MINUTES = 1440;
+
+    /** Délai minimal entre deux envois pour le même compte. */
+    public const COOLDOWN_SECONDS = 60;
+
+    /**
+     * Vérifie la demande et envoie le lien à la nouvelle adresse.
+     *
+     * Renvoie faux quand rien n'est parti (demande trop rapprochée).
+     *
+     * @throws EmailChangeException
+     */
+    public function request(User $user, string $email, string $password): bool
+    {
+        if (! Hash::check($password, $user->password_hash)) {
+            throw new EmailChangeException('Mot de passe incorrect : l’adresse n’a pas été changée.');
+        }
+
+        $email = mb_strtolower(trim($email));
+
+        if ($email === mb_strtolower((string) $user->email)) {
+            throw new EmailChangeException('C’est déjà l’adresse de votre compte.');
+        }
+
+        if (User::query()->whereRaw('lower(email) = ?', [$email])->exists()) {
+            throw new EmailChangeException('Un compte utilise déjà cette adresse.');
+        }
+
+        $last = DB::table('verification_tokens')
+            ->where('user_id', $user->getKey())
+            ->where('type', self::TYPE)
+            ->latest('created_at')
+            ->first();
+
+        if ($last !== null && Carbon::parse($last->created_at)->gt(now()->subSeconds(self::COOLDOWN_SECONDS))) {
+            return false;
+        }
+
+        $plain = Str::random(48);
+
+        DB::table('verification_tokens')->insert([
+            'id' => (string) Str::uuid(),
+            'user_id' => $user->getKey(),
+            'type' => self::TYPE,
+            'email' => $email,
+            'token_hash' => hash('sha256', $plain),
+            'expires_at' => now()->addMinutes(self::TTL_MINUTES),
+            'used_at' => null,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        Notification::route('mail', $email)->notify(new ConfirmEmailChangeNotification($plain));
+
+        return true;
+    }
+
+    /**
+     * Échange l'adresse du compte contre celle du lien, et la marque confirmée.
+     *
+     * @throws EmailChangeException
+     */
+    public function confirm(string $token): User
+    {
+        $row = DB::table('verification_tokens')
+            ->where('type', self::TYPE)
+            ->where('token_hash', hash('sha256', trim($token)))
+            ->whereNull('used_at')
+            ->first();
+
+        if ($row === null || $row->email === null || Carbon::parse($row->expires_at)->isPast()) {
+            throw new EmailChangeException;
+        }
+
+        $user = User::query()->find($row->user_id);
+
+        if (! $user instanceof User) {
+            throw new EmailChangeException;
+        }
+
+        $email = (string) $row->email;
+
+        // L'adresse a pu être prise entre la demande et le clic.
+        if (User::query()->whereRaw('lower(email) = ?', [$email])->whereKeyNot($user->getKey())->exists()) {
+            throw new EmailChangeException('Un compte utilise déjà cette adresse. Demandez un nouveau lien.');
+        }
+
+        DB::transaction(function () use ($user, $row, $email): void {
+            $user->forceFill([
+                'email' => $email,
+                'email_verified_at' => now(),
+            ])->save();
+
+            DB::table('verification_tokens')->where('id', $row->id)->update([
+                'used_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            // Un lien plus ancien, demandé pour une autre adresse, ne doit pas
+            // pouvoir ramener le compte en arrière après coup.
+            DB::table('verification_tokens')
+                ->where('user_id', $user->getKey())
+                ->where('type', self::TYPE)
+                ->whereNull('used_at')
+                ->delete();
+        });
+
+        return $user;
+    }
+}

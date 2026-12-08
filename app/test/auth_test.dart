@@ -15,14 +15,27 @@ class FakeAuthApi implements AuthApi {
   FakeAuthApi() {
     _accounts['awa@example.test'] = 'motdepasse123';
     _names['awa@example.test'] = 'Awa Koné';
+    _ids['awa@example.test'] = 'compte-1';
   }
 
   final Map<String, String> _accounts = {};
   final Map<String, String> _names = {};
+
+  /// Identifiant stable du compte : le serveur en donne un, et il ne change pas
+  /// quand l'adresse change (contrairement à ce que ferait `id: email`).
+  final Map<String, String> _ids = {};
+  int _accountSequence = 1;
   final Map<String, String> _tokens = {};
   final Map<String, String> _resetTokens = {};
   final Set<String> _verified = {};
+  final Map<String, String> _changeTokens = {};
+  final Map<String, String> _changeOwners = {};
   int _sequence = 0;
+
+  /// Nombre de liens de changement d'adresse demandés depuis le compte.
+  int sentEmailChanges = 0;
+
+  static const changeToken = 'jeton-changement-1234567890';
 
   /// Nombre de liens de confirmation renvoyés depuis le compte.
   int sentVerifications = 0;
@@ -58,6 +71,7 @@ class FakeAuthApi implements AuthApi {
 
     _accounts[email] = password;
     _names[email] = name;
+    _ids[email] = 'compte-${++_accountSequence}';
 
     return _issue(email);
   }
@@ -133,6 +147,68 @@ class FakeAuthApi implements AuthApi {
     return _user('awa@example.test');
   }
 
+  @override
+  Future<String> requestEmailChange({
+    required String token,
+    required String email,
+    required String password,
+  }) async {
+    final current = _tokens[token];
+
+    if (current == null) {
+      throw const AuthException('Connectez-vous pour changer d’adresse.');
+    }
+
+    if (_accounts[current] != password) {
+      throw const AuthException(
+        'Mot de passe incorrect : l’adresse n’a pas été changée.',
+      );
+    }
+
+    if (_accounts.containsKey(email)) {
+      throw const AuthException('Un compte utilise déjà cette adresse.');
+    }
+
+    sentEmailChanges++;
+    _changeTokens[changeToken] = email;
+    _changeOwners[changeToken] = current;
+
+    return 'Un lien de confirmation part vers $email. Votre adresse actuelle '
+        'reste en place jusqu’à ce clic.';
+  }
+
+  @override
+  Future<AuthUser> confirmEmailChange({required String changeToken}) async {
+    final email = _changeTokens.remove(changeToken);
+    final owner = _changeOwners.remove(changeToken);
+
+    if (email == null || owner == null) {
+      throw const AuthException(
+        'Ce lien de changement d’adresse n’est plus valable. Demandez-en un nouveau.',
+      );
+    }
+
+    // Le compte change d'adresse : mot de passe et nom suivent, les sessions
+    // déjà ouvertes pointent vers la nouvelle adresse.
+    _accounts[email] = _accounts.remove(owner)!;
+    _names[email] = _names.remove(owner) ?? 'Lecteur';
+    _ids[email] = _ids.remove(owner) ?? 'compte-1';
+
+    // Le serveur marque la nouvelle adresse confirmée : c'est le clic qui
+    // la prouve, quel que soit l'état de l'ancienne.
+    _verified
+      ..remove(owner)
+      ..add(email);
+
+    for (final entry in _tokens.entries.toList()) {
+      if (entry.value == owner) {
+        _tokens[entry.key] = email;
+      }
+    }
+
+    return _user(email);
+  }
+
   AuthSession _issue(String email) {
     final token = 'jeton-${++_sequence}';
     _tokens[token] = email;
@@ -141,7 +217,7 @@ class FakeAuthApi implements AuthApi {
   }
 
   AuthUser _user(String email) => AuthUser(
-    id: email,
+    id: _ids[email] ?? email,
     name: _names[email] ?? 'Lecteur',
     email: email,
     role: 'READER',
@@ -498,6 +574,87 @@ void main() {
 
     expect(find.byKey(const Key('email-verify-done')), findsOneWidget);
     expect(find.text('Votre adresse est vérifiée : merci.'), findsOneWidget);
+    expect(store.emailVerified, isTrue);
+  });
+
+  testWidgets('le menu du compte mène au changement d’adresse', (tester) async {
+    final api = FakeAuthApi();
+    final store = AuthStore(api: api);
+    await openSignIn(tester, store);
+
+    await tester.enterText(
+      find.byKey(const Key('auth-email')),
+      'awa@example.test',
+    );
+    await tester.enterText(
+      find.byKey(const Key('auth-password')),
+      'motdepasse123',
+    );
+    await tester.tap(find.byKey(const Key('auth-submit')));
+    await tester.pumpAndSettle();
+
+    await revealHeader(tester);
+    await tester.tap(find.byTooltip('Mon compte'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(PopupMenuItem<String>),
+        matching: find.text('Changer mon adresse'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('email-change-page')), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const Key('email-change-email')),
+      'nouvelle@example.test',
+    );
+    await tester.enterText(
+      find.byKey(const Key('email-change-password')),
+      'motdepasse123',
+    );
+    await tester.tap(find.byKey(const Key('email-change-submit')));
+    await tester.pumpAndSettle();
+
+    // L'ancienne adresse reste celle du compte tant que le lien n'est pas cliqué.
+    expect(api.sentEmailChanges, 1);
+    expect(store.user!.email, 'awa@example.test');
+    expect(find.byKey(const Key('email-change-done')), findsOneWidget);
+    expect(
+      find.textContaining('Un lien de confirmation part vers'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('le lien du courriel change l’adresse du compte', (tester) async {
+    final api = FakeAuthApi();
+    final store = AuthStore(api: api);
+    await openSignIn(tester, store);
+
+    await tester.enterText(
+      find.byKey(const Key('auth-email')),
+      'awa@example.test',
+    );
+    await tester.enterText(
+      find.byKey(const Key('auth-password')),
+      'motdepasse123',
+    );
+    await tester.tap(find.byKey(const Key('auth-submit')));
+    await tester.pumpAndSettle();
+
+    await store.requestEmailChange(
+      email: 'nouvelle@example.test',
+      password: 'motdepasse123',
+    );
+
+    GoRouter.of(tester.element(find.byType(Scaffold).first))
+        .go('/changer-email?token=${FakeAuthApi.changeToken}');
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('email-change-done')), findsOneWidget);
+    expect(store.user!.email, 'nouvelle@example.test');
     expect(store.emailVerified, isTrue);
   });
 }
