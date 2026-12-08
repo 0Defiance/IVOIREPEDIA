@@ -31,7 +31,9 @@ class UserController extends Controller
                 fn ($inner) => $inner->where('name', 'like', '%'.$search.'%')
                     ->orWhere('email', 'like', '%'.$search.'%'),
             ))
-            ->orderByRaw("FIELD(role, 'ADMIN', 'EDITOR', 'CONTRIBUTOR', 'READER')")
+            // CASE plutôt que FIELD() : la suite de tests tourne sur SQLite, qui
+            // ne connaît pas cette fonction MySQL — l’écran serait intestable.
+            ->orderByRaw("CASE role WHEN 'ADMIN' THEN 0 WHEN 'EDITOR' THEN 1 WHEN 'CONTRIBUTOR' THEN 2 ELSE 3 END")
             ->orderBy('name')
             ->paginate(20)
             ->withQueryString();

@@ -4,9 +4,29 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.56 · **Dernière mise à jour** : 8 décembre 2026
+**Version** : 1.57 · **Dernière mise à jour** : 8 décembre 2026
 
-**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **271 tests backend (6 168 assertions)** et **91 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 656 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **272 tests backend (6 174 assertions)** et **91 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 656 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 187 — 8 décembre 2026 · L’adresse confirmée se lit dans la liste des comptes
+
+**Demandé** : afficher l’état « adresse confirmée » dans la liste des utilisateurs du panneau `/admin`, avec le test qui le prouve.
+
+**Ce qui manquait** : `email_verified_at` est écrit depuis la séance 185, mais le panneau l’ignorait — un administrateur ne pouvait pas distinguer un compte dont l’adresse est prouvée d’un compte ouvert avec une adresse jamais confirmée, précisément la question qui décidera si une écriture éditoriale doit exiger une adresse confirmée.
+
+**L’affichage** : sous l’adresse de chaque compte, une pastille **« Adresse confirmée »** (verte, date de confirmation en infobulle) ou **« Adresse non confirmée »** (grise). Aucune requête de plus : la colonne est déjà chargée sur la ligne.
+
+**Le défaut découvert** : `UserController::index` triait avec `FIELD(role, …)`, fonction MySQL que SQLite ne connaît pas — or la suite tourne sur SQLite, donc **aucun test ne pouvait rendre cet écran** (le premier essai a échoué sur « no such function: FIELD »). Le tri passe à un `CASE role WHEN … END`, identique en MySQL et en SQLite ; l’ordre affiché ne change pas (ADMIN, EDITOR, CONTRIBUTOR, READER).
+
+**Le test** : dans `AdminPanelTest`, deux `GET /admin/utilisateurs?q=<nom>` qui isolent une seule ligne — le compte confirmé affiche « Adresse confirmée » et pas l’inverse ; le compte créé avec `unverified()` affiche « Adresse non confirmée ».
+
+**Vérifié** : `cd backend && composer test && composer format:check && composer analyse` — **272 tests, 6 174 assertions**, Pint OK (212 fichiers), Larastan « No errors ». Côté application, aucun fichier n’est touché par cette séance (le panneau est en Blade).
+
+**Non vérifié** : cet écran n’a pas été ouvert dans un navigateur ; rien n’est déployé — le serveur reste à `20b3f5a`, donc la production affiche encore la liste sans l’état d’adresse.
+
+**Reste** : déployer cette livraison ; trancher si une écriture éditoriale exige une adresse confirmée (rien ne le fait aujourd’hui) ; les onze communes de la campagne éditoriale (session au panneau) et la copie hors-site (compte de stockage).
 
 ---
 
@@ -30,7 +50,7 @@
 
 **Non vérifié** : aucune boîte de réception n’a été ouverte — l’arrivée du courriel chez un lecteur reste à constater côté destinataire ; l’écran `/verifier-email` n’a pas été ouvert dans un navigateur ; le panneau `/admin` n’affiche toujours pas l’état « adresse confirmée ».
 
-**Reste** : afficher l’état de vérification dans la liste des utilisateurs du panneau ; trancher si une écriture éditoriale exige une adresse confirmée (rien ne le fait aujourd’hui) ; les onze communes de la campagne éditoriale (session au panneau) et la copie hors-site (compte de stockage).
+**Reste** : afficher l’état de vérification dans la liste des utilisateurs du panneau (**fait en séance 187**) ; trancher si une écriture éditoriale exige une adresse confirmée (rien ne le fait aujourd’hui) ; les onze communes de la campagne éditoriale (session au panneau) et la copie hors-site (compte de stockage).
 
 ---
 

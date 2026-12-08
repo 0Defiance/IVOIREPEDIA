@@ -32,7 +32,15 @@
                         @if (auth()->id() === $user->id)
                             <span class="meta">(vous)</span>
                         @endif
-                        <div class="meta">{{ $user->email }}</div>
+                        <div class="meta">
+                            {{ $user->email }}
+                            @if ($user->email_verified_at !== null)
+                                <span class="pill published"
+                                      title="Confirmée le {{ $user->email_verified_at->translatedFormat('j F Y') }}">Adresse confirmée</span>
+                            @else
+                                <span class="pill draft">Adresse non confirmée</span>
+                            @endif
+                        </div>
                     </td>
                     <td class="meta">{{ $user->articles_count }}</td>
                     <td>

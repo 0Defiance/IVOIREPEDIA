@@ -196,6 +196,25 @@ it('empêche un administrateur de se retirer ses droits', function () {
     expect($admin->refresh()->role)->toBe(UserRole::ADMIN);
 });
 
+it('montre dans la liste des comptes si l’adresse est confirmée', function () {
+    $admin = User::factory()->admin()->create();
+    $confirmed = User::factory()->create(['name' => 'Awa Kone Confirmee']);
+    $pending = User::factory()->unverified()->create(['name' => 'Bakary Traore En Attente']);
+
+    // La recherche isole une ligne : on lit l’état du seul compte affiché.
+    $this->actingAs($admin)
+        ->get('/admin/utilisateurs?q='.urlencode($confirmed->name))
+        ->assertOk()
+        ->assertSee('Adresse confirmée')
+        ->assertDontSee('Adresse non confirmée');
+
+    $this->actingAs($admin)
+        ->get('/admin/utilisateurs?q='.urlencode($pending->name))
+        ->assertOk()
+        ->assertSee('Adresse non confirmée')
+        ->assertDontSee('Adresse confirmée');
+});
+
 it('suspend un compte et révoque ses jetons, puis le réactive', function () {
     $admin = User::factory()->admin()->create();
     $member = User::factory()->contributor()->create();
