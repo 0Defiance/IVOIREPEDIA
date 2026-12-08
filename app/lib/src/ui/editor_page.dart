@@ -151,7 +151,13 @@ class _EditorPageState extends State<EditorPage> {
     });
 
     try {
-      final submitted = await _api.submitDraft(token: token, id: _draft!.id);
+      // Le dépôt annonce la version enregistrée : un autre onglet passé
+      // entre-temps fait répondre 409 au lieu de déposer un texte périmé.
+      final submitted = await _api.submitDraft(
+        token: token,
+        id: _draft!.id,
+        lockVersion: _draft!.lockVersion,
+      );
 
       if (!mounted) {
         return;

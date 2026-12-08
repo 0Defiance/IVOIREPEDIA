@@ -35,7 +35,15 @@ class Draft {
 /// implémentation en mémoire : aucun réseau n'est nécessaire.
 abstract interface class EditorApi {
   /// Dépose le brouillon pour relecture (transition `submit` du workflow).
-  Future<Draft> submitDraft({required String token, required String id});
+  ///
+  /// `lockVersion` est la version que l'écran a affichée : le serveur refuse
+  /// le dépôt (409) si elle a changé depuis, plutôt que de faire relire un
+  /// texte que l'auteur n'a pas vu.
+  Future<Draft> submitDraft({
+    required String token,
+    required String id,
+    required int lockVersion,
+  });
 
   Future<Draft> createDraft({
     required String token,
@@ -113,12 +121,16 @@ class HttpEditorApi implements EditorApi {
   }
 
   @override
-  Future<Draft> submitDraft({required String token, required String id}) {
+  Future<Draft> submitDraft({
+    required String token,
+    required String id,
+    required int lockVersion,
+  }) {
     return _send(
       () => _client.post(
         Uri.parse('$_baseUrl/editor/drafts/$id/submit'),
         headers: _headers(token),
-        body: jsonEncode(const <String, dynamic>{}),
+        body: jsonEncode({'lock_version': lockVersion}),
       ),
     );
   }

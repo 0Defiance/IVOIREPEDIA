@@ -110,6 +110,30 @@ class DraftController extends Controller
     {
         Gate::authorize('transition', [$article, 'submit']);
 
+        $request->validate([
+            'lock_version' => ['nullable', 'integer', 'min:0'],
+        ], [
+            'lock_version.integer' => 'La version de l’article est invalide.',
+            'lock_version.min' => 'La version de l’article est invalide.',
+        ]);
+
+        // Même verrou que l'enregistrement : le dépôt porte sur la version que
+        // l'écran a affichée. Une autre valeur signifie qu'un tiers a
+        // enregistré entre-temps, et les éditeurs reliraient alors un texte
+        // que l'auteur n'a pas vu (séance 183).
+        $expected = $request->input('lock_version');
+        $current = (int) $article->lock_version;
+
+        if ($expected !== null && (int) $expected !== $current) {
+            return response()->json([
+                'error' => [
+                    'code' => 'VERSION_CONFLICT',
+                    'message' => 'Cet article a été modifié ailleurs. Rechargez-le avant de le déposer en relecture.',
+                    'lock_version' => $current,
+                ],
+            ], 409);
+        }
+
         /** @var User $user */
         $user = $request->user();
 

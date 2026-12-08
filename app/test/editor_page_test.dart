@@ -67,6 +67,11 @@ class _RecordingEditor implements EditorApi {
   String? lastCategory;
   String? lastToken;
   int? lastLock;
+  int? lastSubmitLock;
+
+  /// Version que le serveur renvoie à la création : les cas qui vérifient le
+  /// dépôt s'en servent pour distinguer la version annoncée d'un zéro.
+  int createLock = 0;
 
   bool conflictOnUpdate = false;
 
@@ -83,24 +88,29 @@ class _RecordingEditor implements EditorApi {
     lastCategory = category;
     lastToken = token;
 
-    return const Draft(
+    return Draft(
       id: 'brouillon-1',
       slug: 'le-pont-de-bondoukou',
       status: 'DRAFT',
-      lockVersion: 0,
+      lockVersion: createLock,
     );
   }
 
   @override
-  Future<Draft> submitDraft({required String token, required String id}) async {
+  Future<Draft> submitDraft({
+    required String token,
+    required String id,
+    required int lockVersion,
+  }) async {
     submits++;
     lastToken = token;
+    lastSubmitLock = lockVersion;
 
     return Draft(
       id: id,
       slug: 'le-pont-de-bondoukou',
       status: 'SUBMITTED',
-      lockVersion: 2,
+      lockVersion: lockVersion + 1,
     );
   }
 
@@ -296,6 +306,31 @@ void main() {
           .onPressed,
       isNull,
     );
+  });
+
+  testWidgets('le dépôt annonce la version que le serveur a renvoyée', (
+    tester,
+  ) async {
+    useWideScreen(tester);
+
+    // La fiche revient en version 4 : c'est ce numéro que le dépôt doit
+    // annoncer, sinon les éditeurs relisent un texte antérieur.
+    server.createLock = 4;
+
+    await openEditor(tester);
+    await fillDraft(tester);
+    await selectCategory(tester, 'histoire');
+    await tester.tap(find.byKey(const Key('editor-save')));
+    await tester.pumpAndSettle();
+
+    final submit = find.byKey(const Key('editor-submit'));
+    await tester.ensureVisible(submit);
+    await tester.pumpAndSettle();
+    await tester.tap(submit);
+    await tester.pumpAndSettle();
+
+    expect(server.submits, 1);
+    expect(server.lastSubmitLock, 4);
   });
 
   testWidgets('un conflit d’édition est affiché, sans écraser', (tester) async {

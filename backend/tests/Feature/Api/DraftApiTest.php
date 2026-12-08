@@ -133,6 +133,38 @@ it('dépose le brouillon pour relecture et pose un jalon de version', function (
         ->and(ArticleVersion::query()->where('article_id', $article->getKey())->count())->toBe(1);
 });
 
+it('refuse un dépôt lancé depuis une version périmée', function () {
+    $contributor = User::factory()->create(['role' => UserRole::CONTRIBUTOR]);
+    $token = ApiToken::issue($contributor);
+
+    $created = $this->withToken($token)->postJson('/api/v1/editor/drafts', draftPayload())->json('data');
+
+    // Un autre onglet enregistre le texte : la fiche passe en version 1.
+    $this->withToken($token)
+        ->patchJson('/api/v1/editor/drafts/'.$created['id'], draftPayload(['lock_version' => 0]))
+        ->assertOk();
+
+    // Le premier onglet dépose avec la version qu'il affichait encore.
+    $this->withToken($token)
+        ->postJson('/api/v1/editor/drafts/'.$created['id'].'/submit', ['lock_version' => 0])
+        ->assertStatus(409)
+        ->assertJsonPath('error.code', 'VERSION_CONFLICT')
+        ->assertJsonPath('error.lock_version', 1);
+
+    $article = Article::query()->firstOrFail();
+
+    // Rien n'a bougé : ni statut, ni version, ni jalon de relecture.
+    expect($article->status)->toBe(ArticleStatus::DRAFT)
+        ->and($article->lock_version)->toBe(1)
+        ->and(ArticleVersion::query()->count())->toBe(0);
+
+    // Avec la version en cours, le dépôt passe.
+    $this->withToken($token)
+        ->postJson('/api/v1/editor/drafts/'.$article->getKey().'/submit', ['lock_version' => 1])
+        ->assertOk()
+        ->assertJsonPath('data.status', 'SUBMITTED');
+});
+
 it('refuse un second dépôt et l’écriture après dépôt', function () {
     $contributor = User::factory()->create(['role' => UserRole::CONTRIBUTOR]);
     $token = ApiToken::issue($contributor);
