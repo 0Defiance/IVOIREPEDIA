@@ -59,6 +59,15 @@ class UserController extends Controller
             return back()->with('status', 'Le rôle est inchangé.');
         }
 
+        // Un rôle éditorial ouvre les écritures et les courriels de relecture :
+        // sans adresse confirmée, la personne ne serait ni joignable ni
+        // récupérable. Une rétrogradation, elle, reste toujours possible.
+        if ($role->canContribute() && $user->email_verified_at === null) {
+            return back()->withErrors([
+                'role' => "{$user->name} doit confirmer son adresse avant de recevoir un rôle éditorial.",
+            ]);
+        }
+
         $user->update(['role' => $role]);
 
         return back()->with('status', "{$user->name} est désormais {$role->label()}.");

@@ -173,6 +173,38 @@ it('laisse un administrateur changer un rôle', function () {
     expect($contributor->refresh()->role)->toBe(UserRole::EDITOR);
 });
 
+it('refuse un rôle éditorial sans adresse confirmée', function () {
+    $admin = User::factory()->admin()->create();
+    $reader = User::factory()->unverified()->create();
+
+    $this->actingAs($admin)
+        ->patch(route('admin.users.role', $reader), ['role' => 'CONTRIBUTOR'])
+        ->assertRedirect()
+        ->assertSessionHasErrors('role');
+
+    expect($reader->refresh()->role)->toBe(UserRole::READER);
+
+    // Adresse confirmée : la promotion passe, sans autre changement.
+    $reader->forceFill(['email_verified_at' => now()])->save();
+
+    $this->actingAs($admin)
+        ->patch(route('admin.users.role', $reader), ['role' => 'CONTRIBUTOR'])
+        ->assertRedirect();
+
+    expect($reader->refresh()->role)->toBe(UserRole::CONTRIBUTOR);
+});
+
+it('laisse rétrograder un compte éditorial non confirmé', function () {
+    $admin = User::factory()->admin()->create();
+    $editor = User::factory()->editor()->unverified()->create();
+
+    $this->actingAs($admin)
+        ->patch(route('admin.users.role', $editor), ['role' => 'READER'])
+        ->assertRedirect();
+
+    expect($editor->refresh()->role)->toBe(UserRole::READER);
+});
+
 it('ferme la gestion des comptes aux éditeurs', function () {
     $editor = User::factory()->editor()->create();
     $contributor = User::factory()->contributor()->create();
