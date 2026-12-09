@@ -20,6 +20,10 @@
 
 **Vérifié en local** : `composer test` → **298 tests (6 410 assertions)**, `composer format:check` (227 fichiers) et `composer analyse` (« No errors ») propres. 1 cas ajouté (`AdminAccountActionsTest`, 56 assertions au total) : changement de rôle → courriel dont l'objet parle du rôle et dont le corps nomme « Éditeur » ; suspension → objet « suspendu » ; réactivation → objet « réactivé » ; **3** envois en tout ; un rôle inchangé et une réactivation sans effet n'ajoutent aucun envoi.
 
+**Déployé et prouvé sur le serveur** : serveur de `093d1e9` à `1a8b967`, `composer install --no-dev --optimize-autoloader`, `migrate --force` → « Nothing to migrate », caches reconstruits. Preuve par le panneau réel avec trois comptes de contrôle : connexion des deux ADMIN → **302**, promotion → **302**, suspension → **302**, réactivation → **302** — chaque action écrit sa trace **et** envoie son courriel sans erreur de transport (`MAIL_MAILER=sendmail`). Les trois courriels ont été rendus par la vraie notification sur les lignes réellement écrites : « Votre rôle a changé — Ivoirepedia » (« Votre rôle sur Ivoirepedia est désormais : Éditeur. »), « Votre compte est suspendu — Ivoirepedia » (pourquoi, applications déconnectées, écrire à la rédaction), « Votre compte est réactivé — Ivoirepedia ». La page `/admin/journal-comptes` continue de montrer les **3** actions. Comptes de contrôle, traces et jetons supprimés — `users=1`, `account_actions=0`, `tokens=0` —, sonde PHP effacée. Une seule ligne dans `laravel.log` ce jour-là, et elle vient de la sonde elle-même (une erreur de conversion dans le script de rendu), pas de l'application.
+
+**Non vérifié** : aucun courriel n'a été lu dans une boîte — `example.test` rebondit (même limite que depuis la séance 193). Preuve d'envoi : réponses **302** sans erreur de transport, lignes `account_actions` écrites, et contenu rendu par la notification réelle. Aucune modification de `app/`, pas de rebuild web.
+
 **Reste** : la tâche planifiée du panneau ; copie hors-site ; campagne des onze communes.
 
 ---
