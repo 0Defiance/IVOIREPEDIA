@@ -20,6 +20,10 @@
 
 **Vérifié en local** : `composer test` → **288 tests (6 315 assertions)**, `composer format:check` (223 fichiers) et `composer analyse` (« No errors ») propres. 3 cas ajoutés (`PurgeVerificationTokensTest`) : la commande supprime une ligne utilisée, une périmée et une périmée déjà utilisée, **garde** le lien vivant, puis annonce **0** au second passage ; `--dry-run` compte **1** et laisse les 2 lignes ; et un renvoi de lien de confirmation par la route réelle (`POST /api/v1/auth/email/verification`, jeton porteur) supprime au passage une ligne périmée et une ligne utilisée, en laissant **une** seule ligne — le lien qui vient de partir.
 
+**Déployé et prouvé sur le serveur** : serveur de `c06efa8` à `06d6903`, `composer install --no-dev --optimize-autoloader`, `migrate --force` → « Nothing to migrate », caches reconstruits ; `php artisan list tokens` montre `tokens:purge`. Preuve avec un compte de contrôle (`POST /api/v1/auth/register` → **201**, un lien de confirmation vivant) et deux lignes mortes ajoutées par une sonde : `tokens:purge --dry-run` annonce **2** et laisse les 3 lignes ; `tokens:purge` les supprime (**« 2 jeton(s) utilisé(s) ou périmé(s) supprimé(s). »**) et il ne reste que le lien vivant ; un second passage annonce **0**. Preuve de la purge au passage : une ligne périmée et une ligne utilisée de nouveau posées, puis `POST /api/v1/auth/email/verification` par jeton porteur → **200**, et ces deux lignes ont disparu — il reste les deux liens vivants. `storage/logs/laravel.log` n'a rien reçu le 9 décembre (0 ligne). Compte de contrôle et jetons supprimés — `users=1`, `tokens=0` —, sonde PHP effacée.
+
+**Non vérifié** : la planification de 4 h 10 ne partira pas tant que la tâche du panneau n'existe pas ; c'est la purge au passage qui la remplace. Les courriels vers `example.test` ne partent pas dans une boîte ; aucune modification de `app/`, pas de rebuild web.
+
 **Reste** : la tâche planifiée du panneau (4 h 10 ne partira pas sans elle, la purge au passage la remplace en attendant) ; tracer aussi rôle, suspension et réactivation dans `account_actions` ; copie hors-site ; campagne des onze communes.
 
 ---
