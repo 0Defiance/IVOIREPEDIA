@@ -4,9 +4,31 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.76 · **Dernière mise à jour** : 9 décembre 2026
+**Version** : 1.77 · **Dernière mise à jour** : 9 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **301 tests backend (6 423 assertions)** et **96 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 656 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 206 — 9 décembre 2026 · Le mot de passe demande dix caractères
+
+**Demandé** : trancher l'écart des 8 contre 10 caractères relevé au CDC 2.1, aligner le code ou `docs/SECURITE.md`, régénérer le CDC et pousser.
+
+**Décision** : le seuil documenté l'emporte. Dix caractères, comme `docs/SECURITE.md` l'annonce depuis la revue de sécurité ; le code s'aligne sur la revue, pas l'inverse.
+
+**Côté serveur** : `RegisterRequest` et `ResetPasswordRequest` passent de `min:8` à `min:10`, et le message devient « Le mot de passe doit contenir au moins 10 caractères. ». Ce sont les deux seuls endroits qui fixaient le seuil.
+
+**Côté application** : `auth_page.dart` (formulaire d'inscription) et `password_reset_page.dart` (nouveau mot de passe) valident sur dix, avec le même message et les mêmes textes d'aide (« Au moins 10 caractères »).
+
+**Comptes existants** : rien ne change pour eux. Le seuil ne s'applique qu'à la création d'un compte et au changement de mot de passe ; la connexion ne vérifie pas de longueur.
+
+**Tests ajoutés ou ajustés** : `AuthTest` gagne un cas qui prouve la limite — neuf caractères refusés, **avec le message exact**, dix acceptés ; `PasswordResetTest` refait la preuve sur le changement de mot de passe (`neuf-cars` au lieu de `court`) ; `app/test/auth_test.dart` vérifie que l'écran d'inscription atteint par « Créer un compte » garde la personne sur place et affiche la règle.
+
+**Vérifié** : `composer test` → **302 tests (6 430 assertions)**, `composer format:check` et `composer analyse` sans erreur ; `dart format --set-exit-if-changed lib test`, `flutter analyze` et `flutter test` → **97 tests**, tous verts. Le CDC régénéré fait toujours **42 pages**, table des matières de 32 entrées **sans écart de numéro** (contrôle par extraction) ; la page des règles de validation relue à l'image : le tableau, le message et la note de bas de tableau disent dix.
+
+**Abandonné** : la note du CDC 2.1 qui laissait l'écart « à trancher » est remplacée par la règle appliquée. `docs/SECURITE.md` ne change pas de seuil : sa ligne cesse d'annoncer « 10 cas » et cite les deux fichiers de test.
+
+**Reste** : rien. Le serveur n'est pas redéployé, aucun changement n'y est demandé pour l'instant.
 
 ---
 

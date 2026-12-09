@@ -70,6 +70,24 @@ it('refuse une inscription incomplète ou déjà prise', function () {
     expect(User::query()->count())->toBe(1);
 });
 
+it('exige dix caractères au mot de passe', function () {
+    // Neuf caractères : refusé, avec le message que l'application affiche.
+    $this->postJson('/api/v1/auth/register', registerPayload([
+        'password' => 'neuf-cars',
+        'password_confirmation' => 'neuf-cars',
+    ]))->assertStatus(422)
+        ->assertJsonValidationErrors('password')
+        ->assertJsonPath('errors.password.0', 'Le mot de passe doit contenir au moins 10 caractères.');
+
+    // Dix caractères : accepté.
+    $this->postJson('/api/v1/auth/register', registerPayload([
+        'password' => 'dix-cars!!',
+        'password_confirmation' => 'dix-cars!!',
+    ]))->assertCreated();
+
+    expect(User::query()->count())->toBe(1);
+});
+
 it('ne laisse jamais choisir un rôle élevé', function () {
     $this->postJson('/api/v1/auth/register', registerPayload(['role' => 'ADMIN']))
         ->assertCreated()

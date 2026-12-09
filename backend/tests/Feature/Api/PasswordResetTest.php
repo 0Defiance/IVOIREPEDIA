@@ -127,10 +127,11 @@ it('valide le nouveau mot de passe', function () {
     $this->postJson('/api/v1/auth/reset-password', [
         'email' => 'awa@example.test',
         'token' => 'un-jeton-assez-long-pour-passer',
-        'password' => 'court',
+        'password' => 'neuf-cars',
         'password_confirmation' => 'différent',
     ])->assertStatus(422)
-        ->assertJsonValidationErrors(['password']);
+        ->assertJsonValidationErrors(['password'])
+        ->assertJsonPath('errors.password.0', 'Le mot de passe doit contenir au moins 10 caractères.');
 });
 
 it('ne renvoie pas de second courriel dans la minute', function () {

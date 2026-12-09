@@ -104,7 +104,7 @@ déployé et le HTML rendu du panneau comme d'une page d'article.
 | Injection SQL | Eloquent / Query Builder, `DB::raw` lié | ✅ | `GET /api/v1/search?q=' OR 1=1--` → `200`, JSON valide, `total: 0` (aucune fuite) |
 | XSS | Contenu JSON rendu par Flutter, HTML serveur nettoyé | ✅ | `GET /api/v1/search?q=<script>alert(1)</script>` → `application/json`, la requête est renvoyée échappée (`<\/script>`) ; les pages pré-rendues passent par Blade (échappement `{{ }}`) |
 | CSRF | `SameSite=Lax` + jetons sur les mutations | ✅ | Cookie de session `samesite=lax` ; mutations de l'API protégées par jeton porteur, pas par cookie |
-| Mots de passe | `Hash::make`, ≥ 10 caractères, jamais loggés | ✅ | 10 cas dans `tests/Feature/Api/AuthTest.php` ; `422` vérifié en production sur un corps vide |
+| Mots de passe | `Hash::make`, ≥ 10 caractères, jamais loggés | ✅ | Seuil vérifié dans `tests/Feature/Api/AuthTest.php` (9 refusés, 10 acceptés) et `PasswordResetTest.php` ; `422` vérifié en production sur un corps vide |
 | Brute-force | `RateLimiter` sur `/login`, `/register`, `/forgot-password` | ✅ | 12 tentatives de connexion → `422, 422` puis **`429`** jusqu'à la fin de la fenêtre |
 | Énumération de comptes | Réponses identiques | ✅ | `POST /auth/forgot-password` répond pareil pour un compte connu et inconnu (`PasswordResetService`) |
 | Jetons (reset) | ≥ 32 octets, hachés, usage unique, expiration | ✅ | `PasswordResetService` : `token_hash`, consommation unique, expiration |

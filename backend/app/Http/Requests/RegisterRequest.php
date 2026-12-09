@@ -25,7 +25,7 @@ class RegisterRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'min:2', 'max:100'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8', 'max:255', 'confirmed'],
+            'password' => ['required', 'string', 'min:10', 'max:255', 'confirmed'],
         ];
     }
 
@@ -42,7 +42,7 @@ class RegisterRequest extends FormRequest
             'email.email' => 'Cette adresse électronique n’est pas valide.',
             'email.unique' => 'Un compte existe déjà avec cette adresse.',
             'password.required' => 'Choisissez un mot de passe.',
-            'password.min' => 'Le mot de passe doit contenir au moins 8 caractères.',
+            'password.min' => 'Le mot de passe doit contenir au moins 10 caractères.',
             'password.confirmed' => 'Les deux mots de passe ne correspondent pas.',
         ];
     }

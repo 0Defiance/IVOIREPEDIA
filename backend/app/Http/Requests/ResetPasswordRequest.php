@@ -20,7 +20,7 @@ class ResetPasswordRequest extends FormRequest
         return [
             'email' => ['required', 'string', 'email', 'max:255'],
             'token' => ['required', 'string', 'min:20', 'max:255'],
-            'password' => ['required', 'string', 'min:8', 'max:255', 'confirmed'],
+            'password' => ['required', 'string', 'min:10', 'max:255', 'confirmed'],
         ];
     }
 
@@ -33,7 +33,7 @@ class ResetPasswordRequest extends FormRequest
             'email.required' => 'Indiquez votre adresse électronique.',
             'token.required' => 'Ce lien est incomplet. Demandez-en un nouveau.',
             'password.required' => 'Choisissez un mot de passe.',
-            'password.min' => 'Le mot de passe doit contenir au moins 8 caractères.',
+            'password.min' => 'Le mot de passe doit contenir au moins 10 caractères.',
             'password.confirmed' => 'Les deux mots de passe ne correspondent pas.',
         ];
     }

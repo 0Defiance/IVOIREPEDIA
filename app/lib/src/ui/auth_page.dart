@@ -64,8 +64,8 @@ class _AuthPageState extends State<AuthPage> {
   }
 
   String? _validatePassword(String? value) {
-    if ((value ?? '').length < 8) {
-      return 'Le mot de passe doit contenir au moins 8 caractères.';
+    if ((value ?? '').length < 10) {
+      return 'Le mot de passe doit contenir au moins 10 caractères.';
     }
 
     return null;
@@ -237,7 +237,7 @@ class _AuthPageState extends State<AuthPage> {
               },
               decoration: InputDecoration(
                 labelText: 'Mot de passe',
-                hintText: widget.register ? 'Au moins 8 caractères' : null,
+                hintText: widget.register ? 'Au moins 10 caractères' : null,
                 suffixIcon: IconButton(
                   tooltip: _obscure ? 'Afficher' : 'Masquer',
                   onPressed: () => setState(() => _obscure = !_obscure),

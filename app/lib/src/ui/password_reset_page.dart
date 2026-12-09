@@ -83,8 +83,8 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
   }
 
   String? _validatePassword(String? value) {
-    if ((value ?? '').length < 8) {
-      return 'Le mot de passe doit contenir au moins 8 caractères.';
+    if ((value ?? '').length < 10) {
+      return 'Le mot de passe doit contenir au moins 10 caractères.';
     }
 
     return null;
@@ -157,7 +157,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
                       : 'Mot de passe oublié',
                   intro: _choosing
                       ? 'Ce lien est valable une heure et ne sert qu’une fois. '
-                            'Choisissez un mot de passe d’au moins 8 caractères.'
+                            'Choisissez un mot de passe d’au moins 10 caractères.'
                       : 'Indiquez l’adresse de votre compte : si elle est inscrite, '
                             'un lien de réinitialisation lui est envoyé. La lecture '
                             'reste libre et sans compte.',
@@ -218,7 +218,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
                 validator: _validatePassword,
                 decoration: InputDecoration(
                   labelText: 'Nouveau mot de passe',
-                  hintText: 'Au moins 8 caractères',
+                  hintText: 'Au moins 10 caractères',
                   suffixIcon: IconButton(
                     tooltip: _obscure ? 'Afficher' : 'Masquer',
                     onPressed: () => setState(() => _obscure = !_obscure),

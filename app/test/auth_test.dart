@@ -383,6 +383,39 @@ void main() {
     expect(find.text('Adresse ou mot de passe incorrect.'), findsOneWidget);
   });
 
+  testWidgets('la création de compte refuse neuf caractères de mot de passe', (
+    tester,
+  ) async {
+    final store = AuthStore(api: FakeAuthApi());
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1280, 1000);
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(IvoirepediaApp(api: FakeApi(), auth: store));
+    await tester.pumpAndSettle();
+
+    await revealHeader(tester);
+    await tester.tap(find.byKey(const Key('account-signup')));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byKey(const Key('auth-name')), 'Koffi Yao');
+    await tester.enterText(
+      find.byKey(const Key('auth-email')),
+      'koffi@example.test',
+    );
+    await tester.enterText(find.byKey(const Key('auth-password')), 'neuf-cars');
+    await tester.enterText(find.byKey(const Key('auth-confirm')), 'neuf-cars');
+    await tester.tap(find.byKey(const Key('auth-submit')));
+    await tester.pumpAndSettle();
+
+    // Le formulaire reste sur place, avec la règle annoncée.
+    expect(
+      find.text('Le mot de passe doit contenir au moins 10 caractères.'),
+      findsOneWidget,
+    );
+    expect(store.signedIn, isFalse);
+  });
+
   testWidgets(
     'le lien « mot de passe oublié » demande un lien sans révéler le compte',
     (tester) async {

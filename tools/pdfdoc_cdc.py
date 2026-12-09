@@ -575,7 +575,7 @@ def build_cdc() -> Path:
         state_table(
             HEAD,
             [
-                ["EF-CPT-01", "L’inscription exige un nom (2 à 100 caractères), une adresse unique et un mot de passe de 8 caractères minimum, confirmé. Le rôle créé est toujours READER ; aucun rôle n’est accepté depuis la requête.", "Doit", "Livré", "RegisterRequest, AuthTest."],
+                ["EF-CPT-01", "L’inscription exige un nom (2 à 100 caractères), une adresse unique et un mot de passe de 10 caractères minimum, confirmé. Le rôle créé est toujours READER ; aucun rôle n’est accepté depuis la requête.", "Doit", "Livré", "RegisterRequest, AuthTest."],
                 ["EF-CPT-02", "Un lien de vérification est envoyé à l’inscription ; il est à usage unique, expirant et haché en base.", "Doit", "Livré", "verification_tokens.token_hash, EmailVerificationPage."],
                 ["EF-CPT-03", "La connexion délivre un jeton de 64 caractères, stocké haché (SHA-256), valable 60 jours et révocable.", "Doit", "Livré", "ApiToken::issue, middleware auth.token."],
                 ["EF-CPT-04", "La déconnexion supprime le jeton utilisé, et seulement celui-là.", "Doit", "Livré", "AuthController::logout, test dédié."],
@@ -1183,7 +1183,7 @@ def build_cdc() -> Path:
             [
                 ["name", "Requis, 2 à 100 caractères", "« Indiquez votre nom. »"],
                 ["email", "Requis, adresse valide, 255 au plus, unique après normalisation en minuscules", "« Un compte existe déjà avec cette adresse. »"],
-                ["password", "Requis, 8 caractères minimum, 255 au plus, confirmé", "« Le mot de passe doit contenir au moins 8 caractères. »"],
+                ["password", "Requis, 10 caractères minimum, 255 au plus, confirmé", "« Le mot de passe doit contenir au moins 10 caractères. »"],
                 ["password_confirmation", "Identique au mot de passe", "« Les deux mots de passe ne correspondent pas. »"],
                 ["token (réinitialisation)", "Requis, 20 à 255 caractères, usage unique", "« Ce lien est incomplet. Demandez-en un nouveau. »"],
                 ["email (changement)", "Adresse valide, non utilisée", "Refus explicite si l’adresse est prise"],
@@ -1194,10 +1194,11 @@ def build_cdc() -> Path:
         ),
         spacer(3),
         p(
-            "Constat à trancher : la revue de sécurité (docs/SECURITE.md) annonce 10 caractères "
-            "minimum, alors que la validation appliquée en demande 8. Le présent document retient "
-            "8, seuil réellement appliqué ; l’écart doit être corrigé dans la revue ou dans la "
-            "règle, pas laissé tacite.",
+            "Le seuil est le même partout : inscription et réinitialisation demandent dix "
+            "caractères, la validation serveur comme les deux formulaires de l’application ; "
+            "`AuthTest` et `PasswordResetTest` vérifient qu’un mot de passe de neuf caractères "
+            "est refusé avec ce message. Les comptes existants gardent leur mot de passe : la "
+            "règle ne s’applique qu’à la création et au changement.",
             "small",
         ),
         h2("15.2 Article et brouillon"),
@@ -1267,7 +1268,7 @@ def build_cdc() -> Path:
                 ["ENF-DISPO-01", "Disponibilité", "99,5 % par mois", "À mesurer"],
                 ["ENF-DISPO-02", "Sauvegardes", "Quotidiennes, base et fichiers, restauration testée", "Livré"],
                 ["ENF-DISPO-03", "Reprise après incident", "Quatre heures au maximum", "Prévu"],
-                ["ENF-SEC-01", "Mots de passe", "bcrypt 12 tours ; 8 caractères minimum appliqués", "Livré"],
+                ["ENF-SEC-01", "Mots de passe", "bcrypt 12 tours ; 10 caractères minimum appliqués", "Livré"],
                 ["ENF-SEC-02", "Jetons", "64 caractères, hachés SHA-256, 60 jours, révocables", "Livré"],
                 ["ENF-SEC-03", "Anti-abus", "Plafonds par route sur connexion, inscription, réinitialisation, contact, recherche", "Livré"],
                 ["ENF-SEC-04", "En-têtes", "CSP bloquante, HSTS, nosniff, X-Frame-Options, Referrer-Policy", "Livré"],
@@ -1329,7 +1330,7 @@ def build_cdc() -> Path:
                 ["Injection SQL", "Eloquent et requêtes liées ; aucune concaténation", "Vérifié"],
                 ["XSS", "JSON rendu par Flutter ; Blade échappe ; aucun HTML stocké", "Vérifié"],
                 ["CSRF", "SameSite=Lax ; mutations d’API par jeton, pas par cookie", "Vérifié"],
-                ["Mots de passe faibles", "8 caractères minimum, bcrypt, jamais journalisés", "Vérifié"],
+                ["Mots de passe faibles", "10 caractères minimum, bcrypt, jamais journalisés", "Vérifié"],
                 ["Force brute", "RateLimiter sur connexion, inscription, réinitialisation", "Vérifié"],
                 ["Énumération de comptes", "Réponses identiques sur mot de passe oublié", "Vérifié"],
                 ["Jetons volés", "Hachés en base, révocables, expiration, révocation à la suspension", "Vérifié"],
@@ -1407,7 +1408,7 @@ def build_cdc() -> Path:
                 ["2.4.7 Focus visible", "AA", "Contour vert de 1,6 px sur les champs et boutons", "Livré"],
                 ["2.2.2 Mettre en pause", "A", "Bandeau animé figé si le système réduit les animations", "Livré"],
                 ["3.3.1 Identification des erreurs", "A", "Message sous le champ, avec le nom du champ", "Livré"],
-                ["3.3.3 Suggestion d’erreur", "AA", "Message qui dit quoi corriger (« au moins 8 caractères »)", "Livré"],
+                ["3.3.3 Suggestion d’erreur", "AA", "Message qui dit quoi corriger (« au moins 10 caractères »)", "Livré"],
                 ["4.1.2 Nom, rôle, valeur", "A", "Libellés et rôles fournis par les composants Material", "Partiel"],
             ],
             [150, 44, 246, 59],
