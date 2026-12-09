@@ -266,6 +266,9 @@
                 <a href="{{ route('admin.users.index') }}" class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
                     <span class="dot"></span> Comptes
                 </a>
+                <a href="{{ route('admin.account-journal') }}" class="{{ request()->routeIs('admin.account-journal') ? 'active' : '' }}">
+                    <span class="dot"></span> Journal des comptes
+                </a>
             @endif
             <p class="nav-title" style="margin-top:18px">Lecture</p>
             <a href="{{ config('ivoirepedia.site_url') }}" target="_blank" rel="noopener">

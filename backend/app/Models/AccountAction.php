@@ -44,6 +44,9 @@ class AccountAction extends Model
     /** Une action historique est immuable : pas d'updated_at. */
     public const UPDATED_AT = null;
 
+    /** Types connus, proposés au filtre du journal des comptes. */
+    public const TYPES = [self::EMAIL_RECOVERY, self::ROLE_CHANGED, self::SUSPENDED, self::REINSTATED];
+
     /**
      * Libellé affiché dans la liste des comptes.
      *
@@ -52,7 +55,13 @@ class AccountAction extends Model
      */
     public function label(): string
     {
-        return match ($this->type) {
+        return self::labelOf($this->type);
+    }
+
+    /** Même phrase pour un type lu dans un filtre, sans modèle. */
+    public static function labelOf(string $type): string
+    {
+        return match ($type) {
             self::EMAIL_RECOVERY => 'Lien de secours envoyé',
             self::ROLE_CHANGED => 'Rôle changé',
             self::SUSPENDED => 'Compte suspendu',

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AccountJournalController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -83,5 +84,6 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
             ->name('users.email');
         Route::post('/utilisateurs/{user}/suspendre', [UserController::class, 'suspend'])->name('users.suspend');
         Route::post('/utilisateurs/{user}/reactiver', [UserController::class, 'reinstate'])->name('users.reinstate');
+        Route::get('/journal-comptes', AccountJournalController::class)->name('account-journal');
     });
 });
