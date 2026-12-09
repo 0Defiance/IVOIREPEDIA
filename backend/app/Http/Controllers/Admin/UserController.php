@@ -31,7 +31,7 @@ class UserController extends Controller
 
         $users = User::query()
             ->withCount('articles')
-            ->with('latestAccountAction.actor')
+            ->with(['latestAccountAction.actor', 'accountActions.actor'])
             ->when($search !== '', fn ($query) => $query->where(
                 fn ($inner) => $inner->where('name', 'like', '%'.$search.'%')
                     ->orWhere('email', 'like', '%'.$search.'%'),

@@ -47,6 +47,23 @@
                                 le {{ $lastAction->created_at?->translatedFormat('j F Y') }}
                             </div>
                         @endif
+                        @if ($user->accountActions->isNotEmpty())
+                            <details style="margin-top:4px">
+                                <summary class="meta" style="cursor:pointer">
+                                    Historique des actions ({{ $user->accountActions->count() }})
+                                </summary>
+                                <ul style="margin:6px 0 0;padding-left:16px">
+                                    @foreach ($user->accountActions as $action)
+                                        <li class="meta" style="margin-bottom:4px">
+                                            {{ $action->created_at?->translatedFormat('j F Y à H:i') }} —
+                                            <strong>{{ $action->label() }}</strong>
+                                            par {{ $action->actor?->name ?? 'un compte supprimé' }}
+                                            @if ($action->comment): {{ $action->comment }}@endif
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </details>
+                        @endif
                     </td>
                     <td class="meta">{{ $user->articles_count }}</td>
                     <td>

@@ -108,6 +108,37 @@ it('trace la suspension puis la réactivation', function () {
         ->assertSee('Compte réactivé par Awa la responsable');
 });
 
+it('montre tout l’historique du compte, du plus récent au plus ancien', function () {
+    $admin = User::factory()->admin()->create(['name' => 'Awa la responsable']);
+    $account = User::factory()->contributor()->create(['name' => 'Koffi']);
+    $quiet = User::factory()->create(['name' => 'Sans Historique']);
+
+    $this->actingAs($admin)->patch("/admin/utilisateurs/{$account->id}/role", ['role' => 'EDITOR'])->assertRedirect();
+    $this->actingAs($admin)->post(route('admin.users.suspend', $account))->assertRedirect();
+    $this->actingAs($admin)->post(route('admin.users.reinstate', $account))->assertRedirect();
+
+    $page = $this->actingAs($admin)
+        ->get('/admin/utilisateurs?q='.urlencode('Koffi'))
+        ->assertOk()
+        ->assertSee('Historique des actions (3)');
+
+    // Les trois lignes sont là, la plus récente d'abord, avec l'auteur.
+    $page->assertSeeInOrder([
+        'Compte réactivé',
+        'Compte suspendu',
+        'Rôle changé',
+    ]);
+
+    $page->assertSee('Rôle : Contributeur → Éditeur.')
+        ->assertSee('Awa la responsable');
+
+    // Un compte sans action n'affiche pas de bloc vide.
+    $this->actingAs($admin)
+        ->get('/admin/utilisateurs?q='.urlencode('Sans Historique'))
+        ->assertOk()
+        ->assertDontSee('Historique des actions');
+});
+
 it('n’ouvre ces traces qu’aux administrateurs', function () {
     $editor = User::factory()->editor()->create();
     $account = User::factory()->contributor()->create();

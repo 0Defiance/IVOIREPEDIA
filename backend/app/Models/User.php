@@ -76,10 +76,19 @@ class User extends Authenticatable
         return $this->hasMany(Article::class, 'author_id');
     }
 
-    /** @return HasMany<AccountAction, $this> */
+    /**
+     * Journal des actions sur ce compte, du plus récent au plus ancien.
+     *
+     * L'identifiant est un UUID ordonné : il départage deux actions écrites
+     * dans la même seconde, qui partageraient sinon un ordre instable.
+     *
+     * @return HasMany<AccountAction, $this>
+     */
     public function accountActions(): HasMany
     {
-        return $this->hasMany(AccountAction::class, 'target_user_id')->latest('created_at');
+        return $this->hasMany(AccountAction::class, 'target_user_id')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id');
     }
 
     /** Dernière action d'administration sur ce compte (trace du panneau). */
