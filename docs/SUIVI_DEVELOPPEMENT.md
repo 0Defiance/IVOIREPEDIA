@@ -27,7 +27,9 @@
 
 **Tests** : `tests/Unit/BackupWatchTest.php` parle désormais de 24 h (40 h → alerte, 23 h → silence, `after` à 86400 dans le courriel) et gagne un cas de bascule : un dump qui a 24 h moins une seconde ne déclenche rien, une seconde de plus déclenche l'envoi. Les cas existants (aucun dump, une alerte par jour, sans destinataire, autre base) passent tels quels.
 
-**Vérifié** : `composer test --filter="BackupWatch|DailyBackupTrigger|BackupRun"` → **11 tests (42 assertions)** verts, dont le nouveau cas de bascule.
+**Vérifié** : `composer test` → **303 tests (6 435 assertions)** verts, `composer format:check` et `composer analyse` sans erreur. Le filtre `BackupWatch|DailyBackupTrigger|BackupRun` donne 11 tests (42 assertions), dont le nouveau cas de bascule. Un cas du panneau (`AdminBackupStatusTest`) affirmait encore « seuil 36 h » : il attend désormais « seuil 24 h ».
+
+**Déployé et prouvé sur le serveur** : dépôt à `8c3b92b`, caches de configuration, de routes et de vues reconstruits. Lecture réelle par `BackupWatch::fromConfig()` : **seuil = 24 h**, âge du dernier dump = **23 h** (83 169 s, dump du 8 décembre 23 h 25 UTC), `stale = non`, destinataire `ivoirepedia@alwaysdata.net`. Le `.env` du serveur ne fixe pas `BACKUP_ALERT_AFTER` : le nouveau défaut s'applique, et l'alerte partira à la première visite après 00 h 25 UTC si aucun dump n'est arrivé.
 
 **Reste** : la tâche `schedule:run` du panneau, qui rendrait la sauvegarde indépendante du trafic — l'alerte prévient, elle ne répare pas.
 
