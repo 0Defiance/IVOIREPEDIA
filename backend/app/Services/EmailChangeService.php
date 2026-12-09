@@ -42,6 +42,37 @@ final class EmailChangeService
             throw new EmailChangeException('Mot de passe incorrect : l’adresse n’a pas été changée.');
         }
 
+        return $this->issue($user, $email) !== null;
+    }
+
+    /**
+     * Envoie le même lien sur demande d'un administrateur, sans mot de passe.
+     *
+     * Sert au compte dont l'adresse est mal tapée et dont le mot de passe est
+     * perdu : rien ne change avant le clic sur le lien, qui part vers la
+     * nouvelle adresse. Renvoie l'adresse normalisée visée, ou null dans le
+     * délai d'une minute entre deux envois.
+     *
+     * @throws EmailChangeException
+     */
+    public function requestByAdmin(User $user, string $email): ?string
+    {
+        // Message propre au panneau : le « votre » de la demande personnelle
+        // (route de l'application) ne s'adresse pas à l'administrateur.
+        if (mb_strtolower(trim($email)) === mb_strtolower((string) $user->email)) {
+            throw new EmailChangeException('C’est déjà l’adresse de ce compte.');
+        }
+
+        return $this->issue($user, $email);
+    }
+
+    /**
+     * Contrôles communs puis écriture de la demande et envoi du lien.
+     *
+     * @throws EmailChangeException
+     */
+    private function issue(User $user, string $email): ?string
+    {
         $email = mb_strtolower(trim($email));
 
         if ($email === mb_strtolower((string) $user->email)) {
@@ -59,7 +90,7 @@ final class EmailChangeService
             ->first();
 
         if ($last !== null && Carbon::parse($last->created_at)->gt(now()->subSeconds(self::COOLDOWN_SECONDS))) {
-            return false;
+            return null;
         }
 
         $plain = Str::random(48);
@@ -78,7 +109,7 @@ final class EmailChangeService
 
         Notification::route('mail', $email)->notify(new ConfirmEmailChangeNotification($plain));
 
-        return true;
+        return $email;
     }
 
     /**

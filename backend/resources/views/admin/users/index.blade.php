@@ -41,6 +41,12 @@
                                 <span class="pill draft">Adresse non confirmée</span>
                             @endif
                         </div>
+                        @if ($lastAction = $user->latestAccountAction)
+                            <div class="meta" title="{{ $lastAction->comment }}">
+                                Lien de secours envoyé par {{ $lastAction->actor?->name ?? 'un compte supprimé' }}
+                                le {{ $lastAction->created_at?->translatedFormat('j F Y') }}
+                            </div>
+                        @endif
                     </td>
                     <td class="meta">{{ $user->articles_count }}</td>
                     <td>
@@ -95,6 +101,18 @@
                                 </form>
                             @endcan
                         @endif
+                        @can('changeEmail', $user)
+                            <details style="margin-top:6px">
+                                <summary class="meta" style="cursor:pointer">Rétablir l’adresse</summary>
+                                <form method="post" action="{{ route('admin.users.email', $user) }}"
+                                      style="display:flex;gap:6px;margin-top:6px">
+                                    @csrf
+                                    <input type="email" name="email" required placeholder="Nouvelle adresse…"
+                                           aria-label="Nouvelle adresse de secours pour {{ $user->name }}">
+                                    <button class="btn ghost small" type="submit">Envoyer</button>
+                                </form>
+                            </details>
+                        @endcan
                     </td>
                 </tr>
             @endforeach
@@ -105,5 +123,7 @@
     <p class="meta" style="margin-top:12px">
         Suspendre un compte coupe aussi ses jetons : l’application de la personne est déconnectée immédiatement.
         Le dernier administrateur ne peut être ni suspendu ni rétrogradé.
+        « Rétablir l’adresse » envoie un lien vers une nouvelle adresse : rien ne change avant le clic,
+        et le clic confirme l’adresse, ce qui ouvre la réinitialisation du mot de passe et les rôles éditoriaux.
     </p>
 @endsection

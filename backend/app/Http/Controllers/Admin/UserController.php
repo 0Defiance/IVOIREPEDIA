@@ -3,8 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\UserRole;
+use App\Exceptions\EmailChangeException;
 use App\Http\Controllers\Controller;
+use App\Models\AccountAction;
 use App\Models\User;
+use App\Services\EmailChangeService;
 use App\Services\EmailVerificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -28,6 +31,7 @@ class UserController extends Controller
 
         $users = User::query()
             ->withCount('articles')
+            ->with('latestAccountAction.actor')
             ->when($search !== '', fn ($query) => $query->where(
                 fn ($inner) => $inner->where('name', 'like', '%'.$search.'%')
                     ->orWhere('email', 'like', '%'.$search.'%'),
@@ -97,6 +101,51 @@ class UserController extends Controller
         }
 
         return back()->with('status', "Un lien de confirmation part vers {$user->email}.");
+    }
+
+    /**
+     * Rétablit un compte dont l'adresse est fausse, sans exiger son mot de passe.
+     *
+     * Le lien part vers la nouvelle adresse et rien ne change avant le clic :
+     * une faute de frappe de l'administrateur ne ferme pas le compte. Une fois
+     * l'adresse confirmée, la personne peut réinitialiser son mot de passe et
+     * un rôle éditorial peut lui être donné (il exige une adresse confirmée).
+     */
+    public function updateEmail(Request $request, User $user, EmailChangeService $change): RedirectResponse
+    {
+        Gate::authorize('changeEmail', $user);
+
+        $data = $request->validate([
+            'email' => ['required', 'string', 'email', 'max:255'],
+        ], [
+            'email.required' => 'Indiquez la nouvelle adresse.',
+            'email.email' => 'Cette adresse n’a pas la forme d’une adresse électronique.',
+        ]);
+
+        try {
+            $target = $change->requestByAdmin($user, (string) $data['email']);
+        } catch (EmailChangeException $exception) {
+            return back()->withErrors(['email' => $exception->getMessage()]);
+        }
+
+        if ($target === null) {
+            return back()->with(
+                'status',
+                "Un lien est déjà parti pour {$user->name} il y a moins d’une minute : laissez-le arriver avant d’en redemander un.",
+            );
+        }
+
+        AccountAction::create([
+            'target_user_id' => $user->getKey(),
+            'actor_id' => (string) $request->user()?->getKey(),
+            'type' => AccountAction::EMAIL_RECOVERY,
+            'comment' => "Lien de secours envoyé à {$target} (adresse du compte : {$user->email}).",
+        ]);
+
+        return back()->with(
+            'status',
+            "Un lien de secours part vers {$target}. L’adresse actuelle de {$user->name} reste en place jusqu’au clic.",
+        );
     }
 
     public function suspend(User $user): RedirectResponse

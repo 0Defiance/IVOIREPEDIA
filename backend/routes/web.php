@@ -79,6 +79,8 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::patch('/utilisateurs/{user}/role', [UserController::class, 'updateRole'])->name('users.role');
         Route::post('/utilisateurs/{user}/confirmation', [UserController::class, 'resendVerification'])
             ->name('users.email-verification');
+        Route::post('/utilisateurs/{user}/adresse', [UserController::class, 'updateEmail'])
+            ->name('users.email');
         Route::post('/utilisateurs/{user}/suspendre', [UserController::class, 'suspend'])->name('users.suspend');
         Route::post('/utilisateurs/{user}/reactiver', [UserController::class, 'reinstate'])->name('users.reinstate');
     });

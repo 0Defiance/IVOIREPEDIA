@@ -49,6 +49,19 @@ class UserPolicy
     }
 
     /**
+     * Envoyer un lien de changement d'adresse à la nouvelle adresse.
+     *
+     * Aucun garde-fou sur le dernier ADMIN, ni sur soi-même : l'action ne
+     * change rien avant le clic sur un lien qui part vers une adresse non
+     * encore utilisée, et elle sert justement à récupérer un compte dont
+     * l'adresse est fausse. Le compte n'est donc pas fermé par erreur.
+     */
+    public function changeEmail(User $user, User $target): bool
+    {
+        return $user->role->canManageUsers();
+    }
+
+    /**
      * Renvoyer le lien de confirmation d'adresse.
      *
      * Pas de garde-fou sur le dernier ADMIN : l'action n'envoie qu'un courriel
