@@ -24,7 +24,9 @@ Générateur reproductible : `tools/build_pdf_documents.py` et `tools/pdfdoc_com
 
 **Vérifié** : les trois PDF s'ouvrent en A4 (22, 13 et 13 pages), les trois graisses d'Inter sont embarquées, aucun caractère manquant, aucune page vide ; la table des matières est calculée après une passe de mesure, puis contrôlée par extraction (les numéros annoncés correspondent aux pages réelles des titres) ; couvertures, tableaux, schéma d'architecture et planches de la charte relus à l'image. Aucune suite backend ou Flutter exécutée : la livraison ne touche ni `app/lib` ni `backend/app`.
 
-**Reste** : `IVOIREPEDIA_CONTEXT.md` §2 cite encore les PDF de 2025 ; à aligner sur ces trois documents dans une prochaine séance.
+**Aligné ensuite** : `IVOIREPEDIA_CONTEXT.md` §2 liste désormais les trois PDF de 2026 (IP-CDC-02, IP-STK-02, IP-CHG-01), avec une ligne « Archives 2025 » pour les anciens fichiers ; la note du §2.1 ne présente plus ceux-ci comme la référence. Version du contexte : 4.42.
+
+**Reste** : rien pour cette livraison.
 
 ---
 
