@@ -4,9 +4,34 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.75 · **Dernière mise à jour** : 9 décembre 2026
+**Version** : 1.76 · **Dernière mise à jour** : 9 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **301 tests backend (6 423 assertions)** et **96 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 656 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 205 — 9 décembre 2026 · Cahier des charges détaillé, version 2.1
+
+**Demandé** : « le cdc est trop simple, il faudrait être plus complet et plus détaillé ».
+
+**Le trou** : la version 2.0 tenait en 22 pages et restait un document de présentation — 50 exigences sans dictionnaire de données, un modèle de données résumé, un contrat d'API esquissé, aucun cas d'utilisation déroulé. Un développeur qui arrive ne pouvait pas recetter le produit avec ce document seul.
+
+**Livré** : `docs/CDC_IVOIREPEDIA_v2.pdf` réécrit en **version 2.1**, **42 pages**, 26 sections et 4 annexes (32 entrées de sommaire) :
+
+- section 9 : **63 exigences fonctionnelles** (`EF-*`) en sept domaines — 43 « Doit », dont 58 livrées, 2 partielles, 3 prévues —, chacune avec sa preuve (test, fichier, contrôle) et un tableau de répartition par domaine ;
+- section 10 : **11 cas d'utilisation** déroulés (acteur, avant, étapes, après, variantes et erreurs) ;
+- section 11 : catalogue des écrans et règles de navigation ;
+- sections 12 à 15 : workflow et ses huit transitions avec leurs effets, modèle de données et dictionnaire des colonnes, contrat d'API avec exemples de requête et de réponse, **24 exigences non fonctionnelles** (`ENF-*`) et règles de validation champ par champ, message d'erreur compris ;
+- sections 17 à 25 : sécurité, accessibilité, recette et scénarios d'acceptation, jalons, risques, exploitation et sauvegardes, coûts, cadre juridique, gouvernance documentaire ;
+- annexes : arborescence du dépôt, variables d'environnement, catalogue d'erreurs, volumes et état du contenu.
+
+**Générateur** : le texte du CDC vit maintenant dans `tools/pdfdoc_cdc.py` (`build_cdc`), importé par `tools/build_pdf_documents.py` ; `tools/pdfdoc_common.py` gagne `code_block` (blocs JSON et HTTP), `render_document` (deux passes) et une table des matières à hauteur fixe.
+
+**Vérifié** : 42 pages, table des matières de 32 entrées **sans aucun écart** entre les numéros annoncés et la page réelle de chaque titre (contrôle par extraction) ; couverture, sommaire, résumé, tableau d'exigences, cas d'utilisation, workflow, modèle de données, blocs JSON de l'API, règles de validation et annexes relus à l'image. Trois défauts corrigés en route : la table des 32 entrées débordait de la page du sommaire, la passe de mesure voyait une page de plus que le document final (tous les numéros étaient décalés de 1), et le texte annonçait 76 exigences pour 63 réelles. Aucune suite backend ou Flutter exécutée : la livraison ne touche ni `app/lib` ni `backend/app`.
+
+**Signalé sans le masquer** : la validation appliquée demande 8 caractères de mot de passe alors que `docs/SECURITE.md` en annonce 10 ; la garde `guard_publication` est allumée pour le type `INSTITUTION` seulement, et le document le dit.
+
+**Reste** : trancher l'écart des 8 contre 10 caractères, dans le code ou dans `docs/SECURITE.md`.
 
 ---
 

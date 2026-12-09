@@ -11,6 +11,7 @@ Les couleurs et la police viennent de l'application Flutter
 
 from __future__ import annotations
 
+import copy
 import os
 import tempfile
 from pathlib import Path
@@ -28,6 +29,7 @@ from reportlab.platypus import (
     Flowable,
     Frame,
     KeepTogether,
+    NextPageTemplate,
     PageBreak,
     PageTemplate,
     Paragraph,
@@ -289,6 +291,13 @@ def build_styles() -> dict[str, ParagraphStyle]:
                 textColor=MUTED,
                 leftIndent=16,
             ),
+            "mono": ParagraphStyle(
+                "mono",
+                fontName="Courier",
+                fontSize=7.4,
+                leading=10.6,
+                textColor=INK,
+            ),
             "quote": ParagraphStyle(
                 "quote",
                 fontName=FONT,
@@ -424,6 +433,7 @@ def state_table(
     """Tableau dont la colonne d'état est colorée (livré / partiel / prévu)."""
     colors = {
         "Livré": "#0E7B45",
+        "À mesurer": "#5B6459",
         "Partiel": "#C35F00",
         "Prévu": "#5B6459",
         "Hors MVP": "#828A7E",
@@ -563,6 +573,34 @@ def spacer(height: float = 8) -> Spacer:
     return Spacer(1, height)
 
 
+def code_block(lines: list[str], *, width: float = CONTENT_W) -> Table:
+    """Bloc de code ou de JSON, sur fond sable, sans retour à la ligne forcé."""
+    rows = []
+    for line in lines:
+        text = (
+            line.replace("&", "&amp;")
+            .replace("<", "&lt;")
+            .replace(">", "&gt;")
+            .replace("  ", "&nbsp;&nbsp;")
+            or "&nbsp;"
+        )
+        rows.append([Paragraph(text, st("mono"))])
+    box = Table(rows, colWidths=[width], hAlign="LEFT")
+    box.setStyle(
+        TableStyle(
+            [
+                ("BACKGROUND", (0, 0), (-1, -1), SAND),
+                ("BOX", (0, 0), (-1, -1), 0.5, LINE_SOFT),
+                ("LEFTPADDING", (0, 0), (-1, -1), 9),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 9),
+                ("TOPPADDING", (0, 0), (-1, -1), 1),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
+            ]
+        )
+    )
+    return box
+
+
 def toc() -> TableOfContents:
     entries = TableOfContents()
     entries.levelStyles = [st("toc0"), st("toc1")]
@@ -583,7 +621,10 @@ class StaticToc(Flowable):
         super().__init__()
         self.entries = entries
         self.width = width
-        self.height = 12 + len(entries) * 21
+        # Une table longue se resserre au lieu de déborder sur une seconde
+        # page, ce qui décalerait tous les numéros mesurés.
+        self.row = 21 if len(entries) <= 30 else max(13.0, 620 / len(entries))
+        self.height = 12 + len(entries) * self.row
 
     def wrap(self, availWidth, availHeight):
         return self.width, self.height
@@ -611,7 +652,7 @@ class StaticToc(Flowable):
                 c.setDash(0.8, 3.2)
                 c.line(start, y + 3, end, y + 3)
                 c.setDash()
-            y -= 21
+            y -= self.row
 
 
 # --------------------------------------------------------------------------
@@ -1146,4 +1187,60 @@ class Document(BaseDocTemplate):
 
 def cover_story() -> list:
     """La couverture est peinte par le gabarit ; il ne reste qu'à tourner."""
-    return [PageBreak()]
+    return [NextPageTemplate("body"), PageBreak()]
+
+
+def heading_pages(path: Path, story: list) -> list[tuple[str, int]]:
+    """Page réelle de chaque titre de niveau 1, mesurée dans un PDF produit."""
+    import pymupdf
+
+    entries: list[tuple[str, int]] = []
+    with pymupdf.open(path) as pdf:
+        for flowable in story:
+            if not isinstance(flowable, Heading) or flowable.level != 0:
+                continue
+            text = flowable.getPlainText()
+            page = 0
+            for index, page_object in enumerate(pdf):
+                found = False
+                for block in page_object.get_text("dict")["blocks"]:
+                    for line in block.get("lines", []):
+                        for span in line.get("spans", []):
+                            if span["size"] >= 17 and span["text"].strip() == text:
+                                found = True
+                                break
+                        if found:
+                            break
+                    if found:
+                        break
+                if found:
+                    page = index + 1
+                    break
+            entries.append((text, page))
+    return entries
+
+
+def render_document(doc: "BaseDocTemplate", cfg: dict, story: list, target: Path) -> None:
+    """Deux passes : plan de mesure sur une copie, puis document définitif."""
+    mesure = TMPDIR / f"{target.stem}-mesure.pdf"
+    try:
+        # La passe de mesure remplace la table par un bloc court : la table
+        # définitive tient sur une page, et la mesure doit voir la même
+        # pagination qu'elle, sinon tous les numéros sont décalés.
+        measure_story = copy.deepcopy(story)
+        for index, flowable in enumerate(measure_story):
+            if isinstance(flowable, TableOfContents):
+                measure_story[index] = Spacer(1, 100)
+                break
+        Document(str(mesure), cfg).multiBuild(measure_story)
+        entries = heading_pages(mesure, story)
+    except Exception:
+        doc.multiBuild(story)
+        return
+
+    for index, flowable in enumerate(story):
+        if isinstance(flowable, TableOfContents):
+            story[index] = StaticToc(entries)
+            break
+
+    Document(str(target), cfg).multiBuild(story)
