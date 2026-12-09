@@ -32,8 +32,34 @@ class AccountAction extends Model
     /** Lien de secours envoyé vers une nouvelle adresse par un administrateur. */
     public const EMAIL_RECOVERY = 'EMAIL_RECOVERY';
 
+    /** Rôle du compte changé depuis le panneau. */
+    public const ROLE_CHANGED = 'ROLE_CHANGED';
+
+    /** Compte suspendu : ses jetons porteurs sont révoqués en même temps. */
+    public const SUSPENDED = 'SUSPENDED';
+
+    /** Compte réactivé : il peut se reconnecter. */
+    public const REINSTATED = 'REINSTATED';
+
     /** Une action historique est immuable : pas d'updated_at. */
     public const UPDATED_AT = null;
+
+    /**
+     * Libellé affiché dans la liste des comptes.
+     *
+     * Un type inconnu garde une phrase neutre plutôt qu'une chaîne vide : une
+     * ligne ancienne reste lisible même si le panneau change de vocabulaire.
+     */
+    public function label(): string
+    {
+        return match ($this->type) {
+            self::EMAIL_RECOVERY => 'Lien de secours envoyé',
+            self::ROLE_CHANGED => 'Rôle changé',
+            self::SUSPENDED => 'Compte suspendu',
+            self::REINSTATED => 'Compte réactivé',
+            default => 'Action sur le compte',
+        };
+    }
 
     /** Compte visé par l'action. */
     public function target(): BelongsTo

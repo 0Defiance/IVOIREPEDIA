@@ -73,7 +73,18 @@ class UserController extends Controller
             ]);
         }
 
+        $previous = $user->role;
+
         $user->update(['role' => $role]);
+
+        // Un rôle ouvre ou ferme des droits : le journal des comptes garde qui
+        // l'a changé et depuis quel rôle.
+        AccountAction::create([
+            'target_user_id' => $user->getKey(),
+            'actor_id' => (string) $request->user()?->getKey(),
+            'type' => AccountAction::ROLE_CHANGED,
+            'comment' => "Rôle : {$previous->label()} → {$role->label()}.",
+        ]);
 
         return back()->with('status', "{$user->name} est désormais {$role->label()}.");
     }
@@ -148,23 +159,45 @@ class UserController extends Controller
         );
     }
 
-    public function suspend(User $user): RedirectResponse
+    public function suspend(Request $request, User $user): RedirectResponse
     {
         Gate::authorize('suspend', $user);
+
+        if ($user->isSuspended()) {
+            return back()->with('status', "{$user->name} est déjà suspendu.");
+        }
 
         $user->update(['suspended_at' => now()]);
 
         // Les jetons déjà émis tombent immédiatement avec le compte.
         $user->apiTokens()->delete();
 
+        AccountAction::create([
+            'target_user_id' => $user->getKey(),
+            'actor_id' => (string) $request->user()?->getKey(),
+            'type' => AccountAction::SUSPENDED,
+            'comment' => 'Compte suspendu : ses jetons porteurs sont révoqués.',
+        ]);
+
         return back()->with('status', "{$user->name} est suspendu.");
     }
 
-    public function reinstate(User $user): RedirectResponse
+    public function reinstate(Request $request, User $user): RedirectResponse
     {
         Gate::authorize('reinstate', $user);
 
+        if (! $user->isSuspended()) {
+            return back()->with('status', "{$user->name} peut déjà se connecter.");
+        }
+
         $user->update(['suspended_at' => null]);
+
+        AccountAction::create([
+            'target_user_id' => $user->getKey(),
+            'actor_id' => (string) $request->user()?->getKey(),
+            'type' => AccountAction::REINSTATED,
+            'comment' => 'Compte réactivé : il peut se connecter de nouveau.',
+        ]);
 
         return back()->with('status', "{$user->name} peut de nouveau se connecter.");
     }

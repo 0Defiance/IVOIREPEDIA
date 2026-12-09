@@ -43,7 +43,7 @@
                         </div>
                         @if ($lastAction = $user->latestAccountAction)
                             <div class="meta" title="{{ $lastAction->comment }}">
-                                Lien de secours envoyé par {{ $lastAction->actor?->name ?? 'un compte supprimé' }}
+                                {{ $lastAction->label() }} par {{ $lastAction->actor?->name ?? 'un compte supprimé' }}
                                 le {{ $lastAction->created_at?->translatedFormat('j F Y') }}
                             </div>
                         @endif
