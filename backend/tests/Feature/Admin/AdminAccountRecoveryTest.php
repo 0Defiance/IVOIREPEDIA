@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\AccountAction;
+use App\Models\ApiToken;
 use App\Models\User;
 use App\Notifications\ConfirmEmailChangeNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -161,4 +162,53 @@ it('rend le compte récupérable : le clic confirme l’adresse et le rôle pass
         ->assertSessionHasNoErrors();
 
     expect($account->fresh()->role->value)->toBe('CONTRIBUTOR');
+});
+
+it('révoque les liens de changement déjà en attente pour ce compte', function () {
+    Notification::fake();
+
+    $admin = User::factory()->admin()->create();
+    $account = User::factory()->unverified()->create(['name' => 'Koffi', 'email' => 'koffi@exemple.test']);
+    $bearer = ApiToken::issue($account);
+
+    // Première demande, personnelle : l'adresse visée est `premiere@…`.
+    $this->withToken($bearer)
+        ->postJson('/api/v1/auth/email/change', [
+            'email' => 'premiere@exemple.test',
+            'password' => 'password',
+        ])
+        ->assertOk();
+
+    $old = recoveryLinkTokenOf('premiere@exemple.test');
+
+    $this->flushHeaders();
+
+    // Le délai d'une minute entre deux envois s'applique aussi au panneau :
+    // l'administrateur ne peut corriger qu'une fois ce délai passé.
+    $this->travel(2)->minutes();
+
+    // L'administrateur corrige : la demande abandonnée ne doit plus servir.
+    $this->actingAs($admin)
+        ->post("/admin/utilisateurs/{$account->id}/adresse", ['email' => 'seconde@exemple.test'])
+        ->assertRedirect();
+
+    $fresh = recoveryLinkTokenOf('seconde@exemple.test');
+
+    $rows = DB::table('verification_tokens')->where('type', 'EMAIL_CHANGE')->get();
+
+    expect($rows)->toHaveCount(1)
+        ->and($rows->first()->email)->toBe('seconde@exemple.test');
+
+    // L'ancien lien est mort : il ne ramène pas le compte sur l'adresse abandonnée.
+    $this->postJson('/api/v1/auth/email/change/confirm', ['token' => $old])
+        ->assertStatus(422)
+        ->assertJsonPath('error.code', 'INVALID_CHANGE_TOKEN');
+
+    expect($account->fresh()->email)->toBe('koffi@exemple.test');
+
+    // Le lien neuf, lui, confirme bien l'adresse demandée.
+    $this->postJson('/api/v1/auth/email/change/confirm', ['token' => $fresh])
+        ->assertOk()
+        ->assertJsonPath('data.user.email', 'seconde@exemple.test')
+        ->assertJsonPath('data.user.email_verified', true);
 });

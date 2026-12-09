@@ -53,6 +53,12 @@ final class EmailChangeService
      * nouvelle adresse. Renvoie l'adresse normalisée visée, ou null dans le
      * délai d'une minute entre deux envois.
      *
+     * Les liens encore en attente pour ce compte sont **révoqués** : sinon un
+     * ancien courriel, envoyé à une adresse que l'administrateur vient de
+     * remplacer, resterait utilisable et ramènerait le compte sur l'adresse
+     * abandonnée — peut-être celle de quelqu'un d'autre si elle a été reprise
+     * entre-temps.
+     *
      * @throws EmailChangeException
      */
     public function requestByAdmin(User $user, string $email): ?string
@@ -63,7 +69,7 @@ final class EmailChangeService
             throw new EmailChangeException('C’est déjà l’adresse de ce compte.');
         }
 
-        return $this->issue($user, $email);
+        return $this->issue($user, $email, revokePending: true);
     }
 
     /**
@@ -71,7 +77,7 @@ final class EmailChangeService
      *
      * @throws EmailChangeException
      */
-    private function issue(User $user, string $email): ?string
+    private function issue(User $user, string $email, bool $revokePending = false): ?string
     {
         $email = mb_strtolower(trim($email));
 
@@ -91,6 +97,16 @@ final class EmailChangeService
 
         if ($last !== null && Carbon::parse($last->created_at)->gt(now()->subSeconds(self::COOLDOWN_SECONDS))) {
             return null;
+        }
+
+        // Révocation après les contrôles et le délai : un refus (adresse prise)
+        // ou un envoi trop rapproché ne doit pas brûler les liens existants.
+        if ($revokePending) {
+            DB::table('verification_tokens')
+                ->where('user_id', $user->getKey())
+                ->where('type', self::TYPE)
+                ->whereNull('used_at')
+                ->delete();
         }
 
         $plain = Str::random(48);
