@@ -162,6 +162,53 @@ it('confirme la nouvelle adresse par le lien, une seule fois', function () {
         ->assertJsonPath('error.code', 'INVALID_CREDENTIALS');
 });
 
+it('révoque le lien d’une demande personnelle plus ancienne', function () {
+    Notification::fake();
+
+    $user = User::factory()->create(['email' => 'awa@example.test']);
+    $token = ApiToken::issue($user);
+
+    $this->withToken($token)
+        ->postJson('/api/v1/auth/email/change', [
+            'email' => 'premiere@example.test',
+            'password' => 'password',
+        ])
+        ->assertOk();
+
+    $old = emailChangeTokenOf('premiere@example.test');
+
+    // Deux demandes voisines : le délai d'une minute laisse passer la seconde.
+    $this->travel(2)->minutes();
+
+    $this->withToken($token)
+        ->postJson('/api/v1/auth/email/change', [
+            'email' => 'seconde@example.test',
+            'password' => 'password',
+        ])
+        ->assertOk();
+
+    $fresh = emailChangeTokenOf('seconde@example.test');
+
+    // Une seule demande vit : celle que la personne vient de faire.
+    $rows = DB::table('verification_tokens')->where('type', 'EMAIL_CHANGE')->get();
+
+    expect($rows)->toHaveCount(1)
+        ->and($rows->first()->email)->toBe('seconde@example.test');
+
+    // Le lien le plus ancien ne ramène pas le compte sur l'adresse abandonnée.
+    $this->postJson('/api/v1/auth/email/change/confirm', ['token' => $old])
+        ->assertStatus(422)
+        ->assertJsonPath('error.code', 'INVALID_CHANGE_TOKEN');
+
+    expect($user->fresh()->email)->toBe('awa@example.test');
+
+    // Le lien le plus récent, lui, confirme bien l'adresse demandée.
+    $this->postJson('/api/v1/auth/email/change/confirm', ['token' => $fresh])
+        ->assertOk()
+        ->assertJsonPath('data.user.email', 'seconde@example.test')
+        ->assertJsonPath('data.user.email_verified', true);
+});
+
 it('refuse un lien de changement expiré ou inconnu', function () {
     Notification::fake();
 

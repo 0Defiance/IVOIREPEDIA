@@ -34,6 +34,11 @@ final class EmailChangeService
      *
      * Renvoie faux quand rien n'est parti (demande trop rapprochée).
      *
+     * Les liens encore en attente pour ce compte sont **révoqués**, comme pour
+     * la voie administrateur : deux demandes voisines ne doivent pas coexister,
+     * sinon un clic sur la plus ancienne ramène le compte sur l'adresse
+     * abandonnée.
+     *
      * @throws EmailChangeException
      */
     public function request(User $user, string $email, string $password): bool
@@ -53,11 +58,11 @@ final class EmailChangeService
      * nouvelle adresse. Renvoie l'adresse normalisée visée, ou null dans le
      * délai d'une minute entre deux envois.
      *
-     * Les liens encore en attente pour ce compte sont **révoqués** : sinon un
-     * ancien courriel, envoyé à une adresse que l'administrateur vient de
-     * remplacer, resterait utilisable et ramènerait le compte sur l'adresse
-     * abandonnée — peut-être celle de quelqu'un d'autre si elle a été reprise
-     * entre-temps.
+     * Les liens encore en attente pour ce compte sont **révoqués** (voir
+     * `issue`) : sinon un ancien courriel, envoyé à une adresse que
+     * l'administrateur vient de remplacer, resterait utilisable et ramènerait le
+     * compte sur l'adresse abandonnée — peut-être celle de quelqu'un d'autre si
+     * elle a été reprise entre-temps.
      *
      * @throws EmailChangeException
      */
@@ -69,15 +74,19 @@ final class EmailChangeService
             throw new EmailChangeException('C’est déjà l’adresse de ce compte.');
         }
 
-        return $this->issue($user, $email, revokePending: true);
+        return $this->issue($user, $email);
     }
 
     /**
      * Contrôles communs puis écriture de la demande et envoi du lien.
      *
+     * Un compte ne garde qu'une demande vivante : les liens non utilisés de ce
+     * compte sont supprimés, car un clic sur un ancien lien ramènerait le compte
+     * sur l'adresse que la demande suivante vient de remplacer.
+     *
      * @throws EmailChangeException
      */
-    private function issue(User $user, string $email, bool $revokePending = false): ?string
+    private function issue(User $user, string $email): ?string
     {
         $email = mb_strtolower(trim($email));
 
@@ -101,13 +110,11 @@ final class EmailChangeService
 
         // Révocation après les contrôles et le délai : un refus (adresse prise)
         // ou un envoi trop rapproché ne doit pas brûler les liens existants.
-        if ($revokePending) {
-            DB::table('verification_tokens')
-                ->where('user_id', $user->getKey())
-                ->where('type', self::TYPE)
-                ->whereNull('used_at')
-                ->delete();
-        }
+        DB::table('verification_tokens')
+            ->where('user_id', $user->getKey())
+            ->where('type', self::TYPE)
+            ->whereNull('used_at')
+            ->delete();
 
         $plain = Str::random(48);
 
