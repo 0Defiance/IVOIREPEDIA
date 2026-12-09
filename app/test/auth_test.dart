@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:ivoirepedia/src/app.dart';
 import 'package:ivoirepedia/src/auth.dart';
+import 'package:ivoirepedia/src/models/account_action.dart';
 import 'package:ivoirepedia/src/ui/widgets/ivorian_patterns.dart';
 
 import 'support/fake_home_api.dart';
@@ -41,6 +42,25 @@ class FakeAuthApi implements AuthApi {
   int sentVerifications = 0;
 
   static const verifyToken = 'jeton-verification-1234567890';
+
+  /// Journal du compte, tel que la rédaction l'a écrit dans le panneau.
+  final List<AccountActionEntry> accountActionsLog = [];
+
+  /// Nombre de lectures de l'historique : la page ne le demande qu'une fois.
+  int accountHistoryReads = 0;
+
+  @override
+  Future<List<AccountActionEntry>> accountActions({
+    required String token,
+  }) async {
+    if (!_tokens.containsKey(token)) {
+      throw const AuthException('Connectez-vous pour accéder à cet espace.');
+    }
+
+    accountHistoryReads++;
+
+    return List.unmodifiable(accountActionsLog);
+  }
 
   /// Dernière adresse pour laquelle un lien a été demandé, connue ou non.
   String? lastResetRequest;
@@ -626,6 +646,97 @@ void main() {
       find.textContaining('Un lien de confirmation part vers'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('le menu du compte ouvre l’historique de mes actions', (
+    tester,
+  ) async {
+    final api = FakeAuthApi();
+    api.accountActionsLog.addAll([
+      AccountActionEntry(
+        type: 'REINSTATED',
+        label: 'Compte réactivé',
+        actor: 'Awa la responsable',
+        createdAt: DateTime(2026, 12, 9),
+      ),
+      AccountActionEntry(
+        type: 'ROLE_CHANGED',
+        label: 'Rôle changé',
+        detail: 'Rôle : Contributeur → Éditeur.',
+        actor: 'Koffi le second',
+        createdAt: DateTime(2026, 12, 8),
+      ),
+    ]);
+
+    final store = AuthStore(api: api);
+    await openSignIn(tester, store);
+
+    await tester.enterText(
+      find.byKey(const Key('auth-email')),
+      'awa@example.test',
+    );
+    await tester.enterText(
+      find.byKey(const Key('auth-password')),
+      'motdepasse123',
+    );
+    await tester.tap(find.byKey(const Key('auth-submit')));
+    await tester.pumpAndSettle();
+
+    await revealHeader(tester);
+    await tester.tap(find.byTooltip('Mon compte'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(PopupMenuItem<String>),
+        matching: find.text('Historique de mon compte'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('account-history-page')), findsOneWidget);
+    expect(find.byKey(const Key('account-history-list')), findsOneWidget);
+    expect(api.accountHistoryReads, 1);
+
+    // Les deux lignes, leur auteur et leur date.
+    expect(find.text('Compte réactivé'), findsOneWidget);
+    expect(find.text('Rôle changé'), findsOneWidget);
+    expect(find.text('Rôle : Contributeur → Éditeur.'), findsOneWidget);
+    expect(
+      find.text('par Awa la responsable · le 9 décembre 2026'),
+      findsOneWidget,
+    );
+    expect(
+      find.text('par Koffi le second · le 8 décembre 2026'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('un compte sans action voit un historique vide, sans erreur', (
+    tester,
+  ) async {
+    final api = FakeAuthApi();
+    final store = AuthStore(api: api);
+    await openSignIn(tester, store);
+
+    await tester.enterText(
+      find.byKey(const Key('auth-email')),
+      'awa@example.test',
+    );
+    await tester.enterText(
+      find.byKey(const Key('auth-password')),
+      'motdepasse123',
+    );
+    await tester.tap(find.byKey(const Key('auth-submit')));
+    await tester.pumpAndSettle();
+
+    GoRouter.of(tester.element(find.byType(Scaffold).first))
+        .go('/mon-compte/historique');
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('account-history-empty')), findsOneWidget);
+    expect(find.text('Aucune action sur votre compte'), findsOneWidget);
+    expect(find.byKey(const Key('account-history-error')), findsNothing);
   });
 
   testWidgets('le lien du courriel change l’adresse du compte', (tester) async {

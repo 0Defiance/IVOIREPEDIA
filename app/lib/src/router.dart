@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'ui/account_history_page.dart';
 import 'ui/article_page.dart';
 import 'ui/auth_page.dart';
 import 'ui/category_page.dart';
@@ -147,6 +148,11 @@ GoRouter buildRouter() {
         path: '/changer-email',
         pageBuilder: (context, state) =>
             _page(EmailChangePage(token: state.uri.queryParameters['token'])),
+      ),
+      // Journal du compte connecté : rôle, suspension, réactivation.
+      GoRoute(
+        path: '/mon-compte/historique',
+        pageBuilder: (context, state) => _page(const AccountHistoryPage()),
       ),
       GoRoute(
         path: '/ma-bibliotheque',

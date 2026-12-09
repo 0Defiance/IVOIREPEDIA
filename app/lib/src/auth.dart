@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api.dart' show apiBaseUrl;
+import 'models/account_action.dart';
 
 /// Un compte de lecteur, tel que l'API le décrit.
 @immutable
@@ -106,6 +107,9 @@ abstract interface class AuthApi {
 
   /// Consomme le lien reçu sur la nouvelle adresse.
   Future<AuthUser> confirmEmailChange({required String changeToken});
+
+  /// Journal du compte connecté : rôle, suspension, réactivation, avec auteur.
+  Future<List<AccountActionEntry>> accountActions({required String token});
 }
 
 /// Client HTTP des routes `/api/v1/auth`.
@@ -251,6 +255,24 @@ class HttpAuthApi implements AuthApi {
     }
 
     return AuthUser.fromJson(user);
+  }
+
+  @override
+  Future<List<AccountActionEntry>> accountActions({
+    required String token,
+  }) async {
+    final payload = await _get('/auth/account-actions', token);
+    final data = payload['data'] as Map<String, dynamic>?;
+    final actions = data?['actions'];
+
+    if (actions is! List) {
+      throw const AuthException('Réponse inattendue du serveur.');
+    }
+
+    return [
+      for (final item in actions)
+        if (item is Map<String, dynamic>) AccountActionEntry.fromJson(item),
+    ];
   }
 
   AuthSession _session(Map<String, dynamic> payload) {
@@ -496,6 +518,19 @@ class AuthStore extends ChangeNotifier {
     }
 
     return user;
+  }
+
+  /// Historique du compte connecté, de la plus récente à la plus ancienne.
+  Future<List<AccountActionEntry>> accountActions() {
+    final token = _token;
+
+    if (token == null) {
+      throw const AuthException(
+        'Connectez-vous pour voir l’historique de votre compte.',
+      );
+    }
+
+    return _api.accountActions(token: token);
   }
 
   Future<void> signOut() async {

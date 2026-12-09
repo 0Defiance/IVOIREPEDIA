@@ -11,6 +11,7 @@ use App\Http\Requests\ForgotPasswordRequest;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
 use App\Http\Requests\ResetPasswordRequest;
+use App\Models\AccountAction;
 use App\Models\ApiToken;
 use App\Models\User;
 use App\Services\EmailChangeService;
@@ -312,6 +313,56 @@ class AuthController extends Controller
             'data' => [
                 'user' => $this->payload($user),
                 'message' => 'Votre nouvelle adresse est confirmée : elle remplace la précédente.',
+            ],
+        ]);
+    }
+
+    /**
+     * `GET /api/v1/auth/account-actions` — ce que la rédaction a changé sur ce compte.
+     *
+     * La personne lit son propre journal : rôle, suspension, réactivation, de la
+     * plus récente à la plus ancienne, avec l'auteur et la date. Le lien de
+     * secours reste hors de cette liste : il concerne l'adresse, pas le compte
+     * actif, et son commentaire parle d'un lien en attente. Les notes internes
+     * ne sortent pas ; seul le changement de rôle porte son détail lisible
+     * (« Rôle : Contributeur → Éditeur. »).
+     */
+    public function accountHistory(Request $request): JsonResponse
+    {
+        $user = $request->user();
+
+        if (! $user instanceof User) {
+            return response()->json([
+                'error' => [
+                    'code' => 'UNAUTHENTICATED',
+                    'message' => 'Connectez-vous pour voir l’historique de votre compte.',
+                ],
+            ], 401);
+        }
+
+        $actions = AccountAction::query()
+            ->with('actor')
+            ->where('target_user_id', $user->getKey())
+            ->whereIn('type', [
+                AccountAction::ROLE_CHANGED,
+                AccountAction::SUSPENDED,
+                AccountAction::REINSTATED,
+            ])
+            // Même seconde : l'identifiant (UUID ordonné) départage.
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->limit(50)
+            ->get();
+
+        return response()->json([
+            'data' => [
+                'actions' => $actions->map(fn (AccountAction $action): array => [
+                    'type' => $action->type,
+                    'label' => $action->label(),
+                    'detail' => $action->type === AccountAction::ROLE_CHANGED ? $action->comment : null,
+                    'actor' => $action->actor->name,
+                    'created_at' => $action->created_at?->toIso8601String(),
+                ])->values(),
             ],
         ]);
     }

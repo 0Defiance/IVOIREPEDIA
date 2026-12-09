@@ -61,6 +61,8 @@ Route::prefix('v1')->group(function () {
                 ->middleware('throttle:5,1');
             Route::post('/email/change', [AuthController::class, 'requestEmailChange'])
                 ->middleware('throttle:5,1');
+            // Journal du compte : rôle, suspension, réactivation, avec auteur.
+            Route::get('/account-actions', [AuthController::class, 'accountHistory']);
         });
     });
 

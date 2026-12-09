@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:ivoirepedia/src/app.dart';
 import 'package:ivoirepedia/src/auth.dart';
+import 'package:ivoirepedia/src/models/account_action.dart';
 import 'package:ivoirepedia/src/ui/widgets/ivorian_patterns.dart';
 import 'package:ivoirepedia/src/ui/wiki_actions.dart';
 
@@ -72,6 +73,11 @@ class _FakeAuthApi implements AuthApi {
   @override
   Future<AuthUser> confirmEmailChange({required String changeToken}) async =>
       user;
+
+  @override
+  Future<List<AccountActionEntry>> accountActions({
+    required String token,
+  }) async => const [];
 }
 
 /// Écran large : la colonne de navigation est dans la page, pas dans le tiroir.

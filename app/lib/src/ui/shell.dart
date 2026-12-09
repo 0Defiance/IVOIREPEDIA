@@ -424,6 +424,8 @@ class _AccountMenu extends StatelessWidget {
           wikiGo(context, '/verifier-email');
         } else if (value == 'changeEmail') {
           wikiGo(context, '/changer-email');
+        } else if (value == 'history') {
+          wikiGo(context, '/mon-compte/historique');
         }
       },
       itemBuilder: (context) => [
@@ -461,6 +463,10 @@ class _AccountMenu extends StatelessWidget {
         const PopupMenuItem<String>(
           value: 'changeEmail',
           child: Text('Changer mon adresse'),
+        ),
+        const PopupMenuItem<String>(
+          value: 'history',
+          child: Text('Historique de mon compte'),
         ),
         const PopupMenuItem<String>(
           value: 'library',
@@ -561,6 +567,15 @@ void _openAccount(BuildContext context) {
               onTap: () {
                 Navigator.of(sheetContext).pop();
                 wikiGo(context, '/changer-email');
+              },
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.history, size: 20),
+              title: const Text('Historique de mon compte'),
+              onTap: () {
+                Navigator.of(sheetContext).pop();
+                wikiGo(context, '/mon-compte/historique');
               },
             ),
             ListTile(
