@@ -20,9 +20,11 @@
 
 **Vérifié en local** : `composer test` → **284 tests (6 288 assertions)**, `composer format:check` et `composer analyse` propres. 1 cas ajouté (`AdminAccountRecoveryTest`, 53 assertions au total) : demande personnelle vers `premiere@exemple.test`, deux minutes passent, l'administrateur envoie vers `seconde@exemple.test` — **une seule** ligne `EMAIL_CHANGE` reste, visant `seconde@…` ; l'ancien jeton rend **422** `INVALID_CHANGE_TOKEN` sans toucher au compte ; le jeton neuf confirme et l'adresse devient `seconde@exemple.test`, confirmée.
 
-**Non déployé** : le serveur tourne encore sans `revokePending` ; le déploiement et sa preuve suivent.
+**Déployé et prouvé sur le serveur** : serveur de `de77566` à `c731adf`, `composer install --no-dev --optimize-autoloader`, caches reconstruits (`optimize:clear` puis `config:cache`, `route:cache`, `view:cache`) ; aucune migration. Preuve par le panneau réel, avec un compte ADMIN de contrôle : la cible portait **une** demande abandonnée (`sonde-abandon@example.test`, créée cinq minutes plus tôt) — connexion `/admin/connexion` → **302**, liste des comptes **200**, `POST /admin/utilisateurs/{cible}/adresse` vers `sonde-recover-b@example.test` → **302**. En base après l'envoi : **une seule** ligne `EMAIL_CHANGE`, visant `sonde-recover-b@example.test` ; **l'empreinte abandonnée a disparu** (`abandoned_still_valid: false`) ; l'adresse du compte est inchangée ; la trace `EMAIL_RECOVERY` nomme l'auteur. `storage/logs/laravel.log` n'a rien reçu ce jour-là. Comptes de contrôle supprimés — `users=1`, `admins=1`, `account_actions=0`, `tokens=0` —, sonde PHP effacée du serveur.
 
-**Reste** : déployer ; tracer aussi rôle, suspension et réactivation dans `account_actions` ; purge des jetons et tâche planifiée ; copie hors-site ; campagne des onze communes.
+**Non vérifié** : le courriel vers `example.test` n'a pas de boîte (même limite qu'aux séances 193 et 195) ; le bloc du panneau a été manipulé par `curl` sur les routes réelles, pas cliqué dans un navigateur.
+
+**Reste** : tracer aussi rôle, suspension et réactivation dans `account_actions` ; deux demandes personnelles voisines peuvent encore coexister (seul le premier clic supprime les autres) ; purge des jetons et tâche planifiée ; copie hors-site ; campagne des onze communes.
 
 ---
 
