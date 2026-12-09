@@ -4,9 +4,27 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.77 · **Dernière mise à jour** : 9 décembre 2026
+**Version** : 1.78 · **Dernière mise à jour** : 9 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **301 tests backend (6 423 assertions)** et **96 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 656 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 207 — 9 décembre 2026 · La règle des dix caractères en production
+
+**Demandé** : déployer la règle des dix caractères sur le serveur (backend et site web), puis prouver qu'en production une inscription avec un mot de passe de neuf caractères est refusée.
+
+**Backend** : `git checkout -- backend/public/.htaccess` puis `git pull --ff-only` sur `~/ivoirepedia` — le dépôt du serveur passe de `3d4e1bd` à `a90dc0a`. `php artisan config:cache`, `route:cache` et `view:cache` reconstruits ; `migrate --force` répond « Nothing to migrate » (aucune migration dans ce lot).
+
+**Site web** : `flutter build web --release --base-href=/ --dart-define=API_BASE_URL=/api/v1 --no-web-resources-cdn`, puis `tools/precompress_web.py` : 34 567 321 → **10 531 499 octets** (69,5 % plus petit), `main.dart.js` 3 146 926 → **712 219 octets** Brotli. Envoi par `tar` sur SSH, `.htaccess` de Laravel intact.
+
+**Prouvé en production** : `POST https://ivoirepedia.alwaysdata.net/api/v1/auth/register` avec un mot de passe de **neuf** caractères (`neuf-cars`) → **422** et le corps `{"message":"Le mot de passe doit contenir au moins 10 caractères.","errors":{"password":["Le mot de passe doit contenir au moins 10 caractères."]}}`. Même appel avec **huit** caractères → **422** avec le même message : l'ancien seuil ne passe plus. Aucun compte de preuve créé — le comptage des adresses `preuve-seuil%` renvoie **0**.
+
+**Le site sert la règle** : `tools/verify_deploy.py` → page `/` **200**, `main.dart.js`, `main.dart.js_1.part.js` et `canvaskit.wasm` reçus en Brotli et **décompressés identiques** aux originaux ; le JS servi contient « au moins 10 caractères » dans le message du formulaire, le texte d'aide et la phrase de la réinitialisation.
+
+**Non fait** : aucune inscription acceptée à dix caractères lancée en production (elle créerait un vrai compte et enverrait un courriel) ; ce côté est couvert par `AuthTest`, pas par la production.
+
+**Reste** : rien pour cette livraison.
 
 ---
 
