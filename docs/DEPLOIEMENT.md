@@ -639,7 +639,7 @@ reste vide, la copie est simplement désactivée.
 > décision de garder la copie désactivée jusqu'à des clés justes, sans jamais
 > renseigner `BACKUP_OFFSITE_DISK` par avance.
 
-### 8.6 Alerte : plus aucun dump depuis 36 h
+### 8.6 Alerte : plus aucun dump depuis 24 h
 
 Une sauvegarde qui s'arrête sans le dire est plus dangereuse qu'une sauvegarde
 absente : le site répond, tout semble normal. `App\Support\BackupWatch` lit,
@@ -649,9 +649,14 @@ dernier dump **de la base courante** et la date de la dernière alerte : deux
 
 ```bash
 BACKUP_ALERT_EMAIL=admin@ivoirepedia.ci     # destinataire ; vide = journaux seuls
-BACKUP_ALERT_AFTER=129600                   # 36 h
+BACKUP_ALERT_AFTER=86400                    # 24 h
 BACKUP_ALERT_COOLDOWN=86400                 # une alerte par jour au plus
 ```
+
+Le seuil est de **24 h** : le déclencheur dépend du trafic, donc une journée
+sans visite saute un dump — c'est arrivé le 1er et le 5 décembre 2026, sans que
+personne le remarque. À 24 h passées, l'alerte signale une journée manquée,
+pas seulement une sauvegarde en retard.
 
 Quand le dernier dump dépasse le seuil — ou qu'il n'y en a aucun — un courriel
 part avec l'âge du dernier dump, la base, le dossier et les trois commandes à
@@ -690,7 +695,7 @@ Le panneau `/admin` montre le même état, sans SSH : carte « Sauvegardes » du
 tableau de bord, avec la date du dernier dump (UTC) et son ancienneté, la date
 de la dernière copie hors-site (repère `.last-offsite`, écrit par le premier
 envoi réussi) ou « désactivée » si `BACKUP_OFFSITE_DISK` est vide, et un bandeau
-rouge dès que le seuil de 36 h est franchi ou qu'aucun dump n'existe. Rien n'y
+rouge dès que le seuil de 24 h est franchi ou qu'aucun dump n'existe. Rien n'y
 interroge le disque distant : deux `stat` par affichage.
 
 ### 8.7 Ce qui reste à faire

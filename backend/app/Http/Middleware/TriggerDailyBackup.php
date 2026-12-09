@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
  * Le callback `terminating` s'exécute une fois la réponse envoyée : la visite
  * n'attend rien. Il vérifie aussi qu'une sauvegarde récente existe
  * (`BackupWatch`) : deux `stat`, et un courriel au plus une fois par jour si
- * plus rien n'arrive depuis 36 h. Les suites de tests ne lancent jamais
+ * plus rien n'arrive depuis 24 h. Les suites de tests ne lancent jamais
  * `mysqldump` — le déclencheur est ignoré sous PHPUnit — mais une instance
  * injectée permet de tester le câblage, alerte comprise.
  */

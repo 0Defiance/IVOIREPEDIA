@@ -36,14 +36,17 @@ return [
     ],
 
     /*
-    | Alerte « aucune sauvegarde depuis N secondes » (§8.6).
-    |
-    | Sans destinataire, l'alerte ne part pas : elle reste dans les journaux.
-    */
+          | Alerte « aucune sauvegarde depuis N secondes » (§8.6).
+      |
+      | 24 h : un dump manqué se voit tout de suite. Le déclencheur dépend du
+      | trafic, et deux journées de décembre ont été sautées sans que personne
+      | le remarque. Sans destinataire, l'alerte ne part pas : elle reste dans
+      | les journaux.
+      */
 
     'alert' => [
         'to' => env('BACKUP_ALERT_EMAIL'),
-        'after' => (int) env('BACKUP_ALERT_AFTER', 129600), // 36 h
+        'after' => (int) env('BACKUP_ALERT_AFTER', 86400), // 24 h
         'cooldown' => (int) env('BACKUP_ALERT_COOLDOWN', 86400),
     ],
 

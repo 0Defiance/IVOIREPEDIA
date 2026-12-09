@@ -78,14 +78,14 @@ it('signale visiblement l’absence de dump depuis le seuil', function () {
         ->assertSee('Copie hors-site')
         ->assertSee('désactivée');
 
-    // Un dump plus vieux que 36 h : l'alerte nomme l'âge et le seuil.
+    // Un dump plus vieux que 24 h : l'alerte nomme l'âge et le seuil.
     $old = time() - 40 * 3600;
     file_put_contents($dir.'/db-ivoirepedia_prod-'.gmdate('Ymd-His', $old).'.sql.gz', 'dump');
 
     $this->actingAs(User::factory()->editor()->create())
         ->get('/admin')
         ->assertOk()
-        ->assertSee('Aucune sauvegarde depuis 40 h (seuil 36 h)');
+        ->assertSee('Aucune sauvegarde depuis 40 h (seuil 24 h)');
 
     dropBackupStatusDir($dir);
 });

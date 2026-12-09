@@ -39,7 +39,7 @@ function dropWatchDir(string $dir): void
     @rmdir($dir);
 }
 
-it('alerte quand le dernier dump a plus de 36 h', function () {
+it('alerte quand le dernier dump a plus de 24 h', function () {
     Mail::fake();
     $dir = watchDir();
     $now = 1_790_000_000;
@@ -54,17 +54,17 @@ it('alerte quand le dernier dump a plus de 36 h', function () {
     Mail::assertSentCount(1);
     Mail::assertSent(BackupStale::class, fn (BackupStale $mail): bool => $mail->database === 'ivoirepedia_prod'
         && $mail->age === 40 * 3600
-        && $mail->after === 129600
+        && $mail->after === 86400
         && $mail->hasTo('admin@example.test'));
 
     dropWatchDir($dir);
 });
 
-it('n’alerte pas tant qu’un dump a moins de 36 h', function () {
+it('n’alerte pas tant qu’un dump a moins de 24 h', function () {
     Mail::fake();
     $dir = watchDir();
     $now = 1_790_000_000;
-    watchDump($dir, $now - 35 * 3600);
+    watchDump($dir, $now - 23 * 3600);
 
     $watch = new BackupWatch($dir, 'ivoirepedia_prod', 'admin@example.test');
 
@@ -72,6 +72,27 @@ it('n’alerte pas tant qu’un dump a moins de 36 h', function () {
         ->and($watch->alertIfStale($now))->toBeFalse();
 
     Mail::assertNothingSent();
+
+    dropWatchDir($dir);
+});
+
+it('bascule à 24 h pile, pas une seconde avant', function () {
+    Mail::fake();
+    $dir = watchDir();
+    $now = 1_790_000_000;
+    watchDump($dir, $now - 86400 + 1);
+
+    $watch = new BackupWatch($dir, 'ivoirepedia_prod', 'admin@example.test');
+
+    // Une journée entière tient encore : rien ne part.
+    expect($watch->stale($now))->toBeFalse()
+        ->and($watch->alertIfStale($now))->toBeFalse();
+
+    // Une seconde plus tard, la journée est dépassée.
+    expect($watch->stale($now + 1))->toBeTrue()
+        ->and($watch->alertIfStale($now + 1))->toBeTrue();
+
+    Mail::assertSentCount(1);
 
     dropWatchDir($dir);
 });

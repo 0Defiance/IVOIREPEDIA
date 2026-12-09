@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 /**
- * Alerte « aucune sauvegarde depuis N heures » (36 h par défaut).
+ * Alerte « aucune sauvegarde depuis N heures » (24 h par défaut).
  *
  * Une sauvegarde qui cesse sans que personne s'en aperçoive est le vrai danger :
  * le déclencheur peut se taire (disque plein, compte suspendu, tâche effacée,
@@ -17,6 +17,10 @@ use Illuminate\Support\Facades\Mail;
  *
  * Le silence se choisit : sans `BACKUP_ALERT_EMAIL`, la panne reste dans les
  * journaux. Avec, un courriel part au plus une fois par jour.
+ *
+ * Le seuil est de 24 h : le déclencheur dépend du trafic, donc un jour sans
+ * visite suffit à sauter un dump — c'est arrivé le 1er et le 5 décembre 2026.
+ * À 24 h passées, l'alerte dit qu'une journée entière a été manquée.
  */
 final class BackupWatch
 {
@@ -26,7 +30,7 @@ final class BackupWatch
         private readonly string $directory,
         private readonly string $database,
         private readonly ?string $to = null,
-        private readonly int $after = 129600,
+        private readonly int $after = 86400,
         private readonly int $cooldown = 86400,
     ) {}
 
@@ -38,7 +42,7 @@ final class BackupWatch
             (string) config('backup.directory'),
             (string) config('database.connections.mysql.database', ''),
             is_string($to) && $to !== '' ? $to : null,
-            max(3600, (int) config('backup.alert.after', 129600)),
+            max(3600, (int) config('backup.alert.after', 86400)),
             max(3600, (int) config('backup.alert.cooldown', 86400)),
         );
     }
@@ -65,7 +69,7 @@ final class BackupWatch
         return $last === null ? null : max(0, $now - $last);
     }
 
-    /** Seuil d'alerte en secondes (36 h par défaut), pour l'afficher tel quel. */
+    /** Seuil d'alerte en secondes (24 h par défaut), pour l'afficher tel quel. */
     public function after(): int
     {
         return $this->after;

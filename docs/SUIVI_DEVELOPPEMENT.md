@@ -4,9 +4,32 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.80 · **Dernière mise à jour** : 9 décembre 2026
+**Version** : 1.81 · **Dernière mise à jour** : 9 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **301 tests backend (6 423 assertions)** et **96 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 656 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 210 — 9 décembre 2026 · L'alerte de sauvegarde passe de 36 h à 24 h
+
+**Demandé** : ajouter un contrôle qui prévient quand la dernière sauvegarde dépasse 24 heures, puisque les dumps dépendent du trafic et que deux jours ont été manqués.
+
+**Le contrôle existait déjà, mais trop tard.** `App\Support\BackupWatch` lit le dernier dump de la base courante et envoie un courriel quand son âge dépasse le seuil ; le seuil valait 36 h. Avec un déclencheur qui dépend des visites, 36 h laissaient passer une journée entière avant que quiconque soit prévenu. Le seuil passe à **24 h** : un dump manqué se signale le lendemain, pas deux jours après.
+
+**Livré** :
+
+- `config/backup.php` : `BACKUP_ALERT_AFTER` vaut **86400** par défaut, avec la raison écrite en commentaire ;
+- `App\Support\BackupWatch` : valeur par défaut de 24 h, dans le constructeur comme dans `fromConfig()`, et le commentaire de classe dit pourquoi ;
+- `TriggerDailyBackup` et `backend/.env.example` : texte aligné ;
+- le tableau de bord `/admin` et le courriel lisent le seuil dans la configuration : ils affichent 24 h sans autre changement.
+
+**Rien d'autre n'a bougé** : même repère `.last-alert`, même envoi au plus une fois par 24 h, même silence lorsque `BACKUP_ALERT_EMAIL` est vide. Sur le serveur, `.env` ne fixe pas `BACKUP_ALERT_AFTER` : le nouveau défaut s'applique.
+
+**Tests** : `tests/Unit/BackupWatchTest.php` parle désormais de 24 h (40 h → alerte, 23 h → silence, `after` à 86400 dans le courriel) et gagne un cas de bascule : un dump qui a 24 h moins une seconde ne déclenche rien, une seconde de plus déclenche l'envoi. Les cas existants (aucun dump, une alerte par jour, sans destinataire, autre base) passent tels quels.
+
+**Vérifié** : `composer test --filter="BackupWatch|DailyBackupTrigger|BackupRun"` → **11 tests (42 assertions)** verts, dont le nouveau cas de bascule.
+
+**Reste** : la tâche `schedule:run` du panneau, qui rendrait la sauvegarde indépendante du trafic — l'alerte prévient, elle ne répare pas.
 
 ---
 
