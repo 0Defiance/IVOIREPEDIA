@@ -20,6 +20,10 @@
 
 **Vérifié en local** : `composer test` → **297 tests (6 400 assertions)**, `composer format:check` (226 fichiers) et `composer analyse` (« No errors ») propres. 4 cas ajoutés (`AdminAccountJournalTest`, 39 assertions), tous par les routes réelles : trois actions (rôle par Awa il y a dix jours, suspension puis réactivation par Bakary aujourd'hui) s'affichent dans l'ordre réactivation, suspension, rôle, avec les deux auteurs et le compte ; les filtres `type`, `auteur`, `compte` (et le compte sans action) isolent les bonnes lignes ; `du` et `au` encadrent la promotion ancienne, une date invalide est ignorée ; un éditeur reçoit **403** et un visiteur anonyme est renvoyé à `/admin/connexion`.
 
+**Déployé et prouvé sur le serveur** : serveur de `bd926f5` à `66bf8ec`, `composer install --no-dev --optimize-autoloader`, `migrate --force` → « Nothing to migrate », caches reconstruits ; `route:list --path=journal` montre bien `/admin/journal-comptes` à côté du journal éditorial. Preuve par le panneau réel avec trois comptes de contrôle (deux ADMIN, une cible) : connexion des deux ADMIN → **302** chacun, promotion par Awa → **302**, suspension puis réactivation par Bakary → **302**. La page `/admin/journal-comptes` répond **200** et affiche **3 actions**, de la plus récente à la plus ancienne : « Compte réactivé » (Bakary), « Compte suspendu » (Bakary), « Rôle changé » (Awa), chacune avec l'heure, la raison, le compte et l'auteur, malgré la même seconde. Filtres vérifiés : `type=ROLE_CHANGED` → **1** action, `auteur=Bakary` → **2**, `compte=Sonde Cible` → **3**, `du=<aujourd'hui>` → **3**, `au=2000-01-01` → « Aucune action sur un compte ». `storage/logs/laravel.log` n'a rien reçu le 9 décembre (0 ligne). Comptes de contrôle, traces et jetons supprimés — `users=1`, `account_actions=0`, `tokens=0` —, sonde PHP effacée.
+
+**Non vérifié** : les pages ont été lues dans le HTML rendu et manipulées par `curl` avec les jetons CSRF réels, pas dans un navigateur. Aucune modification de `app/`, pas de rebuild web.
+
 **Reste** : la tâche planifiée du panneau ; copie hors-site ; campagne des onze communes.
 
 ---
