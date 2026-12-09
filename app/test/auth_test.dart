@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -48,6 +50,9 @@ class FakeAuthApi implements AuthApi {
 
   /// Nombre de lectures de l'historique : la page ne le demande qu'une fois.
   int accountHistoryReads = 0;
+
+  /// Retient la vérification du jeton tant qu'il n'est pas complété.
+  Completer<void>? meGate;
 
   @override
   Future<List<AccountActionEntry>> accountActions({
@@ -102,6 +107,12 @@ class FakeAuthApi implements AuthApi {
 
     if (email == null) {
       throw const AuthException('Connectez-vous pour accéder à cet espace.');
+    }
+
+    // Retarde la vérification du jeton : reproduit un rétablissement de session
+    // qui se termine après le premier rendu de l'écran.
+    if (meGate != null) {
+      await meGate!.future;
     }
 
     return _user(email);
@@ -737,6 +748,57 @@ void main() {
     expect(find.byKey(const Key('account-history-empty')), findsOneWidget);
     expect(find.text('Aucune action sur votre compte'), findsOneWidget);
     expect(find.byKey(const Key('account-history-error')), findsNothing);
+  });
+
+  testWidgets('l’historique attend la fin du rétablissement de la session', (
+    tester,
+  ) async {
+    final api = FakeAuthApi();
+    final session = await api.login(
+      email: 'awa@example.test',
+      password: 'motdepasse123',
+    );
+    api.accountActionsLog.add(
+      AccountActionEntry(
+        type: 'SUSPENDED',
+        label: 'Compte suspendu',
+        actor: 'Awa la responsable',
+        createdAt: DateTime(2026, 12, 9),
+      ),
+    );
+    api.meGate = Completer<void>();
+    SharedPreferences.setMockInitialValues({AuthStore.tokenKey: session.token});
+
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1280, 1000);
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      IvoirepediaApp(
+        api: FakeApi(),
+        auth: AuthStore(api: api),
+      ),
+    );
+    await tester.pump();
+
+    // La page s'ouvre pendant que le jeton se vérifie : elle attend, au lieu
+    // d'annoncer « aucune action ».
+    GoRouter.of(tester.element(find.byType(Scaffold).first))
+        .go('/mon-compte/historique');
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.byKey(const Key('account-history-empty')), findsNothing);
+    expect(find.byKey(const Key('account-history-list')), findsNothing);
+
+    api.meGate!.complete();
+    await tester.pumpAndSettle();
+
+    expect(find.text('Compte suspendu'), findsOneWidget);
+    expect(
+      find.text('par Awa la responsable · le 9 décembre 2026'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('le lien du courriel change l’adresse du compte', (tester) async {

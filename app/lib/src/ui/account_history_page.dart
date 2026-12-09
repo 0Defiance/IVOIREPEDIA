@@ -23,6 +23,7 @@ class AccountHistoryPage extends StatefulWidget {
 }
 
 class _AccountHistoryPageState extends State<AccountHistoryPage> {
+  AuthStore? _store;
   bool _started = false;
   bool _loading = true;
   String? _error;
@@ -32,7 +33,39 @@ class _AccountHistoryPageState extends State<AccountHistoryPage> {
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    if (_started) {
+    final store = AuthScope.of(context);
+
+    if (identical(store, _store)) {
+      return;
+    }
+
+    _store?.removeListener(_onAuthChanged);
+    _store = store..addListener(_onAuthChanged);
+    _maybeLoad();
+  }
+
+  @override
+  void dispose() {
+    _store?.removeListener(_onAuthChanged);
+    super.dispose();
+  }
+
+  /// La session se rétablit après le premier rendu : attendre la fin de
+  /// [AuthStore.restoring], sinon la page conclut « aucune action » alors que
+  /// le jeton est encore en cours de vérification.
+  void _onAuthChanged() {
+    if (!mounted) {
+      return;
+    }
+
+    setState(() {});
+    _maybeLoad();
+  }
+
+  void _maybeLoad() {
+    final store = _store;
+
+    if (store == null || _started || store.restoring) {
       return;
     }
 
