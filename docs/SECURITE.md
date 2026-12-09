@@ -3,7 +3,7 @@
 > **Objet :** état des règles de la section 13 du CONTEXT, en-têtes HTTP servis
 > en production, et ce qui reste ouvert avant une bêta publique.
 >
-> **Version :** 1.1 · **Dernière vérification en production :** 28 novembre 2026
+> **Version :** 1.2 · **Dernière vérification en production :** 9 décembre 2026
 > (site public `https://ivoirepedia.alwaysdata.net`, CSP bloquante en service) ·
 > **Compléments :** [`DEPLOIEMENT.md`](DEPLOIEMENT.md) §6 et §8,
 > [`SUIVI_DEVELOPPEMENT.md`](SUIVI_DEVELOPPEMENT.md) séance 136.
@@ -52,11 +52,14 @@ source plutôt qu'en élargissant `script-src` :
   (et ses attributs `onload`/`onerror` sur la balise du chargeur) est devenue
   `app/web/loading.js`, qui crée lui-même la balise `flutter_bootstrap.js` et
   s'abonne à ses événements ; le formulaire d'article du panneau est devenu
-  `backend/public/admin/article-form.js`, qui lit les compteurs dans le DOM au
-  lieu de les recevoir d'un script injecté par Blade ;
-- **les couvertures d'articles** sont hébergées par Wikimedia (75 en production
-  le 28 novembre 2026 : 19 sur `upload.wikimedia.org`, 56 sur
-  `thumb.wikimedia.org`) : sans ces deux hôtes dans `img-src`, elles
+  `backend/public/static/admin/article-form.js`, qui lit les compteurs dans le
+  DOM au lieu de les recevoir d'un script injecté par Blade (le dossier
+  `static/` est obligatoire : `/admin` est routé vers Laravel et ne sert aucun
+  fichier) ;
+- **les couvertures d'articles** sont hébergées par Wikimedia (88 en production
+  le 9 décembre 2026 : 20 sur `upload.wikimedia.org`, 68 sur
+  `thumb.wikimedia.org`, sur 492 articles publiés ; ils étaient 75 le
+  28 novembre 2026) : sans ces deux hôtes dans `img-src`, elles
   disparaîtraient. Le moteur en récupère les octets par `fetch`, donc la
   politique les classe aussi en `connect-src` — vérifié en production le
   28 novembre 2026 : avec `img-src` seul, le cadre restait vide ;
@@ -97,23 +100,25 @@ déployé et le HTML rendu du panneau comme d'une page d'article.
 
 ## 2. Checklist CONTEXT §13
 
-« Vérifié » = contrôlé en production le 28 novembre 2026, pas seulement en test.
+« Vérifié » = contrôlé en production le 28 novembre 2026, puis recontrôlé le
+9 décembre 2026, pas seulement en test. Les deux écarts trouvés ce jour-là sont
+marqués 🟡 et décrits dans leur ligne.
 
 | Menace | Règle du CONTEXT | État | Preuve / écart |
 |---|---|---|---|
 | Injection SQL | Eloquent / Query Builder, `DB::raw` lié | ✅ | `GET /api/v1/search?q=' OR 1=1--` → `200`, JSON valide, `total: 0` (aucune fuite) |
 | XSS | Contenu JSON rendu par Flutter, HTML serveur nettoyé | ✅ | `GET /api/v1/search?q=<script>alert(1)</script>` → `application/json`, la requête est renvoyée échappée (`<\/script>`) ; les pages pré-rendues passent par Blade (échappement `{{ }}`) |
 | CSRF | `SameSite=Lax` + jetons sur les mutations | ✅ | Cookie de session `samesite=lax` ; mutations de l'API protégées par jeton porteur, pas par cookie |
-| Mots de passe | `Hash::make`, ≥ 10 caractères, jamais loggés | ✅ | Seuil vérifié dans `tests/Feature/Api/AuthTest.php` (9 refusés, 10 acceptés) et `PasswordResetTest.php` ; `422` vérifié en production sur un corps vide |
-| Brute-force | `RateLimiter` sur `/login`, `/register`, `/forgot-password` | ✅ | 12 tentatives de connexion → `422, 422` puis **`429`** jusqu'à la fin de la fenêtre |
+| Mots de passe | `Hash::make`, ≥ 10 caractères, jamais loggés | ✅ | Seuil vérifié dans `tests/Feature/Api/AuthTest.php` (9 refusés, 10 acceptés) et `PasswordResetTest.php` ; en production le 9 décembre 2026 : 9 et 8 caractères → `422` « au moins 10 caractères », 10 caractères → `201` puis connexion `200` |
+| Brute-force | `RateLimiter` sur `/login`, `/register`, `/forgot-password` | ✅ | Mesure du 9 décembre 2026 : 8 réponses `422` puis **`429`** jusqu'à la fin de la fenêtre (`throttle:10,1` sur la connexion ; deux requêtes comptaient déjà dans la minute) |
 | Énumération de comptes | Réponses identiques | ✅ | `POST /auth/forgot-password` répond pareil pour un compte connu et inconnu (`PasswordResetService`) |
 | Jetons (reset) | ≥ 32 octets, hachés, usage unique, expiration | ✅ | `PasswordResetService` : `token_hash`, consommation unique, expiration |
 | Upload | MIME et taille serveur, hors racine web | ➖ | Aucun téléversement n'existe encore (l'image de couverture est une adresse) : à traiter avec le chantier médias |
 | Autorisation | Service + Policy, cas « A accède à B » testé | ✅ | `401` sans jeton (`/auth/me`), `302` vers `/admin/connexion` sans session ; Policies couvertes par `tests/Feature/Admin/*` |
 | Secrets | `.env` hors dépôt, jamais servi, `config:cache` | ✅ | `/.env`, `/backend/.env` et `/storage/logs/laravel.log` renvoient la coquille Flutter, jamais le contenu ; `config:cache` actif |
-| En-têtes HTTP | HTTPS forcé, HSTS, CSP raisonnable, nosniff | ✅ | §1 : `301` depuis HTTP et **cinq** en-têtes, dont la CSP **bloquante** depuis la séance 142 (`CspTest` : 4 cas) |
+| En-têtes HTTP | HTTPS forcé, HSTS, CSP raisonnable, nosniff | ✅ | §1 : `301` depuis HTTP et **cinq** en-têtes, dont la CSP **bloquante** depuis la séance 142 (`CspTest` : 5 cas) |
 | Dépendances | Dependabot + `composer audit` en CI | ✅ | `composer audit` trouvait **13 avis sur 5 paquets** (framework 13.39.0, Symfony 7.4.22) ; montée en 13.44.1 / 7.4.25 → « No security vulnerability advisories found » ; `.github/dependabot.yml` (composer, pub, actions) et étape `composer audit --locked` en CI |
-| Sauvegardes | Quotidienne dès la première semaine, restauration testée | ✅ | `DEPLOIEMENT.md` §8 : dump quotidien automatique, restauration essayée dans `ivoirepedia_dev` |
+| Sauvegardes | Quotidienne dès la première semaine, restauration testée | 🟡 | `DEPLOIEMENT.md` §8 : `backup:run` écrit un dump par base plus un tarball des médias, et la restauration a été essayée dans `ivoirepedia_dev`. Mais la tâche `schedule:run` du panneau n'existe pas : la copie part au premier trafic du jour (`TriggerDailyBackup`). Constat du 9 décembre 2026 : dumps de production les 30 novembre, 2, 3, 4, 6, 7 et 8 décembre — **rien le 1er ni le 5**. Une journée sans visite reste sans sauvegarde. |
 
 **Erreurs en production** : `APP_DEBUG=false` ; `/api/v1/rien` renvoie un `404`
 JSON (`{"message": "The route api/v1/rien could not be found."}`), sans trace ni
@@ -128,7 +133,7 @@ chemin de fichier.
 | `Permissions-Policy`, `Cross-Origin-Opener-Policy` | Non demandés, effet nul tant que le site ne charge rien de tiers | Plus tard |
 | Mots de passe compromis (Have I Been Pwned) | Hors MVP (`ADR-003`, périmètre §3.2) | V2 |
 | 2FA | Explicitement hors MVP (CONTEXT §3.2) | V2 |
-| Suppression de compte en libre-service | Exigée par la loi 2013-450 citée au §13 ; aujourd'hui une demande passe par le panneau admin | Avant la bêta publique |
+| Suppression de compte | Exigée par la loi 2013-450 citée au §13. Aucun chemin n'existe, ni en libre-service ni dans le panneau : `backend/routes/web.php` ne propose que le rôle, les e-mails, la suspension et la réactivation | Avant la bêta publique |
 | Identité nominative du responsable de publication | La page `/mentions-legales` nomme l’éditeur et l’hébergeur et dit qui répond des contenus, mais pas la personne ; le nom sera publié à la même place | Avant la bêta publique |
 | Déclaration ARTCI | Obligation juridique, pas technique ; à valider avec un juriste | Avant la bêta publique |
 | Copie hors-site des sauvegardes | L'hébergeur sauvegarde déjà fichiers, bases et courriels chaque jour dans un autre datacenter (`~/admin/backup`, 3 jours sur cette offre), mais **dans le même compte** : sa perte emporterait tout. `backup:offsite` est livré et testé ; aucun seau n'est ouvert au 29 novembre 2026, la copie reste donc désactivée | Avant la bêta publique |

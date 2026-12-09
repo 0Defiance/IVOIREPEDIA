@@ -4,9 +4,32 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.79 · **Dernière mise à jour** : 9 décembre 2026
+**Version** : 1.80 · **Dernière mise à jour** : 9 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **301 tests backend (6 423 assertions)** et **96 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 656 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 209 — 9 décembre 2026 · Revue de sécurité recollée au code
+
+**Demandé** : vérifier les autres promesses de `docs/SECURITE.md` contre le code réel, comme pour l'écart des 8 contre 10 caractères, puis corriger les lignes fausses ou périmées.
+
+**Audit** : chaque ligne de la revue a été confrontée au code et à la production (`.htaccess`, `routes/api.php`, `config/session.php`, `PasswordResetService`, `VerificationTokens`, `CspTest`, `tests/Feature/Admin/*`, `.github/workflows/ci.yml`, `.github/dependabot.yml`, log du serveur, `~/backups`). Six lignes ne tenaient plus :
+
+1. **Chemin du script du formulaire d'article** — le document donnait `backend/public/admin/article-form.js` ; le fichier est dans `backend/public/static/admin/`, parce que `/admin` est routé vers Laravel.
+2. **`CspTest` : 4 cas** — le fichier en compte **5**.
+3. **Sauvegardes « quotidiennes »** — dumps de production les 30 novembre, 2, 3, 4, 6, 7 et 8 décembre, **rien le 1er ni le 5** : la tâche `schedule:run` du panneau n'existe pas, la copie part au premier trafic du jour (`TriggerDailyBackup`). La ligne passe en 🟡 avec ce constat.
+4. **Suppression de compte** — la ligne disait qu'une demande « passe par le panneau admin » : le panneau ne propose que le rôle, les e-mails, la suspension et la réactivation. Aucun chemin de suppression n'existe.
+5. **Couvertures Wikimedia** — chiffre du 28 novembre (75 : 19 + 56) remplacé par celui du 9 décembre : **88** (20 + 68) sur 492 articles publiés.
+6. **Brute-force** — « 12 tentatives → 422, 422 puis 429 » devient la mesure réelle : **8 × `422` puis `429`** (`throttle:10,1`, deux requêtes déjà comptées dans la minute).
+
+**Ce qui tient après contrôle** : cinq en-têtes de sécurité et CSP bloquante identique au `.htaccess` ; `301` depuis HTTP ; cookies `secure` + `httponly` + `samesite=lax` ; `APP_DEBUG=false` et 404 JSON sans trace ; `.env` et journaux jamais servis ; `/auth/me` 401 et panneau 302 ; recherche SQL et XSS sans fuite ; jetons de réinitialisation hachés, à usage unique ; `composer audit` sans avis (Laravel 13.44.1, Symfony 7.4.25) ; Policies couvertes par 24 assertions `403` ; aucun téléversement, aucune 2FA ; aucun mot de passe en clair dans `laravel.log`.
+
+**Livré** : `docs/SECURITE.md` passe en **version 1.2**, daté du 9 décembre 2026. Les six lignes sont corrigées, la ligne « Mots de passe » cite la preuve de production du jour, et l'en-tête du §2 explique le 🟡. Aucun code touché : la revue décrit désormais ce que le code fait.
+
+**Vérifié** : relecture des six lignes modifiées dans le fichier ; aucune commande de test lancée (documentation seule, ni `app/lib` ni `backend/app` ne changent).
+
+**Reste** : deux actions hors code — créer la tâche `schedule:run` du panneau pour que le dump ne dépende plus du trafic, et décider du sort de la suppression de compte (livrable avant la bêta publique).
 
 ---
 
