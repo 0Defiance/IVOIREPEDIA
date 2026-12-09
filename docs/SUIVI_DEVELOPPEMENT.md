@@ -20,6 +20,10 @@
 
 **Vérifié en local** : `composer test` → **292 tests (6 351 assertions)**, `composer format:check` (224 fichiers) et `composer analyse` (« No errors ») propres. 4 cas ajoutés (`AdminAccountActionsTest`, 36 assertions), tous par les routes réelles : le changement de rôle écrit une ligne `ROLE_CHANGED` avec l'auteur et les deux rôles, et l'écran affiche « Rôle changé par … » ; rôle inchangé et rôle refusé n'écrivent rien ; la suspension écrit `SUSPENDED` (jetons porteurs supprimés), une seconde suspension n'ajoute rien, la réactivation écrit `REINSTATED` et l'écran montre les deux traces ; un éditeur reçoit **403** et la table reste vide.
 
+**Déployé et prouvé sur le serveur** : serveur de `046ba14` à `12331dd`, `composer install --no-dev --optimize-autoloader`, `migrate --force` → « Nothing to migrate », caches reconstruits. Preuve par le panneau réel, avec deux comptes de contrôle (un ADMIN `sonde-panneau@example.test`, une cible `sonde-cible@example.test` en CONTRIBUTEUR) : connexion `/admin/connexion` → **302** vers `/admin`, liste **200** ; changement de rôle en `EDITOR` → **302**, suspension → **302**, réactivation → **302**. En base, **trois** lignes `account_actions` nomment l'auteur `sonde-panneau@example.test` : `ROLE_CHANGED` (« Rôle : Contributeur → Éditeur. »), `SUSPENDED` (« Compte suspendu : ses jetons porteurs sont révoqués. »), `REINSTATED` (« Compte réactivé : il peut se connecter de nouveau. ») ; la cible finit en `EDITOR`, non suspendue, et la liste affiche « Compte réactivé par Sonde Panneau » avec la raison en infobulle. `storage/logs/laravel.log` n'a rien reçu le 9 décembre (0 ligne). Comptes de contrôle, traces et jetons supprimés — `users=1`, `account_actions=0`, `tokens=0` —, sonde PHP effacée.
+
+**Non vérifié** : les formulaires ont été postés par `curl` avec le jeton CSRF des pages réelles ; le HTML rendu a été relu, pas cliqué dans un navigateur. Aucune modification de `app/`, pas de rebuild web.
+
 **Reste** : la tâche planifiée du panneau ; copie hors-site ; campagne des onze communes.
 
 ---
