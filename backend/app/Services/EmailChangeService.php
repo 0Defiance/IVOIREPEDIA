@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Exceptions\EmailChangeException;
 use App\Models\User;
 use App\Notifications\ConfirmEmailChangeNotification;
+use App\Support\VerificationTokens;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -115,6 +116,10 @@ final class EmailChangeService
             ->where('type', self::TYPE)
             ->whereNull('used_at')
             ->delete();
+
+        // Les jetons utilisés ou périmés partent au passage (voir
+        // `VerificationTokens`).
+        VerificationTokens::purge();
 
         $plain = Str::random(48);
 

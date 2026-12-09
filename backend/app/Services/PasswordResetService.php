@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Exceptions\ResetLinkException;
 use App\Models\User;
 use App\Notifications\ResetPasswordNotification;
+use App\Support\VerificationTokens;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -48,6 +49,10 @@ final class PasswordResetService
         if ($last !== null && Carbon::parse($last->created_at)->gt(now()->subSeconds(self::COOLDOWN_SECONDS))) {
             return; // une demande vient d'être faite : on n'en envoie pas une seconde
         }
+
+        // Les jetons utilisés ou périmés partent au passage (voir
+        // `VerificationTokens`).
+        VerificationTokens::purge();
 
         $plain = Str::random(48);
 

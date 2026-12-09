@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Exceptions\EmailVerificationException;
 use App\Models\User;
 use App\Notifications\VerifyEmailNotification;
+use App\Support\VerificationTokens;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -48,6 +49,11 @@ final class EmailVerificationService
         if ($last !== null && Carbon::parse($last->created_at)->gt(now()->subSeconds(self::COOLDOWN_SECONDS))) {
             return false;
         }
+
+        // La table ne garde pas les lignes mortes : les jetons utilisés ou
+        // périmés partent ici, puisque la tâche planifiée du compte n'existe pas
+        // encore.
+        VerificationTokens::purge();
 
         $plain = Str::random(48);
 
