@@ -1,9 +1,12 @@
 <?php
 
+use App\Enums\UserRole;
 use App\Models\AccountAction;
 use App\Models\ApiToken;
 use App\Models\User;
+use App\Notifications\AccountChangeNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
 
 /**
  * Journal des actions d'administration sur un compte.
@@ -137,6 +140,67 @@ it('montre tout l’historique du compte, du plus récent au plus ancien', funct
         ->get('/admin/utilisateurs?q='.urlencode('Sans Historique'))
         ->assertOk()
         ->assertDontSee('Historique des actions');
+});
+
+it('prévient la personne par courriel à chaque changement de son compte', function () {
+    Notification::fake();
+
+    $admin = User::factory()->admin()->create(['name' => 'Awa la responsable']);
+    $account = User::factory()->contributor()->create(['name' => 'Koffi', 'email' => 'koffi@exemple.test']);
+
+    // Rôle : le courriel donne le nouveau rôle, pas le commentaire interne seul.
+    $this->actingAs($admin)
+        ->patch("/admin/utilisateurs/{$account->id}/role", ['role' => 'EDITOR'])
+        ->assertRedirect();
+
+    Notification::assertSentTo(
+        $account,
+        AccountChangeNotification::class,
+        function (AccountChangeNotification $notification) use ($account): bool {
+            $mail = $notification->toMail($account);
+
+            return $notification->newRole === UserRole::EDITOR
+                && str_contains((string) $mail->subject, 'rôle a changé')
+                && str_contains(implode(' ', $mail->introLines), 'Éditeur');
+        },
+    );
+
+    // Suspension : la personne sait pourquoi elle ne peut plus se connecter.
+    $this->actingAs($admin)
+        ->post(route('admin.users.suspend', $account))
+        ->assertRedirect();
+
+    Notification::assertSentTo(
+        $account,
+        AccountChangeNotification::class,
+        fn (AccountChangeNotification $notification): bool => $notification->action->type === AccountAction::SUSPENDED
+            && str_contains((string) $notification->toMail($account)->subject, 'suspendu'),
+    );
+
+    // Réactivation : elle sait qu'elle peut revenir.
+    $this->actingAs($admin)
+        ->post(route('admin.users.reinstate', $account))
+        ->assertRedirect();
+
+    Notification::assertSentTo(
+        $account,
+        AccountChangeNotification::class,
+        fn (AccountChangeNotification $notification): bool => $notification->action->type === AccountAction::REINSTATED
+            && str_contains((string) $notification->toMail($account)->subject, 'réactivé'),
+    );
+
+    Notification::assertSentToTimes($account, AccountChangeNotification::class, 3);
+
+    // Une action sans effet n'envoie rien.
+    $this->actingAs($admin)
+        ->patch("/admin/utilisateurs/{$account->id}/role", ['role' => 'EDITOR'])
+        ->assertSessionHas('status', 'Le rôle est inchangé.');
+
+    $this->actingAs($admin)
+        ->post(route('admin.users.reinstate', $account))
+        ->assertSessionHas('status', 'Koffi peut déjà se connecter.');
+
+    Notification::assertSentToTimes($account, AccountChangeNotification::class, 3);
 });
 
 it('n’ouvre ces traces qu’aux administrateurs', function () {

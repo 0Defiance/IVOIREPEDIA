@@ -7,6 +7,7 @@ use App\Exceptions\EmailChangeException;
 use App\Http\Controllers\Controller;
 use App\Models\AccountAction;
 use App\Models\User;
+use App\Notifications\AccountChangeNotification;
 use App\Services\EmailChangeService;
 use App\Services\EmailVerificationService;
 use Illuminate\Http\RedirectResponse;
@@ -79,12 +80,15 @@ class UserController extends Controller
 
         // Un rôle ouvre ou ferme des droits : le journal des comptes garde qui
         // l'a changé et depuis quel rôle.
-        AccountAction::create([
+        $action = AccountAction::create([
             'target_user_id' => $user->getKey(),
             'actor_id' => (string) $request->user()?->getKey(),
             'type' => AccountAction::ROLE_CHANGED,
             'comment' => "Rôle : {$previous->label()} → {$role->label()}.",
         ]);
+
+        // La personne apprend son nouveau rôle sans avoir à le découvrir.
+        $user->notify(new AccountChangeNotification($action, $role));
 
         return back()->with('status', "{$user->name} est désormais {$role->label()}.");
     }
@@ -172,12 +176,15 @@ class UserController extends Controller
         // Les jetons déjà émis tombent immédiatement avec le compte.
         $user->apiTokens()->delete();
 
-        AccountAction::create([
+        $action = AccountAction::create([
             'target_user_id' => $user->getKey(),
             'actor_id' => (string) $request->user()?->getKey(),
             'type' => AccountAction::SUSPENDED,
             'comment' => 'Compte suspendu : ses jetons porteurs sont révoqués.',
         ]);
+
+        // La personne sait pourquoi elle ne peut plus se connecter.
+        $user->notify(new AccountChangeNotification($action));
 
         return back()->with('status', "{$user->name} est suspendu.");
     }
@@ -192,12 +199,14 @@ class UserController extends Controller
 
         $user->update(['suspended_at' => null]);
 
-        AccountAction::create([
+        $action = AccountAction::create([
             'target_user_id' => $user->getKey(),
             'actor_id' => (string) $request->user()?->getKey(),
             'type' => AccountAction::REINSTATED,
             'comment' => 'Compte réactivé : il peut se connecter de nouveau.',
         ]);
+
+        $user->notify(new AccountChangeNotification($action));
 
         return back()->with('status', "{$user->name} peut de nouveau se connecter.");
     }
