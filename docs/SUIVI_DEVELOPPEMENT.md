@@ -4,9 +4,27 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.64 · **Dernière mise à jour** : 9 décembre 2026
+**Version** : 1.65 · **Dernière mise à jour** : 9 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **283 tests backend (6 276 assertions)** et **93 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 656 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 195 — 9 décembre 2026 · Le rétablissement d'adresse est en production
+
+**Demandé** : déployer le rétablissement d'adresse — jouer la migration `account_actions`, reconstruire les caches, puis vérifier la route et un envoi réel depuis le panneau sur le serveur.
+
+**Le serveur** : tiré de `ab3dc4f` à `0c0a1fb`, `composer install --no-dev --optimize-autoloader` ; la migration `2026_12_09_000001_create_account_actions_table` passe en **batch 14** et `migrate:status` la donne « Ran » ; `optimize:clear` puis `config:cache`, `route:cache`, `view:cache` ; `route:list --path=utilisateurs` montre bien `admin/utilisateurs/{user}/adresse › Admin\UserController@updateEmail` à côté des cinq autres routes de comptes. Aucun build web n'était nécessaire : le panneau est en Blade.
+
+**La route sans session** : `POST /admin/utilisateurs/{id}/adresse` sans jeton CSRF → **419** (la route existe et le jeton est exigé), et `GET /admin/utilisateurs` → **302** vers `/admin/connexion`.
+
+**L'envoi réel, par le panneau** : compte de contrôle ADMIN temporaire (`sonde-admin@example.test`), connexion par `/admin/connexion` → **302** vers `/admin`, liste des comptes → **200** avec le bloc « Rétablir l'adresse » et le compte cible `sonde-recover-a@example.test` (adresse non confirmée). `POST /admin/utilisateurs/{cible}/adresse` avec `sonde-recover-b@example.test` → **302** vers la liste, message **« Un lien de secours part vers sonde-recover-b@example.test. L'adresse actuelle de Sonde Recuperation reste en place jusqu'au clic. »**, et la trace **« Lien de secours envoyé par Sonde Panneau »** apparaît sous l'adresse au retour. En base : adresse du compte **inchangée** et toujours non confirmée, jeton `EMAIL_CHANGE` visant la nouvelle adresse, **non utilisé**, expirant le 10 décembre à 17:02 UTC, ligne `account_actions` de type `EMAIL_RECOVERY` avec l'auteur et le commentaire. `storage/logs/laravel.log` n'a **rien écrit** ce jour-là : aucune erreur pendant les requêtes.
+
+**Nettoyage** : les deux comptes de contrôle supprimés, trace et jeton avec eux — `users=1`, `admins=1`, `account_actions=0`, `verification_tokens=0`, aucune adresse `example.test` —, sonde PHP effacée du serveur, compte de l'administrateur réel intact.
+
+**Non vérifié** : le courriel vers `example.test` n'a pas de boîte (le MTA le rejette, comme en séance 193) — l'envoi est prouvé par la réponse **302** sans erreur et la ligne `EMAIL_CHANGE`, pas par une réception. Le bloc `<details>` n'a pas été cliqué dans un navigateur : manipulation par `curl` sur les routes réelles, HTML relu. Le lien de secours n'a pas été confirmé (le parcours de confirmation est prouvé en séance 193 et par `EmailChangeTest`).
+
+**Reste** : tracer aussi rôle, suspension et réactivation dans `account_actions` ; révoquer les jetons `EMAIL_CHANGE` en attente quand l'administrateur envoie un nouveau lien pour le même compte (aujourd'hui seul `confirm()` les supprime) ; purge des jetons et tâche planifiée ; copie hors-site ; campagne des onze communes.
 
 ---
 
