@@ -4,9 +4,21 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.88 · **Dernière mise à jour** : 9 décembre 2026
+**Version** : 1.89 · **Dernière mise à jour** : 9 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.44.1, PHP 8.4.28), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **303 tests backend (6 435 assertions)** et **97 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 672 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit rejoué en lecture seule le 9 décembre 2026 sur les 672 références, adresses archivées et pages source d'image comprises : **0 accueil** ; premier audit du 2 décembre sur les 36 fiches alors concernées). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site, racine de langue comprise comme `/fr` depuis la séance 217 — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 218 — 9 décembre 2026 · Codes de langue : liste fermée au lieu d'une expression
+
+**Demandé** : la règle refusait tout chemin d'un seul segment de deux ou trois lettres, donc aussi une page comme `/faq` ; remplacer l'expression régulière par une liste fermée de codes de langue, garder `au.int/fr` couvert, relancer les tests, commit et push.
+
+**Corrigé** : `ReferenceUrl::isLocale` lit une liste fermée de **11 codes** (`ar`, `de`, `en`, `es`, `fr`, `it`, `nl`, `pt`, `ru`, `sw`, `zh`) ; la région reste facultative et doit faire deux lettres (`/en-us`). Aucune expression régulière ne décide plus du code. `/faq` n'est plus un accueil, `/fr` le reste.
+
+**Vérifié** : nouveau cas de test qui **publie** une source en `https://example.test/faq` ; le cas de la séance 217 refuse toujours `https://au.int/fr`. `composer test` → **305 tests (6 442 assertions)**, `composer format:check` et `composer analyse` verts.
+
+**Inchangé** : aucune donnée touchée cette fois (l'adresse `au.int/fr` a été remplacée en séance 217, serveur compris) ; le code du serveur reste à déployer.
 
 ---
 

@@ -35,9 +35,29 @@ final class ReferenceUrl
         return count($segments) === 1 && self::isLocale($segments[0]);
     }
 
-    /** Une racine de langue : deux ou trois lettres, avec région facultative. */
+    /** Codes de langue acceptés comme racine d'un site. */
+    private const LANGUAGES = [
+        'ar', 'de', 'en', 'es', 'fr', 'it', 'nl', 'pt', 'ru', 'sw', 'zh',
+    ];
+
+    /**
+     * Une racine de langue : un code de la liste, région de deux lettres
+     * facultative (`/fr`, `/en-us`). Une page courte comme `/faq` reste une
+     * page, qu'aucun code de langue ne désigne.
+     */
     private static function isLocale(string $segment): bool
     {
-        return preg_match('/^[a-z]{2,3}([-_][a-z]{2,4})?$/i', $segment) === 1;
+        $parts = preg_split('#[-_]#', strtolower($segment));
+
+        if ($parts === false || $parts === [] || count($parts) > 2) {
+            return false;
+        }
+
+        if (! in_array($parts[0], self::LANGUAGES, true)) {
+            return false;
+        }
+
+        return count($parts) === 1
+            || (strlen($parts[1]) === 2 && ctype_alpha($parts[1]));
     }
 }

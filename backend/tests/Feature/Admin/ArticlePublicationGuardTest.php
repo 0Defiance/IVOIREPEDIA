@@ -90,6 +90,24 @@ it('refuse de publier une source qui pointe vers l’accueil de langue d’un si
         ->and($article->versions()->count())->toBe(0);
 });
 
+it('publie une source dont le chemin court n’est pas un code de langue', function () {
+    $editor = User::factory()->editor()->create();
+    $article = guardArticle(User::factory()->contributor()->create(), [
+        'status' => ArticleStatus::APPROVED,
+        'published_at' => null,
+    ]);
+    $article->references()->create([
+        'position' => 1, 'kind' => 'WEB', 'title' => 'Questions fréquentes',
+        'url' => 'https://example.test/faq',
+    ]);
+
+    $this->actingAs($editor);
+
+    guardPublish($article)->assertRedirect(route('admin.articles.show', $article));
+
+    expect($article->refresh()->status)->toBe(ArticleStatus::PUBLISHED);
+});
+
 it('refuse de publier une copie archivée qui pointe vers l’accueil d’un site', function () {
     $editor = User::factory()->editor()->create();
     $article = guardArticle(User::factory()->contributor()->create(), [
