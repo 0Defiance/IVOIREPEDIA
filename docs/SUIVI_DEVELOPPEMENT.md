@@ -20,6 +20,10 @@
 
 **Vérifié en local** : `composer test` → **293 tests (6 361 assertions)**, `composer format:check` (224 fichiers) et `composer analyse` (« No errors ») propres. 1 cas ajouté (`AdminAccountActionsTest`, 46 assertions au total) : trois actions sur le même compte — rôle, suspension, réactivation — et l'écran porte « Historique des actions (3) » avec les trois lignes dans l'ordre « Compte réactivé », « Compte suspendu », « Rôle changé », la raison « Rôle : Contributeur → Éditeur. » et le nom de l'auteur ; un compte sans action n'affiche pas le bloc.
 
+**Déployé et prouvé sur le serveur** : serveur de `f5bdf1f` à `cd35e8f`, `composer install --no-dev --optimize-autoloader`, `migrate --force` → « Nothing to migrate », caches reconstruits. Preuve par le panneau réel avec deux comptes de contrôle : connexion `/admin/connexion` → **302**, liste **200**, puis changement de rôle → **302**, suspension → **302**, réactivation → **302**. La page du compte porte « **Historique des actions (3)** » et ses trois lignes, la plus récente d'abord — « Compte réactivé », « Compte suspendu », « Rôle changé » —, chacune avec la date et l'heure du jour (9 décembre 2026 à 18:16), l'auteur « Sonde Panneau » et sa raison (« Rôle : Contributeur → Éditeur. » compris). Les trois actions sont dans la même seconde : l'ordre tient donc bien au tri par identifiant. `storage/logs/laravel.log` n'a rien reçu le 9 décembre (0 ligne). Comptes de contrôle, traces et jetons supprimés — `users=1`, `account_actions=0`, `tokens=0` —, sonde PHP effacée.
+
+**Non vérifié** : le dépliant a été lu dans le HTML rendu et ouvert par `curl`, pas cliqué dans un navigateur. Aucune modification de `app/`, pas de rebuild web.
+
 **Reste** : la tâche planifiée du panneau ; copie hors-site ; campagne des onze communes.
 
 ---
