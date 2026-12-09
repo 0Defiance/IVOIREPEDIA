@@ -70,6 +70,26 @@ it('refuse de publier une source qui pointe vers l’accueil d’un site', funct
         ->and($article->versions()->count())->toBe(0);
 });
 
+it('refuse de publier une source qui pointe vers l’accueil de langue d’un site', function () {
+    $editor = User::factory()->editor()->create();
+    $article = guardArticle(User::factory()->contributor()->create(), [
+        'status' => ArticleStatus::APPROVED,
+        'published_at' => null,
+    ]);
+    $article->references()->create([
+        'position' => 1, 'kind' => 'WEB', 'title' => 'Union africaine',
+        'url' => 'https://au.int/fr',
+    ]);
+
+    $this->actingAs($editor);
+
+    guardPublish($article)->assertSessionHas('error');
+
+    expect($article->refresh()->status)->toBe(ArticleStatus::APPROVED)
+        ->and($article->published_at)->toBeNull()
+        ->and($article->versions()->count())->toBe(0);
+});
+
 it('refuse de publier une copie archivée qui pointe vers l’accueil d’un site', function () {
     $editor = User::factory()->editor()->create();
     $article = guardArticle(User::factory()->contributor()->create(), [

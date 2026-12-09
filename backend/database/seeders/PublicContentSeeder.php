@@ -1050,10 +1050,10 @@ class PublicContentSeeder extends Seeder
                     [
                         'kind' => 'OTHER',
                         'authors' => null,
-                        'title' => 'Accord politique de Ouagadougou du 4 mars 2007',
-                        'publisher' => 'Union africaine',
+                        'title' => 'Accord politique de Ouagadougou, texte intégral (annexe du document S/2007/144)',
+                        'publisher' => 'Conseil de sécurité des Nations unies',
                         'year' => '2007',
-                        'url' => 'https://au.int/fr',
+                        'url' => 'https://documents.un.org/doc/undoc/gen/n07/268/94/pdf/n0726894.pdf',
                     ],
                     [
                         'kind' => 'OTHER',
