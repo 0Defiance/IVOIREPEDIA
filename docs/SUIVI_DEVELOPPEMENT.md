@@ -20,6 +20,12 @@
 
 **Vérifié en local** : `composer test` → **285 tests (6 300 assertions)**, `composer format:check` (220 fichiers) et `composer analyse` (« No errors ») propres. 1 cas ajouté dans `EmailChangeTest`, par les routes réelles : demande personnelle vers `premiere@example.test`, deux minutes passent, seconde demande vers `seconde@example.test` — **une seule** ligne `EMAIL_CHANGE` reste, visant `seconde@…` ; l'ancien jeton rend **422** `INVALID_CHANGE_TOKEN` et l'adresse du compte ne bouge pas ; le jeton neuf confirme `seconde@example.test`, confirmée.
 
+**Déployé et prouvé sur le serveur** : serveur de `96fb0be` à `1a3f1b4`, `composer install --no-dev --optimize-autoloader`, `migrate --force` → « Nothing to migrate », caches reconstruits (`optimize:clear` puis `config:cache`, `route:cache`, `view:cache`). Preuve par les routes réelles avec un compte de contrôle créé par `POST /api/v1/auth/register` (**201**) : demande personnelle vers `sonde-un@example.test` (**200**, message attendu), une seule ligne `EMAIL_CHANGE` ; 65 s plus tard, seconde demande vers `sonde-deux@example.test` (**200**) — il ne reste **qu'une** ligne, visant `sonde-deux@…` ; le jeton de la première demande, connu par la sonde, rend **422** `INVALID_CHANGE_TOKEN` et `GET /api/v1/auth/me` donne toujours `sonde-perso@example.test`, non confirmée ; le jeton neuf rend **200** et l'adresse devient `sonde-deux@example.test`, confirmée. `storage/logs/laravel.log` n'a rien reçu le 9 décembre (0 ligne). Comptes de contrôle et jetons supprimés — `users=1`, `tokens=0` —, sonde PHP effacée du serveur.
+
+**Non vérifié** : les courriels vers `example.test` n'ont pas de boîte ; la sonde a réécrit l'empreinte des deux jetons réels pour connaître leur valeur en clair (même méthode qu'à la séance 193), donc les liens envoyés par courriel n'ont pas été cliqués dans une boîte. L'application n'a pas été rebuildée : aucune modification de `app/`.
+
+**Reste** : tracer aussi rôle, suspension et réactivation dans `account_actions` ; purge des jetons et tâche planifiée ; copie hors-site ; campagne des onze communes.
+
 ---
 
 ## Séance 196 — 9 décembre 2026 · Un lien de secours remplace les anciens
