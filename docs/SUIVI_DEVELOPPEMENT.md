@@ -4,9 +4,33 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.78 · **Dernière mise à jour** : 9 décembre 2026
+**Version** : 1.79 · **Dernière mise à jour** : 9 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **301 tests backend (6 423 assertions)** et **96 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 656 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 208 — 9 décembre 2026 · Dix caractères acceptés, prouvé en production
+
+**Demandé** : prouver aussi le côté accepté — créer un compte de contrôle avec un mot de passe de dix caractères, vérifier le `201` et la connexion, puis supprimer le compte et son jeton.
+
+**Preuves, sur la route réelle** :
+
+| Appel | Résultat |
+|---|---|
+| `POST /api/v1/auth/register` — `dix-cars!!` (10 caractères) | **201**, compte `01a25cd6-6812-7c28-b752-2882e0ae8784`, rôle `READER`, `email_verified: false`, jeton de 64 caractères |
+| `POST /api/v1/auth/login` — mêmes identifiants | **200**, nouveau jeton de 64 caractères |
+| `GET /api/v1/auth/me` avec ce jeton | **200**, nom, adresse, rôle et date de création du compte |
+
+Le compte a été créé comme un vrai visiteur : l'application envoie le même corps, rien n'a été forcé côté base.
+
+**Nettoyage** : jetons du compte supprimés (**2** : un à l'inscription, un à la connexion), lignes de vérification d'adresse et traces d'action supprimées, puis le compte lui-même. État final : `preuve-seuil-10@example.test` → **0** compte, **1** compte au total (l'administrateur), **0** jeton, **0** trace.
+
+**Contre-preuves après suppression** : `GET /auth/me` avec l'ancien jeton → **401** `UNAUTHENTICATED` ; `POST /auth/login` sur l'adresse supprimée → **422** `INVALID_CREDENTIALS`. Le jeton ne survit donc pas à la suppression du compte.
+
+**Détail rencontré** : la table `account_actions` porte `target_user_id` et `actor_id`, pas `user_id` ; le premier script de nettoyage s'est arrêté sur cette colonne inconnue, après avoir supprimé les jetons et les lignes de vérification. Le second passage a supprimé les traces par les bonnes colonnes, puis le compte.
+
+**Reste** : rien.
 
 ---
 
@@ -22,7 +46,7 @@
 
 **Le site sert la règle** : `tools/verify_deploy.py` → page `/` **200**, `main.dart.js`, `main.dart.js_1.part.js` et `canvaskit.wasm` reçus en Brotli et **décompressés identiques** aux originaux ; le JS servi contient « au moins 10 caractères » dans le message du formulaire, le texte d'aide et la phrase de la réinitialisation.
 
-**Non fait** : aucune inscription acceptée à dix caractères lancée en production (elle créerait un vrai compte et enverrait un courriel) ; ce côté est couvert par `AuthTest`, pas par la production.
+**Complété en séance 208** : le côté accepté est prouvé en production par un compte de contrôle, créé puis supprimé.
 
 **Reste** : rien pour cette livraison.
 
