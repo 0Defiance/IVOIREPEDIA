@@ -397,7 +397,7 @@ php artisan config:cache && php artisan route:cache && php artisan view:cache
 | Pas de root | Aucune commande système privilégiée ; PHP tourne sous l'utilisateur du compte |
 | Composer | Déjà présent côté serveur : `composer install` fonctionne directement |
 | File d'attente | Pas de worker permanent au MVP : `QUEUE_CONNECTION=database` piloté par une tâche planifiée, ou `sync` tant que rien n'est asynchrone |
-| Sauvegardes | Dump quotidien vérifié (§8) et copie hors-site vers un disque objet S3 (§8.5) ; sauvegardes Alwaysdata du compte en filet de dernier recours ; alerte courriel si aucun dump depuis 36 h (§8.6). Le disque hors-site n'est actif qu'une fois ses quatre clés renseignées |
+| Sauvegardes | Dump quotidien vérifié (§8) et copie hors-site vers un disque objet S3 (§8.5) ; sauvegardes Alwaysdata du compte en filet de dernier recours ; alerte courriel si aucun dump depuis 24 h (§8.6). Le disque hors-site n'est actif qu'une fois ses quatre clés renseignées |
 | Médias | `storage/app/public` + `php artisan storage:link`, à recréer si le dossier est vidé lors d'un déploiement |
 
 ---

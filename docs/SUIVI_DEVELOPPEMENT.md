@@ -4,9 +4,30 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.81 · **Dernière mise à jour** : 9 décembre 2026
+**Version** : 1.82 · **Dernière mise à jour** : 9 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **301 tests backend (6 423 assertions)** et **96 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 656 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 211 — 9 décembre 2026 · Les dernières mentions de « 36 h » passent à 24 h
+
+**Demandé** : chercher dans tout le dépôt les mentions restantes de « 36 h » ou `129600` pour la sauvegarde, les corriger en 24 h, régénérer le CDC si besoin, puis commit et push.
+
+**Constat** : la séance 210 a changé le seuil dans le code, les tests et `docs/DEPLOIEMENT.md`, mais deux documents décrivaient encore l'ancien seuil : la ligne d'état des sauvegardes du fichier de contexte (deux fois dans la même phrase) et la ligne « Sauvegardes » du tableau de synthèse de `docs/DEPLOIEMENT.md`. Aucune trace de `129600` dans le dépôt.
+
+**Livré** :
+
+- `IVOIREPEDIA_CONTEXT.md` : la phrase d'état dit qu'un dump doit avoir **moins de 24 h**, et le bandeau rouge du panneau s'allume **au-delà de 24 h** ; le tableau des risques (R-04) dit « alerte si aucun dump depuis 24 h » ;
+- `docs/DEPLOIEMENT.md` : la ligne « Sauvegardes » du tableau de synthèse renvoie à §8.6 avec le seuil de **24 h**.
+
+**Ce qui ne bouge pas, et pourquoi** : les entrées datées du journal et les lignes d'historique des versions gardent « 36 h ». Elles racontent ce qui était vrai ce jour-là, et la séance 210 dit justement pourquoi le seuil a changé.
+
+**CDC** : non régénéré. `tools/pdfdoc_cdc.py` ne cite aucun seuil d'alerte — il décrit la sauvegarde quotidienne et la copie hors-site sans chiffre d'alerte.
+
+**Vérifié** : après correction, la recherche `36 h|129600` ne trouve plus ces valeurs que dans des entrées datées. Aucun code, test ou fichier de configuration ne change : les suites restent celles de la séance 210.
+
+**Reste** : la tâche `schedule:run` du panneau, toujours ouverte.
 
 ---
 
