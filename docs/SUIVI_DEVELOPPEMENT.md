@@ -4,9 +4,27 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.74 · **Dernière mise à jour** : 9 décembre 2026
+**Version** : 1.75 · **Dernière mise à jour** : 9 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.39.0, PHP 8.4.27), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **301 tests backend (6 423 assertions)** et **96 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 656 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit du 2 décembre 2026 sur les 36 fiches concernées, adresses archivées comprises). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 204 — 9 décembre 2026 · Trois documents de référence en PDF
+
+**Demandé** : rédiger un cahier des charges complet, une stack technologique et une charte graphique, les trois en PDF, puis les committer et les pousser.
+
+**Livré** : trois documents A4 dans `docs/`, composés avec l'identité du site (police Inter embarquée, palette de `theme.dart`, bandeau tissé) :
+
+- `CDC_IVOIREPEDIA_v2.pdf` (22 pages) — contexte, vision, objectifs, périmètre livré et hors MVP, rôles, **50 exigences fonctionnelles** (`EF-*`) avec priorité, état et preuve, workflow, modèle de données, **28 routes d'API**, **29 exigences non fonctionnelles** (`ENF-*`), sécurité, recette, jalons, risques, exploitation, gouvernance, glossaire et annexes ;
+- `STACK_TECHNIQUE_IVOIREPEDIA_v2.pdf` (13 pages) — schéma d'architecture, versions constatées (Laravel 13.44.1, PHP 8.3/8.4, Flutter 3.47.7), dépendances, base, authentification, hébergement et déploiement, courriels, CI, tests, performance, environnements, ADR, alternatives écartées, coûts et évolution ;
+- `CHARTE_GRAPHIQUE_IVOIREPEDIA_v1.pdf` (13 pages) — marque et nom, trois déclinaisons du logo, zone de respiration, tailles minimales, usages interdits, palette avec contrastes WCAG calculés, trois thèmes de lecture, typographie, grille, motifs, composants, composition d'article, ton, accessibilité et déclinaisons.
+
+Générateur reproductible : `tools/build_pdf_documents.py` et `tools/pdfdoc_common.py`, lancés par `python tools/build_pdf_documents.py` ; la ligne `docs/` du `README.md` pointe vers les trois fichiers.
+
+**Vérifié** : les trois PDF s'ouvrent en A4 (22, 13 et 13 pages), les trois graisses d'Inter sont embarquées, aucun caractère manquant, aucune page vide ; la table des matières est calculée après une passe de mesure, puis contrôlée par extraction (les numéros annoncés correspondent aux pages réelles des titres) ; couvertures, tableaux, schéma d'architecture et planches de la charte relus à l'image. Aucune suite backend ou Flutter exécutée : la livraison ne touche ni `app/lib` ni `backend/app`.
+
+**Reste** : `IVOIREPEDIA_CONTEXT.md` §2 cite encore les PDF de 2025 ; à aligner sur ces trois documents dans une prochaine séance.
 
 ---
 

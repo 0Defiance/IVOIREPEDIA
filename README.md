@@ -32,7 +32,7 @@ Une seule base de code pour le web puis Android. Détails et ADR-001→009 dans 
 | [`docs/SOURCES_INFORMATION.md`](docs/SOURCES_INFORMATION.md) | Répertoire des sources documentaires : 176 plateformes vérifiées (institutions ivoiriennes, statistiques, patrimoine, archives, recherche, presse, droit, langues, images), avec statut, licence et règles de citation |
 | [`docs/SECURITE.md`](docs/SECURITE.md) | Revue de sécurité : en-têtes HTTP servis, checklist du CONTEXT §13 vérifiée en production, points encore ouverts |
 | [`docs/SUIVI_DEVELOPPEMENT.md`](docs/SUIVI_DEVELOPPEMENT.md) | Journal technique : fait / vérifié / reste, à alimenter à chaque séance |
-| [`docs/`](docs/) | Documents source : cahier des charges et stacks techniques phases 1/2 (PDF) |
+| [`docs/`](docs/) | Documents de référence : [`CDC_IVOIREPEDIA_v2.pdf`](docs/CDC_IVOIREPEDIA_v2.pdf) (cahier des charges), [`STACK_TECHNIQUE_IVOIREPEDIA_v2.pdf`](docs/STACK_TECHNIQUE_IVOIREPEDIA_v2.pdf), [`CHARTE_GRAPHIQUE_IVOIREPEDIA_v1.pdf`](docs/CHARTE_GRAPHIQUE_IVOIREPEDIA_v1.pdf), avec les documents de travail et les versions 2025 |
 | [`LICENSE`](LICENSE) | Licence MIT du code |
 
 ## Règle de travail permanente
