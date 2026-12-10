@@ -4,9 +4,40 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.96 · **Dernière mise à jour** : 10 décembre 2026
+**Version** : 1.97 · **Dernière mise à jour** : 10 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.44.1, PHP 8.4.28), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **307 tests backend (6 458 assertions)** et **97 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 672 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit rejoué en lecture seule le 9 décembre 2026 sur les 672 références, adresses archivées et pages source d'image comprises : **0 accueil** ; premier audit du 2 décembre sur les 36 fiches alors concernées). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site, racine de langue comprise comme `/fr` depuis la séance 217, et limitée depuis la séance 218 à une liste fermée de codes de langue — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 226 — 10 décembre 2026 · Dix figures publiques passent au dossier
+
+**Demandé** : continuer avec un nouveau lot de dix biographies très consultées et encore minces, puis publier et vérifier l'API.
+
+**Constat** : la production compte 358 biographies sans dossier. Un relevé en lecture seule, sur le serveur, a classé ces notices par nombre de mots ; les dix sujets retenus sont les plus connus de la tranche de 57 à 86 mots : Robert Beugré Mambé, Vagondo Diomandé, Salomon Kalou, Wilfried Bony, Douk Saga, François Lougah, Debordo Leekunfa, Aïcha Koné, Clémentine Papouet et Adama Dahico.
+
+**Fait** : dix dossiers ajoutés à `article-dossiers.php`, de 600 à 679 mots dans le fichier, 5 à 7 sections et 6 références chacun, avec la section finale « Ce que les sources ne fixent pas ». Le fichier passe de 43 à 53 dossiers.
+
+| Article | Avant | Après | Sections | Références affichées |
+|---|---:|---:|---:|---:|
+| Robert Beugré Mambé | 68 mots | 630 mots | 5 | 7 |
+| Vagondo Diomandé | 63 mots | 705 mots | 6 | 6 |
+| Salomon Kalou | 77 mots | 622 mots | 5 | 7 |
+| Wilfried Bony | 83 mots | 651 mots | 5 | 7 |
+| Douk Saga | 76 mots | 628 mots | 6 | 7 |
+| François Lougah | 86 mots | 633 mots | 5 | 7 |
+| Debordo Leekunfa | 57 mots | 707 mots | 6 | 7 |
+| Aïcha Koné | 85 mots | 658 mots | 6 | 6 |
+| Clémentine Papouet | 75 mots | 635 mots | 6 | 7 |
+| Adama Dahico | 64 mots | 656 mots | 7 | 8 |
+
+**Faits corrigés par la recherche** : Robert Beugré Mambé est né le 1er janvier 1952 à Abiaté (Songon), non le 11 décembre 1952 à Adjamé ; il a présidé la CEI de 2005 à 2010, a été gouverneur d'Abidjan de 2011 à 2023, a été nommé Premier ministre le 16 octobre 2023 et reconduit le 21 janvier 2026, et n'a jamais été maire de Cocody. Vagondo Diomandé est né le 1er janvier 1960 à Sokourala, a été ministre de la Sécurité le 4 septembre 2019 puis de l'Intérieur le 15 décembre 2020, et est général de corps d'armée. Salomon Kalou n'a pas joué la Coupe de l'UEFA 2002, n'a pas tiré de penalty en 2012 mais a marqué le sien en 2008, et compte 93 à 97 sélections. Wilfried Bony est né à Bingerville, a manqué le premier tir au but de la CAN 2015 et n'était pas meilleur buteur du tournoi. Douk Saga s'appelle Stéphane Hamidou Doukouré, est mort le 12 octobre 2006 à Ouagadougou, et n'a pas été animateur de nuit à Abidjan avant 2001. François Lougah est mort le 21 décembre 1996, non en 1997 ; il relève de la variété dida, non du ziglibithy d'Ernesto Djédjé, et son surnom est « Papa National ». Debordo Leekunfa s'appelle Patrick Tanguy Séry Digbeu et a été condamné le 25 novembre 2025 à douze mois avec sursis ; « Bobaraba » n'est pas de lui. Aïcha Koné est née le 21 mai 1957 à Adjamé, non à Bondoukou. Clémentine Papouet est née à Kpada et n'apparaît ni dans « Faut pas fâcher » ni dans « Dr Boris ». Adama Dahico s'appelle Dolo Adama, a obtenu 0,13 % à la présidentielle de 2010 et n'a jamais été « président du Kabadougou » : son personnage est le Doromikan.
+
+**Vérifié** : `php artisan test` → **307 tests verts** (6 458 assertions), en 123 secondes ; `composer format:check` → 229 fichiers conformes ; `composer analyse` → aucune erreur. Les 60 adresses des dix dossiers ont été testées en HTTP : aucune ne renvoie 404 après redirection, sauf une page du ministère de la Culture sur Aïcha Koné, remplacée par sa notice Wikipédia ; plusieurs sites opposent un 403 aux requêtes automatisées.
+
+**Appliqué en production** : serveur fast-forwardé de `e6285b3` à `6ebfd89`, puis `php artisan articles:enrich-sources` → **10 dossiers réécrits sur 53**, 0 infobox complétée. **Contrôlé par l'API publique** : les dix adresses répondent 200 avec 622 à 707 mots, 5 à 7 sections et 6 à 8 références affichées ; les dix pages `/articles/…` répondent 200. Le rendu à l'écran n'a pas été regardé.
+
+**Reste** : **439 notices** sans dossier, dont 348 biographies. Le lot suivant peut suivre le même ordre : biographies documentées par la presse ivoirienne, puis villes, puis sujets.
 
 ---
 
