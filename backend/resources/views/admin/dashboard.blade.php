@@ -34,6 +34,22 @@
         </div>
     </div>
 
+    @if ($problems !== [])
+        <div class="card" style="margin-bottom:18px">
+            <h2>À traiter</h2>
+            <ul class="problems">
+                @foreach ($problems as $problem)
+                    <li>
+                        <span>{{ $problem['text'] }}</span>
+                        @if ($problem['href'] !== null)
+                            <a href="{{ $problem['href'] }}">{{ $problem['label'] }}</a>
+                        @endif
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <div class="cols">
         <div>
             @if (auth()->user()->role->canReview())
@@ -121,7 +137,7 @@
                 </p>
             </div>
 
-            <div class="card">
+            <div class="card" id="tache-planifiee">
                 <h2>Tâche planifiée</h2>
 
                 @if ($schedulerLastRun === null)
@@ -164,7 +180,7 @@
                 </p>
             </div>
 
-            <div class="card">
+            <div class="card" id="sauvegardes">
                 <h2>Sauvegardes</h2>
 
                 @if ($backup['stale'])
@@ -206,6 +222,42 @@
 
                 <p class="meta" style="margin:10px 0 0">
                     Une copie qui ne quitte pas l’hébergeur ne protège pas de la perte du compte.
+                </p>
+            </div>
+
+            <div class="card" id="espace">
+                <h2>Espace disque et base</h2>
+
+                @if ($storage['diskLow'])
+                    <p class="backup-stale">
+                        Le disque est presque plein : {{ \App\Support\StorageWatch::human($storage['free']) }} libres (seuil {{ \App\Support\StorageWatch::human($storage['diskFloor']) }}).
+                    </p>
+                @endif
+
+                @if ($storage['databaseLarge'])
+                    <p class="backup-stale">
+                        La base dépasse le seuil : {{ \App\Support\StorageWatch::human($storage['database']) }} (seuil {{ \App\Support\StorageWatch::human($storage['databaseMax']) }}).
+                    </p>
+                @endif
+
+                <ul class="quality">
+                    <li class="{{ $storage['diskLow'] ? 'bad' : 'good' }}">
+                        <span>Disque libre</span>
+                        <span class="meta">
+                            {{ \App\Support\StorageWatch::human($storage['free']) }}
+                            @if ($storage['total'] !== null)
+                                sur {{ \App\Support\StorageWatch::human($storage['total']) }}
+                            @endif
+                        </span>
+                    </li>
+                    <li class="{{ $storage['databaseLarge'] ? 'bad' : 'good' }}">
+                        <span>Base de données</span>
+                        <span class="meta">{{ \App\Support\StorageWatch::human($storage['database']) }}</span>
+                    </li>
+                </ul>
+
+                <p class="meta" style="margin:10px 0 0">
+                    Un disque plein arrête d’abord les dumps, puis les sessions.
                 </p>
             </div>
 

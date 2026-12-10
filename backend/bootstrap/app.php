@@ -3,6 +3,7 @@
 use App\Http\Middleware\AuthenticateApiToken;
 use App\Http\Middleware\EnsureEditorialAccess;
 use App\Http\Middleware\TriggerDailyBackup;
+use App\Http\Middleware\WatchProduction;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -34,6 +35,12 @@ return Application::configure(basePath: dirname(__DIR__))
         // global parce qu'une journée peut n'avoir que du trafic d'API.
         // Voir App\Support\DailyBackup et docs/DEPLOIEMENT.md §8.2.
         $middleware->append(TriggerDailyBackup::class);
+
+        // Surveillance : erreurs 500 comptées, et alertes pour ce qui se tait
+        // (tâche planifiée, contrôle des sources). Même politique : après la
+        // réponse, jamais pendant. Voir App\Support\MonitoringAlerts et
+        // docs/DEPLOIEMENT.md §8.8.
+        $middleware->append(WatchProduction::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

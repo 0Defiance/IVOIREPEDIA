@@ -181,6 +181,11 @@
         .quality li.good .n { color: var(--green); }
         .backup-stale { background: var(--red-wash); border: 1px solid #F1CDC9; color: var(--red); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; font-size: 13px; }
 
+        .problems { list-style: none; margin: 0; padding: 0; }
+        .problems li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); font-size: 13.5px; }
+        .problems li:last-child { border-bottom: 0; }
+        .problems a { white-space: nowrap; font-size: 12.5px; font-weight: 600; }
+
         .activity { list-style: none; margin: 0; padding: 0; }
         .activity li { padding: 10px 0; border-bottom: 1px solid var(--line-soft); font-size: 13.5px; }
         .activity li:last-child { border-bottom: 0; }
