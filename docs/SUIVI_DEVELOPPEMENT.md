@@ -4,9 +4,41 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.97 · **Dernière mise à jour** : 10 décembre 2026
+**Version** : 1.98 · **Dernière mise à jour** : 10 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.44.1, PHP 8.4.28), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **307 tests backend (6 458 assertions)** et **97 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 672 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit rejoué en lecture seule le 9 décembre 2026 sur les 672 références, adresses archivées et pages source d'image comprises : **0 accueil** ; premier audit du 2 décembre sur les 36 fiches alors concernées). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site, racine de langue comprise comme `/fr` depuis la séance 217, et limitée depuis la séance 218 à une liste fermée de codes de langue — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 227 — 10 décembre 2026 · Les 301 adresses des dossiers passées au contrôle HTTP
+
+**Demandé** : vérifier en lecture seule la disponibilité des références des 53 dossiers de `article-dossiers.php`, signaler les adresses mortes, les remplacer par des sources équivalentes, puis noter le résultat.
+
+**Constat** : les 53 dossiers portent 308 références, soit 301 adresses uniques (sept doublons, dont la BCEAO et deux articles du Monde). Chaque adresse a été appelée en GET, comme un navigateur, avec une seconde tentative en cas d'échec. Le premier passage lançait douze requêtes en parallèle ; une seconde passe, séquentielle et plus lente, a repris les codes non concluants pour distinguer une panne d'un refus aux robots.
+
+**Fait** : quinze adresses mortes ont été remplacées dans douze dossiers. Le remplacement reprend une source de même nature — presse ivoirienne pour la presse ivoirienne, institution pour institution — et une copie archivée quand la page d'origine a disparu.
+
+| Dossier | Référence morte | Réponse | Remplacement |
+|---|---|---|---|
+| Monique Séka | Ministère de la Culture, concert du 24 mai 2026 | 404 | RTI Info, même concert |
+| DJ Arafat | Afrik Soir, triple disque de platine | 404 | L'Avenir, même certification |
+| Debordo Leekunfa | Bénin Web TV, condamnation du 25 novembre 2025 | 404 | Pulse Côte d'Ivoire, même verdict |
+| Hamed Bakayoko | Burkina24, plainte de juin 2020 | 404 | NetAfrique, même plainte |
+| Henriette Diabaté | Assemblée nationale, hommage | 404 | AIP via Abidjan.net, hommage de 2021 |
+| Emmanuel Eboué | La DH, portrait du 10 décembre 2025 | 404, aucune copie archivée | AIP via Abidjan.net, portrait de mai 2025 |
+| Michel Bohiri | AIP, 67 personnalités distinguées | 404 | Afrik Soir, même cérémonie |
+| Nadia Beugré | Mouvement, entretien | 404 | L'Humanité, entretien de 2023 |
+| Nadia Beugré | Télérama, Festival d'automne | 404 | Le Temps, portrait de 2023 |
+| Augustin Thiam | Biographie officielle du district | aucune réponse | même page, copie archivée |
+| Augustin Thiam | Abidjan.net, 10 milliards en 5 ans | 404 | même article, adresse complète |
+| Augustin Thiam | Abidjan.net, reconduction de 2026 | 404 | même article, adresse complète |
+| Christine Lohouès | FIFA, liste des joueuses 2015 | 521 | même PDF, copie archivée |
+| Marie Rose Guiraud | MASA, hommage de la 11e édition | 503 | même page, copie archivée |
+| Salomon Kalou | UEFA, rapport de la finale 2012 | aucune réponse | même PDF, copie archivée |
+
+**Vérifié** : un second passage complet sur les 301 adresses ne renvoie plus aucun 404. 245 répondent 200. Quarante et une répondent 403 : ces sites refusent les requêtes automatisées (RFI, Jeune Afrique, Discogs, IMDb, Cairn, TV5 Monde…) ; deux d'entre elles ont été ouvertes en lecture, dont la nécrologie de Léonard Groguhet par RFI, et affichent bien leur contenu. Huit pages Wikipédia répondent 429, une limitation de débit ; l'une d'elles, Akissi Delta, a été lue et s'ouvre normalement. Six adresses répondent 202, un accusé de réception qui vaut disponibilité (IMDb, bibliothèque numérique de l'ONU). Les quatre copies archivées répondent 200. Le texte des dossiers n'a pas changé, seules les adresses et les mentions d’éditeur ont été modifiées. `php artisan test` → 307 tests verts (6 458 assertions) ; `composer format:check` et `composer analyse` → aucune erreur.
+
+**Reste** : les nouvelles adresses ne sont pas encore en production ; elles le seront au prochain `php artisan articles:enrich-sources`. Le détail d'Emmanuel Eboué — l'académie créée à Abidjan en 2025 — reposait sur l'article de La DH, disparu et non archivé : il n'a pas pu être revérifié. Les 41 adresses refusées aux robots n'ont pas été ouvertes une par une ; un contrôle manuel reste possible.
 
 ---
 
