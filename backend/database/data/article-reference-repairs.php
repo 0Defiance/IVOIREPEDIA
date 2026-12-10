@@ -44,11 +44,6 @@ return [
     // RFI : les sections génériques deviennent des articles précis.
     // La même adresse de section mène à trois pages différentes ; le slug
     // de l'article tranche.
-    'https://www.rfi.fr/fr/musique#alpha-blondy' => [
-        'url' => 'https://www.rfi.fr/fr/musique/20230405-alpha-blondy',
-        'title' => 'Alpha Blondy',
-        'year' => 2023,
-    ],
     'https://www.rfi.fr/fr/musique#le-coupe-decale' => [
         'url' => 'https://www.rfi.fr/fr/musique/20210108-coup%C3%A9-d%C3%A9cal%C3%A9-tempo-sulfureux',
         'title' => 'Coupé décalé, tempo sulfureux',
