@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\JournalController;
 use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\SessionController;
+use App\Http\Controllers\Admin\SourceCheckController;
 use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Site\ArticlePageController;
@@ -60,6 +61,9 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
             ->name('articles.transition');
 
         Route::get('/journal', JournalController::class)->name('journal');
+
+        // Résultat du dernier contrôle des adresses de référence.
+        Route::get('/sources', SourceCheckController::class)->name('sources');
 
         // Messages du formulaire de contact public.
         Route::get('/messages', [MessageController::class, 'index'])->name('messages.index');

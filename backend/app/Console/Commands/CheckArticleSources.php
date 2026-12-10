@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\ArticleReference;
 use App\Support\SourceChecker;
+use App\Support\SourceCheckReport;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Storage;
 
@@ -19,8 +20,6 @@ use Illuminate\Support\Facades\Storage;
  */
 class CheckArticleSources extends Command
 {
-    public const REPORT = 'source-checks/last-check.json';
-
     protected $signature = 'articles:check-sources
                             {--concurrency=8 : nombre d\'adresses appelées en même temps}
                             {--pause=2 : secondes d\'attente avant de reprendre une adresse qui a répondu 429}
@@ -110,7 +109,7 @@ class CheckArticleSources extends Command
             'problems' => $problems,
         ];
 
-        Storage::disk('local')->put(self::REPORT, json_encode($report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+        SourceCheckReport::store($report);
 
         foreach ($problems as $problem) {
             $this->line(sprintf(
@@ -137,7 +136,7 @@ class CheckArticleSources extends Command
 
         $this->line(sprintf(
             'Contrôle enregistré : %s (%s)',
-            Storage::disk('local')->path(self::REPORT),
+            Storage::disk('local')->path(SourceCheckReport::PATH),
             now()->isoFormat('D MMMM YYYY à HH:mm'),
         ));
 
@@ -147,27 +146,25 @@ class CheckArticleSources extends Command
     /** Relit le dernier contrôle sans sortir sur le réseau. */
     private function show(): int
     {
-        if (! Storage::disk('local')->exists(self::REPORT)) {
+        $report = SourceCheckReport::read();
+
+        if ($report === null) {
             $this->warn('Aucun contrôle enregistré. Lancez `php artisan articles:check-sources`.');
 
             return self::SUCCESS;
         }
 
-        /** @var array<string, mixed> $report */
-        $report = json_decode((string) Storage::disk('local')->get(self::REPORT), true);
-        /** @var array<string, int> $results */
-        $results = (array) ($report['results'] ?? []);
-        /** @var array<int, array<string, mixed>> $problems */
-        $problems = (array) ($report['problems'] ?? []);
+        $results = $report['results'];
+        $problems = $report['problems'];
 
         $this->info(sprintf(
             'Dernier contrôle : %s — %s adresse(s) : %d joignable(s), %d refusée(s) aux robots, %d indisponible(s), %d sans réponse.',
-            (string) ($report['checked_at'] ?? '?'),
-            (string) ($report['urls'] ?? count($results)),
-            (int) ($results['ok'] ?? 0),
-            (int) ($results['blocked'] ?? 0),
-            (int) ($results['unavailable'] ?? 0),
-            (int) ($results['unreachable'] ?? 0),
+            $report['checked_at'] ?? '?',
+            (string) $report['urls'],
+            $results['ok'] ?? 0,
+            $results['blocked'] ?? 0,
+            $results['unavailable'] ?? 0,
+            $results['unreachable'] ?? 0,
         ));
 
         foreach ($problems as $problem) {

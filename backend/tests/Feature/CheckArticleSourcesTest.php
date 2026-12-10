@@ -1,12 +1,12 @@
 <?php
 
-use App\Console\Commands\CheckArticleSources;
 use App\Enums\ArticleStatus;
 use App\Enums\ArticleType;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\User;
 use App\Support\SourceChecker;
+use App\Support\SourceCheckReport;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -85,10 +85,10 @@ it('teste les adresses publiées et enregistre la date du dernier contrôle', fu
         ->assertSuccessful();
 
     expect($tested)->toBe(['https://exemple.test/a', 'https://exemple.test/b'])
-        ->and(Storage::disk('local')->exists(CheckArticleSources::REPORT))->toBeTrue();
+        ->and(Storage::disk('local')->exists(SourceCheckReport::PATH))->toBeTrue();
 
     /** @var array<string, mixed> $report */
-    $report = json_decode((string) Storage::disk('local')->get(CheckArticleSources::REPORT), true);
+    $report = json_decode((string) Storage::disk('local')->get(SourceCheckReport::PATH), true);
 
     expect($report['checked_on'])->toBe(now()->toDateString())
         ->and($report['urls'])->toBe(2)
@@ -121,7 +121,7 @@ it('distingue une adresse morte d’une adresse refusée aux robots', function (
         ->assertSuccessful();
 
     /** @var array<string, mixed> $report */
-    $report = json_decode((string) Storage::disk('local')->get(CheckArticleSources::REPORT), true);
+    $report = json_decode((string) Storage::disk('local')->get(SourceCheckReport::PATH), true);
 
     expect($report['results'])->toBe(['ok' => 1, 'blocked' => 1, 'unavailable' => 1, 'unreachable' => 0])
         ->and($report['problems'])->toHaveCount(2)
@@ -162,7 +162,7 @@ it('reprend une adresse limitée en débit au lieu de la déclarer morte', funct
     expect($calls)->toBe(2);
 
     /** @var array<string, mixed> $report */
-    $report = json_decode((string) Storage::disk('local')->get(CheckArticleSources::REPORT), true);
+    $report = json_decode((string) Storage::disk('local')->get(SourceCheckReport::PATH), true);
 
     expect($report['results']['ok'])->toBe(1)
         ->and($report['problems'])->toBe([]);
@@ -170,7 +170,7 @@ it('reprend une adresse limitée en débit au lieu de la déclarer morte', funct
 
 it('relit la date du dernier contrôle sans sortir sur le réseau', function () {
     Storage::fake('local');
-    Storage::disk('local')->put(CheckArticleSources::REPORT, json_encode([
+    Storage::disk('local')->put(SourceCheckReport::PATH, json_encode([
         'checked_at' => '2026-12-10T14:32:00+00:00',
         'checked_on' => '2026-12-10',
         'articles' => 492,

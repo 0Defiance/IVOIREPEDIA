@@ -251,6 +251,9 @@
             <a href="{{ route('admin.journal') }}" class="{{ request()->routeIs('admin.journal') ? 'active' : '' }}">
                 <span class="dot"></span> Journal
             </a>
+            <a href="{{ route('admin.sources') }}" class="{{ request()->routeIs('admin.sources') ? 'active' : '' }}">
+                <span class="dot"></span> Sources
+            </a>
             <a href="{{ route('admin.messages.index') }}" class="{{ request()->routeIs('admin.messages.*') ? 'active' : '' }}">
                 <span class="dot green"></span> Messages
             </a>
