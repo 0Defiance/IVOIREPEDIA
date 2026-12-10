@@ -266,9 +266,9 @@ it('signale en simulation les règles de réparation qui ne trouvent rien', func
     ]);
 
     $this->artisan('articles:enrich-sources --dry-run --report-unused')
-        ->expectsOutputToContain('règle(s) sans effet')
+        ->expectsOutputToContain('règle(s) sans référence')
         // La règle de l'UNESCO ne trouve rien et sa cible est absente : elle est signalée.
-        ->expectsOutputToContain('https://ich.unesco.org/fr/etat-partie/cote-divoire-CI')
+        ->expectsOutputToContain('https://ich.unesco.org/fr/etat-partie/cote-divoire-CI — cible absente aussi, règle sans effet')
         // La règle de la CPI trouve sa référence : elle n'est pas signalée.
         ->doesntExpectOutputToContain('⚠ https://www.icc-cpi.int/fr/cote-divoire')
         ->assertSuccessful();

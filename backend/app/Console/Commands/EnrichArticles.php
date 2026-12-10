@@ -212,9 +212,9 @@ class EnrichArticles extends Command
      * tous les articles et reste idempotente : une adresse déjà remplacée
      * n'existe plus, donc rien ne se répète.
      *
-     * Avec `--report-unused` en simulation, une règle qui ne trouve aucune
-     * référence est signalée, sauf si sa cible est déjà en base : elle a alors
-     * été appliquée et n'a plus rien à faire. Une règle signalée ne sert à rien.
+     * Avec `--report-unused` en simulation, chaque règle qui ne trouve aucune
+     * référence est signalée, avec la raison : sa cible est déjà en base (la
+     * règle a servi), ou elle n'y est pas non plus (la règle ne sert à rien).
      */
     private function applyReferenceRepairs(bool $dryRun, bool $reportUnused = false): int
     {
@@ -248,12 +248,9 @@ class EnrichArticles extends Command
 
             if ($references->isEmpty()) {
                 if ($dryRun && $reportUnused) {
-                    // La cible est-elle déjà en base ? Alors la règle a servi.
                     $applied = $scope(ArticleReference::query()->where('url', (string) $to['url']))->exists();
 
-                    if (! $applied) {
-                        $unused[] = $key;
-                    }
+                    $unused[] = [$key, $applied];
                 }
 
                 continue;
@@ -289,12 +286,16 @@ class EnrichArticles extends Command
             $this->newLine();
 
             if ($unused === []) {
-                $this->info('Réparations : chaque règle trouve une référence ou a déjà été appliquée.');
+                $this->info('Réparations : chaque règle trouve au moins une référence.');
             } else {
-                $this->warn(sprintf('Réparations : %d règle(s) sans effet.', count($unused)));
+                $this->warn(sprintf('Réparations : %d règle(s) sans référence.', count($unused)));
 
-                foreach ($unused as $key) {
-                    $this->line('  ⚠ '.$key);
+                foreach ($unused as [$key, $applied]) {
+                    $this->line(sprintf(
+                        '  ⚠ %s — %s',
+                        $key,
+                        $applied ? 'cible déjà en base, règle déjà appliquée' : 'cible absente aussi, règle sans effet',
+                    ));
                 }
             }
         }
