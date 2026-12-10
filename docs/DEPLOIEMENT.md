@@ -4,7 +4,7 @@
 >
 > **Complément local :** [`INSTALLATION.md`](INSTALLATION.md). **État réel :** [`SUIVI_DEVELOPPEMENT.md`](SUIVI_DEVELOPPEMENT.md).
 >
-> **Version :** 2.5 · **Dernière mise à jour :** 28 novembre 2026
+> **Version :** 2.6 · **Dernière mise à jour :** 10 décembre 2026
 >
 > **Convention de lecture** : `ivoirepedia` désigne l'identifiant du compte Alwaysdata. S'il diffère, remplacer cette valeur partout (hôtes, bases, chemins) — le raisonnement ne change pas.
 
@@ -194,24 +194,89 @@ Pour le premier administrateur de production, utiliser une commande ponctuelle v
 
 ### Tâches planifiées
 
-`Advanced > Scheduled tasks` → commande, toutes les minutes :
+`routes/console.php` planifie trois travaux : la sauvegarde (`backup:run --keep=7`,
+3 h 30), la purge des jetons (`tokens:purge`, 4 h 10) et le contrôle des adresses
+(`articles:check-sources`, lundi 5 h). Une seule tâche du panneau les déclenche
+tous : `php artisan schedule:run`, appelé **chaque minute**. Laravel regarde alors
+quelle entrée est due et lance celle-là.
 
-```
-php /home/ivoirepedia/ivoirepedia/backend/artisan schedule:run
-```
+**Statut au 10 décembre 2026 : cette tâche n'existe toujours pas.** Vérifié en SSH
+le même jour : `~/admin/logs/jobs` est absent (aucune tâche n'a jamais tourné),
+`crontab -l` répond « You (ivoirepedia) are not allowed to use this program »,
+mais `php artisan schedule:list` affiche bien les trois entrées. Tant que la
+tâche manque, la sauvegarde part au premier trafic (déclencheur de secours,
+§8.2) et le contrôle des sources se rattrape à l'ouverture de `/admin/sources`
+quand son rapport a plus de sept jours.
 
-**Statut au 29 novembre 2026 : cette tâche n'existe toujours pas.** Le compte refuse
-`crontab` (« You (ivoirepedia) are not allowed to use this program ») et rien ne
-déclenche `schedule:run` : une entrée planifiée peut être écrite dans
-`routes/console.php` et listée par `php artisan schedule:list`, elle ne se
-s'exécutera pas avant la création de cette tâche. Champs à remplir une fois
-connecté (`Advanced > Scheduled tasks > Add a scheduled task`) : type
-*Command*, environnement SSH par défaut, commande ci-dessus, fréquence
-« toutes les minutes » (syntaxe crontab `* * * * *`). L'API
-`api.alwaysdata.com/v1/job` exige un jeton créé depuis le panneau et
-`~/admin/logs/jobs` est vide : la tâche ne peut être enregistrée qu'avec une
-session d'administration ouverte, jamais en SSH. La sauvegarde quotidienne ne
-dépend pas d'elle (§8.2).
+#### Créer la tâche (dans le panneau)
+
+Il faut une **session d'administration ouverte** sur <https://admin.alwaysdata.com>.
+`crontab` est refusé en SSH, et l'API `api.alwaysdata.com/v1/job` demande un jeton
+créé depuis le panneau.
+
+1. Menu **Avancé > Tâches planifiées**, puis le bouton **Ajouter une tâche planifiée**.
+2. Remplir le formulaire ainsi :
+
+| Champ | Valeur |
+|---|---|
+| Type de tâche | **Commande** (`TYPE_COMMAND`) |
+| Commande | `php /home/ivoirepedia/ivoirepedia/backend/artisan schedule:run` |
+| Utilisateur SSH | `ivoirepedia` (le seul du compte) |
+| Périodicité | **Fréquence fixe** : `1` `minute` — équivalent crontab `* * * * *` |
+| Variables d'environnement | vide (PHP est celui du compte, 8.4, §2.1) |
+| Rapport d'erreurs par courriel | facultatif : `ivoirepedia@alwaysdata.net` ; le message ne part que si le code de retour n'est pas 0 |
+| Annotation | `Laravel schedule:run` (texte libre, visible dans la liste) |
+
+3. Enregistrer, et vérifier que la tâche n'est pas désactivée (case « Désactiver la tâche » décochée).
+
+Trois points à respecter :
+
+- Le chemin de `artisan` est **complet** : la tâche ne part pas d'un shell, donc
+  ni `cd` ni chemin relatif. Laravel retrouve seul son dossier, `.env` compris.
+- Pas de raccourci `@` (`@hourly`, `@reboot`) : le panneau les refuse.
+- La tâche est ignorée si l'exécution précédente n'est pas finie. `schedule:run`
+  rend la main tout de suite, sauf pendant un travail dû : la sauvegarde de 3 h 30
+  occupe un lancement quelques secondes, et le suivant la remplace.
+
+#### Vérifier qu'elle tourne
+
+1. **Le journal de la tâche** — le panneau en crée un par tâche dans
+   `~/admin/logs/jobs/`, avec le démarrage et l'arrêt :
+
+   ```bash
+   ls -la ~/admin/logs/jobs
+   tail -5 ~/admin/logs/jobs/*
+   ```
+
+   Le dossier doit exister et le fichier grossir **chaque minute**. Un dossier
+   absent dit que la tâche n'a jamais été exécutée.
+2. **Le panneau** : `Avancé > Tâches planifiées` liste la tâche, et
+   `Avancé > Processus > Tâches planifiées` montre un processus pendant
+   l'exécution. Le menu **Logs** en affiche un extrait, sans SSH.
+3. **L'effet, côté application** — chaque entrée a une trace datée :
+
+   ```bash
+   cd ~/ivoirepedia/backend
+   php artisan schedule:list                      # « Next Due » avance avec l'heure
+   ls -la ~/backups/.last-backup                  # réécrit vers 3 h 30 par backup:run
+   php artisan articles:check-sources --show      # date du lundi 5 h, sans visite
+   ```
+
+   Au lundi suivant 5 h UTC, `storage/app/private/source-checks/last-check.json`
+   porte une date fraîche sans que personne ait ouvert `/admin/sources` ; l'écran
+   des sources affiche alors cette date et plus aucune ligne « sans rapport écrit ».
+4. **Lancer une entrée à la main**, pour ne pas attendre la nuit :
+   `cd ~/ivoirepedia/backend && php artisan schedule:test`, puis choisir l'entrée
+   dans la liste ; elle s'exécute tout de suite, comme le ferait la tâche.
+5. **Si rien ne tourne au bout de deux minutes** : lire `~/admin/logs/jobs/*`,
+   `backend/storage/logs/laravel.log`, puis vérifier que `php -v` en SSH annonce
+   bien 8.4 et que le chemin de `artisan` existe. Un rapport d'erreur par courriel
+   ne remplace pas ces journaux — il n'arrive que sur un code de retour non nul.
+
+Une fois la tâche en place, les deux secours restent en code mais ne se
+déclenchent plus : la sauvegarde tourne à 3 h 30 (repère frais pour
+`TriggerDailyBackup`, §8.2) et le rapport des sources reste récent (rien à faire
+pour `SourceCheckFallback`).
 
 ---
 
@@ -451,9 +516,10 @@ automatiquement.
 
 `routes/console.php` planifie `backup:run --keep=7` chaque nuit à **3 h 30**.
 Cette entrée ne s'exécute que si le compte lance `php artisan schedule:run`
-chaque minute — la tâche du panneau décrite au §3. **Elle n'existe pas encore
-au 28 novembre 2026** : `php artisan schedule:list` affiche bien l'entrée, mais
-rien ne la déclenche, et `crontab` est refusé au compte.
+chaque minute — la tâche du panneau décrite au §3, avec ses étapes exactes.
+**Elle n'existe toujours pas au 10 décembre 2026** : `php artisan schedule:list`
+affiche bien l'entrée, mais rien ne la déclenche, et `crontab` est refusé au
+compte. `~/admin/logs/jobs` est absent, donc aucune tâche n'a jamais tourné.
 
 En attendant, et en secours si la tâche disparaît, le middleware
 `TriggerDailyBackup` (global, `bootstrap/app.php`) déclenche la sauvegarde
@@ -701,9 +767,11 @@ interroge le disque distant : deux `stat` par affichage.
 ### 8.7 Ce qui reste à faire
 
 - **La tâche planifiée du panneau** (§3) : elle rendrait la sauvegarde nocturne
-  indépendante des visites et supprimerait le déclencheur de secours. Elle ne
-  peut être créée qu'avec une session d'administration ouverte ; le 29 novembre
-  2026, `~/admin/logs/jobs` était vide et `crontab` toujours refusé.
+  et le contrôle des sources indépendants des visites, et supprimerait les deux
+  déclencheurs de secours. Les étapes exactes et la façon de vérifier qu'elle
+  tourne sont au §3. Elle ne peut être créée qu'avec une session
+  d'administration ouverte ; le 10 décembre 2026, `~/admin/logs/jobs` n'existe
+  pas et `crontab` est toujours refusé.
 - **Faire partir les courriels** (§8.6) : le destinataire d'alerte est renseigné,
   mais `MAIL_MAILER=log` garde tout dans le journal et Mailjet refuse le relais
   (`554 Relay access denied`). Tant que ce n'est pas réglé, ni l'alerte ni les
@@ -727,7 +795,8 @@ interroge le disque distant : deux `stat` par affichage.
 - Composer déjà installé : https://help.alwaysdata.com/en/docs/web-hosting/languages/php/packages/
 - Accès SSH (hôte, port, pas de root) et adresse gratuite en `.net` : https://help.alwaysdata.com/en/docs/technical-specifications/login-details/
 - MySQL (hôte `mysql-<compte>.alwaysdata.net`, restriction IPv4, création via panneau) : https://help.alwaysdata.com/en/docs/web-hosting/databases/mariadb/
-- Tâches planifiées : https://help.alwaysdata.com/en/docs/web-hosting/tasks/
+- Tâches planifiées (menu, journal `~/admin/logs/jobs`, processus) : https://help.alwaysdata.com/fr/docs/hebergement-web/taches-planifiees
+- Champs d'une tâche planifiée (`TYPE_COMMAND`, `FREQUENCY`, `CRONTAB`, `notify_emails`) : https://api.alwaysdata.com/v1/job/doc
 - Déploiement Git : https://help.alwaysdata.com/en/blog/2018-02-05-deploy-at-lightning-speed-with-git-hooks/
 - SMTP Mailjet (hôte, ports, identifiants) : https://dev.mailjet.com/docs/smtp-relay/configuration
 - Expéditeurs et quotas Mailjet : https://www.mailjet.com/pricing/
