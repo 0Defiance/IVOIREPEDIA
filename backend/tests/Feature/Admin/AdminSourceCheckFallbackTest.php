@@ -78,6 +78,15 @@ function storeAgedSourceReport(int $days, string $verdict = 'ok', string $url = 
     ]));
 }
 
+/** Note une tentative automatique à la date donnée, comme `SourceCheckFallback`. */
+function storeSourceAttemptAt(Carbon $when): void
+{
+    Storage::disk('local')->put(
+        SourceCheckFallback::ATTEMPT_PATH,
+        (string) json_encode(['attempted_at' => $when->toIso8601String()]),
+    );
+}
+
 /**
  * @param  Closure(string): array{status: int|null, error: string|null}  $fetcher
  */
@@ -185,6 +194,53 @@ it('repart après le délai, même si la tentative précédente n’a rien écri
     expect($report['results']['unavailable'])->toBe(1)
         ->and($report['problems'])->toHaveCount(1)
         ->and($report['problems'][0]['url'])->toBe('https://exemple.test/neuve');
+});
+
+it('affiche la date de la dernière tentative automatique', function () {
+    Storage::fake('local');
+    $this->travelTo(Carbon::parse('2026-12-10 09:00:00'));
+
+    storeAgedSourceReport(2);
+    storeSourceAttemptAt(Carbon::parse('2026-12-07 09:00:00'));
+
+    $this->actingAs(User::factory()->editor()->create())
+        ->get('/admin/sources')
+        ->assertOk()
+        ->assertSee('Dernière tentative automatique')
+        ->assertSee('7 décembre 2026 à 09:00')
+        ->assertSee('le contrôle a écrit son rapport')
+        ->assertDontSee('sans rapport écrit');
+});
+
+it('signale une tentative plus récente que le rapport, donc sans résultat', function () {
+    Storage::fake('local');
+    $this->travelTo(Carbon::parse('2026-12-10 09:00:00'));
+
+    storeAgedSourceReport(4);
+    storeSourceAttemptAt(Carbon::parse('2026-12-09 21:30:00'));
+
+    fakeFallbackChecker(function (string $url): array {
+        throw new RuntimeException('Une tentative récente doit retenir le contrôle.');
+    });
+
+    $this->actingAs(User::factory()->editor()->create())
+        ->get('/admin/sources')
+        ->assertOk()
+        ->assertSee('Dernière tentative automatique')
+        ->assertSee('9 décembre 2026 à 21:30')
+        ->assertSee('sans rapport écrit');
+});
+
+it('ne dit rien quand aucune tentative automatique n’a eu lieu', function () {
+    Storage::fake('local');
+    $this->travelTo(Carbon::parse('2026-12-10 09:00:00'));
+
+    storeAgedSourceReport(2);
+
+    $this->actingAs(User::factory()->editor()->create())
+        ->get('/admin/sources')
+        ->assertOk()
+        ->assertDontSee('Dernière tentative automatique');
 });
 
 it('dit un rapport périmé au-delà de sept jours, pas avant', function () {

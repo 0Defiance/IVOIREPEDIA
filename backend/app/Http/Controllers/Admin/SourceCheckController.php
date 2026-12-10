@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Support\SourceCheckFallback;
 use App\Support\SourceCheckReport;
+use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
 /**
@@ -26,9 +27,19 @@ class SourceCheckController extends Controller
             app()->terminating(fn () => $fallback->run());
         }
 
+        $report = SourceCheckReport::read();
+        $attempt = $fallback->lastAttempt();
+        $checkedAt = $report !== null && $report['checked_at'] !== null
+            ? Carbon::parse($report['checked_at'])
+            : null;
+
         return view('admin.sources', [
-            'report' => SourceCheckReport::read(),
+            'report' => $report,
             'refresh' => $refresh,
+            'attempt' => $attempt,
+            // Une tentative plus récente que le rapport dit un contrôle qui
+            // n'a rien écrit : en cours, ou interrompu par le serveur.
+            'attemptWithoutReport' => $attempt !== null && ($checkedAt === null || $attempt->gt($checkedAt)),
         ]);
     }
 }

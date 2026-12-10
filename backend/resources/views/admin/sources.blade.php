@@ -14,6 +14,21 @@
         </div>
     @endif
 
+    @if ($attempt !== null)
+        <div class="card">
+            <h2>Dernière tentative automatique</h2>
+            <p class="meta" style="margin:0">
+                {{ $attempt->utc()->isoFormat('D MMMM YYYY à HH:mm') }} UTC
+                · {{ $attempt->diffForHumans(short: true) }}
+                @if ($attemptWithoutReport)
+                    · <strong>sans rapport écrit</strong> : le contrôle est en cours, ou le serveur l’a interrompu.
+                @else
+                    · le contrôle a écrit son rapport.
+                @endif
+            </p>
+        </div>
+    @endif
+
     @if ($report === null)
         <div class="card">
             <div class="empty">
