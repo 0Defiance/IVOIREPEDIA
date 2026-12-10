@@ -4,6 +4,7 @@ use App\Enums\ArticleStatus;
 use App\Enums\ArticleType;
 use App\Enums\ReferenceKind;
 use App\Models\Article;
+use App\Models\ArticleVersion;
 use App\Models\Category;
 use App\Models\User;
 use Database\Seeders\PublicContentSeeder;
@@ -166,6 +167,34 @@ it('publie des articles de fond, pas des notices', function () {
     })->values()->all();
 
     expect($problems)->toBe([]);
+});
+
+it('remplace une notice par son dossier rédigé et garde l’ancien corps en version', function () {
+    $article = makeEnrichedArticle('monique-seka');
+    $before = $article->content;
+
+    $this->artisan('articles:enrich-sources')->assertSuccessful();
+
+    $article->refresh();
+    $text = collect($article->content['ops'])->pluck('insert')->implode(' ');
+    $words = count(preg_split('/\s+/u', trim($text)) ?: []);
+    $headings = collect($article->content['ops'])
+        ->filter(fn (array $op): bool => ($op['attributes']['header'] ?? null) === 2)
+        ->count();
+
+    expect($words)->toBeGreaterThan(500)
+        ->and($headings)->toBeGreaterThanOrEqual(5)
+        ->and($article->current_version)->toBe(1)
+        ->and($article->versions()->count())->toBe(1)
+        ->and(ArticleVersion::hashContent($article->versions()->first()->content))
+        ->toBe(ArticleVersion::hashContent($before))
+        ->and($article->references()->count())->toBeGreaterThanOrEqual(6);
+
+    // Deuxième passage : le corps est identique, aucune version de plus.
+    $this->artisan('articles:enrich-sources')->assertSuccessful();
+
+    expect($article->refresh()->current_version)->toBe(1)
+        ->and($article->versions()->count())->toBe(1);
 });
 
 it('reprend la monographie de sa région depuis cities-monographs.php', function () {

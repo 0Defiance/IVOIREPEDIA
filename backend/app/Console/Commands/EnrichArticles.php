@@ -4,16 +4,20 @@ namespace App\Console\Commands;
 
 use App\Models\Article;
 use App\Models\ArticleReference;
+use App\Models\ArticleVersion;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 
 /**
  * Applique les compléments sourcés aux articles existants.
  *
- * Deux opérations, idempotentes :
+ * Trois opérations, idempotentes :
  *  - renseigne les clés d'infobox manquantes (population communale du RGPH) ;
  *  - ajoute les références absentes, sans toucher aux références éditoriales
- *    déjà présentes ni dupliquer celles qui existent.
+ *    déjà présentes ni dupliquer celles qui existent ;
+ *  - remplace le corps des articles qui ont un dossier rédigé
+ *    (`article-dossiers.php`), après avoir enregistré l'ancien corps comme
+ *    version : un remplacement reste donc réversible.
  *
  * La référence historique pointant vers `ins.ci` est remplacée : le document
  * officiel du RGPH 2021 est désormais publié et c'est lui qui fait foi.
@@ -91,16 +95,154 @@ class EnrichArticles extends Command
             $this->warn('Articles absents de la base : '.implode(', ', $missing));
         }
 
+        [$dossiers, $rewritten] = $this->applyDossiers($dryRun);
+
         $this->newLine();
         $this->info(sprintf(
-            '%d article(s) examiné(s), %d infobox complétée(s), %d référence(s) ajoutée(s)%s.',
+            '%d article(s) examiné(s), %d infobox complétée(s), %d référence(s) ajoutée(s), %d dossier(s) réécrit(s) sur %d%s.',
             $articles,
             $infoboxes,
             $references,
+            $rewritten,
+            $dossiers,
             $dryRun ? ' (simulation)' : '',
         ));
 
         return self::SUCCESS;
+    }
+
+    /**
+     * Applique les corps rédigés de `article-dossiers.php`.
+     *
+     * Un dossier ne s'applique que si le corps diffère : la commande peut donc
+     * être relancée sans créer de version inutile. L'ancien corps est
+     * enregistré comme version avant le remplacement, ce qui permet de revenir
+     * en arrière depuis l'historique de l'article.
+     *
+     * @return array{0: int, 1: int} nombre de dossiers examinés, nombre réécrits
+     */
+    private function applyDossiers(bool $dryRun): array
+    {
+        $path = database_path('data/article-dossiers.php');
+
+        if (! File::exists($path)) {
+            return [0, 0];
+        }
+
+        /** @var array<string, array<string, mixed>> $dossiers */
+        $dossiers = require $path;
+        $rewritten = 0;
+
+        foreach ($dossiers as $slug => $dossier) {
+            $article = Article::query()->with('references')->where('slug', $slug)->first();
+
+            if ($article === null) {
+                $this->warn("Dossier sans article : {$slug}");
+
+                continue;
+            }
+
+            $content = $this->delta((array) ($dossier['blocks'] ?? []));
+
+            if (ArticleVersion::hashContent($content) === ArticleVersion::hashContent($article->content)) {
+                $this->line("· {$slug} : corps déjà à jour");
+
+                continue;
+            }
+
+            $rewritten++;
+            $this->line(sprintf(
+                '%s %s : corps réécrit (%d mots, %d blocs)',
+                $dryRun ? '· ' : '✓ ',
+                $slug,
+                $this->wordCount($content),
+                count($dossier['blocks'] ?? []),
+            ));
+
+            if ($dryRun) {
+                continue;
+            }
+
+            $this->snapshot($article);
+
+            $article->content = $content;
+
+            if (isset($dossier['summary'])) {
+                $article->summary = (string) $dossier['summary'];
+            }
+
+            $article->save();
+
+            $added = $this->syncReferences($article, (array) ($dossier['references'] ?? []), false);
+
+            if ($added > 0) {
+                $this->line("   + {$added} référence(s)");
+            }
+        }
+
+        return [count($dossiers), $rewritten];
+    }
+
+    /**
+     * Enregistre le corps courant comme version avant de le remplacer.
+     *
+     * Même règle que l'édition d'un article publié (ADR-005) : un jalon, pas
+     * une sauvegarde automatique. Sans cette trace, un remplacement de masse
+     * rendrait le texte précédent irrécupérable.
+     */
+    private function snapshot(Article $article): void
+    {
+        $number = (int) $article->current_version + 1;
+        $content = $article->content;
+
+        ArticleVersion::query()->create([
+            'article_id' => $article->getKey(),
+            'number' => $number,
+            'title' => $article->title,
+            'summary' => $article->summary,
+            'content' => $content,
+            'content_hash' => ArticleVersion::hashContent($content),
+            'author_id' => $article->author_id,
+            'reason' => 'Enrichissement éditorial — dossier rédigé',
+        ]);
+
+        $article->current_version = $number;
+    }
+
+    /**
+     * Blocs simples → Delta Quill (ADR-003 : jamais de HTML).
+     *
+     * @param  array<int, array{0: string, 1: string}>  $blocks
+     * @return array{ops: array<int, array<string, mixed>>}
+     */
+    private function delta(array $blocks): array
+    {
+        $ops = [];
+
+        foreach ($blocks as $block) {
+            [$kind, $text] = $block;
+
+            $ops[] = match ($kind) {
+                'h2' => ['insert' => $text."\n", 'attributes' => ['header' => 2]],
+                'li' => ['insert' => $text."\n", 'attributes' => ['list' => 'bullet']],
+                'quote' => ['insert' => $text."\n", 'attributes' => ['blockquote' => true]],
+                default => ['insert' => $text."\n"],
+            };
+        }
+
+        return ['ops' => $ops];
+    }
+
+    /** @param  array{ops: array<int, array<string, mixed>>}  $content */
+    private function wordCount(array $content): int
+    {
+        $text = '';
+
+        foreach ($content['ops'] as $op) {
+            $text .= ' '.(string) ($op['insert'] ?? '');
+        }
+
+        return count(preg_split('/\s+/u', trim($text)) ?: []);
     }
 
     /**
