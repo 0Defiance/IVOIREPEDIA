@@ -227,6 +227,33 @@ it('applique une adresse corrigée même quand le corps est déjà à jour', fun
         ->and($article->versions()->count())->toBe(1);
 });
 
+it('remplace une adresse de référence déclarée morte, une seule fois', function () {
+    $article = makeEnrichedArticle('simone-gbagbo');
+
+    $article->references()->create([
+        'position' => 1,
+        'kind' => 'WEB',
+        'title' => 'Cour pénale internationale — Côte d’Ivoire',
+        'publisher' => 'CPI',
+        'url' => 'https://www.icc-cpi.int/fr/cote-divoire',
+    ]);
+
+    $this->artisan('articles:enrich-sources')->assertSuccessful();
+
+    $urls = $article->refresh()->references()->pluck('url')->all();
+
+    expect($urls)->not->toContain('https://www.icc-cpi.int/fr/cote-divoire')
+        ->and($urls)->toContain('https://www.icc-cpi.int/fr/situations/cote-divoire');
+
+    // Deuxième passage : l’adresse d’origine n’existe plus, rien ne bouge.
+    $this->artisan('articles:enrich-sources')->assertSuccessful();
+
+    $urls = $article->refresh()->references()->pluck('url')->all();
+
+    expect(array_count_values($urls)['https://www.icc-cpi.int/fr/situations/cote-divoire'])->toBe(1)
+        ->and($urls)->not->toContain('https://www.icc-cpi.int/fr/cote-divoire');
+});
+
 it('reprend la monographie de sa région depuis cities-monographs.php', function () {
     $this->seed(CategorySeeder::class);
     $this->seed(PublicContentSeeder::class);

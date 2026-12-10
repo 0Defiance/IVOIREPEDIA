@@ -100,13 +100,15 @@ class EnrichArticles extends Command
 
         [$dossiers, $rewritten] = $this->applyDossiers($dryRun);
         $references += $this->addedReferences;
+        $repaired = $this->applyReferenceRepairs($dryRun);
 
         $this->newLine();
         $this->info(sprintf(
-            '%d article(s) examiné(s), %d infobox complétée(s), %d référence(s) ajoutée(s), %d dossier(s) réécrit(s) sur %d%s.',
+            '%d article(s) examiné(s), %d infobox complétée(s), %d référence(s) ajoutée(s), %d adresse(s) remplacée(s), %d dossier(s) réécrit(s) sur %d%s.',
             $articles,
             $infoboxes,
             $references,
+            $repaired,
             $rewritten,
             $dossiers,
             $dryRun ? ' (simulation)' : '',
@@ -199,6 +201,58 @@ class EnrichArticles extends Command
         }
 
         return [count($dossiers), $rewritten];
+    }
+
+    /**
+     * Remplace les adresses de référence déclarées mortes.
+     *
+     * Le fichier `article-reference-repairs.php` associe une adresse disparue
+     * à une source équivalente, ou à sa copie archivée. L'opération porte sur
+     * tous les articles et reste idempotente : une adresse déjà remplacée
+     * n'existe plus, donc rien ne se répète.
+     */
+    private function applyReferenceRepairs(bool $dryRun): int
+    {
+        $path = database_path('data/article-reference-repairs.php');
+
+        if (! File::exists($path)) {
+            return 0;
+        }
+
+        /** @var array<string, array<string, mixed>> $repairs */
+        $repairs = require $path;
+        $repaired = 0;
+
+        foreach ($repairs as $from => $to) {
+            $references = ArticleReference::query()->where('url', $from)->get();
+
+            foreach ($references as $reference) {
+                $repaired++;
+
+                $this->line(sprintf(
+                    '%s adresse remplacée : %s',
+                    $dryRun ? '· ' : '✓ ',
+                    $from,
+                ));
+
+                if ($dryRun) {
+                    continue;
+                }
+
+                $reference->url = (string) $to['url'];
+
+                foreach (['title', 'publisher', 'year', 'kind'] as $key) {
+                    if (array_key_exists($key, $to)) {
+                        $reference->{$key} = $to[$key];
+                    }
+                }
+
+                $reference->accessed_at = now();
+                $reference->save();
+            }
+        }
+
+        return $repaired;
     }
 
     /**

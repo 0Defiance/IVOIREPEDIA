@@ -103,7 +103,7 @@ return [
             ],
             'bibliography' => [
                 ['title' => 'Simone Gbagbo', 'publisher' => 'Wikipédia en français', 'year' => null, 'url' => 'https://fr.wikipedia.org/wiki/Simone_Gbagbo'],
-                ['title' => 'Cour pénale internationale — Côte d’Ivoire', 'publisher' => 'CPI', 'year' => null, 'url' => 'https://www.icc-cpi.int/fr/cote-divoire'],
+                ['title' => 'Cour pénale internationale — Côte d’Ivoire', 'publisher' => 'CPI', 'year' => null, 'url' => 'https://www.icc-cpi.int/fr/situations/cote-divoire'],
             ],
         ],
         [
@@ -300,7 +300,7 @@ return [
             ],
             'bibliography' => [
                 ['title' => 'Guillaume Soro', 'publisher' => 'Wikipédia en français', 'year' => null, 'url' => 'https://fr.wikipedia.org/wiki/Guillaume_Soro'],
-                ['title' => 'Les anciens Premiers ministres', 'publisher' => 'Primature de Côte d’Ivoire', 'year' => null, 'url' => 'https://www.primature.ci/primature/anciens-premiers-ministres'],
+                ['title' => 'Les anciens Premiers ministres', 'publisher' => 'Primature de Côte d’Ivoire (archive)', 'year' => null, 'url' => 'https://web.archive.org/web/2025/https://www.primature.ci/primature/anciens-premiers-ministres'],
             ],
         ],
         [
@@ -322,7 +322,7 @@ return [
             ],
             'bibliography' => [
                 ['title' => 'Pascal Affi N’Guessan', 'publisher' => 'Wikipédia en français', 'year' => null, 'url' => 'https://fr.wikipedia.org/wiki/Pascal_Affi_N%27Guessan'],
-                ['title' => 'Les anciens Premiers ministres', 'publisher' => 'Primature de Côte d’Ivoire', 'year' => null, 'url' => 'https://www.primature.ci/primature/anciens-premiers-ministres'],
+                ['title' => 'Les anciens Premiers ministres', 'publisher' => 'Primature de Côte d’Ivoire (archive)', 'year' => null, 'url' => 'https://web.archive.org/web/2025/https://www.primature.ci/primature/anciens-premiers-ministres'],
             ],
         ],
         [
@@ -344,7 +344,7 @@ return [
             ],
             'bibliography' => [
                 ['title' => 'Seydou Diarra', 'publisher' => 'Wikipédia en français', 'year' => null, 'url' => 'https://fr.wikipedia.org/wiki/Seydou_Diarra'],
-                ['title' => 'Les anciens Premiers ministres', 'publisher' => 'Primature de Côte d’Ivoire', 'year' => null, 'url' => 'https://www.primature.ci/primature/anciens-premiers-ministres'],
+                ['title' => 'Les anciens Premiers ministres', 'publisher' => 'Primature de Côte d’Ivoire (archive)', 'year' => null, 'url' => 'https://web.archive.org/web/2025/https://www.primature.ci/primature/anciens-premiers-ministres'],
             ],
         ],
         [
@@ -366,7 +366,7 @@ return [
             ],
             'bibliography' => [
                 ['title' => 'Jeannot Ahoussou-Kouadio', 'publisher' => 'Wikipédia en français', 'year' => null, 'url' => 'https://fr.wikipedia.org/wiki/Jeannot_Ahoussou-Kouadio'],
-                ['title' => 'Les anciens Premiers ministres', 'publisher' => 'Primature de Côte d’Ivoire', 'year' => null, 'url' => 'https://www.primature.ci/primature/anciens-premiers-ministres'],
+                ['title' => 'Les anciens Premiers ministres', 'publisher' => 'Primature de Côte d’Ivoire (archive)', 'year' => null, 'url' => 'https://web.archive.org/web/2025/https://www.primature.ci/primature/anciens-premiers-ministres'],
             ],
         ],
         [
@@ -388,7 +388,7 @@ return [
             ],
             'bibliography' => [
                 ['title' => 'Hamed Bakayoko', 'publisher' => 'Wikipédia en français', 'year' => null, 'url' => 'https://fr.wikipedia.org/wiki/Hamed_Bakayoko'],
-                ['title' => 'Les anciens Premiers ministres', 'publisher' => 'Primature de Côte d’Ivoire', 'year' => null, 'url' => 'https://www.primature.ci/primature/anciens-premiers-ministres'],
+                ['title' => 'Les anciens Premiers ministres', 'publisher' => 'Primature de Côte d’Ivoire (archive)', 'year' => null, 'url' => 'https://web.archive.org/web/2025/https://www.primature.ci/primature/anciens-premiers-ministres'],
             ],
         ],
         [
@@ -410,7 +410,7 @@ return [
             ],
             'bibliography' => [
                 ['title' => 'Patrick Achi', 'publisher' => 'Wikipédia en français', 'year' => null, 'url' => 'https://fr.wikipedia.org/wiki/Patrick_Achi'],
-                ['title' => 'Les anciens Premiers ministres', 'publisher' => 'Primature de Côte d’Ivoire', 'year' => null, 'url' => 'https://www.primature.ci/primature/anciens-premiers-ministres'],
+                ['title' => 'Les anciens Premiers ministres', 'publisher' => 'Primature de Côte d’Ivoire (archive)', 'year' => null, 'url' => 'https://web.archive.org/web/2025/https://www.primature.ci/primature/anciens-premiers-ministres'],
             ],
         ],
         [
@@ -432,7 +432,7 @@ return [
             ],
             'bibliography' => [
                 ['title' => 'Robert Beugré Mambé', 'publisher' => 'Wikipédia en français', 'year' => null, 'url' => 'https://fr.wikipedia.org/wiki/Robert_Beugr%C3%A9_Mamb%C3%A9'],
-                ['title' => 'Les anciens Premiers ministres', 'publisher' => 'Primature de Côte d’Ivoire', 'year' => null, 'url' => 'https://www.primature.ci/primature/anciens-premiers-ministres'],
+                ['title' => 'Les anciens Premiers ministres', 'publisher' => 'Primature de Côte d’Ivoire (archive)', 'year' => null, 'url' => 'https://web.archive.org/web/2025/https://www.primature.ci/primature/anciens-premiers-ministres'],
             ],
         ],
         [
@@ -4068,7 +4068,7 @@ return [
                 ['p', 'Il présente en mai 2021 à l’Institut français de Côte d’Ivoire le spectacle « La Marche du Feu », qui devient son premier livre, paru en septembre 2021 aux Éditions Zadié.'],
             ],
             'bibliography' => [
-                ['title' => 'Nin’wlou Ariel Ménélik', 'publisher' => 'Wikipédia en français', 'year' => null, 'url' => 'https://fr.wikipedia.org/wiki/Nin%E2%80%99wlou_Ariel_M%C3%A9n%C3%A9lik'],
+                ['title' => 'Nin’wlou Ariel Ménélik', 'publisher' => 'Wikipédia en français', 'year' => null, 'url' => 'https://fr.wikipedia.org/wiki/Nin%27wlou_Ariel_M%C3%A9n%C3%A9lik'],
             ],
         ],
         [
@@ -4450,7 +4450,7 @@ return [
                 ['p', 'Présélectionné pour la Coupe du monde 2014, il ne figure pas dans la liste définitive des 23. Pour la Coupe d\'Afrique des nations 2015, Hervé Renard le retient en attaque : il reste sur le banc et n\'entre que quelques minutes en demi-finale contre le Congo-Kinshasa, avant la victoire contre le Ghana qui fait de la Côte d\'Ivoire le champion d\'Afrique 2015. En 2018, le président de l\'Étoile Sportive d\'Abobo l\'accuse d\'avoir menti sur son identité ; Lacina Traoré qualifie ces propos de « mensongers » dans L\'Équipe.'],
             ],
             'bibliography' => [
-                ['title' => 'Lacina Traoré', 'publisher' => 'Wikipédia en français', 'year' => null, 'url' => 'https://fr.wikipedia.org/wiki/Lacina_Traor%C3%A9_(football, 1990)'],
+                ['title' => 'Lacina Traoré', 'publisher' => 'Wikipédia en français', 'year' => null, 'url' => 'https://fr.wikipedia.org/wiki/Lacina_Traor%C3%A9'],
             ],
         ],
         [
@@ -5563,7 +5563,7 @@ return [
                 ['p', 'Retenu pour la CAN 2023, il marque en quart de finale face au Mali, à la 121e minute, offrant la victoire 2 à 1 aux Éléphants au stade de la Paix de Bouaké. La Côte d’Ivoire remporte ensuite la compétition. Il est prêté au SK Sturm Graz par le Stade de Reims.'],
             ],
             'bibliography' => [
-                ['title' => 'Oumar Diakité', 'publisher' => 'Wikipédia en français', 'year' => null, 'url' => 'https://fr.wikipedia.org/wiki/Oumar_Diakiti%C3%A9'],
+                ['title' => 'Oumar Diakité', 'publisher' => 'Wikipédia en français', 'year' => null, 'url' => 'https://fr.wikipedia.org/wiki/Oumar_Diakit%C3%A9'],
             ],
         ],
         [

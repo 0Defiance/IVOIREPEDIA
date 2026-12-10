@@ -540,7 +540,7 @@ class PublicContentSeeder extends Seeder
                         'title' => 'Liste représentative du patrimoine culturel immatériel — Côte d\'Ivoire',
                         'publisher' => 'UNESCO',
                         'year' => null,
-                        'url' => 'https://ich.unesco.org/fr/etat-partie/cote-divoire-CI',
+                        'url' => 'https://ich.unesco.org/fr/etat/cote-d-ivoire-CI',
                     ],
                 ],
 
@@ -1226,7 +1226,7 @@ class PublicContentSeeder extends Seeder
                         'title' => 'Affaire Le Procureur c. Laurent Gbagbo — jugements et arrêts',
                         'publisher' => 'Cour pénale internationale',
                         'year' => null,
-                        'url' => 'https://www.icc-cpi.int/fr/cote-divoire',
+                        'url' => 'https://www.icc-cpi.int/fr/situations/cote-divoire',
                     ],
                     [
                         'kind' => 'OTHER',
@@ -1838,7 +1838,7 @@ class PublicContentSeeder extends Seeder
                         'title' => 'Goli',
                         'publisher' => 'Wikipédia en français',
                         'year' => null,
-                        'url' => 'https://fr.wikipedia.org/wiki/Goli_(masque)',
+                        'url' => 'https://fr.wikipedia.org/wiki/Masque_Goli',
                     ],
                     [
                         'kind' => 'OTHER',
@@ -1846,7 +1846,7 @@ class PublicContentSeeder extends Seeder
                         'title' => 'Liste représentative du patrimoine culturel immatériel — Côte d\'Ivoire',
                         'publisher' => 'UNESCO',
                         'year' => null,
-                        'url' => 'https://ich.unesco.org/fr/etat-partie/cote-divoire-CI',
+                        'url' => 'https://ich.unesco.org/fr/etat/cote-d-ivoire-CI',
                     ],
                 ],
 
@@ -1874,7 +1874,7 @@ class PublicContentSeeder extends Seeder
                         'title' => 'Kedjenou',
                         'publisher' => 'Wikipédia en français',
                         'year' => null,
-                        'url' => 'https://fr.wikipedia.org/wiki/Kedjenou',
+                        'url' => 'https://fr.wikipedia.org/wiki/K%C3%A9dj%C3%A9nou',
                     ],
                     [
                         'kind' => 'OTHER',
