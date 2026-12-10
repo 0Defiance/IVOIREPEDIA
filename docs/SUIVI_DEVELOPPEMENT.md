@@ -4,9 +4,40 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.93 · **Dernière mise à jour** : 10 décembre 2026
+**Version** : 1.94 · **Dernière mise à jour** : 10 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.44.1, PHP 8.4.28), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **307 tests backend (6 458 assertions)** et **97 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 672 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit rejoué en lecture seule le 9 décembre 2026 sur les 672 références, adresses archivées et pages source d'image comprises : **0 accueil** ; premier audit du 2 décembre sur les 36 fiches alors concernées). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site, racine de langue comprise comme `/fr` depuis la séance 217, et limitée depuis la séance 218 à une liste fermée de codes de langue — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 223 — 10 décembre 2026 · Dix biographies très consultées passent au dossier
+
+**Demandé** : continuer avec un nouveau lot de dix biographies très consultées et encore minces, puis publier et vérifier l'API.
+
+**Constat** : les dix notices les plus courtes encore sans dossier faisaient 38 à 66 mots. Le choix a retenu des noms très cherchés et bien documentés : Amy Toungara, Augustin Thiam, Siméon Aké, Gervinho, Kandia Camara, Adama Bictogo, Michel Bohiri, Murielle Ahouré, Fadika Kramo-Lanciné et Christine Lohoues. Deux enquêtes préalables ont **corrigé le sujet réel** de deux fiches : `christine-lohoues` est la footballeuse de 1992, et non la juriste Jacqueline Lohouès-Oblé, et `fadika-kramo-lancine` est le cinéaste (1948-2022), et non un transporteur fondateur d'un « groupe Sotraci ».
+
+**Fait** : dix dossiers ajoutés à `article-dossiers.php`, de 590 à 813 mots, 5 à 7 sections et 6 références chacun, avec une section finale qui dit ce que les sources ne fixent pas.
+
+| Article | Avant | Après | Sections | Références |
+|---|---:|---:|---:|---:|
+| Amy Toungara | 38 mots | 613 mots | 7 | 7 |
+| Augustin Thiam | 40 mots | 629 mots | 5 | 6 |
+| Siméon Aké | 51 mots | 641 mots | 5 | 6 |
+| Gervinho | 56 mots | 759 mots | 7 | 6 |
+| Kandia Camara | 57 mots | 737 mots | 5 | 7 |
+| Adama Bictogo | 61 mots | 812 mots | 6 | 7 |
+| Michel Bohiri | 66 mots | 813 mots | 6 | 7 |
+| Murielle Ahouré | 60 mots | 778 mots | 7 | 7 |
+| Fadika Kramo-Lanciné | 51 mots | 603 mots | 5 | 7 |
+| Christine Lohoues | 63 mots | 590 mots | 5 | 7 |
+
+**Faits corrigés par la recherche** : Augustin Thiam est médecin et journaliste, et non économiste passé par la BCEAO — ce parcours est celui de son frère Tidjane ; la basilique de Yamoussoukro n'est pas de son mandat. Kandia Camara est née à Abidjan, non à Bouaké, et sa licence est en anglais, sans doctorat. Adama Bictogo est né en 1962, député d'Agboville mais maire de Yopougon, ministre de l'Intégration africaine et non de l'Intérieur. Michel Bohiri ne figure pas au générique du « Silence de Lorna », et « Ma famille » était diffusée par la RTI, le lien avec Canal+ datant de « Ma grande famille » en 2016. Siméon Aké est mort en janvier 2003, non en 2000, et n'a pas présidé l'Assemblée nationale. Murielle Ahouré a couru son 6 s 99 en février 2013, non en 2018 ; le record d'Afrique est de 6 s 97, le 2 mars 2018. Le prix du public de « Wariko » est celui du FESPACO 1995, et non 1994 : la compétition est biennale en années impaires.
+
+**Vérifié** : `composer test` → **307 tests verts** (6 458 assertions) ; `composer format:check` → 229 fichiers conformes ; `composer analyse` → aucune erreur.
+
+**Appliqué en production** : serveur fast-forwardé de `1d00702` à `fb972b5`, puis `php artisan articles:enrich-sources` → **10 dossiers réécrits sur 23**, 0 infobox complétée sur ce lot. **Contrôlé par l'API publique** : les dix adresses répondent 200 avec 590 à 813 mots, 5 à 7 sections et 6 à 7 références ; les pages `/articles/…` testées (quatre) répondent 200. Le rendu à l'écran n'a pas été regardé.
+
+**Reste** : **469 notices** sans dossier. Le lot suivant peut suivre le même ordre : biographies documentées par la presse ivoirienne, puis villes, puis sujets.
 
 ---
 
