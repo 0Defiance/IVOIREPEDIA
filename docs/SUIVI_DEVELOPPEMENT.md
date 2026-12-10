@@ -4,9 +4,29 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.90 · **Dernière mise à jour** : 9 décembre 2026
+**Version** : 1.91 · **Dernière mise à jour** : 10 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.44.1, PHP 8.4.28), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **305 tests backend (6 442 assertions)** et **97 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 672 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit rejoué en lecture seule le 9 décembre 2026 sur les 672 références, adresses archivées et pages source d'image comprises : **0 accueil** ; premier audit du 2 décembre sur les 36 fiches alors concernées). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site, racine de langue comprise comme `/fr` depuis la séance 217, et limitée depuis la séance 218 à une liste fermée de codes de langue — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 220 — 10 décembre 2026 · Publication de test dans `/admin` en production
+
+**Demandé** : faire une vraie publication dans `/admin` avec une source `https://au.int/fr` pour voir le refus à l'écran, puis une source `/faq` qui passe, supprimer les fiches de test ensuite, et noter le résultat.
+
+**Fait** (compte `ADMIN` temporaire, 3 fiches de test, supprimées à la fin) :
+
+| Cas | Ce qui s'est passé à l'écran |
+|---|---|
+| A. Source `https://au.int/fr` saisie au formulaire | Retour à `/admin/articles/nouveau` avec le message « L’adresse de la source doit pointer vers une page précise, pas vers l’accueil d’un site. » ; **aucune fiche créée** |
+| B. Source `https://au.int/faq` | Fiche créée, soumise, prise en relecture, approuvée, publiée (statut « Publié ») ; la page publique `/articles/test-deploiement-page-faq` répond **200** pendant le test, puis **404** après suppression |
+| C. Source `/fr` écrite directement en base, fiche approuvée puis publiée depuis le panneau | Message « Chaque référence doit pointer vers une page précise, pas vers l'accueil d'un site. » ; le statut reste **« Approuvé »** |
+
+**Nettoyage** : 3 fiches de test et le compte temporaire supprimés (mise en corbeille puis effacement définitif). Après coup : **492 articles publiés visibles, 673 références, 1 compte** ; accueil du site en 200.
+
+**Lecture** : le refus de A vient de la **règle de saisie** du formulaire, pas de la garde de publication — le panneau n'accepte jamais `/fr` dans une source neuve. La garde de publication n'a donc pu être vue qu'en C, avec une adresse écrite en base.
+
+**Observation** : une première tentative avec un titre accentué a répondu `SQLSTATE[22007]` parce que mon script envoyait un octet mal encodé ; envoyé en UTF-8, le titre « Test deploiement café » s'enregistre avec son accent. Aucun changement de code.
 
 ---
 
