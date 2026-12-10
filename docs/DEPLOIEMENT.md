@@ -4,7 +4,7 @@
 >
 > **Complément local :** [`INSTALLATION.md`](INSTALLATION.md). **État réel :** [`SUIVI_DEVELOPPEMENT.md`](SUIVI_DEVELOPPEMENT.md).
 >
-> **Version :** 2.6 · **Dernière mise à jour :** 10 décembre 2026
+> **Version :** 2.7 · **Dernière mise à jour :** 10 décembre 2026
 >
 > **Convention de lecture** : `ivoirepedia` désigne l'identifiant du compte Alwaysdata. S'il diffère, remplacer cette valeur partout (hôtes, bases, chemins) — le raisonnement ne change pas.
 
@@ -259,8 +259,9 @@ Trois points à respecter :
    « Aucun passage » tant que `schedule:run` n'a pas été appelé. Chaque passage
    écrit `storage/app/private/schedule/last-run.json` (entrée de la minute dans
    `routes/console.php`) ; la date s'affiche à la minute suivante, et
-   l'avertissement disparaît. Une date figée veut dire que la tâche s'est
-   arrêtée.
+   l'avertissement disparaît. Dès que le dernier passage date de **plus de dix
+   minutes**, la carte affiche « Tâche arrêtée : aucun passage depuis N minutes
+   (seuil 10 minutes) » : une tâche qui s'arrête se voit sans attendre la nuit.
 3. **L'effet, côté application** — chaque entrée a une trace datée :
 
    ```bash

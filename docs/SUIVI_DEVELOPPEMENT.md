@@ -4,9 +4,33 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 2.13 · **Dernière mise à jour** : 10 décembre 2026
+**Version** : 2.14 · **Dernière mise à jour** : 10 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.44.1, PHP 8.4.28), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **311 tests backend (6 495 assertions)** et **97 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 672 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit rejoué en lecture seule le 9 décembre 2026 sur les 672 références, adresses archivées et pages source d'image comprises : **0 accueil** ; premier audit du 2 décembre sur les 36 fiches alors concernées) ; le contrôle HTTP des **990 références** des 492 articles publiés, relancé le 10 décembre 2026 après trois séries de remplacements, ne laisse **aucune adresse morte** (séances 228 à 233, les 53 refus de robots rouverts un par un le 10 décembre 2026) et se rejoue désormais par **`php artisan articles:check-sources`**, qui écrit la date du dernier contrôle ; cette date et la liste des adresses non joignables se lisent dans **le panneau, à l'écran Sources** (`/admin/sources`, séance 236). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site, racine de langue comprise comme `/fr` depuis la séance 217, et limitée depuis la séance 218 à une liste fermée de codes de langue — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 242 — 10 décembre 2026 · Une tâche planifiée arrêtée se voit aussi
+
+**Demandé** : sur `/admin`, la carte « Tâche planifiée » ne prévenait que si le planificateur n'avait jamais tourné. Ajouter un avertissement quand le dernier passage date de plus de dix minutes.
+
+**Fait** : `SchedulerHeartbeat` porte `STALE_MINUTES = 10` et `isStale(?Carbon)` — vrai quand le repère manque ou quand son heure plus dix minutes est passée. `DashboardController` passe `schedulerStale` à la vue. La carte garde le texte « Aucun passage » quand le repère n'existe pas, et ajoute pour un repère trop vieux : « Tâche arrêtée : aucun passage depuis N minutes (seuil 10 minutes). La tâche planifiée du panneau ne lance plus `php artisan schedule:run`. » Dans les deux cas, la ligne « Dernier passage » passe en rouge et le texte de pied rappelle les secours et le renvoi à `docs/DEPLOIEMENT.md` §3. Le §3 de la doc décrit ce second avertissement et le seuil ; version du document 2.7.
+
+**Vérifié en local** : 2 tests ajoutés à `AdminSchedulerStatusTest` — repère de 25 minutes : « Tâche arrêtée », « aucun passage depuis 25 minutes », « seuil 10 minutes », la date du repère s'affiche et « Aucun passage » disparaît ; repère de 5 minutes : aucun des deux avertissements. `composer test` → **335 tests verts (6 618 assertions)** ; `composer format:check` → 241 fichiers ; `composer analyse` → « No errors ».
+
+**Prouvé sur le serveur** (`bfc6c00`, sonde avec utilisateur connecté ; le repère est rendu à son état d'origine) :
+
+```
+État d'origine : repère = absent
+
+Repère de 25 minutes : avertissement jamais = non | avertissement arrêtée = oui | seuil dit = oui
+Repère de 0 minute  : avertissement jamais = non | avertissement arrêtée = non | seuil dit = non
+Repère absent       : avertissement jamais = oui | avertissement arrêtée = non | seuil dit = non
+
+Repère remis : absent
+```
+
+Le repère absent est laissé absent : c'est l'état vrai en production tant que la tâche du panneau n'existe pas. La page n'a pas été regardée dans un navigateur : la sonde rend la vue et lit le HTML.
 
 ---
 
