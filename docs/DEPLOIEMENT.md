@@ -253,6 +253,14 @@ Trois points à respecter :
 2. **Le panneau** : `Avancé > Tâches planifiées` liste la tâche, et
    `Avancé > Processus > Tâches planifiées` montre un processus pendant
    l'exécution. Le menu **Logs** en affiche un extrait, sans SSH.
+
+   **Sans SSH, dans l'application** : la carte « Tâche planifiée » du tableau
+   de bord `/admin` affiche « Dernier passage : jamais » et l'avertissement
+   « Aucun passage » tant que `schedule:run` n'a pas été appelé. Chaque passage
+   écrit `storage/app/private/schedule/last-run.json` (entrée de la minute dans
+   `routes/console.php`) ; la date s'affiche à la minute suivante, et
+   l'avertissement disparaît. Une date figée veut dire que la tâche s'est
+   arrêtée.
 3. **L'effet, côté application** — chaque entrée a une trace datée :
 
    ```bash
