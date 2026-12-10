@@ -254,6 +254,30 @@ it('remplace une adresse de référence déclarée morte, une seule fois', funct
         ->and($urls)->not->toContain('https://www.icc-cpi.int/fr/cote-divoire');
 });
 
+it('remplace une même adresse par une page différente selon l’article', function () {
+    $coupe = makeEnrichedArticle('le-coupe-decale');
+    $zouglou = makeEnrichedArticle('le-zouglou');
+
+    foreach ([$coupe, $zouglou] as $article) {
+        $article->references()->create([
+            'position' => 1,
+            'kind' => 'OTHER',
+            'title' => 'Archives musique',
+            'url' => 'https://www.rfi.fr/fr/musique',
+        ]);
+    }
+
+    $this->artisan('articles:enrich-sources')->assertSuccessful();
+
+    $coupeUrl = $coupe->refresh()->references()->pluck('url')->all();
+    $zouglouUrl = $zouglou->refresh()->references()->pluck('url')->all();
+
+    expect($coupeUrl)->toContain('https://www.rfi.fr/fr/musique/20210108-coup%C3%A9-d%C3%A9cal%C3%A9-tempo-sulfureux')
+        ->and($coupeUrl)->not->toContain('https://www.rfi.fr/fr/musique')
+        ->and($zouglouUrl)->toContain('https://www.rfi.fr/fr/afrique/20201213-c%C3%B4te-d-ivoire-une-grande-f%C3%AAte-pour-c%C3%A9l%C3%A9brer-les-trente-ans-du-zouglou')
+        ->and($zouglouUrl)->not->toContain('https://www.rfi.fr/fr/musique');
+});
+
 it('reprend la monographie de sa région depuis cities-monographs.php', function () {
     $this->seed(CategorySeeder::class);
     $this->seed(PublicContentSeeder::class);

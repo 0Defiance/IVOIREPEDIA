@@ -1429,10 +1429,10 @@ class PublicContentSeeder extends Seeder
                     [
                         'kind' => 'OTHER',
                         'authors' => null,
-                        'title' => 'Archives musique',
+                        'title' => 'Alpha Blondy',
                         'publisher' => 'RFI',
-                        'year' => null,
-                        'url' => 'https://www.rfi.fr/fr/musique',
+                        'year' => '2023',
+                        'url' => 'https://www.rfi.fr/fr/musique/20230405-alpha-blondy',
                     ],
                 ],
 
@@ -1779,10 +1779,10 @@ class PublicContentSeeder extends Seeder
                     [
                         'kind' => 'OTHER',
                         'authors' => null,
-                        'title' => 'Chronique linguistique ivoirienne',
+                        'title' => 'Façon de parler : petite leçon de nouchi',
                         'publisher' => 'RFI',
-                        'year' => null,
-                        'url' => 'https://www.rfi.fr/fr/afrique',
+                        'year' => '2023',
+                        'url' => 'https://francaisfacile.rfi.fr/fr/podcasts/fa%C3%A7on-de-parler-les-1001-mani%C3%A8res-de-s-exprimer-en-fran%C3%A7ais/20230102-fa%C3%A7on-de-parler-petite-le%C3%A7on-de-nouchi',
                     ],
                 ],
 
@@ -1915,10 +1915,10 @@ class PublicContentSeeder extends Seeder
                     [
                         'kind' => 'OTHER',
                         'authors' => null,
-                        'title' => 'Archives musique',
+                        'title' => 'Coupé décalé, tempo sulfureux',
                         'publisher' => 'RFI',
-                        'year' => null,
-                        'url' => 'https://www.rfi.fr/fr/musique',
+                        'year' => '2021',
+                        'url' => 'https://www.rfi.fr/fr/musique/20210108-coup%C3%A9-d%C3%A9cal%C3%A9-tempo-sulfureux',
                     ],
                 ],
 
@@ -1951,10 +1951,10 @@ class PublicContentSeeder extends Seeder
                     [
                         'kind' => 'OTHER',
                         'authors' => null,
-                        'title' => 'Archives musique',
+                        'title' => 'Côte d’Ivoire : une grande fête pour célébrer les trente ans du zouglou',
                         'publisher' => 'RFI',
-                        'year' => null,
-                        'url' => 'https://www.rfi.fr/fr/musique',
+                        'year' => '2020',
+                        'url' => 'https://www.rfi.fr/fr/afrique/20201213-c%C3%B4te-d-ivoire-une-grande-f%C3%AAte-pour-c%C3%A9l%C3%A9brer-les-trente-ans-du-zouglou',
                     ],
                 ],
 

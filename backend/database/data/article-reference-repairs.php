@@ -11,7 +11,9 @@
  *
  * Format : adresse d'origine => nouvelles valeurs. Seule `url` est
  * obligatoire ; `title`, `publisher`, `year` et `kind` suivent quand la source
- * change de nature.
+ * change de nature. Quand une même adresse doit devenir une page différente
+ * selon l'article, la clé reçoit un suffixe `#slug` : la règle ne s'applique
+ * qu'à cet article.
  */
 return [
 
@@ -37,6 +39,30 @@ return [
     ],
     'https://fr.wikipedia.org/wiki/Lacina_Traor%C3%A9_(football, 1990)' => [
         'url' => 'https://fr.wikipedia.org/wiki/Lacina_Traor%C3%A9',
+    ],
+
+    // RFI : les sections génériques deviennent des articles précis.
+    // La même adresse de section mène à trois pages différentes ; le slug
+    // de l'article tranche.
+    'https://www.rfi.fr/fr/musique#alpha-blondy' => [
+        'url' => 'https://www.rfi.fr/fr/musique/20230405-alpha-blondy',
+        'title' => 'Alpha Blondy',
+        'year' => 2023,
+    ],
+    'https://www.rfi.fr/fr/musique#le-coupe-decale' => [
+        'url' => 'https://www.rfi.fr/fr/musique/20210108-coup%C3%A9-d%C3%A9cal%C3%A9-tempo-sulfureux',
+        'title' => 'Coupé décalé, tempo sulfureux',
+        'year' => 2021,
+    ],
+    'https://www.rfi.fr/fr/musique#le-zouglou' => [
+        'url' => 'https://www.rfi.fr/fr/afrique/20201213-c%C3%B4te-d-ivoire-une-grande-f%C3%AAte-pour-c%C3%A9l%C3%A9brer-les-trente-ans-du-zouglou',
+        'title' => 'Côte d’Ivoire : une grande fête pour célébrer les trente ans du zouglou',
+        'year' => 2020,
+    ],
+    'https://www.rfi.fr/fr/afrique#le-nouchi' => [
+        'url' => 'https://francaisfacile.rfi.fr/fr/podcasts/fa%C3%A7on-de-parler-les-1001-mani%C3%A8res-de-s-exprimer-en-fran%C3%A7ais/20230102-fa%C3%A7on-de-parler-petite-le%C3%A7on-de-nouchi',
+        'title' => 'Façon de parler : petite leçon de nouchi',
+        'year' => 2023,
     ],
 
     // Africultures : le titre porte « cote-divoire », sans le « d » isolé.

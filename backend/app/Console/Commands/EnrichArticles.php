@@ -224,7 +224,20 @@ class EnrichArticles extends Command
         $repaired = 0;
 
         foreach ($repairs as $from => $to) {
-            $references = ArticleReference::query()->where('url', $from)->get();
+            // Une clé peut finir par `#slug` : la règle ne vaut que pour cet article.
+            $slug = null;
+
+            if (str_contains($from, '#')) {
+                [$from, $slug] = explode('#', $from, 2);
+            }
+
+            $references = ArticleReference::query()
+                ->where('url', $from)
+                ->when($slug !== null, fn ($query) => $query->whereHas(
+                    'article',
+                    fn ($article) => $article->where('slug', $slug),
+                ))
+                ->get();
 
             foreach ($references as $reference) {
                 $repaired++;
