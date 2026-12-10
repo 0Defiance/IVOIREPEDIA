@@ -20,9 +20,13 @@
 
 **Première tranche, trois notices** : Monique Séka (35 → 1 071 mots), Antoinette Konan (97 → 908 mots), Charles Konan Banny (66 → 1 097 mots). Chaque dossier ajoute 7 sections (origines, formation, carrière datée, discographie ou mandats, distinctions, mort et hommages) et 6 références précises. Les faits incertains sont présentés comme tels : année de naissance de Monique Séka (1965 ou 1966), prix Découvertes de RFI d'Antoinette Konan (1986 ou 1989 selon la rétrospective de RFI), Kora 1998 absent du palmarès publié, « président de la CEI » attribué à tort à Charles Konan Banny.
 
-**Vérifié** : `php artisan test --filter=EnrichArticlesTest` → **6 tests verts** (dont le nouveau : corps remplacé, version de l'ancien corps conservée, second passage sans effet) ; `composer format:check` → 229 fichiers conformes ; `composer analyse` → aucune erreur. **Rien n'a été appliqué en production** : la commande n'y est pas déployée.
+**Vérifié** : `php artisan test --filter=EnrichArticlesTest` → **6 tests verts** (dont le nouveau : corps remplacé, version de l'ancien corps conservée, second passage sans effet) ; `composer test` → **306 tests verts** (6 454 assertions) ; `composer format:check` → 229 fichiers conformes ; `composer analyse` → aucune erreur.
 
-**Reste** : appliquer la tranche en production (déploiement + commande), puis généraliser. À 490 notices restantes et au niveau de preuve exigé, la campagne se fait par lots ; l'ordre proposé est : biographies déjà documentées par la presse ivoirienne, puis villes, puis sujets. Le modèle de sections doit être validé sur ces trois fiches avant le lot suivant.
+**Appliqué en production** (choix de l'utilisateur : publier les trois fiches seules, puis attendre sa relecture) : `git pull --ff-only` du serveur de `5761aa4` à `c11bcc0`, puis `php artisan articles:enrich-sources`. Résultat : **3 dossiers réécrits**, **17 références de dossier ajoutées** : 21 au total avec les 4 de `article-enrichment.php`, et **6 infobox de villes complétées** par la même commande (population du RGPH 2021 qui manquait en production).
+
+**Contrôlé après coup, par l'API publique** : `/api/v1/articles/monique-seka`, `/antoinette-konan` et `/charles-konan-banny` répondent **200**, avec **1 071**, **908** et **1 097 mots**, **7 sections** et **7, 8 et 10 références**. Les pages `/articles/…` répondent **200**. Le rendu Flutter n'a pas été regardé à l'écran.
+
+**Reste** : la relecture du modèle par l'utilisateur, puis les 489 notices restantes. À ce niveau de preuve, la campagne se fait par lots ; l'ordre proposé est : biographies déjà documentées par la presse ivoirienne, puis villes, puis sujets.
 
 ---
 
