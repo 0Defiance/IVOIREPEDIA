@@ -2,7 +2,9 @@
 
 namespace App\Support;
 
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 /**
  * Rapport du dernier contrôle des adresses (`articles:check-sources`).
@@ -14,6 +16,9 @@ use Illuminate\Support\Facades\Storage;
 final class SourceCheckReport
 {
     public const PATH = 'source-checks/last-check.json';
+
+    /** Au-delà, la planification hebdomadaire n'a pas tourné. */
+    public const STALE_DAYS = 7;
 
     /**
      * @return array{checked_at: string|null, articles: int, references: int, urls: int, results: array<string, int>, problems: array<int, array<string, mixed>>}|null
@@ -54,6 +59,29 @@ final class SourceCheckReport
             'results' => $results,
             'problems' => $problems,
         ];
+    }
+
+    /**
+     * Vrai quand le rapport manque, quand sa date est illisible, ou quand il
+     * a plus de `$days` jours. `Schedule::command('articles:check-sources')`
+     * tourne chaque semaine : un rapport plus vieux dit que la planification
+     * n'a pas eu lieu (pas de `crontab` sur le compte).
+     */
+    public static function isStale(int $days = self::STALE_DAYS): bool
+    {
+        $report = self::read();
+
+        if ($report === null || $report['checked_at'] === null) {
+            return true;
+        }
+
+        try {
+            $checkedAt = Carbon::parse($report['checked_at']);
+        } catch (Throwable) {
+            return true;
+        }
+
+        return $checkedAt->lt(now()->subDays($days));
     }
 
     /** @param  array<string, mixed>  $report */

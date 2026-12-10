@@ -5,11 +5,25 @@
 @section('lead', 'Le dernier passage de la commande `articles:check-sources` : quand il a eu lieu, ce qu’il a trouvé, et les adresses qui ne répondent pas.')
 
 @section('content')
+    @if ($refresh)
+        <div class="card">
+            <p class="meta" style="margin:0">
+                Le dernier contrôle a plus de sept jours : un nouveau vient de démarrer.
+                Il dure quelques minutes ; le résultat s’affichera au prochain chargement de cette page.
+            </p>
+        </div>
+    @endif
+
     @if ($report === null)
         <div class="card">
             <div class="empty">
                 <strong>Aucun contrôle enregistré</strong>
-                Lancez <code>php artisan articles:check-sources</code> sur le serveur : le résultat s’affichera ici.
+                @if ($refresh)
+                    Le contrôle est en cours : rechargez cette page dans quelques minutes.
+                    S’il ne rend rien, lancez <code>php artisan articles:check-sources</code> sur le serveur.
+                @else
+                    Lancez <code>php artisan articles:check-sources</code> sur le serveur : le résultat s’affichera ici.
+                @endif
             </div>
         </div>
     @else

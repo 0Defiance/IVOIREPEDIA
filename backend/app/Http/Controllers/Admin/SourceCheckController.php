@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\SourceCheckFallback;
 use App\Support\SourceCheckReport;
 use Illuminate\View\View;
 
@@ -17,8 +18,17 @@ class SourceCheckController extends Controller
 {
     public function __invoke(): View
     {
+        $fallback = app(SourceCheckFallback::class);
+        $refresh = $fallback->due();
+
+        if ($refresh) {
+            // Le contrôle sort sur le réseau : il démarre après la réponse.
+            app()->terminating(fn () => $fallback->run());
+        }
+
         return view('admin.sources', [
             'report' => SourceCheckReport::read(),
+            'refresh' => $refresh,
         ]);
     }
 }
