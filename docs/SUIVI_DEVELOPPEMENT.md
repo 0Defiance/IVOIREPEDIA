@@ -4,9 +4,40 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.95 · **Dernière mise à jour** : 10 décembre 2026
+**Version** : 1.96 · **Dernière mise à jour** : 10 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.44.1, PHP 8.4.28), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **307 tests backend (6 458 assertions)** et **97 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 672 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit rejoué en lecture seule le 9 décembre 2026 sur les 672 références, adresses archivées et pages source d'image comprises : **0 accueil** ; premier audit du 2 décembre sur les 36 fiches alors concernées). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site, racine de langue comprise comme `/fr` depuis la séance 217, et limitée depuis la séance 218 à une liste fermée de codes de langue — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 225 — 10 décembre 2026 · Dix biographies minces deviennent des dossiers
+
+**Demandé** : continuer avec un nouveau lot de dix biographies très consultées et encore minces, puis publier et vérifier l'API.
+
+**Constat** : après la séance 224, les dix notices les plus courtes encore sans dossier faisaient 44 à 64 mots en production. Le lot retient Pascal Affi N'Guessan, Akissi Delta, Léonard Groguhet, Roger Gnoan M'Bala, Pierre Fakhoury, Isaach de Bankolé, Franck Kessié, Claudia Tagbo, Mix Premier et Nadia Beugré.
+
+**Fait** : dix dossiers ajoutés à `article-dossiers.php`, de 600 à 800 mots dans le fichier, 5 à 7 sections et 6 références chacun, avec la section finale « Ce que les sources ne fixent pas ». Le fichier passe de 33 à 43 dossiers.
+
+| Article | Avant | Après | Sections | Références ajoutées |
+|---|---:|---:|---:|---:|
+| Pascal Affi N'Guessan | 55 mots | 849 mots | 7 | 6 |
+| Akissi Delta | 55 mots | 679 mots | 6 | 5 |
+| Léonard Groguhet | 54 mots | 659 mots | 5 | 6 |
+| Roger Gnoan M'Bala | 44 mots | 734 mots | 6 | 6 |
+| Pierre Fakhoury | 51 mots | 629 mots | 5 | 6 |
+| Isaach de Bankolé | 51 mots | 642 mots | 5 | 6 |
+| Franck Kessié | 64 mots | 821 mots | 7 | 6 |
+| Claudia Tagbo | 52 mots | 687 mots | 5 | 6 |
+| Mix Premier | 50 mots | 742 mots | 6 | 6 |
+| Nadia Beugré | 45 mots | 666 mots | 6 | 6 |
+
+**Faits corrigés par la recherche** : Pascal Affi N'Guessan est né le 1er janvier 1953 à Bouadikro, a été Premier ministre du 27 octobre 2000 au 10 février 2003 et a présidé le FPI depuis juillet 2001, non depuis un congrès de 2008 ; sa candidature de 2020 est validée le 14 septembre, sa condamnation à 18 mois avec sursis tombe dans la nuit du 9 au 10 mars 2015, aucune source ne le nomme parmi les amnistiés de 2018, aucun gouvernement parallèle n'est formé et sa candidature de 2025 est déclarée irrecevable le 8 septembre 2025. Akissi Delta est vivante, s'appelle Loukou Akissi Delphine et est née à Dimbokro, non à Abidjan ; son personnage dans « Ma famille » ne s'appelle pas « Koka ». Léonard Groguhet est né en 1939 à Daloa, n'a pas été cheminot et n'est pas le père d'Akissi Delta. Roger Gnoan M'Bala a reçu l'Étalon de Yennenga en 1993, non en 1989, et aucune sélection cannoise n'est documentée ; « Ambito » et « Le Défi » ne figurent dans aucune filmographie. Pierre Fakhoury, né le 21 août 1943 à Dabou, a conçu le cinquième pont, inauguré le 12 août 2023, et non le pont Henri-Konan-Bédié ; il n'a pas construit le stade d'Ebimpé ni le stade Félix-Houphouët-Boigny, et n'a pas été directeur des grands travaux — ce poste revient à Antoine Cesareo. Isaach de Bankolé s'est formé au Cours Simon, non au Cours Florent, a reçu son César le 7 mars 1987 et n'apparaît pas dans « Down by Law ». Franck Kessié a été formé au Stella Club, non à l'Africa Sports, n'était pas à la CAN 2015 et n'est pas champion d'Afrique 2025 : le titre a été rendu au Sénégal par le TAS le 24 novembre 2026. Claudia Tagbo est née le 14 juin 1973, non le 14 octobre, n'apparaît pas dans « Une famille formidable » et joue Nicole dans le deuxième « Qu'est-ce qu'on a fait au Bon Dieu ? ». Mix Premier est né le 19 septembre 1985 à Cotonou, son nom ne comporte pas « Kouadio », et « Ambassadeur », « Youhi », « Bb » et « Tchiki Tchiki » ne sont pas ses titres. Nadia Beugré est née en 1981 à Abidjan, a fondé Libr'Arts fin 2020, n'a pas été sélectionnée à la Biennale de Venise 2019 et n'a pas présenté de pièce au Festival d'Avignon 2023 ; les titres « Koperga », « Projet Monsieur » et « L'Sens » sont introuvables.
+
+**Vérifié** : `php artisan test` → **307 tests verts** (6 458 assertions), en 164 secondes ; `composer format:check` → 229 fichiers conformes ; `composer analyse` → aucune erreur. `composer test` n'a pas été relancé : son délai de 300 secondes reste insuffisant sur cette machine, la suite est lancée directement.
+
+**Appliqué en production** : serveur fast-forwardé de `97a12e6` à `c7224e6`, puis `php artisan articles:enrich-sources` → **10 dossiers réécrits sur 43**, 0 infobox complétée. **Contrôlé par l'API publique** : les dix adresses répondent 200 avec 629 à 849 mots, 5 à 7 sections et 6 à 8 références affichées ; les dix pages `/articles/…` répondent 200. Le rendu à l'écran n'a pas été regardé.
+
+**Reste** : **449 notices** sans dossier. Le lot suivant peut suivre le même ordre : biographies documentées par la presse ivoirienne, puis villes, puis sujets.
 
 ---
 
