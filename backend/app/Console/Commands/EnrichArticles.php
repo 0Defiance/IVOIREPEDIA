@@ -31,6 +31,9 @@ class EnrichArticles extends Command
 
     private const SUPERSEDED_URL = 'https://www.ins.ci';
 
+    /** Références ajoutées par les dossiers au cours du passage courant. */
+    private int $addedReferences = 0;
+
     public function handle(): int
     {
         $path = database_path('data/article-enrichment.php');
@@ -96,6 +99,7 @@ class EnrichArticles extends Command
         }
 
         [$dossiers, $rewritten] = $this->applyDossiers($dryRun);
+        $references += $this->addedReferences;
 
         $this->newLine();
         $this->info(sprintf(
@@ -143,47 +147,51 @@ class EnrichArticles extends Command
             }
 
             $content = $this->delta((array) ($dossier['blocks'] ?? []));
+            $bodyChanged = ArticleVersion::hashContent($content)
+                !== ArticleVersion::hashContent($article->content);
 
-            if (ArticleVersion::hashContent($content) === ArticleVersion::hashContent($article->content)) {
+            if (! $bodyChanged) {
                 $this->line("· {$slug} : corps déjà à jour");
-
-                continue;
+            } else {
+                $rewritten++;
+                $this->line(sprintf(
+                    '%s %s : corps réécrit (%d mots, %d blocs)',
+                    $dryRun ? '· ' : '✓ ',
+                    $slug,
+                    $this->wordCount($content),
+                    count($dossier['blocks'] ?? []),
+                ));
             }
 
-            $rewritten++;
-            $this->line(sprintf(
-                '%s %s : corps réécrit (%d mots, %d blocs)',
-                $dryRun ? '· ' : '✓ ',
-                $slug,
-                $this->wordCount($content),
-                count($dossier['blocks'] ?? []),
-            ));
+            if (! $dryRun && $bodyChanged) {
+                $this->snapshot($article);
 
-            if ($dryRun) {
-                continue;
+                $article->content = $content;
+
+                if (isset($dossier['summary'])) {
+                    $article->summary = (string) $dossier['summary'];
+                }
+
+                $article->save();
             }
 
-            $this->snapshot($article);
-
-            $article->content = $content;
-
-            if (isset($dossier['summary'])) {
-                $article->summary = (string) $dossier['summary'];
+            // Les sources suivent le fichier même quand le corps est déjà à
+            // jour : une adresse morte corrigée doit pouvoir être appliquée
+            // sans réécrire le texte ni créer de version de plus.
+            if (! $dryRun) {
+                // Adresses mortes connues, retirées avant d'ajouter les sources
+                // du dossier : une référence qui répond 404 n'a rien à faire
+                // dans une bibliothèque de sources.
+                foreach ((array) ($dossier['drop_references'] ?? []) as $url) {
+                    ArticleReference::query()
+                        ->where('article_id', $article->id)
+                        ->where('url', $url)
+                        ->delete();
+                }
             }
 
-            $article->save();
-
-            // Adresses mortes connues, retirées avant d'ajouter les sources du
-            // dossier : une référence qui répond 404 n'a rien à faire dans une
-            // bibliothèque de sources.
-            foreach ((array) ($dossier['drop_references'] ?? []) as $url) {
-                ArticleReference::query()
-                    ->where('article_id', $article->id)
-                    ->where('url', $url)
-                    ->delete();
-            }
-
-            $added = $this->syncReferences($article, (array) ($dossier['references'] ?? []), false);
+            $added = $this->syncReferences($article, (array) ($dossier['references'] ?? []), $dryRun);
+            $this->addedReferences += $added;
 
             if ($added > 0) {
                 $this->line("   + {$added} référence(s)");

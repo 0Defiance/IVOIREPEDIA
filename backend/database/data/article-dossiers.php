@@ -20,6 +20,9 @@
 return [
 
     'monique-seka' => [
+        'drop_references' => [
+            'https://culture.gouv.ci/actualite/311',
+        ],
         'summary' => 'Chanteuse ivoirienne née le 22 novembre 1965 à Abidjan, Monique Séka a donné son nom à l’afro-zouk et signé Missounwa (1989), l’un des tubes continentaux des années 1990.',
         'blocks' => [
             ['p', 'Monique Séka est une chanteuse ivoirienne née le 22 novembre 1965 à Abidjan. Elle est désignée, dans la critique ivoirienne et auprès du public, comme la « reine de l’afro-zouk » : un mélange de rythmes traditionnels ivoiriens et de musiques des îles, qu’elle a contribué à fixer à partir du milieu des années 1980. Sa carrière couvre plus de quarante ans, une quinzaine d’albums et de nombreuses tournées en Afrique de l’Ouest, en Afrique centrale, aux Antilles et en Europe.'],
@@ -449,6 +452,9 @@ return [
     ],
 
     'dj-arafat' => [
+        'drop_references' => [
+            'https://afriksoir.net/cote-d-ivoire-dj-arafat-decroche-un-triple-disque-de-platine-pour-son-album-renaissance',
+        ],
         'summary' => 'Ange Didier Houon, dit DJ Arafat (1986-2019), a dominé le coupé-décalé ivoirien pendant quinze ans, du « Kpangor » au « Yorobo », avant de mourir dans un accident de moto à 33 ans.',
         'blocks' => [
             ['p', 'Ange Didier Houon, dit DJ Arafat, né le 26 janvier 1986 à Abidjan et mort le 12 août 2019 dans la même ville, est un chanteur, DJ et producteur ivoirien, figure dominante du coupé-décalé. Son surnom vient de Yasser Arafat, sobriquet donné enfant par des amis libanais d’Abidjan ; il est aussi appelé Yorobo, Daïshikan ou Commandant Zabra.'],
@@ -566,6 +572,11 @@ return [
     ],
 
     'augustin-thiam' => [
+        'drop_references' => [
+            'https://districtyakro.net/biographie/',
+            'https://news.abidjan.net/articles/611029/',
+            'https://news.abidjan.net/articles/746377/',
+        ],
         'summary' => 'Médecin devenu journaliste, petit-neveu de Félix Houphouët-Boigny, Augustin Thiam gouverne le district autonome de Yamoussoukro depuis 2011 et porte le titre de ministre-gouverneur depuis 2020.',
         'blocks' => [
             ['p', 'Augustin Abdoulaye Thiam Houphouët, dit Augustin Thiam, né le 14 août 1952 à Yamoussoukro, est un médecin et homme politique ivoirien. Il gouverne le district autonome de Yamoussoukro depuis 2011, avec rang de ministre, et porte le titre de ministre-gouverneur depuis le décret du 13 mai 2020.'],
@@ -736,6 +747,9 @@ return [
     ],
 
     'michel-bohiri' => [
+        'drop_references' => [
+            'https://www.aip.ci/cote-divoire-aip-grande-chancellerie-67-personnalites-distinguees-pour-leur-merite-et-leur-contribution-a-la-nation',
+        ],
         'summary' => 'Comédien de théâtre passé à la télévision, Michel Bohiri (né en 1964) incarne le mari volage de la série « Ma famille » et reste, après quarante ans de scène, l’un des acteurs les plus populaires de Côte d’Ivoire.',
         'blocks' => [
             ['p', 'Michel Gohoré Bohiri, né le 1er janvier 1964 à Dibolé, dans la sous-préfecture d’Ouragahio, près de Gagnoa, est un comédien, humoriste, professeur d’art dramatique, auteur, metteur en scène et réalisateur ivoirien. Il doit sa notoriété continentale au rôle du mari volage dans la série « Ma famille ». La date du 1er janvier est reprise par toutes les notices et semble conventionnelle.'],
@@ -824,6 +838,9 @@ return [
     ],
 
     'christine-lohoues' => [
+        'drop_references' => [
+            'https://www.fifadata.com/document/FWWC/2015/pdf/FWWC_2015_SquadLists.pdf',
+        ],
         'summary' => 'Milieu de terrain ivoirienne née en 1992 aux Onze Sœurs de Gagnoa, Christine Lohoues a marqué à la CAN 2014, terminée à la troisième place, et joué deux matchs de la Coupe du monde 2015.',
         'blocks' => [
             ['p', 'Yeblé Christine Lohouès, dite Christine Lohoues, née le 18 octobre 1992 à Petit Abidjan-Youkou, dans la région de Sassandra, est une footballeuse internationale ivoirienne. Milieu de terrain, parfois utilisée en milieu défensif ou en défense centrale, elle mesure 1,58 m et portait le numéro 15 avec la sélection.'],
@@ -881,6 +898,9 @@ return [
     ],
 
     'debordo-leekunfa' => [
+        'drop_references' => [
+            'https://beninwebtv.com/cote-d-ivoire-le-chanteur-debordo-leekunfa-condamne-a-12-mois',
+        ],
         'summary' => 'Chanteur ivoirien de coupé-décalé né en 1984 à Abidjan, Debordo Leekunfa a formé avec DJ Arafat le duo de « Kpangor » avant une longue carrière en solo.',
         'blocks' => [
             ['p', 'Patrick Tanguy Séry Digbeu, dit Debordo Leekunfa, né le 20 décembre 1984 à Abidjan selon la majorité des sources — Afrisson avance 1989 —, est un chanteur et animateur ivoirien de coupé-décalé. Il est de parents d’ethnie bété et gouro.'],
@@ -909,6 +929,9 @@ return [
     ],
 
     'hamed-bakayoko' => [
+        'drop_references' => [
+            'https://burkina24.com/2020/06/24/cote-d-ivoire-hamed-bakayoko-porte-plainte-contre-des-journalistes',
+        ],
         'summary' => 'Patron de presse devenu ministre de l’Intérieur puis de la Défense, Hamed Bakayoko (1965-2021) a été Premier ministre de juillet 2020 à sa mort, deux jours après son 56e anniversaire.',
         'blocks' => [
             ['p', 'Hamed Bakayoko, né le 8 mars 1965 à Abidjan, dans le quartier d’Adjamé, et mort le 10 mars 2021 à Fribourg-en-Brisgau, en Allemagne, est un homme d’État ivoirien. Maire d’Abobo, ministre de l’Intérieur puis de la Défense, il est Premier ministre du 30 juillet 2020 à sa mort. La date du 10 mars, souvent reprise comme date de naissance, est celle de son décès.'],
@@ -1022,6 +1045,9 @@ return [
     ],
 
     'henriette-diabate' => [
+        'drop_references' => [
+            'https://www.assnat.ci/?professeur-henriette-dagri-diabate',
+        ],
         'summary' => 'Historienne du royaume Sanvi devenue ministre, Henriette Dagri Diabaté (née en 1935) a été la première femme grande chancelière de l’ordre national ivoirien et a présidé le RDR à partir de 2017.',
         'blocks' => [
             ['p', 'Henriette Rose Dagri Diabaté, née le 13 mars 1935 à Bingerville, est une historienne et femme d’État ivoirienne. Ministre de la Culture en 1990, garde des Sceaux de 2003 à 2005, elle est la première femme grande chancelière de l’ordre national ivoirien, de 2011 à 2023, et préside le Rassemblement des républicains de 2017 à sa fusion dans le RHDP.'],
@@ -1249,6 +1275,9 @@ return [
     ],
 
     'salomon-kalou' => [
+        'drop_references' => [
+            'https://www.uefa.com/newsfiles/UCL/2012/2007693_FR.pdf',
+        ],
         'summary' => 'Attaquant ivoirien né en 1985 à Oumé, Salomon Kalou a gagné la Ligue des champions avec Chelsea en 2012 et la CAN 2015 avec les Éléphants.',
         'blocks' => [
             ['p', 'Salomon Armand Magloire Kalou, né le 5 août 1985 à Oumé selon Transfermarkt, kicker et le LOSC, est un footballeur international ivoirien. Attaquant ou ailier gauche d’1,84 m, il est le frère cadet de Bonaventure Kalou, ancien international passé par Auxerre, le Paris Saint-Germain et Lens, et il a deux frères et huit sœurs.'],
@@ -1277,6 +1306,9 @@ return [
     ],
 
     'emmanuel-eboue' => [
+        'drop_references' => [
+            'https://www.dhnet.be/sports/football/division-1a/fc-bruges/2025/12/10/avant-club-bruges-arsenal-on-a-retrouve-emmanuel-eboue-qui-revit-apres-avoir-tout-perdu',
+        ],
         'summary' => 'Arrière droit international ivoirien né en 1983, Emmanuel Eboué a disputé la finale de la Ligue des champions 2006 avec Arsenal et deux finales de CAN, avant une suspension de la FIFA et des années difficiles.',
         'blocks' => [
             ['p', 'Emmanuel Eboué, né le 4 juin 1983 à Abidjan, est un ancien footballeur international ivoirien. Arrière droit, parfois milieu, il est formé à l’académie de Sol Béni de l’ASEC Mimosas, a joué sept saisons à Arsenal, dont il a disputé la finale de la Ligue des champions en 2006, puis quatre ans à Galatasaray. Il compte 79 sélections et 3 buts avec les Éléphants.'],
@@ -1562,6 +1594,9 @@ return [
     ],
 
     'marie-rose-guiraud' => [
+        'drop_references' => [
+            'https://www.fr.masa.ci/le-masa-rendra-hommage-a-marie-rose-guiraud-lors-de-sa-11e-edition',
+        ],
         'summary' => 'Danseuse et chorégraphe ivoirienne (1944-2020), Marie Rose Guiraud a fondé l’École de danse et d’échanges culturels et la compagnie Les Guirivoires, et formé des générations de comédiens.',
         'blocks' => [
             ['p', 'Marie Rose Guiraud, née le 10 septembre 1944 à Oyably, dans la préfecture de Kouibly, dans la région de Man, et morte le 20 avril 2020 à Abidjan, est une danseuse, chorégraphe, chanteuse, dramaturge et pédagogue ivoirienne. Figure fondatrice de la danse de scène ivoirienne, elle est présentée par la presse culturelle du pays comme la pionnière de la chorégraphie.'],
@@ -1590,6 +1625,10 @@ return [
     ],
 
     'nadia-beugre' => [
+        'drop_references' => [
+            'https://mouvement.net/scenes/nadia-beugre-sans-la-danse-j-aurais-ete-delinquante',
+            'https://www.telerama.fr/theatre-spectacles/danse-la-flamme-explosive-de-nadia-beugre-a-l-honneur-du-festival-d-automne-7017234.php',
+        ],
         'summary' => 'Danseuse et chorégraphe ivoirienne née en 1981 à Abidjan, Nadia Beugré explore le corps féminin et les marges, entre Abidjan et Montpellier, où elle a fondé Libr’Arts.',
         'blocks' => [
             ['p', 'Nadia Beugré, née en 1981 à Abidjan, est une danseuse et chorégraphe ivoirienne. Elle grandit à Abobo, dans une famille musulmane nombreuse, et fait ses premiers pas en danse traditionnelle en 1995 au sein du Dante Théâtre, à Abidjan. Aucune source consultée ne la rattache à l’École de danse et d’échanges culturels de Marie Rose Guiraud, piste parfois avancée sans preuve.'],

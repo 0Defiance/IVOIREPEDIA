@@ -197,6 +197,36 @@ it('remplace une notice par son dossier rédigé et garde l’ancien corps en ve
         ->and($article->versions()->count())->toBe(1);
 });
 
+it('applique une adresse corrigée même quand le corps est déjà à jour', function () {
+    $article = makeEnrichedArticle('salomon-kalou');
+
+    $this->artisan('articles:enrich-sources')->assertSuccessful();
+    $article->refresh();
+
+    expect($article->current_version)->toBe(1)
+        ->and($article->versions()->count())->toBe(1);
+
+    // État antérieur : la référence pointe encore l’adresse morte.
+    $article->references()->where('url', 'like', '%2007693_FR.pdf')->delete();
+    $article->references()->create([
+        'position' => 1,
+        'kind' => 'OFFICIAL',
+        'title' => 'Full Time Report, finale de la Ligue des champions 2012, Bayern Munich 1-1 Chelsea (3-4 aux tirs au but)',
+        'publisher' => 'uefa.com',
+        'year' => 2012,
+        'url' => 'https://www.uefa.com/newsfiles/UCL/2012/2007693_FR.pdf',
+    ]);
+
+    $this->artisan('articles:enrich-sources')->assertSuccessful();
+
+    $urls = $article->refresh()->references()->pluck('url')->all();
+
+    expect($urls)->not->toContain('https://www.uefa.com/newsfiles/UCL/2012/2007693_FR.pdf')
+        ->and($urls)->toContain('https://web.archive.org/web/2023/https://www.uefa.com/newsfiles/UCL/2012/2007693_FR.pdf')
+        ->and($article->current_version)->toBe(1)
+        ->and($article->versions()->count())->toBe(1);
+});
+
 it('reprend la monographie de sa région depuis cities-monographs.php', function () {
     $this->seed(CategorySeeder::class);
     $this->seed(PublicContentSeeder::class);
