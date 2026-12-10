@@ -20,7 +20,7 @@
 
 **Seconde passe** : les neuf 429 — sept copies `web.archive.org`, une page Wikipédia et une page Jeune Afrique — ont été reprises une par une, à quatre secondes d'intervalle, avec un agent explicite. Les neuf répondent 200 : c'était bien une limitation de débit.
 
-**Les 53 codes 403** sont ceux des sites qui refusent les robots (RFI, Jeune Afrique, Discogs, Cairn, TV5 Monde, Africultures, Karthala, Qobuz, Unifrance, IMDb, la BAD…). Quatre sont nouveaux par rapport à la liste de la séance 229 : trois avaient déjà été ouverts à la main cette fois-là (l'entretien Africultures, la page pays du FMI, le reportage RFI sur les trente ans du zouglou), et le PDF de la BAD sur le lycée professionnel de la mode à Koumassi a été ouvert maintenant — il s'affiche, avec son titre et ses 621 pages.
+**Les 53 codes 403** sont ceux des sites qui refusent les robots (RFI, Jeune Afrique, Discogs, Cairn, TV5 Monde, Africultures, Karthala, Qobuz, Unifrance, IMDb, la BAD…). Trois d'entre eux manquaient à la liste enregistrée en séance 229 — l'entretien Africultures, la page pays du FMI et le reportage RFI sur les trente ans du zouglou — mais ils avaient été ouverts à la main ce jour-là : ils étaient seulement absents de la liste. Une seule adresse n'avait jamais été vérifiée : le PDF de la BAD sur le lycée professionnel de la mode à Koumassi. Il a été ouvert maintenant, et il s'affiche, avec son titre et ses 621 pages.
 
 **Reste à vérifier** : les 52 autres 403 n'ont pas été rouverts aujourd'hui ; ils l'ont été en séance 229, un par un, et affichaient leur contenu. Les 6 codes 202 (quatre fiches IMDb, deux PDF de la bibliothèque numérique de l'ONU) valent disponibilité.
 
