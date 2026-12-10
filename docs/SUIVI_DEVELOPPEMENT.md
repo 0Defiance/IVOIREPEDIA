@@ -4,9 +4,36 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 2.00 · **Dernière mise à jour** : 10 décembre 2026
+**Version** : 2.01 · **Dernière mise à jour** : 10 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.44.1, PHP 8.4.28), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **309 tests backend (6 472 assertions)** et **97 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 672 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit rejoué en lecture seule le 9 décembre 2026 sur les 672 références, adresses archivées et pages source d'image comprises : **0 accueil** ; premier audit du 2 décembre sur les 36 fiches alors concernées) ; le contrôle HTTP des **988 références** des 492 articles publiés, conduit le 10 décembre 2026, n'a laissé aucune adresse morte (séance 228). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site, racine de langue comprise comme `/fr` depuis la séance 217, et limitée depuis la séance 218 à une liste fermée de codes de langue — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 229 — 10 décembre 2026 · Les 54 adresses refusées aux robots ouvertes une par une
+
+**Demandé** : vérifier à la main les 54 adresses de référence qui répondent 403 aux robots, dire lesquelles sont réellement indisponibles et remplacer celles qui le sont.
+
+**Constat** : le contrôle automatique de la séance 228 avait laissé 54 adresses uniques en 403 (54 lignes pour 54 adresses, les doublons comptés une fois). Un navigateur automatique les a ouvertes une par une, ce que `curl` ne permettait pas : les mêmes adresses répondent encore 403 à `curl`, même avec un agent Chrome et les en-têtes d'un navigateur (seules cinq ont pu être testées ainsi, toutes en 403).
+
+**Vérifié** : 52 adresses sur 54 s'ouvrent et affichent bien le contenu attendu — les pages RFI (articles et deux sections), trois pages Africultures, quatre pages Discogs, trois pages Cairn, deux pages TV5 Monde, deux pages Qobuz, deux pages Karthala, deux pages Afrik.com, Discogs, Factuel (AFP), FBref, Folies Bergère, France 24, Libération, L'Équipe, Monitor (Ouganda), PesaCheck, Tablet, Unifrance, AllMusic, Babelio, Universal Music, la fondation Félix-Houphouët-Boigny, la monographie RGPH 2021 d'Abidjan et la biographie d'Alassane Ouattara au FMI.
+
+**Piège écarté** : RFI et France 24 affichent en bas de page « Page non trouvée », un texte de gabarit sans rapport avec l'article, qui est bien présent et daté. L'ancien constat de séance 227 reste donc juste.
+
+**Deux adresses étaient réellement mortes** :
+
+| Article | Adresse morte | Réponse | Remplacement |
+|---|---|---|---|
+| Fadika Kramo-Lanciné | Africultures, entretien d'Olivier Barlet (1997) | page absente : le titre est `cote-divoire-2490`, l'adresse enregistrée portait `cote-d-ivoire-2490` | même entretien, adresse exacte, testée en 200 |
+| Le franc CFA | FMI, « Côte d'Ivoire — revues au titre de la facilité élargie de crédit » | 404, confirmé deux fois ; la version française de la page pays n'existe plus (`/fr/countries/civ` renvoie aussi 404) | page pays du FMI pour la Côte d'Ivoire, en anglais, titre adapté |
+
+**Fait** : les deux adresses sont entrées dans `article-reference-repairs.php` et corrigées à la source — `article-dossiers.php` pour l'entretien, `PublicContentSeeder.php` pour le FMI, dont le titre devient « Côte d’Ivoire and the IMF (page pays, en anglais) ».
+
+**Vérifié** : `php artisan test` → 309 tests verts (6 472 assertions) ; `composer format:check` et `composer analyse` → aucune erreur.
+
+**Appliqué en production** : le serveur est passé à `fe0fad6`, puis `php artisan articles:enrich-sources` a écrit **2 adresses remplacées** et **1 référence ajoutée**, sans réécrire un corps. Une simulation relancée ensuite ne trouve plus rien à corriger. **Contrôlé par l'API publique** : `fadika-kramo-lancine` et `le-franc-cfa` répondent 200 et portent leurs nouvelles adresses. Le rendu à l'écran n'a pas été regardé.
+
+**Reste** : les deux sections de RFI (`/fr/afrique` et `/fr/musique`) servent de référence sous les titres « Chronique linguistique ivoirienne » et « Archives musique » ; elles s'ouvrent, mais elles pointent une liste et non un article précis. Une page précise serait préférable ; aucune n'a été cherchée ici.
 
 ---
 
