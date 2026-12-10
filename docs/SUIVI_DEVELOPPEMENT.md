@@ -4,9 +4,36 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 2.06 · **Dernière mise à jour** : 10 décembre 2026
+**Version** : 2.07 · **Dernière mise à jour** : 10 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.44.1, PHP 8.4.28), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **311 tests backend (6 495 assertions)** et **97 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 672 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit rejoué en lecture seule le 9 décembre 2026 sur les 672 références, adresses archivées et pages source d'image comprises : **0 accueil** ; premier audit du 2 décembre sur les 36 fiches alors concernées) ; le contrôle HTTP des **990 références** des 492 articles publiés, relancé le 10 décembre 2026 après trois séries de remplacements, ne laisse **aucune adresse morte** (séances 228 à 233, les 53 refus de robots rouverts un par un le 10 décembre 2026) et se rejoue désormais par **`php artisan articles:check-sources`**, qui écrit la date du dernier contrôle (séance 234). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site, racine de langue comprise comme `/fr` depuis la séance 217, et limitée depuis la séance 218 à une liste fermée de codes de langue — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 235 — 10 décembre 2026 · Les 36 refus du rapport, ouverts un par un : aucune morte
+
+**Demandé** : le rapport de `articles:check-sources` obtenu sur le serveur liste 36 adresses refusées aux robots, dont plusieurs n'ont jamais été ouvertes (afrique-sur7, mancity, thecable). Les ouvrir une par une, dire lesquelles sont mortes et remplacer celles qui le sont.
+
+**Constat** : dix de ces 36 adresses n'avaient jamais été ouvertes, parce qu'elles ne figuraient pas dans la liste des 53 de la séance 232 — elles répondaient 2xx depuis le poste de travail mais 403 depuis le serveur. Les 26 autres avaient déjà été ouvertes le même jour en séance 233.
+
+**Les dix adresses neuves, ouvertes maintenant** :
+
+- `https://ecosoc.un.org/en/about-us/president/former-presidents/1946-2004` — « Former Presidents, 1946-2004 » (simeon-ake) ;
+- `https://whc.unesco.org/fr/list/1322` — « Ville historique de Grand-Bassam » (grand-bassam) ;
+- `https://whc.unesco.org/fr/list/155` — « Réserve naturelle intégrale du mont Nimba » (mont-nimba) ;
+- `https://whc.unesco.org/fr/list/1648` — « Mosquées de style soudanais du Nord ivoirien » (royaume-de-kong) ;
+- `https://whc.unesco.org/fr/list/195` — « Parc national de Taï » (parc-national-de-tai) ;
+- `https://whc.unesco.org/fr/list/227` — « Parc national de la Comoé » (parc-national-de-la-comoe) ;
+- `https://www.afrique-sur7.fr/438703-credit-suisse-tidjane-thiam-demission` — « Credit Suisse : l'Ivoirien Tidjane Thiam rend sa démission », 7 février 2020 (tidjane-thiam) ;
+- `https://www.afrique-sur7.fr/biographie-ahmadou-kourouma` — « Biographie Ahmadou Kourouma : de l'Indochine au Renaudot », 1er novembre 2026 (ahmadou-kourouma) ;
+- `https://www.mancity.com/news/first-team/first-team-news/2015/january/wilfried-bony-joins-city` — « Wilfried Bony joins City », 14 janvier 2015 (wilfried-bony) ;
+- `https://www.thecable.ng/falcons-begin-awc-cote-divoire-victory` — « Falcons begin AWC with Cote d'Ivoire victory », 12 octobre 2014 (christine-lohoues).
+
+**Résultat** : les dix s'ouvrent, avec le titre attendu et, pour les articles de presse, leur date. Les 26 autres ont été ouvertes plus tôt dans la journée. **Aucune des 36 n'est morte** : aucun remplacement, `article-reference-repairs.php` et les fichiers de données restent tels quels. Aucun fichier du dépôt n'a changé pour cette séance, qui n'ajoute que ce journal.
+
+**Une réserve de forme** : la référence de `parc-national-de-tai` s'intitule « Réserve naturelle intégrale du mont Nimba / Parc national de Taï » alors que son adresse ne mène qu'à Taï. L'adresse est bonne, le titre mélange deux biens. Corriger le titre reste à faire, ce n'est pas une adresse morte.
+
+**Reste** : un `blocked` dépend de la machine qui interroge ; il faut donc toujours ouvrir ces adresses à la main. Le titre de la source de `parc-national-de-tai` attend une correction.
 
 ---
 
