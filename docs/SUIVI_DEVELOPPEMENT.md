@@ -37,7 +37,9 @@
 
 **Vérifié** : `composer test` → **307 tests verts** (6 458 assertions), dont le nouveau test « ne réécrit pas un corps enrichi par un dossier » : une fiche à dossier garde son résumé, son corps et sa référence après un second passage du seeder, tandis qu'une fiche sans dossier reprend bien le résumé du fichier de données. `composer format:check` → 229 fichiers conformes ; `composer analyse` → aucune erreur.
 
-**Reste** : 479 notices. Les dix fiches sont prêtes à être publiées avec le correctif ; une revue de la fiche Houphouët-Boigny et de la fiche Gbagbo est proposée en priorité, parce que ce sont les deux plus consultées.
+**Appliqué en production** : serveur fast-forwardé de `b2fe29a` à `edda06d`, puis `php artisan articles:enrich-sources` → **10 dossiers réécrits sur 13** (les trois de la séance 221 étaient déjà à jour), 28 références ajoutées. **Contrôlé par l'API publique** : les dix adresses répondent 200 avec 516 à 731 mots, 5 à 7 sections et 5 à 10 références ; l'adresse morte `fr.wikipedia.org/wiki/Arafat_DJ` n'apparaît plus dans la fiche DJ Arafat. **Le seeder n'a pas été relancé en production** : la garde est prouvée par le test, pas par un `db:seed` réel.
+
+**Reste** : 479 notices. Une revue des fiches Houphouët-Boigny et Gbagbo est proposée en priorité, parce que ce sont les deux plus consultées.
 
 ---
 
