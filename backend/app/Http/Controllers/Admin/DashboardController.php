@@ -91,13 +91,15 @@ class DashboardController extends Controller
         ];
 
         // Un repère absent dit que la tâche planifiée du panneau n'a jamais
-        // appelé `schedule:run` : les trois entrées n'ont donc jamais tourné.
+        // appelé `schedule:run` ; un repère trop vieux dit qu'elle s'est arrêtée.
+        // Dans les deux cas, les trois entrées ne partent plus.
         $schedulerLastRun = SchedulerHeartbeat::lastRun();
 
         return view('admin.dashboard', [
             'counts' => $counts,
             'backup' => $backup,
             'schedulerLastRun' => $schedulerLastRun,
+            'schedulerStale' => SchedulerHeartbeat::isStale($schedulerLastRun),
             'queue' => $queue,
             'drafts' => $drafts,
             'quality' => $quality,

@@ -17,10 +17,20 @@ use Throwable;
  * Le panneau lit ce fichier (`/admin`) pour dire, sans SSH, si la
  * planification tourne. Le fichier dit seulement « le planificateur a tourné »,
  * pas « la sauvegarde a réussi » : c'est le rôle de `BackupWatch`.
+ *
+ * La tâche du panneau passe chaque minute : un repère plus vieux que
+ * `STALE_MINUTES` dit que la tâche s'est arrêtée, même si elle a déjà tourné.
  */
 final class SchedulerHeartbeat
 {
     public const PATH = 'schedule/last-run.json';
+
+    /**
+     * Une tâche qui n'a pas passé depuis ce délai est tenue pour arrêtée.
+     * Dix minutes laissent passer les retards courts du panneau, sans masquer
+     * un arrêt.
+     */
+    public const STALE_MINUTES = 10;
 
     public static function touch(): void
     {
@@ -28,6 +38,16 @@ final class SchedulerHeartbeat
             self::PATH,
             (string) json_encode(['ran_at' => now()->toIso8601String()]),
         );
+    }
+
+    /**
+     * Vrai quand le repère manque ou quand il est trop vieux : dans les deux
+     * cas, la tâche du panneau ne fait plus son travail.
+     */
+    public static function isStale(?Carbon $lastRun): bool
+    {
+        return $lastRun === null
+            || $lastRun->copy()->addMinutes(self::STALE_MINUTES)->isPast();
     }
 
     public static function lastRun(): ?Carbon

@@ -129,10 +129,17 @@
                         Aucun passage : la tâche planifiée du panneau n’a jamais lancé
                         <code>php artisan schedule:run</code>.
                     </p>
+                @elseif ($schedulerStale)
+                    <p class="backup-stale">
+                        {{-- Une seule ligne : le texte reste lisible tel quel dans le HTML. --}}
+                        Tâche arrêtée : aucun passage depuis {{ max(1, (int) abs($schedulerLastRun->diffInMinutes(now()))) }} minutes (seuil {{ \App\Support\SchedulerHeartbeat::STALE_MINUTES }} minutes).
+                        La tâche planifiée du panneau ne lance plus
+                        <code>php artisan schedule:run</code>.
+                    </p>
                 @endif
 
                 <ul class="quality">
-                    <li class="{{ $schedulerLastRun === null ? 'bad' : 'good' }}">
+                    <li class="{{ $schedulerStale ? 'bad' : 'good' }}">
                         <span>Dernier passage</span>
                         <span class="meta">
                             @if ($schedulerLastRun === null)
@@ -146,10 +153,10 @@
                 </ul>
 
                 <p class="meta" style="margin:10px 0 0">
-                    @if ($schedulerLastRun === null)
+                    @if ($schedulerStale)
                         La sauvegarde de nuit et le contrôle hebdomadaire des sources reposent
-                        sur leurs déclencheurs de secours. Les étapes pour créer la tâche sont
-                        dans <code>docs/DEPLOIEMENT.md</code>, §3.
+                        sur leurs déclencheurs de secours. Les étapes pour créer ou rétablir la
+                        tâche sont dans <code>docs/DEPLOIEMENT.md</code>, §3.
                     @else
                         C’est elle qui lance la sauvegarde de 3 h 30, la purge de 4 h 10 et le
                         contrôle des sources du lundi 5 h.
