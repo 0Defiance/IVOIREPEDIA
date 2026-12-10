@@ -182,11 +182,16 @@ class EnrichArticles extends Command
                 // Adresses mortes connues, retirées avant d'ajouter les sources
                 // du dossier : une référence qui répond 404 n'a rien à faire
                 // dans une bibliothèque de sources.
+                $existing = ArticleReference::query()
+                    ->where('article_id', $article->id)
+                    ->get();
+
                 foreach ((array) ($dossier['drop_references'] ?? []) as $url) {
-                    ArticleReference::query()
-                        ->where('article_id', $article->id)
-                        ->where('url', $url)
-                        ->delete();
+                    $target = self::normalizeUrl($url);
+
+                    $existing
+                        ->filter(fn (ArticleReference $reference): bool => self::normalizeUrl((string) $reference->url) === $target)
+                        ->each(fn (ArticleReference $reference) => $reference->delete());
                 }
             }
 
@@ -199,6 +204,20 @@ class EnrichArticles extends Command
         }
 
         return [count($dossiers), $rewritten];
+    }
+
+    /**
+     * Compare deux adresses sans leurs caractères invisibles.
+     *
+     * Certaines adresses enregistrées portent une marque de formatage
+     * (espace de largeur nulle, trait d’union conditionnel) : sans ce nettoyage,
+     * la comparaison exacte échoue et l’adresse morte reste en base.
+     */
+    private static function normalizeUrl(string $url): string
+    {
+        $clean = preg_replace('/[\p{Cf}\p{Cc}\x{00A0}\x{FEFF}]/u', '', $url);
+
+        return trim($clean ?? $url);
     }
 
     /**

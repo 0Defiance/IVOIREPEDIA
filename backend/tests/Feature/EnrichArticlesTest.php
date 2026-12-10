@@ -214,7 +214,9 @@ it('applique une adresse corrigée même quand le corps est déjà à jour', fun
         'title' => 'Full Time Report, finale de la Ligue des champions 2012, Bayern Munich 1-1 Chelsea (3-4 aux tirs au but)',
         'publisher' => 'uefa.com',
         'year' => 2012,
-        'url' => 'https://www.uefa.com/newsfiles/UCL/2012/2007693_FR.pdf',
+        // L’adresse héritée porte une marque invisible : la comparaison
+        // exacte échouait, l’adresse morte restait en base.
+        'url' => "https://www.uefa.com/newsfiles/UCL/2012/2007693_FR.pdf\u{200B}",
     ]);
 
     $this->artisan('articles:enrich-sources')->assertSuccessful();

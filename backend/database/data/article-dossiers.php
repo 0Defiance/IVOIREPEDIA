@@ -452,9 +452,6 @@ return [
     ],
 
     'dj-arafat' => [
-        'drop_references' => [
-            'https://afriksoir.net/cote-d-ivoire-dj-arafat-decroche-un-triple-disque-de-platine-pour-son-album-renaissance',
-        ],
         'summary' => 'Ange Didier Houon, dit DJ Arafat (1986-2019), a dominé le coupé-décalé ivoirien pendant quinze ans, du « Kpangor » au « Yorobo », avant de mourir dans un accident de moto à 33 ans.',
         'blocks' => [
             ['p', 'Ange Didier Houon, dit DJ Arafat, né le 26 janvier 1986 à Abidjan et mort le 12 août 2019 dans la même ville, est un chanteur, DJ et producteur ivoirien, figure dominante du coupé-décalé. Son surnom vient de Yasser Arafat, sobriquet donné enfant par des amis libanais d’Abidjan ; il est aussi appelé Yorobo, Daïshikan ou Commandant Zabra.'],
@@ -474,7 +471,10 @@ return [
             ['h2', 'La postérité'],
             ['p', 'En mai 2025, Renaissance est certifié triple disque de platine par Africa Music & Charts, le trophée étant remis à sa fille Rafna. Sa succession artistique est disputée : l’album posthume In Memory, produit par David Monsoh, est retiré de YouTube en novembre 2025 après une plainte des ayants droit, et Unique paraît en mai 2026 chez Obouo Music. Le nombre d’enfants varie selon les sources, quatre ou cinq.'],
         ],
-        'drop_references' => ['https://fr.wikipedia.org/wiki/Arafat_DJ'],
+        'drop_references' => [
+            'https://afriksoir.net/cote-d-ivoire-dj-arafat-decroche-un-triple-disque-de-platine-pour-son-album-renaissance',
+            'https://fr.wikipedia.org/wiki/Arafat_DJ',
+        ],
         'references' => [
             ['kind' => 'PRESS', 'authors' => 'France 24', 'title' => 'Le chanteur ivoirien DJ Arafat est mort', 'publisher' => 'France 24', 'year' => 2019, 'url' => 'https://www.france24.com/fr/20190812-dj-arafat-mort-cote-ivoire-coupe-decale-accident-moto-route-abidjan'],
             ['kind' => 'PRESS', 'authors' => 'Le Monde', 'title' => 'Le chanteur ivoirien DJ Arafat est mort', 'publisher' => 'Le Monde', 'year' => 2019, 'url' => 'https://www.lemonde.fr/afrique/article/2019/08/12/le-chanteur-ivoirien-dj-arafat-est-mort_5498799_3212.html'],
