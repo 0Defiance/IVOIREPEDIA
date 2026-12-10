@@ -122,6 +122,42 @@
             </div>
 
             <div class="card">
+                <h2>Tâche planifiée</h2>
+
+                @if ($schedulerLastRun === null)
+                    <p class="backup-stale">
+                        Aucun passage : la tâche planifiée du panneau n’a jamais lancé
+                        <code>php artisan schedule:run</code>.
+                    </p>
+                @endif
+
+                <ul class="quality">
+                    <li class="{{ $schedulerLastRun === null ? 'bad' : 'good' }}">
+                        <span>Dernier passage</span>
+                        <span class="meta">
+                            @if ($schedulerLastRun === null)
+                                jamais
+                            @else
+                                {{ $schedulerLastRun->utc()->isoFormat('D MMMM YYYY à HH:mm') }} UTC
+                                · {{ $schedulerLastRun->diffForHumans(short: true) }}
+                            @endif
+                        </span>
+                    </li>
+                </ul>
+
+                <p class="meta" style="margin:10px 0 0">
+                    @if ($schedulerLastRun === null)
+                        La sauvegarde de nuit et le contrôle hebdomadaire des sources reposent
+                        sur leurs déclencheurs de secours. Les étapes pour créer la tâche sont
+                        dans <code>docs/DEPLOIEMENT.md</code>, §3.
+                    @else
+                        C’est elle qui lance la sauvegarde de 3 h 30, la purge de 4 h 10 et le
+                        contrôle des sources du lundi 5 h.
+                    @endif
+                </p>
+            </div>
+
+            <div class="card">
                 <h2>Sauvegardes</h2>
 
                 @if ($backup['stale'])

@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\SchedulerHeartbeat;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -36,3 +37,14 @@ Schedule::command('tokens:purge')->dailyAt('04:10')->withoutOverlapping();
  * chevaucher si le réseau traîne.
  */
 Schedule::command('articles:check-sources')->weeklyOn(1, '05:00')->withoutOverlapping();
+
+/*
+ * Repère du planificateur (App\Support\SchedulerHeartbeat).
+ *
+ * Chaque `schedule:run` écrit la date de son passage ; le panneau s'en sert
+ * pour dire si la tâche planifiée du panneau existe réellement (sans elle,
+ * aucune entrée ci-dessus ne part). Une écriture d'un fichier, chaque minute.
+ */
+Schedule::call(fn () => SchedulerHeartbeat::touch())
+    ->everyMinute()
+    ->name('Planificateur : repère de passage');

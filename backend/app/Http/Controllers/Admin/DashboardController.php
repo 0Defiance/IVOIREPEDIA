@@ -9,6 +9,7 @@ use App\Models\EditorialAction;
 use App\Models\User;
 use App\Support\BackupWatch;
 use App\Support\OffsiteBackups;
+use App\Support\SchedulerHeartbeat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
@@ -89,9 +90,14 @@ class DashboardController extends Controller
             'copiedAt' => OffsiteBackups::copiedAt($directory),
         ];
 
+        // Un repère absent dit que la tâche planifiée du panneau n'a jamais
+        // appelé `schedule:run` : les trois entrées n'ont donc jamais tourné.
+        $schedulerLastRun = SchedulerHeartbeat::lastRun();
+
         return view('admin.dashboard', [
             'counts' => $counts,
             'backup' => $backup,
+            'schedulerLastRun' => $schedulerLastRun,
             'queue' => $queue,
             'drafts' => $drafts,
             'quality' => $quality,
