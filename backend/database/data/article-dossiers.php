@@ -708,6 +708,33 @@ return [
         ],
     ],
 
+    'clementine-papouet' => [
+        'summary' => 'Comédienne et réalisatrice ivoirienne née à Kpada, Clémentine Papouet est connue pour « Ma famille » et pour son film « Amah Sahoua » sur le sida.',
+        'blocks' => [
+            ['p', 'Clémentine Papouet, dite « Cléclé » et « la princesse de Kpada », est une comédienne, réalisatrice, dramaturge, chanteuse et animatrice ivoirienne. Elle est née à Kpada, sous-préfecture de Soubré ; la date diverge entre le 15 mars 1960, donné par une biographie de 2013, et le 22 décembre 1966, retenu par Wikipédia et Wikidata.'],
+            ['h2', 'Le théâtre avant tout'],
+            ['p', 'Formée sur le terrain, elle est passée par l’école de Bernard Zadi Zaourou, la compagnie Didiga, et devient dramaturge après une scolarité arrêtée en sixième. Assistante-metteuse en scène, puis metteuse en scène de la Compagnie Sphinx de Tiburce Koffi, elle commence sa carrière professionnelle en 1985, et elle est souvent décrite comme une autodidacte de la scène. Elle joue « Fama », d’après Ahmadou Kourouma, dans une mise en scène de Koffi Kwahulé et la compagnie Ymako Teatri, et anime pendant quatre ans l’émission musicale « Tonnerre ».'],
+            ['h2', '« Ma famille »'],
+            ['p', 'Elle situe sa rencontre décisive avec Akissi Delta dans les années 1990, sur le tournage de « Sida dans la cité 2 », en 1995. Dans « Ma famille », de 2002 à 2007 sur RTI 1, elle joue l’épouse autoritaire de Michel Gohou ; le succès continental de la série la fait connaître. Son personnage, l’épouse autoritaire de Michel Gohou, est l’un des plus cités, dans une série rediffusée et adaptée au théâtre. Suivent « Ma grande famille » de 2016 à 2018, « Sœurs ennemies » en 2019 et « Ô Batanga » en 2023.'],
+            ['h2', 'Le cinéma et la réalisation'],
+            ['p', 'Sa filmographie est citée mais mal datée : « Le paradis infernal », « Akané dêmé », « Fama », « Sida dans la cité II » et III, « L’homme au visage de mort », « La guerre des femmes » et « Les rebelles du bois sacré ». En 2008, elle écrit, produit et réalise « Amah Sahoua », un mélodrame sur le sida dans un couple, présenté comme un film de sensibilisation.'],
+            ['h2', 'La scène et les distinctions'],
+            ['p', 'Elle joue dans « Drôles de femmes » de Caroline Dasylva en 2019 et en 2023, et participe aux tournées « Ma famille en vacances » et « Ma famille Acte 2 » à Paris, au Dôme de Paris en 2024 et 2025 et aux Folies Bergère en 2025. Elle reçoit le prix de la meilleure actrice panafricaine « Mwasi ya Talo » à Kinshasa en décembre 2021, le grade de chevalier de l’Ordre du mérite culturel ivoirien le 17 février 2022 et le trophée BURIDA de la meilleure actrice africaine en 2007 ou 2009 selon les sources. Le prix Mwasi ya Talo distingue des artistes panafricaines à Kinshasa, et le trophée BURIDA récompense la filière ivoirienne du disque et de l’audiovisuel. En janvier 2023, elle devient ambassadrice du Parc national de la Comoé pour l’Office ivoirien des parcs et réserves, afin de lutter contre l’orpaillage illégal et de promouvoir le tourisme.'],
+            ['h2', 'Vie privée et état actuel'],
+            ['p', 'Célibataire, elle reste discrète sur sa vie privée et est mère d’un fils, David Papouet, dont les problèmes de santé ont été médiatisés en 2022. Elle a démenti publiquement toute liaison avec Michel Gohou, son partenaire à l’écran. Elle reste active sur scène avec la troupe de « Ma famille » de 2023 à 2025, après une tournée à Paris.'],
+            ['h2', 'Ce que les sources ne fixent pas'],
+            ['p', 'La date de naissance n’est pas établie, même si le lieu, Kpada, est constant. La filmographie complète et datée manque. Sa participation à « Faut pas fâcher » et à « Dr Boris », parfois écrite, n’est attestée par aucune source consultée. L’année du trophée BURIDA hésite entre 2007 et 2009. La page du ministère de la Culture citée par Wikipédia répond 404. Enfin, une rumeur de cancer du colon, en 2014, n’est corroborée par aucune source fiable.'],
+        ],
+        'references' => [
+            ['kind' => 'OFFICIAL', 'authors' => 'Agence ivoirienne de presse', 'title' => 'L’actrice Clémentine Papouet nommée ambassadrice du parc national de la Comoé', 'publisher' => 'Abidjan.net', 'year' => 2023, 'url' => 'https://news.abidjan.net/articles/717230/lactrice-clementine-papouet-nommee-ambassadrice-du-parc-national-de-la-comoe'],
+            ['kind' => 'PRESS', 'authors' => 'Nord-Sud', 'title' => 'Clémentine Papouet : « Delta et moi réservons une belle surprise »', 'publisher' => 'Abidjan.net', 'year' => 2010, 'url' => 'https://news.abidjan.net/articles/376086/clementine-papouet-artiste-comedienne-delta-et-moi-reservons-une-belle-surprise'],
+            ['kind' => 'PRESS', 'authors' => 'Le Nouveau Réveil', 'title' => 'Rentrée culturelle 2022 : plusieurs artistes décorés pour de loyaux services rendus à la nation', 'publisher' => 'Ivoirematin.com', 'year' => 2022, 'url' => 'https://www.ivoirematin.com/fr/news/politique/rentree-culturelle-2022-pour-de-loyaux-services-rendus-a-la-nation-adje-daniel-et-plusieurs-artistes-decores_n_83350.html'],
+            ['kind' => 'PRESS', 'authors' => 'TV5MONDE', 'title' => 'Côte d’Ivoire : « Ma famille », une série culte toujours d’actualité', 'publisher' => 'TV5MONDE', 'year' => 2023, 'url' => 'https://information.tv5monde.com/afrique/video/cote-divoire-ma-famille-une-serie-culte-toujours-dactualite-2675280'],
+            ['kind' => 'WEB', 'authors' => 'IMDb', 'title' => 'Clémentine Papouet, actrice', 'publisher' => 'imdb.com', 'year' => 2026, 'url' => 'https://www.imdb.com/fr/name/nm10752878'],
+            ['kind' => 'WEB', 'authors' => 'Africiné', 'title' => 'Séries TV : qu’est-ce qu’on regarde à Abidjan ?', 'publisher' => 'africine.org', 'year' => 2014, 'url' => 'https://www.africine.org/index.php/entretien/series-tv-1-quest-ce-quon-regarde-a-abidjan/12420'],
+        ],
+    ],
+
     'michel-bohiri' => [
         'summary' => 'Comédien de théâtre passé à la télévision, Michel Bohiri (né en 1964) incarne le mari volage de la série « Ma famille » et reste, après quarante ans de scène, l’un des acteurs les plus populaires de Côte d’Ivoire.',
         'blocks' => [
@@ -853,6 +880,34 @@ return [
         ],
     ],
 
+    'debordo-leekunfa' => [
+        'summary' => 'Chanteur ivoirien de coupé-décalé né en 1984 à Abidjan, Debordo Leekunfa a formé avec DJ Arafat le duo de « Kpangor » avant une longue carrière en solo.',
+        'blocks' => [
+            ['p', 'Patrick Tanguy Séry Digbeu, dit Debordo Leekunfa, né le 20 décembre 1984 à Abidjan selon la majorité des sources — Afrisson avance 1989 —, est un chanteur et animateur ivoirien de coupé-décalé. Il est de parents d’ethnie bété et gouro.'],
+            ['h2', 'Les platines à Marcory'],
+            ['p', 'Élève décrocheur, il apprend les platines vers 2004 auprès de DJ Java, présenté comme son frère aîné, au maquis « La Cour des Grands », à Marcory. Il devient DJ résident au « Shanghaï », rue Princesse, à Yopougon, où officient aussi DJ Arafat et Mareshal DJ. Une arnaque au visa suisse lui coûte 5 millions de francs CFA et le décide à se consacrer à la musique. Son premier fait d’armes est « Le Dernier Kata », avec Jeannot H DJ, en 2007.'],
+            ['h2', 'Le duo avec DJ Arafat'],
+            ['p', 'En 2008 et 2009, il forme un duo avec DJ Arafat. Leur tandem produit « Kpangor » et sa danse, « Confirmation Kpangor », « Lèbèdè », « 25-25 Arachide » et les atalakus « Rigobert Song » et « Stéphane Sessègnon ». La rupture survient en août 2009, pendant une tournée américaine, pour des questions de leadership. Les déclarations deviennent acerbes, DJ Arafat l’accusant de jalousie, avant une réconciliation en décembre 2009, lors d’un concert gratuit au maquis « Monde Arabe ». La guerre reprend en janvier 2011 par morceaux interposés, avec « Rage 202 » d’un côté et « Vérité » et « OPA la nation » de l’autre. Une nouvelle paix est scellée à Paris en juillet 2018, après la médiation de Christy B. Après la mort de DJ Arafat, en août 2019, il lui rend un hommage public.'],
+            ['h2', 'Une carrière en solo'],
+            ['p', 'Son album « Opah A La Nation » paraît le 4 juin 2013 chez Obouo Music, produit par David Monsoh. Les singles s’enchaînent : « Au secours » et « Fouka-fouka » en 2008, « American Soldier » en 2009, « Rien que la nation » en 2011, « Apéritif yamoukidi » en 2016, « Pikimin » et « Robot Macador » en 2017, « Agaza Gaza » en 2018, « Spécialité ivoirienne » et « QDS » en 2019, « Massaii » et « Detounounan » en 2021, « Toxique love » en 2022, « Djénéba Djaba » en 2024 et « David Fofana » en avril 2026.'],
+            ['p', 'Son style mêle coupé-décalé, ndombolo, afro-pop et ragga, avec un usage intensif d’atalakus et de concepts dansés, d’où ses surnoms « Tchokoroba », « Ôpa la Nation » et « Le Mimi ».'],
+            ['h2', 'La scène et les distinctions'],
+            ['p', 'Il est tête d’affiche de concerts institutionnels : Palais de la Culture en décembre 2022, « Bonne année Marcory » en janvier 2023, FEMUA 2022, Elê festival d’Adiaké en 2021, festival Adayé Kessié en 2024, et série « Merci à ma Nation » au Sofitel Hôtel Ivoire puis au Palais de la Culture en décembre 2024. En 2016, il reçoit le prix du Concept de l’année aux Awards du coupé-décalé et jette son trophée dans la lagune pour dénoncer le jury. La même année, un grave accident de la route tue son manager et deux danseurs.'],
+            ['h2', 'Polémiques et justice'],
+            ['p', 'En mars 2025, il assume un clash « stratégique » contre Didi B, Himra et Safarel Obiang. Interpellé le 13 novembre 2025 et écroué à la Maca, il est condamné le 25 novembre 2025 par le tribunal d’Abidjan-Plateau à douze mois avec sursis et 5 millions de francs CFA pour diffamation et invectives en ligne, sur plaintes de Kerozen — qui se retire et pardonne — et du promoteur Nama Bouaké. En juin 2024, son ex-compagne Aline Ngono l’avait accusé de menaces et de séquestration, sans suite judiciaire établie.'],
+            ['h2', 'Ce que les sources ne fixent pas'],
+            ['p', 'L’ordre des prénoms et la date de naissance ne sont pas certains : 20 décembre 1984 pour la plupart des sources, 5 mai 1989 pour Afrisson. « Bobaraba » n’est pas de lui, mais de Mix Premier et Elloh DJ. Les titres « C’est ça », « Nan guin » et un « Kpangor 2021 » sont introuvables, et la datation de « Kpangor » flotte entre 2005 et 2008. La liste complète des albums n’est pas établie et aucun lien avec la CAN n’est documenté.'],
+        ],
+        'references' => [
+            ['kind' => 'PRESS', 'authors' => 'Donald Gonli', 'title' => 'Côte d’Ivoire : l’artiste Debordo Leekunfa condamné à 1 an de prison avec sursis et une amende de 5 millions', 'publisher' => 'Linfodrome', 'year' => 2025, 'url' => 'https://www.linfodrome.com/culture/115893-cote-d-ivoire-l-artiste-debordo-leekunfa-condamne-a-1-an-de-prison-avec-sursis-et-une-amende-de-5-millions'],
+            ['kind' => 'PRESS', 'authors' => 'Koaci', 'title' => 'Côte d’Ivoire : Debordo Leekunfa condamné à 12 mois de prison avec sursis pour diffamation sur les réseaux sociaux', 'publisher' => 'Koaci.com', 'year' => 2025, 'url' => 'https://www.koaci.com/index.php/article/2025/11/26/cote-divoire/justice/cote-d-ivoire-debordo-leekunfa-condamne-a-12-mois-de-prison-avec-sursis-pour-diffamation-sur-les-reseaux-sociaux_192277.html'],
+            ['kind' => 'PRESS', 'authors' => 'Eric Atigan', 'title' => 'Musique : Debordo Leekunfa enflamme le Sofitel Hôtel Ivoire avec un concert mémorable', 'publisher' => 'Abidjan.net', 'year' => 2024, 'url' => 'https://news.abidjan.net/articles/737433/musique-debordo-leekunfa-enflamme-le-sofitel-hotel-ivoire-avec-un-concert-memorables'],
+            ['kind' => 'PRESS', 'authors' => 'Angèle M. Adanle', 'title' => 'Côte d’Ivoire : le chanteur Debordo Leekunfa condamné à 12 mois de prison', 'publisher' => 'Bénin Web TV', 'year' => 2025, 'url' => 'https://beninwebtv.com/cote-d-ivoire-le-chanteur-debordo-leekunfa-condamne-a-12-mois'],
+            ['kind' => 'WEB', 'authors' => 'Discogs', 'title' => 'Debordo Leekunfa, Opah A La Nation, Obouo Music', 'publisher' => 'discogs.com', 'year' => 2013, 'url' => 'https://www.discogs.com/release/11128357'],
+            ['kind' => 'WEB', 'authors' => 'Nago Seck', 'title' => 'Debordo Leekunfa, fiche artiste', 'publisher' => 'Afrisson', 'year' => 2020, 'url' => 'https://www.afrisson.com/debordo-leekunfa'],
+        ],
+    ],
+
     'hamed-bakayoko' => [
         'summary' => 'Patron de presse devenu ministre de l’Intérieur puis de la Défense, Hamed Bakayoko (1965-2021) a été Premier ministre de juillet 2020 à sa mort, deux jours après son 56e anniversaire.',
         'blocks' => [
@@ -907,6 +962,34 @@ return [
             ['kind' => 'WEB', 'authors' => 'Abidjan.net', 'title' => 'Qui est Roger Gnoan M’Bala', 'publisher' => 'Abidjan.net', 'year' => 2023, 'url' => 'https://business.abidjan.net/qui/42-cinema/23-mbala-roger-gnoan'],
             ['kind' => 'WEB', 'authors' => 'IMDb', 'title' => 'Roger Gnoan M’Bala, biographie', 'publisher' => 'imdb.com', 'year' => 2023, 'url' => 'https://www.imdb.com/fr/name/nm0530756/bio'],
             ['kind' => 'BOOK', 'authors' => 'Roy Armes', 'title' => 'Dictionary of African Filmmakers', 'publisher' => 'Indiana University Press', 'year' => 2008, 'url' => 'https://ebin.pub/dictionary-of-african-filmmakers-0253351162-9780253351166.html'],
+        ],
+    ],
+
+    'aicha-kone' => [
+        'summary' => 'Chanteuse ivoirienne née en 1957 à Abidjan, Aïcha Koné, dite « la Diva », a popularisé la musique sénoufo et fêté en 2025 ses cinquante ans de carrière.',
+        'blocks' => [
+            ['p', 'Aïcha Koné, aussi écrite Aicha Kone et surnommée « la Diva », « Mama Africa » ou « Zata », née le 21 mai 1957 à Adjamé, quartier Dallas, à Abidjan, est une chanteuse ivoirienne. Benjamine d’une fratrie de quinze enfants, elle est la fille du docteur Moussa Yanourga Koné, médecin sénoufo originaire de Gbon, dans le département de Boundiali, et de Férima Macoura Traoré, native de Daloa. Elle chante en sénoufo et en dioula.'],
+            ['h2', 'Une vocation contrariée'],
+            ['p', 'Sa famille musulmane pieuse, sans caste de griots, voit d’un mauvais œil une carrière musicale, surtout sa mère, tandis que son frère aîné Abdoulaye, animateur de télévision, l’encourage. Elle étudie le théâtre à l’École des beaux-arts d’Abidjan, aujourd’hui INSAAC, et cite Miriam Makeba, Nana Mouskouri et Enrico Macias comme influences.'],
+            ['h2', 'L’ORTI et « Dénikéléni »'],
+            ['p', 'Repérée par Boncana Maïga, elle est présentée à Georges Taï Benson, de la Radiodiffusion télévision ivoirienne. Elle devient choriste de l’Orchestre de la Radio Télévision Ivoirienne, puis soliste ; elle interprète « Malaïka » à la télévision et passe par les 4 B Shows. Son premier 45 tours, « Dénikéléni », paraît en 1979, arrangé par Boncana Maïga, son mentor et arrangeur attitré.'],
+            ['h2', '« Zata » et les albums'],
+            ['p', '« Zata », en 1980, lui vaut son surnom. Suivent « Baba Tounouna » en 1981, « Kamelemba » et « Soleil » en 1982, « Linda » et « Narda » en 1983, ce dernier enregistré aux États-Unis, « Wodjoro » en 1984, « Aminata » en 1986, « Adouma » en 1988, « Tchaga » en 1990, « Poro Dance » en 1992, « Mandingo Live from Côte d’Ivoire » en 1993, « Kanawa » en 1994, « Halte à la guerre » en 1995, « Consécration » en 1997, « Le lion » en 2001, « Ben Kadi » en 2002, « Yiri Bâ » en 2004, « Farafina Miria » en 2006, « Wassa » en 2010, puis « Yougouba » en 2025, une reprise de « Baya » avec Ariel Sheney et Chouchou Salvador.'],
+            ['p', 'Son répertoire relève de la musique mandingue, de la variété africaine et du « poro dance », un rythme sénoufo qu’elle revendique, avec cuivres et guitares plutôt que balafons.'],
+            ['h2', 'La scène internationale'],
+            ['p', 'Elle tourne en Afrique, en Europe, au Canada et aux États-Unis, et « Africa Liberté » remplit les salles au début des années 1990. Proche de Félix Houphouët-Boigny puis de Laurent Gbagbo, elle s’installe en Guinée après la crise de 2011 et rentre vers 2014. En 2024, elle suscite la controverse en célébrant les juntes sahéliennes sur TikTok.'],
+            ['h2', 'Distinctions et engagements'],
+            ['p', 'Le ministère ivoirien de la Culture lui attribue, en 2022, 26 albums, 47 distinctions et 2 disques d’or. Elle a reçu le prix Ngomo pour la paix en RDC en 1989, le Lion d’or en Guinée en 2003, le Tamani d’honneur au Mali en 2005, le Kundé d’honneur au Burkina Faso en 2008 et le grade d’officier de l’Ordre du Mérite culturel ivoirien en février 2022. Ses chansons engagées, « Kanawa » qui interpelle le Liberia, la Somalie, le Tchad et l’Angola, « Halte à la guerre » et « Africa Liberté », accompagnent son action de sensibilisation, notamment contre Ebola en Guinée en 2014.'],
+            ['h2', 'Ce que les sources ne fixent pas'],
+            ['p', 'L’infobox de Wikipédia affiche 1954 alors que son texte dit 1957 ; la presse et RFI retiennent 1957. Aucune source ne la fait naître à Bondoukou. Les titres « Anwawa », « Ayoka » et « Tchintchin » n’apparaissent dans aucune source ni tracklist consultée. Aucun prix de la découverte daté des années 1970 n’est documenté, aucune décoration de l’Ordre national n’a été retrouvée et l’engagement contre le VIH n’est pas attesté. Enfin, un premier mariage et un divorce sont rapportés par la presse people seulement. Elle reste active : elle a donné un concert pour ses cinquante ans de carrière le 5 avril 2025 au Palais de la Culture de Treichville.'],
+        ],
+        'references' => [
+            ['kind' => 'PRESS', 'authors' => 'Marine Jeannin', 'title' => 'La chanteuse ivoirienne Aïcha Koné fête ses 50 ans de carrière', 'publisher' => 'RFI', 'year' => 2025, 'url' => 'https://www.rfi.fr/fr/musique/20250404-la-chanteuse-ivoirienne-a%C3%AFcha-kon%C3%A9-f%C3%AAte-ses-50-ans-de-carri%C3%A8re'],
+            ['kind' => 'PRESS', 'authors' => 'Jeune Afrique avec AFP', 'title' => 'Aïcha Koné, d’« Africa liberté » aux louanges des putschistes du Sahel', 'publisher' => 'Jeune Afrique', 'year' => 2024, 'url' => 'https://www.jeuneafrique.com/1605633/culture/aicha-kone-d-africa-liberte-aux-louanges-des-putschistes-du-sahel'],
+            ['kind' => 'PRESS', 'authors' => 'TV5MONDE', 'title' => 'Culture : la chanteuse Aïcha Koné célèbre ses 45 ans de carrière', 'publisher' => 'TV5MONDE', 'year' => 2022, 'url' => 'https://information.tv5monde.com/international/culture-la-chanteuse-aicha-kone-celebre-ses-45-ans-de-carriere-1090782'],
+            ['kind' => 'PRESS', 'authors' => 'Abidjan.net', 'title' => 'Aïcha Koné, diva de la musique ivoirienne : « Voici les conditions de mon retour »', 'publisher' => 'Abidjan.net', 'year' => 2012, 'url' => 'https://news.abidjan.net/articles/442244/interview-aicha-kone-diva-de-la-musique-ivoirienne-voici-les-conditions-de-mon-retour'],
+            ['kind' => 'WEB', 'authors' => 'Contributeurs Wikipédia', 'title' => 'Aïcha Koné', 'publisher' => 'fr.wikipedia.org', 'year' => 2026, 'url' => 'https://fr.wikipedia.org/wiki/A%C3%AFcha_Kon%C3%A9'],
+            ['kind' => 'WEB', 'authors' => 'Discogs', 'title' => 'Aïcha Koné, discographie', 'publisher' => 'discogs.com', 'year' => 2026, 'url' => 'https://www.discogs.com/artist/8228097-A%C3%AFcha-Kon%C3%A9'],
         ],
     ],
 
@@ -991,6 +1074,34 @@ return [
         ],
     ],
 
+    'robert-beugre-mambe' => [
+        'summary' => 'Ingénieur des travaux publics devenu gouverneur du district d’Abidjan, Robert Beugré Mambé est Premier ministre de Côte d’Ivoire depuis le 16 octobre 2023.',
+        'blocks' => [
+            ['p', 'Robert Beugré Mambé, né le 1er janvier 1952 à Abiaté, localité de la commune de Songon, dans la région de Dabou, est un homme politique ivoirien. Ébrié, fils de pasteur de l’Église méthodiste unie, il est ingénieur des travaux publics, ancien gouverneur du district autonome d’Abidjan et Premier ministre depuis le 16 octobre 2023.'],
+            ['h2', 'De l’ENSTP aux grands travaux'],
+            ['p', 'Après un baccalauréat mathématiques et technique en 1971 et deux années de classes préparatoires, il entre à l’École nationale supérieure des travaux publics de Yamoussoukro, dont il sort ingénieur des travaux publics en 1976, vice-major de promotion. Boursier du Fonds européen de développement, il obtient en 1977 un diplôme de troisième cycle au Centre des hautes études de la construction de Paris, en calcul des structures en béton armé et précontraint.'],
+            ['p', 'De 1977 à 1981, il dirige le département des grandes infrastructures du BCET, ancêtre du BNETD : il vérifie en 1977 les calculs du pont Yopougon-Attécoubé et calcule des ponts à Gagnoa, Toumodi-Oumé et Bassam-Bonoua. Il enseigne à l’École nationale supérieure des travaux publics de 1977 à 2004 et dirige la Société d’équipement des terrains urbains dans les années 1980. Directeur de cabinet de plusieurs ministres de 1981 à 1995, il est ensuite consultant de la Banque mondiale sur la politique de l’habitat jusqu’en 2002.'],
+            ['h2', 'La CEI et le gouvernorat d’Abidjan'],
+            ['p', 'Il préside la Commission électorale indépendante de 2005 à 2010, année de sa dissolution en février. Le district autonome d’Abidjan le présente comme gouverneur du 4 mai 2011 au 27 décembre 2023, tandis que l’AIP et Abidjan.net distinguent un mandat de 2011 à 2017, puis un mandat de 2018 à 2023 avec rang de ministre-gouverneur. Le 27 juillet 2016, il est nommé ministre auprès du président de la République chargé des Jeux de la Francophonie, portefeuille temporaire qu’il cumule avec le gouvernorat ; les 8es Jeux se tiennent à Abidjan du 21 au 30 juillet 2017.'],
+            ['p', 'Élu député de Songon en mars 2021, il est élu maire de Songon le 2 septembre 2023 puis se désiste au profit d’un autre candidat le 23 septembre. Il n’a jamais été maire de Cocody, contrairement à une notice souvent recopiée : ce mandat revient à Jean-Marc Yacé.'],
+            ['h2', 'Premier ministre'],
+            ['p', 'Il est nommé Premier ministre le 16 octobre 2023, en remplacement de Patrick Achi, démissionnaire le 6 octobre, et prend ses fonctions le lendemain. Son gouvernement du 17 octobre 2023 compte 33 ministres, dont 2 ministres délégués ; il y est lui-même ministre des Sports et du Cadre de vie.'],
+            ['p', 'Il pilote la préparation de la CAN 2023, qui se tient du 13 janvier au 11 février 2024, et reçoit le trophée des Éléphants le 13 février 2024. Il met en avant l’accélération du programme « Une Côte d’Ivoire solidaire », le PSGouv et le PJGouv. Après sa démission du 7 janvier 2026, il est reconduit le 21 janvier 2026 et forme le 23 janvier un gouvernement de 34 membres, dont 6 femmes, autour du PND 2026-2030.'],
+            ['h2', 'Distinctions et famille'],
+            ['p', 'Il est grand-croix de l’ordre national ivoirien, officier du Mérite sportif depuis 1986, chevalier de l’ordre du Mérite depuis 1988, officier de l’ordre du Bélier depuis 2004 et docteur honoris causa de l’EM Lyon Business School depuis 2023. Son épouse, Marthe Irma Djedji, est morte le 31 octobre 2021 à Paris ; les sources lui prêtent quatre ou cinq enfants.'],
+            ['h2', 'Ce que les sources ne fixent pas'],
+            ['p', 'La date du 11 décembre 1952 à Adjamé, parfois donnée, n’est confirmée par aucune source : toutes les notices consultées retiennent le 1er janvier 1952 à Abiaté. Aucune source ne le montre directeur général du BNETD, président d’un ordre des ingénieurs ou maire de Cocody. La durée exacte et continue du gouvernorat varie selon les sources, et le nombre d’enfants, quatre ou cinq, n’est pas tranché.'],
+        ],
+        'references' => [
+            ['kind' => 'OFFICIAL', 'authors' => 'Gouvernement de Côte d’Ivoire', 'title' => 'Gouvernement : Robert Beugré Mambé nommé Premier ministre', 'publisher' => 'gouv.ci', 'year' => 2023, 'url' => 'https://www.gouv.ci/actualite/gouvernement-robert-beugre-mambe-nomme-premier-ministre-2428'],
+            ['kind' => 'OFFICIAL', 'authors' => 'District autonome d’Abidjan', 'title' => 'Robert Beugré Mambé, gouverneur du 4 mai 2011 au 27 décembre 2023', 'publisher' => 'abidjan.district.ci', 'year' => 2026, 'url' => 'https://www.abidjan.district.ci/index2.php?page=gou'],
+            ['kind' => 'PRESS', 'authors' => 'RFI', 'title' => 'Côte d’Ivoire : Robert Beugré Mambé nommé Premier ministre', 'publisher' => 'RFI', 'year' => 2023, 'url' => 'https://www.rfi.fr/fr/en-bref/20231016-c%C3%B4te-d-ivoire-robert-mamb%C3%A9-beugr%C3%A9-nomm%C3%A9-premier-ministre'],
+            ['kind' => 'PRESS', 'authors' => 'Florence Richard', 'title' => 'En Côte d’Ivoire, Robert Beugré Mambé, un Premier ministre confirmé', 'publisher' => 'Jeune Afrique', 'year' => 2024, 'url' => 'https://www.jeuneafrique.com/1550912/politique/en-cote-d-ivoire-robert-beugre-mambe-un-premier-ministre-confirme'],
+            ['kind' => 'WEB', 'authors' => 'Abidjan.net', 'title' => 'Beugré Mambé Robert, Premier ministre de Côte d’Ivoire', 'publisher' => 'Abidjan.net', 'year' => 2026, 'url' => 'https://business.abidjan.net/qui/2-gouvernement/707-beugre-mambe-robert'],
+            ['kind' => 'WEB', 'authors' => 'Contributeurs Wikipédia', 'title' => 'Robert Beugré Mambé', 'publisher' => 'fr.wikipedia.org', 'year' => 2026, 'url' => 'https://fr.wikipedia.org/wiki/Robert_Beugr%C3%A9_Mamb%C3%A9'],
+        ],
+    ],
+
     'jeanne-de-cavally' => [
         'summary' => 'Institutrice devenue écrivaine à 52 ans, Jeanne de Cavally (1926-1992) a publié avec « Papi » le premier livre pour enfants de Côte d’Ivoire et donné son nom au prix de littérature jeunesse du SILA.',
         'blocks' => [
@@ -1042,6 +1153,36 @@ return [
             ['kind' => 'PRESS', 'authors' => 'Olivia Yéré Daubrey', 'title' => 'Isaach de Bankolé, dans la peau de Denis Mukwege', 'publisher' => 'Forbes Afrique', 'year' => 2024, 'url' => 'https://forbesafrique.com/isaach-de-bankole-dans-la-peau-de-denis-mukwege-celebre-medecin-et-prix-nobel-de-la-paix'],
             ['kind' => 'WEB', 'authors' => 'IMDb', 'title' => 'Isaach de Bankolé, fiche et biographie', 'publisher' => 'imdb.com', 'year' => 2026, 'url' => 'https://www.imdb.com/name/nm0207218'],
             ['kind' => 'WEB', 'authors' => 'Cinémathèque française', 'title' => 'Isaach de Bankolé, fiche personnalité', 'publisher' => 'cinema.encyclopedie.personnalites.bifi.fr', 'year' => 2026, 'url' => 'http://cinema.encyclopedie.personnalites.bifi.fr/index.php?pk=56241'],
+        ],
+    ],
+
+    'vagondo-diomande' => [
+        'summary' => 'Général de corps d’armée, Vagondo Diomandé dirige la sécurité intérieure ivoirienne depuis 2019 et le ministère de l’Intérieur depuis décembre 2020.',
+        'blocks' => [
+            ['p', 'Vagondo Diomandé, né le 1er janvier 1960 à Sokourala, sous-préfecture de Biankouma, dans la région du Tonkpi, est un militaire et homme politique ivoirien. Général de corps d’armée, il est ministre de la Sécurité et de la Protection civile depuis le 4 septembre 2019, puis ministre de l’Intérieur et de la Sécurité depuis le 15 décembre 2020.'],
+            ['h2', 'Un normalien devenu officier'],
+            ['p', 'Après un baccalauréat série B en 1980, il entre à l’École normale supérieure d’Abidjan et obtient un certificat d’aptitude pédagogique en 1983 : il est d’abord destiné à l’enseignement. Élève officier d’active à l’École des forces armées de Bouaké d’octobre 1983 à juillet 1985, il en sort sous-lieutenant. Il suit ensuite des stages d’application d’infanterie à Bouaké, à l’École d’application de l’infanterie de Montpellier en 1986-1987, comme chef de section parachutiste à Pau, puis en commando à Mont-Louis en 1989. S’y ajoutent un cours d’état-major à Bouaké en 1996-1997 et une formation en droit des conflits armés à San Remo en 2002.'],
+            ['p', 'Il se forme aussi comme officier de sapeurs-pompiers à la brigade de Paris en 1995-1996 et en management des secours à Tokyo en 1996, ce qui explique son parcours au GSPM, le groupement de sécurité de la présidence.'],
+            ['h2', 'La garde rapprochée du pouvoir'],
+            ['p', 'Il devient lieutenant en 1986, capitaine en 1990, commandant en 1998, lieutenant-colonel en 2007, colonel en 2011, colonel-major en 2012, général de brigade en 2013, général de division en 2016 et général de corps d’armée en décembre 2018. Il sert à la 1re compagnie parachutiste d’Akouédo de 1987 à 1991, puis comme aide de camp du Premier ministre Alassane Ouattara de 1991 à 1993.'],
+            ['p', 'Il rejoint la compagnie d’incendie du GSPM, puis en devient officier supérieur adjoint de 1994 à 2008 et commandant en second de 2008 à 2011. De 2011 à 2013, il commande le Groupement de sécurité du président de la République, puis devient chef d’état-major particulier du président Ouattara de décembre 2013 à septembre 2019.'],
+            ['h2', 'Le ministère de la Sécurité'],
+            ['p', 'Il est nommé ministre de la Sécurité et de la Protection civile le 4 septembre 2019, en remplacement de Sidiki Diakité, passé à l’Administration du territoire ; la passation de charges a lieu le 7 septembre. Après la mort de Sidiki Diakité, le 23 octobre 2020, il assure l’intérim de l’Administration du territoire et de la Décentralisation, puis devient ministre de l’Intérieur et de la Sécurité le 15 décembre 2020, à la fusion des deux départements. Il est reconduit le 6 avril 2021, le 20 avril 2022, le 17 octobre 2023 et le 23 janvier 2026.'],
+            ['h2', 'Les élections sous surveillance'],
+            ['p', 'Pour la présidentielle du 31 octobre 2020, il conduit l’opération « Barrissement de l’éléphant », avec des couvre-feux à Dabou en octobre et dans la région du Bélier et à Yamoussoukro en novembre. Le gouvernement donne un bilan de 85 morts, contesté par Human Rights Watch, qui relève plus de 50 tués et un usage excessif de la force. En 2023, il sécurise les élections municipales et régionales du 2 septembre avec l’opération « Tandem électoral » et exige la neutralité des préfets.'],
+            ['p', 'En 2025, l’opération « Espérance » mobilise 44 000 hommes pour la présidentielle du 25 octobre. Un couvre-feu est instauré à Yamoussoukro les 24 et 25 octobre, après l’incendie des locaux de la Commission électorale indépendante. Le 11 octobre, 237 personnes sont interpellées, et le bilan est porté à environ 710 arrestations.'],
+            ['h2', 'Réformes et critiques'],
+            ['p', 'Il porte la réforme de l’état civil et du registre national des personnes physiques, le maillage policier, la protection civile et l’organisation des collectivités. Il est commandeur de l’ordre national ivoirien et commandeur de l’ordre national du Mérite français. Les organisations de défense des droits dénoncent la répression des manifestations de 2020 et de 2025, et l’opposition l’accuse d’instrumentaliser le corps préfectoral.'],
+            ['h2', 'Ce que les sources ne fixent pas'],
+            ['p', 'La date du 1er janvier 1960 n’est confirmée par aucun décret ni acte d’état civil : elle vient des notices administratives. Les dates exactes des promotions intermédiaires ne sont pas publiées, et la presse le présentait encore comme général de division en septembre 2019. Aucune source consultée ne le montre secrétaire d’État ou ambassadeur. Enfin, le détail de l’affaire du « cheval blanc », en 2000, n’est pas établi.'],
+        ],
+        'references' => [
+            ['kind' => 'OFFICIAL', 'authors' => 'Ministère de l’Intérieur et de la Sécurité', 'title' => 'Biographie du ministre Vagondo Diomandé', 'publisher' => 'interieur.gouv.ci', 'year' => 2026, 'url' => 'https://interieur.gouv.ci/biographie-du-ministre'],
+            ['kind' => 'PRESS', 'authors' => 'Fraternité Matin', 'title' => 'Général Vagondo Diomandé : de l’École normale supérieure d’Abidjan au ministère de la Sécurité', 'publisher' => 'Fraternité Matin', 'year' => 2019, 'url' => 'https://www.fratmat.info/article/92626/Focus/general-vagondo-diomande-de-lecole-normale-superieure-dabjan-au-ministere-de-la-securite-'],
+            ['kind' => 'PRESS', 'authors' => 'Abidjan.net', 'title' => 'Violences pendant la période électorale : ce que Vagondo Diomandé a dit aux préfets', 'publisher' => 'Abidjan.net', 'year' => 2020, 'url' => 'https://news.abidjan.net/articles/684028/violences-pendant-la-periode-electorale-ce-que-vagondo-diomande-a-dit-aux-prefets'],
+            ['kind' => 'PRESS', 'authors' => 'RFI', 'title' => 'Vagondo Diomandé, ministre ivoirien : « Guillaume Soro peut rentrer en Côte d’Ivoire quand il veut »', 'publisher' => 'RFI', 'year' => 2023, 'url' => 'https://www.rfi.fr/fr/podcasts/le-grand-invit%C3%A9-afrique/20231120-vagondo-diomand%C3%A9-ministre-ivoirien-guillaume-soro-peut-rentrer-en-c%C3%B4te-d-ivoire-quand-il-veut'],
+            ['kind' => 'PRESS', 'authors' => 'AFP Factuel', 'title' => 'En Côte d’Ivoire, de nombreuses infox ont cherché à perturber l’élection présidentielle du 25 octobre', 'publisher' => 'AFP', 'year' => 2025, 'url' => 'https://factuel.afp.com/doc.afp.com.827269F'],
+            ['kind' => 'WEB', 'authors' => 'Contributeurs Wikipédia', 'title' => 'Vagondo Diomandé', 'publisher' => 'fr.wikipedia.org', 'year' => 2026, 'url' => 'https://fr.wikipedia.org/wiki/Vagondo_Diomand%C3%A9'],
         ],
     ],
 
@@ -1107,6 +1248,34 @@ return [
         ],
     ],
 
+    'salomon-kalou' => [
+        'summary' => 'Attaquant ivoirien né en 1985 à Oumé, Salomon Kalou a gagné la Ligue des champions avec Chelsea en 2012 et la CAN 2015 avec les Éléphants.',
+        'blocks' => [
+            ['p', 'Salomon Armand Magloire Kalou, né le 5 août 1985 à Oumé selon Transfermarkt, kicker et le LOSC, est un footballeur international ivoirien. Attaquant ou ailier gauche d’1,84 m, il est le frère cadet de Bonaventure Kalou, ancien international passé par Auxerre, le Paris Saint-Germain et Lens, et il a deux frères et huit sœurs.'],
+            ['h2', 'L’ASEC et Feyenoord'],
+            ['p', 'Il est formé à l’ASEC Mimosas et à l’Académie de Sol Beni de 2000 à 2003. Il signe ensuite à Feyenoord, qui le prête une saison à Excelsior Rotterdam, où il joue 11 matches et marque 4 buts. De retour à Rotterdam, il inscrit 35 buts en 67 matches d’Eredivisie, pour 39 buts en 78 matches toutes compétitions. Il n’a pas participé à la Coupe de l’UEFA 2002, remportée par Feyenoord en mai 2002, avant son arrivée. Il reçoit le Johan Cruyff Award 2005 du meilleur jeune talent des Pays-Bas.'],
+            ['h2', 'Chelsea'],
+            ['p', 'Chelsea le recrute le 30 mai 2006 pour environ 9 millions de livres et le prolonge en octobre 2009 jusqu’en 2012. Son bilan est de 254 matches et 60 buts toutes compétitions, dont 156 matches et 36 buts en Premier League. Il gagne la Premier League en 2010, la Ligue des champions en 2012, quatre Coupes d’Angleterre en 2007, 2009, 2010 et 2012, et la League Cup en 2007.'],
+            ['p', 'Le 19 mai 2012 à Munich, il débute la finale et sort à la 84e minute. Il ne tire aucun penalty de la séance victorieuse : Mata manque son tir, puis Luiz, Lampard, Cole et Drogba marquent. En 2008 à Moscou, en revanche, il transforme son tir lors de la séance perdue contre Manchester United.'],
+            ['h2', 'Lille, Berlin et la fin de carrière'],
+            ['p', 'Libre, il signe le 7 juillet 2012 un contrat de quatre ans à Lille, qu’il quitte pourtant dès 2014 : 67 matches et 30 buts en Ligue 1, dont 16 buts en 2013-2014. Le 31 août 2014, il rejoint Hertha Berlin pour trois ans ; il y joue 172 matches et marque 53 buts, dont 14 en 2016-2017, saison où il est le meilleur buteur du club.'],
+            ['p', 'Il rejoint Botafogo le 9 juillet 2020, avec 25 matches et un but, et part en avril 2021. Il évolue ensuite à Arta/Solar7, à Djibouti, à partir de juin 2022. Transfermarkt le donne retraité depuis le 1er août 2024, sans annonce formelle. En septembre 2024, il devient administrateur du Sporting Club de Gagnoa, en Côte d’Ivoire. Installé dans le pays, il se dit à la retraite et éloigné du métier d’entraîneur.'],
+            ['h2', 'Les Éléphants'],
+            ['p', 'Il obtient sa première cape le 6 février 2007 contre la Guinée, 1-0, et marque son premier but le 21 mars 2007 contre Maurice. Son total est de 93 sélections et 27 buts selon Wikipédia et la presse anglophone, de 97 et 28 selon d’autres bases. Il gagne la CAN 2015 : entré à la 115e minute de la finale, il transforme son tir lors de la séance victorieuse 9-8 contre le Ghana.'],
+            ['p', 'Il est finaliste de la CAN 2012 et participe aux CAN 2008, 2010, 2013 et 2017, aux Coupes du monde 2010 et 2014 et aux Jeux olympiques de 2008, où les Éléphants terminent sixièmes.'],
+            ['h2', 'Ce que les sources ne fixent pas'],
+            ['p', 'Le lieu de naissance, Oumé, est repris par les bases et par le LOSC, mais aucun acte d’état civil n’a été consulté. La retraite n’a pas été annoncée : seule la date administrative de Transfermarkt existe. Le nombre de sélections varie de 93 à 97 et celui des buts à Chelsea de 60 à 61. Le contrat lillois, signé jusqu’en 2016, est rompu en 2014 sans explication dans les sources consultées. Enfin, son absence de la Coupe de l’UEFA 2002 se déduit de la chronologie, non d’une source explicite.'],
+        ],
+        'references' => [
+            ['kind' => 'OFFICIAL', 'authors' => 'LOSC Lille', 'title' => 'Salomon Kalou est Lillois pour 4 ans', 'publisher' => 'losc.fr', 'year' => 2012, 'url' => 'https://losc.fr/en/node/4308'],
+            ['kind' => 'OFFICIAL', 'authors' => 'Hertha BSC', 'title' => 'Salomon Kalou verstärkt Hertha BSC', 'publisher' => 'herthabsc.com', 'year' => 2014, 'url' => 'https://www.herthabsc.com/de/nachrichten/2014/08/5863-salomon-kalou-verstarkt-hertha-bsc'],
+            ['kind' => 'OFFICIAL', 'authors' => 'Chelsea FC', 'title' => 'Cup Final long read: Salomon Kalou on his Wembley FA Cup experiences', 'publisher' => 'chelseafc.com', 'year' => 2020, 'url' => 'https://www.chelseafc.com/en/news/article/cup-final-past-player-interview--salomon-kalou-on--incomparable-'],
+            ['kind' => 'OFFICIAL', 'authors' => 'UEFA', 'title' => 'Full Time Report, finale de la Ligue des champions 2012, Bayern Munich 1-1 Chelsea (3-4 aux tirs au but)', 'publisher' => 'uefa.com', 'year' => 2012, 'url' => 'https://www.uefa.com/newsfiles/UCL/2012/2007693_FR.pdf'],
+            ['kind' => 'PRESS', 'authors' => 'Phil McNulty', 'title' => 'Chelsea 1-1 Bayern Munich (aet, 4-3 pens)', 'publisher' => 'BBC Sport', 'year' => 2012, 'url' => 'https://www.bbc.co.uk/sport/football/18044385'],
+            ['kind' => 'WEB', 'authors' => 'Transfermarkt', 'title' => 'Salomon Kalou, profil du joueur', 'publisher' => 'transfermarkt.com', 'year' => 2024, 'url' => 'https://www.transfermarkt.com/salomon-kalou/profil/spieler/7971'],
+        ],
+    ],
+
     'emmanuel-eboue' => [
         'summary' => 'Arrière droit international ivoirien né en 1983, Emmanuel Eboué a disputé la finale de la Ligue des champions 2006 avec Arsenal et deux finales de CAN, avant une suspension de la FIFA et des années difficiles.',
         'blocks' => [
@@ -1158,6 +1327,35 @@ return [
             ['kind' => 'PRESS', 'authors' => 'France Culture', 'title' => 'Claudia Tagbo : « Ne pas avoir peur de jouer avec les stéréotypes mais rester bienveillant »', 'publisher' => 'Radio France', 'year' => 2018, 'url' => 'https://www.radiofrance.fr/franceculture/podcasts/l-invite-culture/claudia-tagbo-ne-pas-avoir-peur-de-jouer-avec-les-stereotypes-mais-rester-bienveillant-1084780'],
             ['kind' => 'PRESS', 'authors' => 'Julie Rambal', 'title' => 'Claudia Tagbo, un rire bienveillant contre les préjugés', 'publisher' => 'Le Temps', 'year' => 2018, 'url' => 'https://www.letemps.ch/culture/scenes/claudia-tagbo-un-rire-bienveillant-contre-prejuges'],
             ['kind' => 'WEB', 'authors' => 'IMDb', 'title' => 'Qu’est-ce qu’on a encore fait au Bon Dieu ? (2019), distribution', 'publisher' => 'imdb.com', 'year' => 2019, 'url' => 'https://www.imdb.com/fr-ca/title/tt6556670'],
+        ],
+    ],
+
+    'wilfried-bony' => [
+        'summary' => 'Attaquant ivoirien né en 1988 à Bingerville, Wilfried Bony a été meilleur buteur de l’Eredivisie, champion de Premier League et vainqueur de la CAN 2015.',
+        'blocks' => [
+            ['p', 'Wilfried Guemiand Bony, né le 10 décembre 1988 à Bingerville, est un ancien footballeur international ivoirien. Avant-centre d’environ 1,83 m, il a grandi à Abidjan, dans les quartiers du Plateau et d’Abobo, et il est formé à l’école de football Maracanã de Bingerville, puis à la Cyril Domoraud Academy.'],
+            ['h2', 'D’Issia Wazi à Arnhem'],
+            ['p', 'À 17 ans, il signe son premier contrat professionnel à Issia Wazi, en Ligue 1 ivoirienne, dont il est meilleur buteur en 2007. Un essai à Liverpool la même année ne débouche sur rien. En octobre 2007, il rejoint le Sparta Prague, d’abord en équipe B, puis comme titulaire à partir de 2008 ; il est champion de Tchéquie en 2009-2010, avec 22 buts en 59 matches de championnat.'],
+            ['p', 'En janvier 2011, il passe au Vitesse Arnhem, où il explose : 31 buts en 2012-2013, meilleur buteur de l’Eredivisie et Soulier d’or néerlandais du meilleur joueur du championnat.'],
+            ['h2', 'Swansea et Manchester City'],
+            ['p', 'En 2013, Swansea City le recrute pour un record de club de 12 millions de livres. Il marque 34 buts en 70 matches, dont 25 toutes compétitions lors de sa première saison, et termine meilleur buteur de Premier League sur l’année civile 2014, avec 20 buts.'],
+            ['p', 'Le 14 janvier 2015, Manchester City l’achète pour 25 millions de livres, plus 3 millions de bonus, sur un contrat de quatre ans et demi : c’est alors le transfert le plus cher pour un footballeur africain. Son bilan reste mitigé, avec 46 matches et 10 buts, à cause des blessures, du paludisme et de la concurrence de Sergio Agüero. Il est prêté à Stoke City en 2016-2017, revient à Swansea de 2017 à 2019 — avec une rupture des ligaments croisés en février 2018 —, puis passe par Al-Arabi, au Qatar, en 2019, et Al-Ittihad, en Arabie saoudite, de janvier à novembre 2020.'],
+            ['p', 'Après plus d’un an sans club, il signe au NEC Nimègue en janvier 2022, pour un seul match, puis à Always Ready, en Bolivie, en février 2023. Transfermarkt le donne retraité depuis le 1er juillet 2023. Le Sparta Prague lui offre un match d’adieu le 6 septembre 2025, et il devient consultant pour la télévision ivoirienne NCI.'],
+            ['h2', 'Les Éléphants'],
+            ['p', 'Il obtient sa première cape le 9 octobre 2010 à Bujumbura, lors d’une victoire 1-0 au Burundi, en entrant à la 80e minute. Il dispute trois CAN, en 2012, où la Côte d’Ivoire est finaliste battue, en 2013 et en 2015, ainsi que la Coupe du monde 2014, où il marque deux buts, contre le Japon et contre la Grèce.'],
+            ['p', 'La CAN 2015 est remportée aux tirs au but contre le Ghana, 9-8, après un score nul et vierge. Bony joue la finale mais manque le premier tir ivoirien, sur la barre transversale. Il avait auparavant signé un doublé de la tête en quart de finale contre l’Algérie, 3-1, et terminé meilleur passeur du tournoi avec quatre passes ; il figure dans l’équipe-type publiée par la CAF. Il n’est pas meilleur buteur du tournoi, avec deux buts seulement.'],
+            ['h2', 'Santé et famille'],
+            ['p', 'Il contracte le paludisme à l’été 2015, ce qui lui fait manquer la tournée de pré-saison de Manchester City en Australie et au Vietnam ; il le confirme en octobre 2015. Deux de ses fils sont footballeurs : Geoffroy, à Newport County, et Orphée, à Pontardawe Town.'],
+            ['h2', 'Ce que les sources ne fixent pas'],
+            ['p', 'Le nombre de sélections varie de 56 à 59 et celui des buts de 16 à 18, selon la date d’arrêté des bases. Sa médaille de Premier League 2014-2015 n’est pas confirmée par une source de club : avec dix matches joués, il est membre de l’effectif champion, sans certitude sur la médaille. Les dates de la Cyril Domoraud Academy hésitent entre 2002 et 2005, et les totaux de carrière ne sont pas recoupés. Enfin, son rôle de consultant pour NCI vient de la presse spécialisée, sans confirmation d’un média de référence.'],
+        ],
+        'references' => [
+            ['kind' => 'OFFICIAL', 'authors' => 'Manchester City FC', 'title' => 'Wilfried Bony joins City', 'publisher' => 'mancity.com', 'year' => 2015, 'url' => 'https://www.mancity.com/news/first-team/first-team-news/2015/january/wilfried-bony-joins-city'],
+            ['kind' => 'OFFICIAL', 'authors' => 'CAF', 'title' => 'Goalkeeper Barry wins Cup of Nations for Ivorians', 'publisher' => 'cafonline.com', 'year' => 2015, 'url' => 'https://www.cafonline.com/afcon2025/news/goalkeeper-barry-wins-cup-of-nations-for-ivorians'],
+            ['kind' => 'PRESS', 'authors' => 'Ian Hughes', 'title' => 'Ivory Coast 0-0 Ghana (9-8 on penalties)', 'publisher' => 'BBC Sport', 'year' => 2015, 'url' => 'https://www.bbc.co.uk/sport/football/31079315'],
+            ['kind' => 'OFFICIAL', 'authors' => 'Swansea City AFC', 'title' => 'World Cup Swans: Wilfried Bony', 'publisher' => 'swanseacity.com', 'year' => 2018, 'url' => 'https://www.swanseacity.com/news/world-cup-swans-wilfried-bony'],
+            ['kind' => 'WEB', 'authors' => 'Transfermarkt', 'title' => 'Wilfried Bony, profil du joueur', 'publisher' => 'transfermarkt.com', 'year' => 2023, 'url' => 'https://www.transfermarkt.com/wilfried-bony/profil/spieler/81808'],
+            ['kind' => 'PRESS', 'authors' => 'AIP', 'title' => 'CAN 2015 : le portier Gbohouo et Atsu intégrés à l’équipe type du tournoi', 'publisher' => 'Abidjan.net', 'year' => 2015, 'url' => 'https://news.abidjan.net/articles/525965/can-2015-le-portier-gbohouo-et-atsu-integres-a-lequipe-type-du-tournoi'],
         ],
     ],
 
@@ -1251,6 +1449,35 @@ return [
         ],
     ],
 
+    'douk-saga' => [
+        'summary' => 'Ambianceur ivoirien (1974-2006), Douk Saga a lancé le coupé-décalé avec la Jet Set et le tube « Sagacité », et reste une figure fondatrice du genre.',
+        'blocks' => [
+            ['p', 'Stéphane Hamidou Doukouré, dit Douk Saga — Stéphane Amidou Doukouré dans Le Monde et Jeune Afrique —, né le 22 mai 1974 à Yamoussoukro selon la plupart des bases et mort le 12 octobre 2006 à Ouagadougou, à 32 ans, est un chanteur, animateur et « ambianceur » ivoirien. Il est présenté comme le fondateur du coupé-décalé.'],
+            ['h2', 'Une enfance dans l’ombre du pouvoir'],
+            ['p', 'Élevé par sa grand-mère, présentée comme une sœur de Félix Houphouët-Boigny par Afrisson, il aurait grandi dans la cour présidentielle à partir de ses dix ans ; RFI rapporte cette rumeur au conditionnel. Il est titulaire d’un BTS en informatique de gestion obtenu à Abidjan.'],
+            ['h2', 'La Jet Set à Paris'],
+            ['p', 'Il part pour Paris en 2001 et devient une figure des clubs afro de la capitale, au Nelson à Montreuil, à l’Atlantis et au Titan, où la Jet Set animait les soirées ; RFI parle d’un collectif de chauffeurs de salles. Autour de lui se retrouvent Molare, Lino Versace, Boro Sanguy, Solo Béton, Kuyo Junior et Serge Defalet, ainsi que Shacoole, alias Bedel Patassé, selon les listes. Le collectif fait de la nuit un spectacle, avec billets distribués au public et mises en scène de richesse.'],
+            ['h2', '« Sagacité » et le coupé-décalé'],
+            ['p', 'Vers 2000-2002, ce groupe transforme un rituel de nuit en genre musical. Le producteur David Monsoh le repère à l’automne 2002 ; après un premier refus, Lino Versace convainc Douk Saga. « Sagacité », texte de Douk Saga sur une musique de David Tayorault, devient un tube en Côte d’Ivoire en 2003.'],
+            ['p', 'Le genre repose sur des concepts : le travaillement, qui consiste à distribuer des billets à l’assistance, le boucan et le boucantier, le farotage, le prodada et la sagacité. L’album « Héros national bouche-bée » paraît en 2005 chez Obouo Music, avec neuf titres, dont « Douk Saga en fête », « Proclamation », « Certification », « Hommage », « Saga Cité » et « Coupé décalé soft ». Il participe en 2006 à « Ballon d’or », une collaboration.'],
+            ['h2', 'Rivalités et mort'],
+            ['p', 'Une rivalité de direction l’oppose à Molare, puis une guerre de succession divise la Jet Set après sa mort. Aucun procès le concernant n’est documenté : il démentait les rumeurs d’arrestation et réclamait une décoration à Laurent Gbagbo.'],
+            ['p', 'Soigné en Suisse puis en Côte d’Ivoire, il est hospitalisé en septembre 2006 à la clinique Suka de Ouagadougou et meurt le 12 octobre 2006 d’une pathologie pulmonaire chronique, que certaines sources identifient comme une tuberculose. Ses obsèques ont lieu le 28 octobre 2006, avec une veillée au Palais des sports de Treichville, un enterrement au cimetière de Williamsville et un cortège en blanc.'],
+            ['h2', 'L’héritage'],
+            ['p', 'Sa succession est incarnée par DJ Arafat, « roi » après le « président », puis par Bebi Philip, Debordo, Serge Beynaud et Ariel Sheney. Des hommages annuels lui sont rendus, dont celui des vingt ans en 2026, année où RFI lui consacre une émission sous le nom de « Président de la joie ». Un documentaire, « Coupé ! Une histoire décalée », de Toussaint Aka et Osita Aneke, est sorti en 2015.'],
+            ['h2', 'Ce que les sources ne fixent pas'],
+            ['p', 'Le deuxième prénom varie, Amidou ou Hamidou, et le prénom seul est parfois écrit Doucouré. La naissance à Yamoussoukro n’est pas certaine — Jeune Afrique parle de « zones d’ombre » entretenues par l’artiste —, et aucun acte n’a été consulté. Aucune source ne le décrit comme animateur de nuit professionnel à Abidjan avant 2001. L’année de création du genre varie de 2000 à 2003 selon que l’on retient le collectif, l’invention ou le premier disque. Le titre « Ambiance à l’ivoirienne » est introuvable, la cause médicale exacte du décès n’est pas publiée, et aucune source institutionnelle ivoirienne ne lui est consacrée.'],
+        ],
+        'references' => [
+            ['kind' => 'PRESS', 'authors' => 'Jean-Philippe Rémy', 'title' => 'Douk Saga, artiste ivoirien', 'publisher' => 'Le Monde', 'year' => 2006, 'url' => 'https://www.lemonde.fr/disparitions/article/2006/10/17/douk-saga-artiste-ivoirien_824464_3382.html'],
+            ['kind' => 'PRESS', 'authors' => 'Jeune Afrique', 'title' => 'Stéphane Amidou Doukouré, dit Douk Saga', 'publisher' => 'Jeune Afrique', 'year' => 2006, 'url' => 'https://www.jeuneafrique.com/79679/archives-thematique/st-phane-amidou-doukour-dit-douk-saga'],
+            ['kind' => 'PRESS', 'authors' => 'Bertrand Lavaine', 'title' => 'Coupé décalé, tempo sulfureux', 'publisher' => 'RFI Musique', 'year' => 2021, 'url' => 'https://www.rfi.fr/fr/musique/20210108-coup%C3%A9-d%C3%A9cal%C3%A9-tempo-sulfureux'],
+            ['kind' => 'PRESS', 'authors' => 'Serges N’Guessant', 'title' => 'Douk Saga : 11 ans après, la légende continue', 'publisher' => 'Fraternité Matin', 'year' => 2017, 'url' => 'https://fratmat.info/article/78652/Culture/douk-saga-11-ans-apres-la-legende-continue'],
+            ['kind' => 'WEB', 'authors' => 'Abidjan.net', 'title' => 'Hommage à M. Doukouré Stéphane Hamidou, dit Douk Saga', 'publisher' => 'Abidjan.net', 'year' => 2006, 'url' => 'https://necrologie.abidjan.net/4735-doukoure-stephane-hamidou-dit-douk-saga'],
+            ['kind' => 'WEB', 'authors' => 'Discogs', 'title' => 'Douk Saga, discographie et biographie', 'publisher' => 'discogs.com', 'year' => 2026, 'url' => 'https://www.discogs.com/artist/1882321-Douk-Saga'],
+        ],
+    ],
+
     'tiken-jah-fakoly' => [
         'summary' => 'Reggaeman ivoirien né en 1968 à Odienné, Tiken Jah Fakoly a fait de « Mangercratie » et de « Françafrique » des hymnes politiques, et vit au Mali depuis son exil de 2003.',
         'blocks' => [
@@ -1307,6 +1534,33 @@ return [
         ],
     ],
 
+    'francois-lougah' => [
+        'summary' => 'Chanteur ivoirien (1942-1996), François Lougah, dit « le Papa National », a porté la chanson dida sur les scènes internationales et lancé l’expression « mener la vie de Lougah ».',
+        'blocks' => [
+            ['p', 'Dago Lougah François, dit François Lougah, né en 1942 à Lakota, dans le pays dida, et mort le 21 décembre 1996 à Abidjan, à 54 ans, est un chanteur et comédien ivoirien, fils de Dago Gnaoua, chef de canton de Déboua. Surnommé « le Papa National », il est aussi présenté comme « le James Brown ivoirien ».'],
+            ['h2', 'De Lakota à Paris'],
+            ['p', 'Il fréquente les écoles primaires de Bondoukou et de Treichville de 1950 à 1956, puis le collège Ajavon d’Abidjan, où il interrompt ses études en quatrième. Parti en France en 1958, il obtient un CAP de bâtiment en 1961, tente le football à Aubervilliers, puis rencontre le promoteur Philippe Brunet, qui l’oriente vers le théâtre. Il suit les cours de l’École d’art dramatique et lyrique de Mona Sangor de 1964 à 1968, avec une bourse du ministère français de la Coopération, et fait de la figuration à l’ORTF comme assistant-réalisateur.'],
+            ['p', 'Il apprend le piano et le solfège, fonde le Trio Midiloms, puis rejoint les Cocoblicos d’Yves Beugré. Il obtient le deuxième prix du « Jeu de la chance » de Roger Lanzac et le Grand Prix du music-hall en 1968.'],
+            ['h2', '« Pécoussa » et les tournées'],
+            ['p', 'Son premier disque, « Pécoussa », enregistré avec Manu Dibango chez Philips, est un grand succès continental. RFI le présente comme celui qui a ouvert la musique ivoirienne au monde dès 1971-1972. Il chante surtout en dida : « Nayowi », « Toigny », « Yoco you mon », « Contraste », « Kouho-Kouho », « Glokali zaza », « Bernadette », « Moustique il est là », « Kouglizia », « Kligbo Kligbo », « Marie », « Doubehi », et l’album « Bénédiction » en 1982. Abidjan.net le présente comme le premier Ivoirien à se produire à l’Olympia. Il tourne à Alger, à Lomé, au Midem de Nice, au carnaval de Rio, en Grèce, en Bulgarie et au Tchad ; il joue avec les musiciens d’Abeti Masikini.'],
+            ['h2', 'Le style'],
+            ['p', 'Crooner de variété à la voix ample, il impose une gestuelle de showman, des costumes pailletés, des cheveux gominés et des mocassins. Il mêle aux rythmes dida de l’Ouest, aloukou et zagrobi, une mise en scène apprise à Paris. Il lance l’expression « mener la vie de Lougah », qui désigne la dépense sans compter. Son duel avec Bailly Spinto à l’Hôtel Ivoire, en 1983, est resté célèbre. Le succès se poursuit jusqu’aux années 1990, relativisé par l’arrivée du zouglou.'],
+            ['h2', 'La fin et les hommages'],
+            ['p', 'Il meurt malade et dans le dénuement, après des séquences de précarité à Abobo et des appels à l’aide, le 21 décembre 1996. Il est inhumé le 15 mars 1997 à Akabréboua, près de Lakota. Sa tombe est réhabilitée en 2008-2009 et un mausolée est inauguré le 18 mars 2009 ; le BURIDA donne un concert hommage le 21 mars 2009, dans une salle qui porte son nom.'],
+            ['p', 'Une salle du Palais de la culture de Treichville porte également son nom, un festival Lougah François se tient à Lakota en 2024 et en 2025, et sa fille Caroline est chanteuse. Une comédie musicale de Serge Bilé lui est consacrée, annoncée pour 2026.'],
+            ['h2', 'Ce que les sources ne fixent pas'],
+            ['p', 'Le ziglibithy est l’œuvre d’Ernesto Djédjé, non de Lougah, qui relève de la variété dida. Le surnom « roi de l’ambiance », parfois donné, n’est pas attesté : le sien est « Papa National ». Les titres « Nanti », « Woye » et « Tchou Tchou » sont introuvables dans les discographies documentées. La date du 22 décembre 1997, reprise par plusieurs notices, est contredite par Fraternité Matin, Abidjan.net et l’inhumation de mars 1997. Le jour de naissance, le 22 juin 1942, vient surtout de Wikipédia, la maladie exacte n’est pas connue et la discographie complète n’est pas établie.'],
+        ],
+        'references' => [
+            ['kind' => 'PRESS', 'authors' => 'Rémi Coulibaly', 'title' => 'Dédicace / François Lougah : la légende continue', 'publisher' => 'Fraternité Matin', 'year' => 2013, 'url' => 'https://www.fratmat.info/article/59083/Culture/dedicacefrancois-lougah-la-legende-continue-'],
+            ['kind' => 'PRESS', 'authors' => 'Abidjan.net', 'title' => 'Inauguration du mausolée du Papa National : Lougah ressuscité par le PASP', 'publisher' => 'Abidjan.net', 'year' => 2009, 'url' => 'https://news.abidjan.net/articles/324790/levenement-inauguration-du-mausolee-du-papa-national-lougah-ressuscite-par-le-pasp'],
+            ['kind' => 'PRESS', 'authors' => 'Marine Jeannin', 'title' => 'Ziglibithy, funk et reggae : les années dorées de la musique ivoirienne', 'publisher' => 'RFI', 'year' => 2026, 'url' => 'https://www.rfi.fr/fr/podcasts/grand-reportage/20260917-ziglibithy-funk-et-reggae-les-ann%C3%A9es-dor%C3%A9es-de-la-musique-ivoirienne'],
+            ['kind' => 'PRESS', 'authors' => 'Abidjan.net', 'title' => 'Hommage du monde de la culture à François Lougah : le Papa National ressuscité par ses œuvres', 'publisher' => 'Abidjan.net', 'year' => 2009, 'url' => 'https://news.abidjan.net/articles/325359/hommage-du-monde-de-la-culture-a-francois-lougah-le-papa-national-ressuscite-par-ses-oeuvres'],
+            ['kind' => 'OFFICIAL', 'authors' => 'Palais de la culture Bernard Binlin-Dadié', 'title' => 'Lougah François (1942-1997)', 'publisher' => 'abidjan-palaisdelaculture.net', 'year' => 2026, 'url' => 'https://www.abidjan-palaisdelaculture.net/lougah-fran%C3%87ois-1942-1997'],
+            ['kind' => 'BOOK', 'authors' => 'Alex Kipré et Tiburce Koffi', 'title' => 'Alpha Blondy et la galaxie reggae ivoirienne. Le grand livre de la musique ivoirienne', 'publisher' => 'Éditions Éburnie', 'year' => 2022, 'url' => 'https://www.fratmat.info/article/219590/culture/alpha-blondy/alpha-blondy-et-la-galaxie-reggae-ivoirienne-cest-le-plus-bel-ouvrage-quon-ait-ecrit-sur-moi-affirme-lartiste'],
+        ],
+    ],
+
     'marie-rose-guiraud' => [
         'summary' => 'Danseuse et chorégraphe ivoirienne (1944-2020), Marie Rose Guiraud a fondé l’École de danse et d’échanges culturels et la compagnie Les Guirivoires, et formé des générations de comédiens.',
         'blocks' => [
@@ -1360,6 +1614,35 @@ return [
             ['kind' => 'PRESS', 'authors' => 'Marie-Christine Vernay', 'title' => 'La lutte au corps de Nadia Beugré', 'publisher' => 'Libération', 'year' => 2014, 'url' => 'https://www.liberation.fr/culture/2014/07/03/la-lutte-au-corps-de-nadia-beugre_1056701/'],
             ['kind' => 'OFFICIAL', 'authors' => 'Festival d’Automne à Paris', 'title' => 'Nadia Beugré, page artiste', 'publisher' => 'festival-automne.com', 'year' => 2023, 'url' => 'https://www.festival-automne.com/fr/artistes/nadia-beugre'],
             ['kind' => 'WEB', 'authors' => 'Les Archives du spectacle', 'title' => 'Nadia Beugré, fiche et spectacles', 'publisher' => 'lesarchivesduspectacle.net', 'year' => 2026, 'url' => 'https://lesarchivesduspectacle.net/p/58868-Nadia-Beugre'],
+        ],
+    ],
+
+    'adama-dahico' => [
+        'summary' => 'Humoriste ivoirien né en 1968 à Adjamé, Adama Dahico a créé le « Doromikan » et fut candidat indépendant à la présidentielle de 2010.',
+        'blocks' => [
+            ['p', 'Dolo Adama, dit Adama Dahico, né le 10 mai 1968 à Adjamé, à Abidjan, de Dolo Gaou et de Dolo Yanindou Wagoussérou, est un humoriste, comédien et écrivain ivoirien. Son père est un docker venu du Mali et sa mère une femme de ménage ; il a grandi à Adjamé et vit à Abobo-Belleville. En nouchi, « dahico » désigne un ivrogne ; il en a fait un sigle, « Dolo Adama Humoriste International CommunOuvert ».'],
+            ['h2', 'Un autodidacte de la scène'],
+            ['p', 'Il abandonne ses études après la seconde et se voit refuser l’Institut national des arts. Il apprend le métier « sur le tas » dans la troupe Les Experts d’Abidjan, puis dans Les Rigolos d’Abobo, et suit des ateliers avec Sidiki Bakaba. Il se fait connaître à la radio par l’émission « Allocodrome » de Touré Aboubacar, dit « Tonton Bouba », sur Fréquence 2, de 1992 à 1998, matrice du « théâtre Doromikan ».'],
+            ['h2', 'Le Doromikan'],
+            ['p', 'Son univers satirique est le Dôrômikan, qui signifie en malinké « l’art de la parole d’ivrogne », et qu’il érige en parti : il se proclame « président du Doromikan ». Il en tire un livre, « La République autonome souveraine africaine du Doromikan », paru chez L’Harmattan en 2021. Contrairement à une notice répandue, il n’a jamais incarné un « président de la République du Kabadougou ».'],
+            ['h2', 'Les spectacles'],
+            ['p', 'Il donne des one-man-shows au Palais de la Culture d’Abidjan de 1999 à 2002, puis crée la Fête du rire en septembre 2003, devenue le Festival international du rire d’Abidjan. Suivent « Du CP1 à la CPI » à Ouagadougou en juillet 2012, « Bienvenue au Gondwana » au Palais de la Culture le 22 février 2013 avec Mamane, Michel Gohou et Digbeu Cravate, « Le Chef » au Marché des arts du spectacle d’Abidjan en 2018 et « Causerire » à l’Institut français de Brazzaville.'],
+            ['h2', 'Cinéma, séries et livres'],
+            ['p', 'Il joue dans « Wariko, le gros lot » et « Tanoé des lagunes » en 1993, dans « Roues libres » de Sidiki Bakaba en 2001-2002 et dans « Docteur Boris » en 2008. Il participe aux séries « Ma famille » de 2002 à 2007 et « Top Radio » en 2017. Il publie « Ne riez pas ! » en 2004, « Donnez-moi le pouvoir et je vous rendrai le rire » en 2006, « Le PolitiRien » en 2010 et « Le Chef » en 2019.'],
+            ['h2', 'La politique'],
+            ['p', 'Candidat annoncé dès 1999, investi en 2009, il se présente comme indépendant à la présidentielle de 2010. Il obtient 5 972 voix, soit 0,13 %, et termine onzième sur quatorze candidats selon la décision du Conseil constitutionnel. Il rallie Laurent Gbagbo au second tour, ce qui lui vaut une mise à l’écart des médias publics après 2011. Naturalisé en 2004, il a vu sa candidature validée au prix d’une controverse juridique. En 2025, il critique le troisième mandat d’Alassane Ouattara et n’est pas candidat.'],
+            ['h2', 'Distinctions et famille'],
+            ['p', 'Il est chevalier de l’Ordre national, reçoit le Dycoco d’or en 2023 avec Adrienne Koutouan, le Grand Prix Moïse Katumbi au festival de Lubumbashi en avril 2013 et le titre de meilleur humoriste d’Afrique francophone 2010 aux Grands Prix Afrique du théâtre de Cotonou. Marié et père de quatre enfants en 2004, puis de six en 2014-2016 selon les sources, il ne nomme pas publiquement son épouse. Il reste actif : juré du Dycoco Comedy Club en 2024, tournées africaines et écriture.'],
+            ['h2', 'Ce que les sources ne fixent pas'],
+            ['p', 'La forme « Dolo Adama Noumolou » n’est pas confirmée ailleurs, et la datation du sigle « Dahico » en 1997 est incertaine, le pseudonyme circulant dès le début des années 1990. Aucune source ne le rattache à « Faut pas fâcher » ni à une émission « Boucan ». Le « président du Kabadougou » n’est attesté nulle part. Le nombre d’enfants varie et aucune candidature municipale n’est documentée.'],
+        ],
+        'references' => [
+            ['kind' => 'PRESS', 'authors' => 'Fraternité Matin', 'title' => 'Humour : Adrienne Koutouan et Adama Dahico honorés', 'publisher' => 'Fraternité Matin', 'year' => 2023, 'url' => 'https://www.fratmat.info/article/227727/culture/adama-dahico/humour-adrienne-koutouan-et-adama-dahico-honores'],
+            ['kind' => 'PRESS', 'authors' => 'Nord-Sud', 'title' => 'Candidature à la prochaine présidentielle : Dahico, une arme politique pour Gbagbo', 'publisher' => 'Abidjan.net', 'year' => 2009, 'url' => 'https://news.abidjan.net/articles/347839/candidature-a-la-prochaine-presidentielle-dahico-une-arme-politique-pour-gbagbo'],
+            ['kind' => 'PRESS', 'authors' => 'Rémi Carayol', 'title' => 'Dahico : le fou du roi vise le trône', 'publisher' => 'Jeune Afrique', 'year' => 2010, 'url' => 'https://www.jeuneafrique.com/198523/politique/dahico-le-fou-du-roi-vise-le-tr-ne/'],
+            ['kind' => 'OFFICIAL', 'authors' => 'Conseil constitutionnel de Côte d’Ivoire', 'title' => 'Décision n° CI-2010-EP-032 du 6 novembre 2010, proclamation des résultats du premier tour', 'publisher' => 'conseil-constitutionnel.ci', 'year' => 2010, 'url' => 'https://www.conseil-constitutionnel.ci/sites/default/files/13626546271.pdf'],
+            ['kind' => 'WEB', 'authors' => 'Africiné', 'title' => 'Adama Dahico, fiche et filmographie', 'publisher' => 'africine.org', 'year' => 2016, 'url' => 'https://africine.org/personne/adama-dahico/27434'],
+            ['kind' => 'PRESS', 'authors' => 'Falila Gbadamassi', 'title' => 'Adama Dahico : président du rire', 'publisher' => 'Afrik.com', 'year' => 2004, 'url' => 'https://www.afrik.com/adama-dahico-president-du-rire'],
         ],
     ],
 
