@@ -4,9 +4,40 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.94 · **Dernière mise à jour** : 10 décembre 2026
+**Version** : 1.95 · **Dernière mise à jour** : 10 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.44.1, PHP 8.4.28), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **307 tests backend (6 458 assertions)** et **97 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 672 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit rejoué en lecture seule le 9 décembre 2026 sur les 672 références, adresses archivées et pages source d'image comprises : **0 accueil** ; premier audit du 2 décembre sur les 36 fiches alors concernées). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site, racine de langue comprise comme `/fr` depuis la séance 217, et limitée depuis la séance 218 à une liste fermée de codes de langue — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 224 — 10 décembre 2026 · Dix biographies de plus passent au dossier
+
+**Demandé** : continuer avec un nouveau lot de dix biographies très consultées et encore minces, puis publier et vérifier l'API.
+
+**Constat** : après la séance 223, les notices les plus courtes encore sans dossier faisaient 70 à 102 mots. Le lot retient Hamed Bakayoko, Patrick Achi, Henriette Diabaté, Jeanne de Cavally, Serge Aurier, Emmanuel Eboué, Michel Gohou, Tiken Jah Fakoly, Marie-Rose Guiraud et Adrienne Koutouan. Une enquête préalable a écarté un sujet : la fiche `victor-guei` ne décrit pas le général Robert Guéï, mais un chanteur de Guiglo mort en 2006. Ce sujet est remplacé par Adrienne Koutouan.
+
+**Fait** : dix dossiers ajoutés à `article-dossiers.php`, de 615 à 797 mots, 4 à 6 sections et 6 références chacun, avec la section finale « Ce que les sources ne fixent pas ».
+
+| Article | Avant | Après | Sections | Références ajoutées |
+|---|---:|---:|---:|---:|
+| Hamed Bakayoko | 70 mots | 703 mots | 6 | 6 |
+| Patrick Achi | 92 mots | 685 mots | 6 | 6 |
+| Henriette Diabaté | 87 mots | 726 mots | 5 | 6 |
+| Jeanne de Cavally | 86 mots | 615 mots | 5 | 6 |
+| Serge Aurier | 75 mots | 793 mots | 6 | 6 |
+| Emmanuel Eboué | 76 mots | 736 mots | 6 | 6 |
+| Michel Gohou | 83 mots | 797 mots | 6 | 6 |
+| Tiken Jah Fakoly | 102 mots | 792 mots | 5 | 6 |
+| Marie-Rose Guiraud | 77 mots | 704 mots | 6 | 6 |
+| Adrienne Koutouan | 102 mots | 677 mots | 4 | 6 |
+
+**Faits corrigés par la recherche** : Hamed Bakayoko est né le 8 mars 1965 ; le 10 mars, souvent donné comme date de naissance, est celui de sa mort. Patrick Achi est né en 1955 à Paris, devient Premier ministre le 26 mars 2021 et préside l'Assemblée nationale le 17 janvier 2026 (215 voix sur 253). Henriette Diabaté est née à Bingerville, a présidé le RDR et non le PDCI, et a tenu la Grande Chancellerie de 2011 à 2023. Jeanne de Cavally est morte le 7 octobre 1992, et son nom de plume n'est pas « Poulerat ». Serge Aurier est condamné le 26 septembre 2016, peine convertie en amende en 2017, et son arrestation de 2019 reste sans suite. Emmanuel Eboué est suspendu par la FIFA pour une dette d'agent, et non pour dopage. Michel Gohou est né en 1963. L'album « Dernier appel » de Tiken Jah Fakoly date de 2014, et le chanteur vit au Mali. Marie-Rose Guiraud est morte le 20 avril 2020, et l'EDEC est fondée en 1973. Adrienne Koutouan est née en 1969 à Abobo-Té.
+
+**Vérifié** : `php artisan test` → **307 tests verts** (6 458 assertions) ; `composer format:check` → 229 fichiers conformes ; `composer analyse` → aucune erreur. `composer test` a été arrêté par son délai de 300 secondes sur cette machine : la suite a donc été lancée directement, en 271 secondes.
+
+**Appliqué en production** : serveur fast-forwardé à `773a212`, puis `php artisan articles:enrich-sources` → **10 dossiers réécrits sur 33**, 35 références ajoutées, 0 infobox complétée. **Contrôlé par l'API publique** : les dix adresses répondent 200 avec 615 à 797 mots, 4 à 6 sections et 7 à 10 références affichées ; trois pages `/articles/…` répondent 200. Le rendu à l'écran n'a pas été regardé.
+
+**Reste** : **459 notices** sans dossier. Le lot suivant peut suivre le même ordre : biographies documentées par la presse ivoirienne, puis villes, puis sujets.
 
 ---
 
