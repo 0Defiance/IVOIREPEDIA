@@ -39,6 +39,17 @@ return [
         'url' => 'https://fr.wikipedia.org/wiki/Lacina_Traor%C3%A9',
     ],
 
+    // Africultures : le titre porte « cote-divoire », sans le « d » isolé.
+    'https://africultures.com/entretien-dolivier-barlet-avec-fadika-kramo-lancine-cote-d-ivoire-2490' => [
+        'url' => 'https://africultures.com/entretien-dolivier-barlet-avec-fadika-kramo-lancine-cote-divoire-2490',
+    ],
+
+    // FMI : la page pays en français a disparu, la page anglaise reste.
+    'https://www.imf.org/fr/Countries/CIO' => [
+        'url' => 'https://www.imf.org/en/countries/civ',
+        'title' => 'Côte d’Ivoire and the IMF (page pays, en anglais)',
+    ],
+
     // Cour pénale internationale : la situation ivoirienne a changé d'adresse.
     'https://www.icc-cpi.int/fr/cote-divoire' => [
         'url' => 'https://www.icc-cpi.int/fr/situations/cote-divoire',

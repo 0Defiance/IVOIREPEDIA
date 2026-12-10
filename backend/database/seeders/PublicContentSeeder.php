@@ -2263,10 +2263,10 @@ class PublicContentSeeder extends Seeder
                     [
                         'kind' => 'OTHER',
                         'authors' => null,
-                        'title' => 'Côte d\'Ivoire — revues au titre de la facilité élargie de crédit',
+                        'title' => 'Côte d’Ivoire and the IMF (page pays, en anglais)',
                         'publisher' => 'Fonds monétaire international',
                         'year' => '2026',
-                        'url' => 'https://www.imf.org/fr/Countries/CIO',
+                        'url' => 'https://www.imf.org/en/countries/civ',
                     ],
                 ],
             ],
