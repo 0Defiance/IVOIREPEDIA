@@ -748,7 +748,7 @@ return [
 
     'michel-bohiri' => [
         'drop_references' => [
-            'https://www.aip.ci/cote-divoire-aip-grande-chancellerie-67-personnalites-distinguees-pour-leur-merite-et-leur-contribution-a-la-nation',
+            'https://www.aip.ci/cote-d-ivoire-aip-grande-chancellerie-67-personnalites-distinguees-pour-leur-merite-et-leur-contribution-a-la-nation',
         ],
         'summary' => 'Comédien de théâtre passé à la télévision, Michel Bohiri (né en 1964) incarne le mari volage de la série « Ma famille » et reste, après quarante ans de scène, l’un des acteurs les plus populaires de Côte d’Ivoire.',
         'blocks' => [
