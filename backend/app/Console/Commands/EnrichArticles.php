@@ -173,6 +173,16 @@ class EnrichArticles extends Command
 
             $article->save();
 
+            // Adresses mortes connues, retirées avant d'ajouter les sources du
+            // dossier : une référence qui répond 404 n'a rien à faire dans une
+            // bibliothèque de sources.
+            foreach ((array) ($dossier['drop_references'] ?? []) as $url) {
+                ArticleReference::query()
+                    ->where('article_id', $article->id)
+                    ->where('url', $url)
+                    ->delete();
+            }
+
             $added = $this->syncReferences($article, (array) ($dossier['references'] ?? []), false);
 
             if ($added > 0) {

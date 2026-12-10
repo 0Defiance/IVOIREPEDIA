@@ -4,9 +4,40 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 1.92 · **Dernière mise à jour** : 10 décembre 2026
+**Version** : 1.93 · **Dernière mise à jour** : 10 décembre 2026
 
-**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.44.1, PHP 8.4.28), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **306 tests backend (6 454 assertions)** et **97 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 672 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit rejoué en lecture seule le 9 décembre 2026 sur les 672 références, adresses archivées et pages source d'image comprises : **0 accueil** ; premier audit du 2 décembre sur les 36 fiches alors concernées). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site, racine de langue comprise comme `/fr` depuis la séance 217, et limitée depuis la séance 218 à une liste fermée de codes de langue — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+**État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.44.1, PHP 8.4.28), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **307 tests backend (6 458 assertions)** et **97 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 672 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit rejoué en lecture seule le 9 décembre 2026 sur les 672 références, adresses archivées et pages source d'image comprises : **0 accueil** ; premier audit du 2 décembre sur les 36 fiches alors concernées). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site, racine de langue comprise comme `/fr` depuis la séance 217, et limitée depuis la séance 218 à une liste fermée de codes de langue — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 222 — 10 décembre 2026 · Le seeder ne défait plus les dossiers ; dix biographies de plus
+
+**Demandé** : corriger `PersonalitiesSeeder`, qui réécrit le corps des biographies depuis `personalities.php` — un `db:seed` annulait donc les trois dossiers enrichis —, ajouter un test, puis continuer avec un lot de dix biographies.
+
+**Constat** : le seeder utilisait `updateOrCreate` sur `summary` et `content`, puis `references()->delete()` avant de recréer la bibliographie du fichier. Un `db:seed` remettait les trois fiches à leur notice et effaçait leurs sources.
+
+**Fait** :
+- **Garde** : les slugs présents dans `article-dossiers.php` ne sont plus réécrits. Le seeder y conserve le résumé, le corps, les compteurs de version et les références ; il ajoute seulement les entrées de bibliographie absentes, reconnues par leur adresse. Sur les autres fiches, rien ne change.
+- **Dates de publication préservées** : un article existant garde son `published_at` au lieu de le décaler à chaque passage (les nouvelles fiches reçoivent toujours la leur).
+- **Adresses mortes retirées** : la commande accepte `drop_references`, pour retirer une source qui ne répond plus avant d'ajouter celles du dossier. Première application : `fr.wikipedia.org/wiki/Arafat_DJ`, en 404 confirmé le 9 décembre.
+- **Dix dossiers** ajoutés : Houphouët-Boigny, Konan Bédié, Gbagbo, Ouattara, Kourouma, Dadié, Alpha Blondy, DJ Arafat, Laurent Pokou, Marie Koré.
+
+| Article | Avant | Après | Sections | Références |
+|---|---:|---:|---:|---:|
+| Félix Houphouët-Boigny | 198 mots | 731 mots | 7 | 6 |
+| Henri Konan Bédié | 151 mots | 575 mots | 6 | 5 |
+| Laurent Gbagbo | 179 mots | 633 mots | 7 | 5 |
+| Alassane Ouattara | 151 mots | 584 mots | 6 | 5 |
+| Ahmadou Kourouma | 274 mots | 519 mots | 7 | 5 |
+| Bernard Dadié | 128 mots | 542 mots | 6 | 5 |
+| Alpha Blondy | 83 mots | 551 mots | 5 | 4 |
+| DJ Arafat | 140 mots | 596 mots | 7 | 5 |
+| Laurent Pokou | 249 mots | 516 mots | 6 | 5 |
+| Marie Koré | 230 mots | 520 mots | 6 | 5 |
+
+**Vérifié** : `composer test` → **307 tests verts** (6 458 assertions), dont le nouveau test « ne réécrit pas un corps enrichi par un dossier » : une fiche à dossier garde son résumé, son corps et sa référence après un second passage du seeder, tandis qu'une fiche sans dossier reprend bien le résumé du fichier de données. `composer format:check` → 229 fichiers conformes ; `composer analyse` → aucune erreur.
+
+**Reste** : 479 notices. Les dix fiches sont prêtes à être publiées avec le correctif ; une revue de la fiche Houphouët-Boigny et de la fiche Gbagbo est proposée en priorité, parce que ce sont les deux plus consultées.
 
 ---
 

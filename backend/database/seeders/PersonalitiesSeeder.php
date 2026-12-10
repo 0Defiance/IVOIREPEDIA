@@ -51,6 +51,12 @@ class PersonalitiesSeeder extends Seeder
         /** @var array<string, array<int, array<string, mixed>>> $groups */
         $groups = require database_path('data/personalities.php');
 
+        // Un article qui a reçu un dossier rédigé (`article-dossiers.php`) ne
+        // repart pas de la notice : le seeder ne réécrit ni son résumé, ni son
+        // corps, ni ses références. Sans cette garde, un `db:seed` annulait le
+        // travail éditorial (séance 222).
+        $dossiers = $this->dossiers();
+
         foreach ($groups as $group => $entries) {
             $tagSlug = 'biographies-'.$group;
             $tag = Tag::query()->updateOrCreate(
@@ -59,39 +65,92 @@ class PersonalitiesSeeder extends Seeder
             );
 
             foreach ($entries as $index => $entry) {
-                $article = Article::query()->updateOrCreate(
-                    ['slug' => $entry['slug']],
-                    [
-                        'title' => $entry['name'],
-                        'summary' => $entry['summary'],
-                        'content' => $this->delta($entry['blocks']),
-                        'infobox' => $this->infobox($entry),
-                        'type' => ArticleType::BIOGRAPHY,
-                        'status' => ArticleStatus::PUBLISHED,
-                        'lock_version' => 1,
-                        'current_version' => 1,
-                        'author_id' => $author->id,
-                        'category_id' => $category->id,
-                        'published_at' => now()->subDays(($index + 1) * 2),
-                    ],
-                );
+                $article = Article::query()->firstOrNew(['slug' => $entry['slug']]);
+                $isNew = ! $article->exists;
+                $hasDossier = ! $isNew && array_key_exists($entry['slug'], $dossiers);
+
+                $attributes = [
+                    'title' => $entry['name'],
+                    'infobox' => $this->infobox($entry),
+                    'type' => ArticleType::BIOGRAPHY,
+                    'status' => ArticleStatus::PUBLISHED,
+                    'author_id' => $author->id,
+                    'category_id' => $category->id,
+                    'published_at' => $isNew ? now()->subDays(($index + 1) * 2) : $article->published_at,
+                ];
+
+                if (! $hasDossier) {
+                    $attributes['summary'] = $entry['summary'];
+                    $attributes['content'] = $this->delta($entry['blocks']);
+                    $attributes['lock_version'] = 1;
+                    $attributes['current_version'] = 1;
+                }
+
+                $article->fill($attributes)->save();
 
                 $article->tags()->sync([$tag->id]);
-                $article->references()->delete();
 
-                foreach ($entry['bibliography'] as $position => $reference) {
-                    $article->references()->create([
-                        'kind' => 'OTHER',
-                        'authors' => null,
-                        'title' => $reference['title'],
-                        'publisher' => $reference['publisher'],
-                        'year' => $reference['year'],
-                        'url' => $reference['url'],
-                        'position' => $position + 1,
-                    ]);
-                }
+                $this->syncBibliography($article, $entry['bibliography'], $hasDossier);
             }
         }
+    }
+
+    /**
+     * Ajoute les entrées de bibliographie absentes.
+     *
+     * Sur une notice normale, la liste est d'abord effacée : le fichier de
+     * données fait foi. Sur un article à dossier, rien n'est supprimé — les
+     * références du dossier restent — et seules les entrées manquantes sont
+     * ajoutées, reconnues par leur adresse.
+     *
+     * @param  array<int, array<string, mixed>>  $bibliography
+     */
+    private function syncBibliography(Article $article, array $bibliography, bool $keepExisting): void
+    {
+        if (! $keepExisting) {
+            $article->references()->delete();
+        }
+
+        $known = $article->references()->pluck('url')->filter()->all();
+        $position = (int) $article->references()->max('position');
+
+        foreach ($bibliography as $reference) {
+            $url = $reference['url'] ?? null;
+
+            if ($keepExisting && $url !== null && in_array($url, $known, true)) {
+                continue;
+            }
+
+            $position++;
+            $article->references()->create([
+                'kind' => 'OTHER',
+                'authors' => null,
+                'title' => $reference['title'],
+                'publisher' => $reference['publisher'],
+                'year' => $reference['year'],
+                'url' => $url,
+                'position' => $position,
+            ]);
+        }
+    }
+
+    /**
+     * Dossiers rédigés disponibles, indexés par slug.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    private function dossiers(): array
+    {
+        $path = database_path('data/article-dossiers.php');
+
+        if (! is_file($path)) {
+            return [];
+        }
+
+        /** @var array<string, array<string, mixed>> $dossiers */
+        $dossiers = require $path;
+
+        return $dossiers;
     }
 
     /**

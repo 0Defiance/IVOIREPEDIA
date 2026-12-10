@@ -86,6 +86,36 @@ it('sert une biographie et sa bibliographie sur l’API publique', function () {
         ->assertJsonPath('data.references.0.url', 'https://fr.wikipedia.org/wiki/Yaya_Tour%C3%A9');
 });
 
+it('ne réécrit pas un corps enrichi par un dossier', function () {
+    $this->seed(CategorySeeder::class);
+    $this->seed(PersonalitiesSeeder::class);
+
+    // Une fiche qui a reçu un dossier rédigé (article-dossiers.php).
+    $enriched = Article::query()->where('slug', 'monique-seka')->firstOrFail();
+    $enriched->content = ['ops' => [['insert' => "Corps enrichi par un dossier.\n"]]];
+    $enriched->summary = 'Résumé du dossier.';
+    $enriched->save();
+    $dossierReference = $enriched->references()->create([
+        'position' => 99,
+        'kind' => 'PRESS',
+        'title' => 'Source du dossier',
+        'url' => 'https://example.test/source-du-dossier',
+    ]);
+
+    // Une fiche sans dossier : sa notice reste celle du fichier de données.
+    $notice = Article::query()->where('slug', 'yaya-toure')->firstOrFail();
+    $originalSummary = $notice->summary;
+    $notice->summary = 'Résumé modifié à la main.';
+    $notice->save();
+
+    $this->seed(PersonalitiesSeeder::class);
+
+    expect($enriched->refresh()->summary)->toBe('Résumé du dossier.')
+        ->and($enriched->plainText())->toContain('Corps enrichi par un dossier.')
+        ->and($enriched->references()->whereKey($dossierReference->id)->exists())->toBeTrue()
+        ->and($notice->refresh()->summary)->toBe($originalSummary);
+});
+
 it('renomme le slug legacy et conserve sa redirection permanente', function () {
     $this->seed(CategorySeeder::class);
     $this->seed(PersonalitiesSeeder::class);
