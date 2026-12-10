@@ -254,6 +254,26 @@ it('remplace une adresse de référence déclarée morte, une seule fois', funct
         ->and($urls)->not->toContain('https://www.icc-cpi.int/fr/cote-divoire');
 });
 
+it('signale en simulation les règles de réparation qui ne trouvent rien', function () {
+    $article = makeEnrichedArticle('simone-gbagbo');
+
+    $article->references()->create([
+        'position' => 1,
+        'kind' => 'WEB',
+        'title' => 'Cour pénale internationale — Côte d’Ivoire',
+        'publisher' => 'CPI',
+        'url' => 'https://www.icc-cpi.int/fr/cote-divoire',
+    ]);
+
+    $this->artisan('articles:enrich-sources --dry-run --report-unused')
+        ->expectsOutputToContain('règle(s) sans effet')
+        // La règle de l'UNESCO ne trouve rien et sa cible est absente : elle est signalée.
+        ->expectsOutputToContain('https://ich.unesco.org/fr/etat-partie/cote-divoire-CI')
+        // La règle de la CPI trouve sa référence : elle n'est pas signalée.
+        ->doesntExpectOutputToContain('⚠ https://www.icc-cpi.int/fr/cote-divoire')
+        ->assertSuccessful();
+});
+
 it('remplace une même adresse par une page différente selon l’article', function () {
     $coupe = makeEnrichedArticle('le-coupe-decale');
     $zouglou = makeEnrichedArticle('le-zouglou');

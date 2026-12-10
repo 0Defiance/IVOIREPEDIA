@@ -25,7 +25,8 @@ use Illuminate\Support\Facades\File;
 class EnrichArticles extends Command
 {
     protected $signature = 'articles:enrich-sources
-                            {--dry-run : afficher les changements sans les enregistrer}';
+                            {--dry-run : afficher les changements sans les enregistrer}
+                            {--report-unused : en simulation, lister les règles de réparation qui ne trouvent aucune référence et dont la cible est absente}';
 
     protected $description = 'Complète les infobox et les références des articles depuis les sources vérifiées';
 
@@ -100,7 +101,7 @@ class EnrichArticles extends Command
 
         [$dossiers, $rewritten] = $this->applyDossiers($dryRun);
         $references += $this->addedReferences;
-        $repaired = $this->applyReferenceRepairs($dryRun);
+        $repaired = $this->applyReferenceRepairs($dryRun, (bool) $this->option('report-unused'));
 
         $this->newLine();
         $this->info(sprintf(
@@ -210,8 +211,12 @@ class EnrichArticles extends Command
      * à une source équivalente, ou à sa copie archivée. L'opération porte sur
      * tous les articles et reste idempotente : une adresse déjà remplacée
      * n'existe plus, donc rien ne se répète.
+     *
+     * Avec `--report-unused` en simulation, une règle qui ne trouve aucune
+     * référence est signalée, sauf si sa cible est déjà en base : elle a alors
+     * été appliquée et n'a plus rien à faire. Une règle signalée ne sert à rien.
      */
-    private function applyReferenceRepairs(bool $dryRun): int
+    private function applyReferenceRepairs(bool $dryRun, bool $reportUnused = false): int
     {
         $path = database_path('data/article-reference-repairs.php');
 
@@ -223,21 +228,36 @@ class EnrichArticles extends Command
         $repairs = require $path;
         $repaired = 0;
 
-        foreach ($repairs as $from => $to) {
+        $unused = [];
+
+        foreach ($repairs as $key => $to) {
             // Une clé peut finir par `#slug` : la règle ne vaut que pour cet article.
+            $from = $key;
             $slug = null;
 
-            if (str_contains($from, '#')) {
-                [$from, $slug] = explode('#', $from, 2);
+            if (str_contains($key, '#')) {
+                [$from, $slug] = explode('#', $key, 2);
             }
 
-            $references = ArticleReference::query()
-                ->where('url', $from)
-                ->when($slug !== null, fn ($query) => $query->whereHas(
-                    'article',
-                    fn ($article) => $article->where('slug', $slug),
-                ))
-                ->get();
+            $scope = fn ($query) => $query->when($slug !== null, fn ($scoped) => $scoped->whereHas(
+                'article',
+                fn ($article) => $article->where('slug', $slug),
+            ));
+
+            $references = $scope(ArticleReference::query()->where('url', $from))->get();
+
+            if ($references->isEmpty()) {
+                if ($dryRun && $reportUnused) {
+                    // La cible est-elle déjà en base ? Alors la règle a servi.
+                    $applied = $scope(ArticleReference::query()->where('url', (string) $to['url']))->exists();
+
+                    if (! $applied) {
+                        $unused[] = $key;
+                    }
+                }
+
+                continue;
+            }
 
             foreach ($references as $reference) {
                 $repaired++;
@@ -262,6 +282,20 @@ class EnrichArticles extends Command
 
                 $reference->accessed_at = now();
                 $reference->save();
+            }
+        }
+
+        if ($reportUnused && $dryRun) {
+            $this->newLine();
+
+            if ($unused === []) {
+                $this->info('Réparations : chaque règle trouve une référence ou a déjà été appliquée.');
+            } else {
+                $this->warn(sprintf('Réparations : %d règle(s) sans effet.', count($unused)));
+
+                foreach ($unused as $key) {
+                    $this->line('  ⚠ '.$key);
+                }
             }
         }
 
