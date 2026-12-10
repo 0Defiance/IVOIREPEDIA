@@ -4,7 +4,7 @@
 >
 > **Complément local :** [`INSTALLATION.md`](INSTALLATION.md). **État réel :** [`SUIVI_DEVELOPPEMENT.md`](SUIVI_DEVELOPPEMENT.md).
 >
-> **Version :** 2.7 · **Dernière mise à jour :** 10 décembre 2026
+> **Version :** 2.8 · **Dernière mise à jour :** 10 décembre 2026
 >
 > **Convention de lecture** : `ivoirepedia` désigne l'identifiant du compte Alwaysdata. S'il diffère, remplacer cette valeur partout (hôtes, bases, chemins) — le raisonnement ne change pas.
 
@@ -781,10 +781,12 @@ interroge le disque distant : deux `stat` par affichage.
   tourne sont au §3. Elle ne peut être créée qu'avec une session
   d'administration ouverte ; le 10 décembre 2026, `~/admin/logs/jobs` n'existe
   pas et `crontab` est toujours refusé.
-- **Faire partir les courriels** (§8.6) : le destinataire d'alerte est renseigné,
-  mais `MAIL_MAILER=log` garde tout dans le journal et Mailjet refuse le relais
-  (`554 Relay access denied`). Tant que ce n'est pas réglé, ni l'alerte ni les
-  courriels de workflow n'atteignent une boîte.
+- **Le départ des courriels** (§8.6) : le réglage est fait — `sendmail` local,
+  expéditeur `ivoirepedia@alwaysdata.net`, destinataire d'alerte renseigné.
+  Vérifié sur le serveur le 10 décembre 2026 : `config('mail.default')` vaut
+  `sendmail`, et le relais Mailjet n'est plus utilisé. Il reste à constater
+  qu'un message arrive dans une boîte lue : la boîte du compte est la seule
+  disponible, et ce constat n'a pas été fait.
 - **Renseigner les clés du disque hors-site** (§8.5) : le code, les tests et
   `backup:offsite --check` sont prêts ; aucune clé n'existe et le compte de
   stockage reste à ouvrir.
@@ -794,6 +796,50 @@ interroge le disque distant : deux `stat` par affichage.
   livrés, mais la production sert encore le build précédent tant que
   `flutter build web --base-href=/` n'a pas été republié dans
   `backend/public/`.
+
+### 8.8 Surveillance : espace disque, silences et erreurs 500
+
+Trois choses se voient maintenant **sans SSH**, dans le panneau et par
+courriel :
+
+| Signal | Seuil | Où le lire |
+|---|---|---|
+| Espace libre du disque | `MONITORING_DISK_FLOOR`, 512 Mo par défaut | carte « Espace disque et base » de `/admin` |
+| Taille de la base | `MONITORING_DATABASE_MAX`, 1 Go par défaut | même carte |
+| Tâche planifiée muette | 10 minutes (`SchedulerHeartbeat::STALE_MINUTES`) | carte « Tâche planifiée » |
+| Rapport des sources | 7 jours (`SourceCheckReport::STALE_DAYS`) | écran Sources, carte « À traiter » |
+| Erreurs 500 | `MONITORING_ERROR_THRESHOLD`, 5 par heure | carte « À traiter » |
+
+**La carte « À traiter »** rassemble en haut du tableau de bord les sujets
+qui demandent un geste, avec un lien vers la carte ou l'écran concerné. Elle
+disparaît quand tout va bien.
+
+**Le courriel** part après la réponse (`WatchProduction`), au plus une fois par
+sujet et par 24 h : le marqueur `storage/app/private/monitoring/alerts.json`
+garde la date du dernier envoi. Trois sujets :
+
+- la **tâche planifiée** qui a un repère mais ne le rafraîchit plus ;
+- le **contrôle des sources** dont le rapport a plus de sept jours ;
+- les **erreurs 500** au-delà du seuil dans l'heure en cours
+  (`storage/app/private/monitoring/errors.json`, remis à zéro à chaque heure
+  UTC).
+
+Un repère **absent** n'envoie pas de courriel : c'est une installation à
+terminer, pas un incident, et `/admin` le dit déjà. Sans destinataire
+(`MONITORING_ALERT_EMAIL`, à défaut `BACKUP_ALERT_EMAIL`), tout reste dans
+`laravel.log` avec le préfixe `Surveillance :`.
+
+```bash
+MONITORING_ALERT_EMAIL=ivoirepedia@alwaysdata.net
+MONITORING_ALERT_COOLDOWN=86400          # 24 h entre deux alertes du même sujet
+MONITORING_DISK_FLOOR=536870912          # 512 Mo libres
+MONITORING_DATABASE_MAX=1073741824       # 1 Go de base
+MONITORING_ERROR_THRESHOLD=5             # 500 dans l'heure
+```
+
+Après un changement de ces valeurs : `cd ~/ivoirepedia/backend && php artisan
+config:clear && php artisan config:cache`. Les valeurs par défaut suffisent
+tant que rien n'est renseigné.
 
 ---
 

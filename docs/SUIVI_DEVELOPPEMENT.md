@@ -4,9 +4,45 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 2.14 · **Dernière mise à jour** : 10 décembre 2026
+**Version** : 2.15 · **Dernière mise à jour** : 10 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.44.1, PHP 8.4.28), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **311 tests backend (6 495 assertions)** et **97 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 672 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit rejoué en lecture seule le 9 décembre 2026 sur les 672 références, adresses archivées et pages source d'image comprises : **0 accueil** ; premier audit du 2 décembre sur les 36 fiches alors concernées) ; le contrôle HTTP des **990 références** des 492 articles publiés, relancé le 10 décembre 2026 après trois séries de remplacements, ne laisse **aucune adresse morte** (séances 228 à 233, les 53 refus de robots rouverts un par un le 10 décembre 2026) et se rejoue désormais par **`php artisan articles:check-sources`**, qui écrit la date du dernier contrôle ; cette date et la liste des adresses non joignables se lisent dans **le panneau, à l'écran Sources** (`/admin/sources`, séance 236). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site, racine de langue comprise comme `/fr` depuis la séance 217, et limitée depuis la séance 218 à une liste fermée de codes de langue — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 243 — 10 décembre 2026 · Espace disque, silences et erreurs 500 sous surveillance
+
+**Demandé** : surveiller l'espace disque et la taille de la base, avec un avertissement au-delà des seuils ; corriger `docs/DEPLOIEMENT.md` §8.7 sur le départ réel des courriels ; puis faire les autres suites proposées (alertes de silence, erreurs 500, carte unique « À traiter »).
+
+**Fait** :
+- `App\Support\StorageWatch` : octets libres et taille de la base (fichier pour SQLite, `information_schema` pour MySQL), seuils lus dans `config/monitoring.php` (`MONITORING_DISK_FLOOR` 512 Mo, `MONITORING_DATABASE_MAX` 1 Go ; 0 désactive). Carte « Espace disque et base » sur `/admin` : deux lignes, un bandeau rouge sous le seuil, et une phrase qui dit ce qu'un disque plein arrête en premier.
+- `App\Support\MonitoringAlerts` : trois sujets, un courriel chacun — tâche planifiée dont le repère existe mais a plus de dix minutes, rapport des sources de plus de sept jours, erreurs 500 au-delà de `MONITORING_ERROR_THRESHOLD` (5) dans l'heure. Un repère absent n'alerte pas : c'est une installation à terminer, pas un incident. Marqueur `storage/app/private/monitoring/alerts.json`, 24 h de repos par sujet, journal `Surveillance : …` sans destinataire.
+- `App\Support\ErrorWatch` : compteur 5xx par heure UTC (`monitoring/errors.json`), rempli par le middleware `WatchProduction` après la réponse, sans ralentir la requête.
+- `App\Mail\MonitoringAlert` et sa vue texte ; destinataire `MONITORING_ALERT_EMAIL`, à défaut `BACKUP_ALERT_EMAIL`.
+- Carte « À traiter » en haut de `/admin` : chaque sujet avec un lien vers sa carte ou l'écran Sources ; absente quand tout va bien. Ancres `#tache-planifiee`, `#sauvegardes`, `#espace`.
+- `docs/DEPLOIEMENT.md` : §8.7 corrigé (le serveur est en `sendmail`, la phrase sur `MAIL_MAILER=log` était fausse) ; nouvelle §8.8 avec le tableau des seuils, les variables et le marqueur d'alerte ; document en version 2.8.
+
+**Vérifié en local** : 15 tests ajoutés — `StorageWatchTest` (4), `MonitoringAlertsTest` (6), `WatchProductionTest` (1), `AdminStorageStatusTest` (2), `AdminProblemsTest` (2). `composer test` → **350 tests verts (6 664 assertions)** ; `composer format:check` → 252 fichiers ; `composer analyse` → « No errors ».
+
+**Prouvé sur le serveur** (`a77431c`, sonde en lecture seule : `silences()` sans `run()`, donc aucun courriel envoyé) :
+
+```
+Disque libre      : 1,4 To sur 3,4 To (plancher 512 Mo)
+Base de données   : 7 Mo (plafond 1 Go)
+Disque bas        : non
+Base trop grosse  : non
+Planificateur     : repère absent
+Rapport sources   : 2026-12-10T21:21:24+00:00 (périmé : non)
+Erreurs 500/heure : 0
+Sujets à alerter  : aucun
+Carte À traiter   : oui
+Carte espace      : oui
+  - La tâche planifiée n’a jamais tourné : aucune entrée ne part d’elle-même. Voir la carte
+```
+
+La carte est présente parce que le repère manque : c'est l'état vrai tant que la tâche du panneau n'existe pas. Aucun sujet d'alerte n'est actif, donc aucun courriel ne part. La page n'a pas été regardée dans un navigateur.
+
+**Reste** : créer la tâche du panneau (vous seul, §3) ; choisir un service de surveillance externe (§3 des suites) — le catalogue de services n'en propose aucun, et un site ne peut pas signaler sa propre panne ; constater qu'un courriel arrive dans une boîte lue ; les clés du disque hors-site.
 
 ---
 
