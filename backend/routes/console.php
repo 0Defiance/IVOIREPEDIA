@@ -25,3 +25,14 @@ Schedule::command('backup:run --keep=7')->dailyAt('03:30')->withoutOverlapping()
  * chaque envoi de lien, donc elle a lieu même sans la tâche planifiée du compte.
  */
 Schedule::command('tokens:purge')->dailyAt('04:10')->withoutOverlapping();
+
+/*
+ * Contrôle hebdomadaire des adresses de référence (App\Support\SourceChecker).
+ *
+ * Lundi 5 h : après le dump et la purge, avant la semaine de rédaction. La
+ * commande écrit son rapport, que le panneau lit à l'écran Sources ; un
+ * rapport de plus d'une semaine se voit donc à la date affichée. Un passage
+ * dure quelques minutes : `withoutOverlapping` empêche deux contrôles de se
+ * chevaucher si le réseau traîne.
+ */
+Schedule::command('articles:check-sources')->weeklyOn(1, '05:00')->withoutOverlapping();
