@@ -20,16 +20,35 @@
 - `DashboardController` ne lit plus que la date pour la carte « À traiter » : le rapport complet n'est décodé que sur `/admin/sources`.
 - `storeAgedSourceReport()` dans `AdminSourceCheckFallbackTest` écrit par `SourceCheckReport::store()`, comme la commande, au lieu de recopier le JSON à la main — sinon le marqueur gardait l'ancienne date.
 
-**Mesuré** (PHP 8.4 en CLI, rapport reconstitué à la taille de la production : 876 adresses, 271 Ko) :
+**Mesuré** (PHP 8.4 en CLI ; la requête est `$kernel->handle('/up')` puis `$app->terminate()`, callbacks de fin vidés entre deux mesures — sinon ils s'empilent et la boucle mesure N surveillances) :
 
 ```
-Surveillance seule (`silences()`), médiane       : 6,686 ms → 0,723 ms
-Requête `/up` complète, surveillance comprise   : 10,15 ms → 4,02 ms
+Local, rapport de 271 Ko (876 adresses toutes listées)
+  surveillance seule (`silences()`), médiane     : 6,686 ms → 0,723 ms
+  requête `/up` complète, surveillance comprise  : 10,15 ms → 4,02 ms
+
+Serveur, rapport réel de 11 116 octets
+  requête `/up` complète, surveillance comprise  : 3,16 ms → 1,98 ms
 ```
 
-La requête complète est mesurée dans un seul processus PHP : `$kernel->handle()` puis `$app->terminate()`, callbacks de fin vidés entre deux mesures (sinon ils s'empilent et la boucle mesure N surveillances). La sauvegarde quotidienne est neutralisée pendant la mesure : son lancement détaché n'existe pas sous Windows. Le gain vient de la suppression des décodages, pas du réseau.
+Le rapport local est plus lourd que celui de la production : la commande n'y liste que les adresses en défaut (36 sur 876), le jeu de mesure les listait toutes. La sauvegarde quotidienne est neutralisée pendant la mesure locale : son lancement détaché n'existe pas sous Windows. Le gain vient de la suppression des décodages, pas du réseau.
 
 **Vérifié en local** : 3 tests ajoutés à `MonitoringAlertsTest` — le marqueur reçoit la date ; le marqueur fait foi même quand le rapport est illisible ; un rapport antérieur au marqueur le remplit. `composer test` → **353 tests verts (6 672 assertions)** ; `composer format:check` → 252 fichiers ; `composer analyse` → « No errors ».
+
+**Prouvé sur le serveur** (`0b1a226`, sonde en lecture seule) :
+
+```
+marqueur       : 2026-12-10T21:21:24+00:00   (créé depuis le rapport existant)
+rapport        : 11116 octets
+périmé         : non
+sujets         : aucun
+carte traiter  : oui
+carte espace   : oui
+alerte sources : non
+/up            : 200
+```
+
+Le marqueur est né du rapport déjà présent, sans commande ni redéploiement de données ; la carte « À traiter » garde son seul motif (tâche planifiée jamais tournée) et le contrôle des sources n'est pas tenu pour périmé. La page n'a pas été regardée dans un navigateur.
 
 ---
 

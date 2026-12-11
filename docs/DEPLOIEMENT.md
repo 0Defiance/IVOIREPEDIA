@@ -830,13 +830,14 @@ terminer, pas un incident, et `/admin` le dit déjà. Sans destinataire
 `laravel.log` avec le préfixe `Surveillance :`.
 
 **Le coût par requête** : la surveillance tourne à chaque requête après la
-réponse, mais elle ne décode pas le rapport des sources (271 Ko en production).
-La date du dernier rapport est recopiée par `articles:check-sources` dans
-`storage/app/private/source-checks/last-check.at`, quelques octets, que la
-surveillance et `/admin` lisent. Un rapport écrit sans ce marqueur est lu une
-fois, puis le marqueur est créé : aucun ordre de déploiement particulier. Sur
-la machine de développement, une requête `/up` passe de 10,15 ms à 4,02 ms, et
-la surveillance seule de 6,69 ms à 0,72 ms.
+réponse, mais elle ne décode plus le rapport des sources (11 Ko en production
+le 10 décembre 2026, davantage quand beaucoup d'adresses échouent). La date du
+dernier rapport est recopiée par `articles:check-sources` dans
+`storage/app/private/source-checks/last-check.at`, quelques dizaines d'octets,
+que la surveillance et `/admin` lisent. Un rapport écrit sans ce marqueur est lu
+une fois, puis le marqueur est créé : aucun ordre de déploiement particulier.
+Sur le serveur, une requête `/up` passe de 3,16 ms à 1,98 ms ; sur la machine de
+développement, avec un rapport plus lourd (271 Ko), de 10,15 ms à 4,02 ms.
 
 ```bash
 MONITORING_ALERT_EMAIL=ivoirepedia@alwaysdata.net
