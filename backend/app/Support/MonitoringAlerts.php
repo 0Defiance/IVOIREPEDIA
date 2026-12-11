@@ -96,10 +96,11 @@ final class MonitoringAlerts
             ];
         }
 
-        $report = SourceCheckReport::read();
-        $checkedAt = $report['checked_at'] ?? null;
+        // Le rapport complet pèse des centaines de kilo-octets : la date seule
+        // suffit, et `staleSince()` la lit dans un marqueur de quelques octets.
+        $checkedAt = SourceCheckReport::staleSince();
 
-        if ($checkedAt !== null && SourceCheckReport::isStale()) {
+        if ($checkedAt !== null) {
             $silences['sources'] = [
                 'Le contrôle des sources n’a pas tourné depuis une semaine',
                 [

@@ -97,3 +97,39 @@ it('journalise sans destinataire mais n’envoie rien', function () {
     expect((new MonitoringAlerts(null))->run())->toBe(['scheduler']);
     Mail::assertNothingSent();
 });
+
+it('écrit la date du rapport à part, pour ne pas décoder tout le fichier', function () {
+    Storage::fake('local');
+
+    SourceCheckReport::store(['checked_at' => '2026-12-10T21:21:24+00:00']);
+
+    expect(Storage::disk('local')->get(SourceCheckReport::CHECKED_AT_PATH))
+        ->toBe('2026-12-10T21:21:24+00:00');
+});
+
+it('lit la date dans le marqueur, même si le rapport est illisible', function () {
+    Storage::fake('local');
+    $this->travelTo(Carbon::parse('2026-12-10 10:00:00'));
+
+    Storage::disk('local')->put(SourceCheckReport::PATH, 'pas du JSON');
+    Storage::disk('local')->put(SourceCheckReport::CHECKED_AT_PATH, '2026-12-09T05:00:00+00:00');
+
+    expect(SourceCheckReport::read())->toBeNull()
+        ->and(SourceCheckReport::checkedAt())->toBe('2026-12-09T05:00:00+00:00')
+        ->and(SourceCheckReport::staleSince())->toBeNull()
+        ->and(SourceCheckReport::isStale())->toBeFalse();
+});
+
+it('remplit le marqueur depuis un rapport écrit avant lui', function () {
+    Storage::fake('local');
+    $this->travelTo(Carbon::parse('2026-12-10 10:00:00'));
+
+    Storage::disk('local')->put(SourceCheckReport::PATH, (string) json_encode([
+        'checked_at' => '2026-12-08T05:00:00+00:00',
+        'urls' => 876,
+    ]));
+
+    expect(Storage::disk('local')->exists(SourceCheckReport::CHECKED_AT_PATH))->toBeFalse()
+        ->and(SourceCheckReport::checkedAt())->toBe('2026-12-08T05:00:00+00:00')
+        ->and(Storage::disk('local')->get(SourceCheckReport::CHECKED_AT_PATH))->toBe('2026-12-08T05:00:00+00:00');
+});

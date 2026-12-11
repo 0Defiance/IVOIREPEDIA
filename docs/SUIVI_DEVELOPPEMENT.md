@@ -4,9 +4,32 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 2.15 · **Dernière mise à jour** : 10 décembre 2026
+**Version** : 2.16 · **Dernière mise à jour** : 10 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.44.1, PHP 8.4.28), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **311 tests backend (6 495 assertions)** et **97 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 672 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit rejoué en lecture seule le 9 décembre 2026 sur les 672 références, adresses archivées et pages source d'image comprises : **0 accueil** ; premier audit du 2 décembre sur les 36 fiches alors concernées) ; le contrôle HTTP des **990 références** des 492 articles publiés, relancé le 10 décembre 2026 après trois séries de remplacements, ne laisse **aucune adresse morte** (séances 228 à 233, les 53 refus de robots rouverts un par un le 10 décembre 2026) et se rejoue désormais par **`php artisan articles:check-sources`**, qui écrit la date du dernier contrôle ; cette date et la liste des adresses non joignables se lisent dans **le panneau, à l'écran Sources** (`/admin/sources`, séance 236). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site, racine de langue comprise comme `/fr` depuis la séance 217, et limitée depuis la séance 218 à une liste fermée de codes de langue — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 244 — 10 décembre 2026 · La surveillance ne relit plus tout le rapport des sources
+
+**Demandé** : la surveillance s'exécute à chaque requête et relit tout le rapport des sources ; rendre ce contrôle bon marché, puis mesurer le coût d'une requête avant et après.
+
+**Fait** :
+- `SourceCheckReport::CHECKED_AT_PATH` (`source-checks/last-check.at`) : la date du dernier rapport vit dans un fichier de quelques octets, réécrit par `store()`. `checkedAt()` lit ce marqueur, `staleSince()` répond à la seule question de la surveillance (« la date est-elle périmée ? »). Un rapport écrit avant le marqueur est lu une fois, puis le marqueur prend le relais ; un rapport effacé efface aussi le marqueur.
+- `MonitoringAlerts` appelle `staleSince()` au lieu de `read()` puis `isStale()` — deux décodages du rapport par requête disparaissent.
+- `DashboardController` ne lit plus que la date pour la carte « À traiter » : le rapport complet n'est décodé que sur `/admin/sources`.
+- `storeAgedSourceReport()` dans `AdminSourceCheckFallbackTest` écrit par `SourceCheckReport::store()`, comme la commande, au lieu de recopier le JSON à la main — sinon le marqueur gardait l'ancienne date.
+
+**Mesuré** (PHP 8.4 en CLI, rapport reconstitué à la taille de la production : 876 adresses, 271 Ko) :
+
+```
+Surveillance seule (`silences()`), médiane       : 6,686 ms → 0,723 ms
+Requête `/up` complète, surveillance comprise   : 10,15 ms → 4,02 ms
+```
+
+La requête complète est mesurée dans un seul processus PHP : `$kernel->handle()` puis `$app->terminate()`, callbacks de fin vidés entre deux mesures (sinon ils s'empilent et la boucle mesure N surveillances). La sauvegarde quotidienne est neutralisée pendant la mesure : son lancement détaché n'existe pas sous Windows. Le gain vient de la suppression des décodages, pas du réseau.
+
+**Vérifié en local** : 3 tests ajoutés à `MonitoringAlertsTest` — le marqueur reçoit la date ; le marqueur fait foi même quand le rapport est illisible ; un rapport antérieur au marqueur le remplit. `composer test` → **353 tests verts (6 672 assertions)** ; `composer format:check` → 252 fichiers ; `composer analyse` → « No errors ».
 
 ---
 

@@ -113,7 +113,8 @@ class DashboardController extends Controller
             'databaseMax' => $storageWatch->databaseMax(),
         ];
 
-        $report = SourceCheckReport::read();
+        // Date seule : le rapport complet n'est décodé que sur `/admin/sources`.
+        $sourcesCheckedAt = SourceCheckReport::checkedAt();
 
         return view('admin.dashboard', [
             'counts' => $counts,
@@ -121,7 +122,7 @@ class DashboardController extends Controller
             'schedulerLastRun' => $schedulerLastRun,
             'schedulerStale' => $schedulerStale,
             'storage' => $storage,
-            'problems' => $this->problems($schedulerLastRun, $schedulerStale, $backup, $storage, $report['checked_at'] ?? null),
+            'problems' => $this->problems($schedulerLastRun, $schedulerStale, $backup, $storage, $sourcesCheckedAt),
             'queue' => $queue,
             'drafts' => $drafts,
             'quality' => $quality,
@@ -171,7 +172,7 @@ class DashboardController extends Controller
 
         // Un rapport absent n'est pas une panne : c'est un contrôle qui n'a
         // jamais tourné, déjà expliqué sur l'écran des sources.
-        if ($sourcesCheckedAt !== null && SourceCheckReport::isStale()) {
+        if ($sourcesCheckedAt !== null && SourceCheckReport::staleSince() !== null) {
             $problems[] = [
                 'text' => 'Le contrôle des sources date de plus de sept jours.',
                 'href' => route('admin.sources'),

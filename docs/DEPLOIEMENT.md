@@ -4,7 +4,7 @@
 >
 > **Complément local :** [`INSTALLATION.md`](INSTALLATION.md). **État réel :** [`SUIVI_DEVELOPPEMENT.md`](SUIVI_DEVELOPPEMENT.md).
 >
-> **Version :** 2.8 · **Dernière mise à jour :** 10 décembre 2026
+> **Version :** 2.9 · **Dernière mise à jour :** 10 décembre 2026
 >
 > **Convention de lecture** : `ivoirepedia` désigne l'identifiant du compte Alwaysdata. S'il diffère, remplacer cette valeur partout (hôtes, bases, chemins) — le raisonnement ne change pas.
 
@@ -828,6 +828,15 @@ Un repère **absent** n'envoie pas de courriel : c'est une installation à
 terminer, pas un incident, et `/admin` le dit déjà. Sans destinataire
 (`MONITORING_ALERT_EMAIL`, à défaut `BACKUP_ALERT_EMAIL`), tout reste dans
 `laravel.log` avec le préfixe `Surveillance :`.
+
+**Le coût par requête** : la surveillance tourne à chaque requête après la
+réponse, mais elle ne décode pas le rapport des sources (271 Ko en production).
+La date du dernier rapport est recopiée par `articles:check-sources` dans
+`storage/app/private/source-checks/last-check.at`, quelques octets, que la
+surveillance et `/admin` lisent. Un rapport écrit sans ce marqueur est lu une
+fois, puis le marqueur est créé : aucun ordre de déploiement particulier. Sur
+la machine de développement, une requête `/up` passe de 10,15 ms à 4,02 ms, et
+la surveillance seule de 6,69 ms à 0,72 ms.
 
 ```bash
 MONITORING_ALERT_EMAIL=ivoirepedia@alwaysdata.net

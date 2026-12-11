@@ -66,7 +66,7 @@ function makeFallbackArticle(array $urls): Article
 /** Rapport daté d'il y a `$days` jours, comme la commande l'écrit. */
 function storeAgedSourceReport(int $days, string $verdict = 'ok', string $url = 'https://exemple.test/ancienne'): void
 {
-    Storage::disk('local')->put(SourceCheckReport::PATH, (string) json_encode([
+    SourceCheckReport::store([
         'checked_at' => now()->subDays($days)->toIso8601String(),
         'checked_on' => now()->subDays($days)->toDateString(),
         'articles' => 492,
@@ -75,7 +75,7 @@ function storeAgedSourceReport(int $days, string $verdict = 'ok', string $url = 
         'results' => [$verdict => 1, 'ok' => 0, 'blocked' => 0, 'unavailable' => 0, 'unreachable' => 0],
         'problems' => [],
         'origin' => $url,
-    ]));
+    ]);
 }
 
 /** Note une tentative automatique à la date donnée, comme `SourceCheckFallback`. */
