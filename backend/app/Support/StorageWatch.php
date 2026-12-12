@@ -17,6 +17,11 @@ use Illuminate\Support\Facades\DB;
  */
 final class StorageWatch
 {
+    /** Taille mesurée une fois par instance : une requête `information_schema`. */
+    private ?int $databaseSize = null;
+
+    private bool $databaseMeasured = false;
+
     public function __construct(
         private readonly string $path,
         private readonly int $diskFloor = 0,
@@ -54,6 +59,18 @@ final class StorageWatch
      */
     public function databaseSize(): ?int
     {
+        if ($this->databaseMeasured) {
+            return $this->databaseSize;
+        }
+
+        $this->databaseMeasured = true;
+
+        return $this->databaseSize = $this->measureDatabase();
+    }
+
+    /** Mesure réelle : le fichier pour SQLite, `information_schema` ailleurs. */
+    private function measureDatabase(): ?int
+    {
         $connection = DB::connection();
 
         if ($connection->getDriverName() === 'sqlite') {
@@ -83,7 +100,17 @@ final class StorageWatch
 
     public function databaseLarge(): bool
     {
-        $size = $this->databaseSize();
+        return $this->databaseOver();
+    }
+
+    /**
+     * Juge une taille déjà connue : la surveillance garde la dernière mesure
+     * une heure (`MonitoringAlerts::databaseBytes()`), et la mesure coûte une
+     * requête `information_schema` — 255 ms sur MySQL en développement.
+     */
+    public function databaseOver(?int $bytes = null): bool
+    {
+        $size = $bytes ?? $this->databaseSize();
 
         return $size !== null && $this->databaseMax > 0 && $size >= $this->databaseMax;
     }

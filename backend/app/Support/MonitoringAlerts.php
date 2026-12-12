@@ -12,10 +12,20 @@ use Throwable;
 /**
  * Alertes de surveillance : ce qui se tait, et ce qui casse.
  *
- * Trois sujets, un courriel chacun :
+ * Cinq sujets, un courriel chacun :
  * - la tâche planifiée : un repère qui existe mais qui ne bouge plus ;
  * - le contrôle des sources : un rapport plus vieux que `STALE_DAYS` ;
- * - les erreurs 500 : plus de `threshold` dans l'heure en cours.
+ * - les erreurs 500 : plus de `threshold` dans l'heure en cours ;
+ * - le disque : moins d'octets libres que le plancher ;
+ * - la base : une taille au-dessus du plafond.
+ *
+ * Les deux derniers se jugent à partir de `StorageWatch` : une lecture de
+ * `stat` pour le disque, et pour la base une requête `information_schema` qui
+ * coûte des centaines de millisecondes. Elle n'est donc mesurée **qu'une fois
+ * par heure**, et le résultat dort dans `monitoring/database-size.json` :
+ * chaque requête ne paie qu'une lecture de fichier. Le panneau affiche déjà
+ * ces deux chiffres ; le courriel évite d'avoir à l'ouvrir pour s'en
+ * apercevoir.
  *
  * Un repère **absent** n'alerte pas : c'est une installation à terminer, pas
  * un incident, et `/admin` le dit déjà. Seule une panne qui succède à un
@@ -28,10 +38,17 @@ final class MonitoringAlerts
 {
     public const PATH = 'monitoring/alerts.json';
 
+    /** Dernière taille mesurée de la base, pour ne pas interroger `information_schema` à chaque visite. */
+    public const DATABASE_PATH = 'monitoring/database-size.json';
+
+    /** Secondes pendant lesquelles la taille de la base reste valable (1 h). */
+    public const DATABASE_TTL = 3600;
+
     public function __construct(
         private readonly ?string $to = null,
         private readonly int $cooldown = 86400,
         private readonly int $errorThreshold = 5,
+        private readonly ?StorageWatch $storage = null,
     ) {}
 
     public static function fromConfig(): self
@@ -42,13 +59,15 @@ final class MonitoringAlerts
             to: is_string($to) && $to !== '' ? $to : null,
             cooldown: max(3600, (int) config('monitoring.cooldown', 86400)),
             errorThreshold: max(0, (int) config('monitoring.errors.threshold', 5)),
+            storage: StorageWatch::fromConfig(),
         );
     }
 
     /**
      * Journalise et envoie les alertes dues.
      *
-     * @return array<int, string> clés des sujets alertés (`scheduler`, `sources`, `errors`)
+     * @return array<int, string> clés des sujets alertés (`scheduler`, `sources`,
+     *                            `errors`, `disk`, `database`)
      */
     public function run(?Carbon $now = null): array
     {
@@ -124,7 +143,73 @@ final class MonitoringAlerts
             ];
         }
 
+        // Deux chiffres de santé : ils annoncent une panne avant qu'elle
+        // n'arrive, et le site répond encore quand elle commence.
+        $storage = $this->storage ?? StorageWatch::fromConfig();
+
+        if ($storage->diskLow()) {
+            $silences['disk'] = [
+                'Le disque est presque plein',
+                [
+                    'Espace libre : '.StorageWatch::human($storage->free())
+                        .' (plancher '.StorageWatch::human($storage->diskFloor()).').',
+                    'Un disque plein arrête d’abord les sauvegardes, puis les sessions et les journaux.',
+                    'Le panneau montre les deux chiffres : /admin#espace.',
+                ],
+            ];
+        }
+
+        $databaseBytes = $this->databaseBytes($storage, $now);
+
+        if ($storage->databaseOver($databaseBytes)) {
+            $silences['database'] = [
+                'La base de données dépasse son plafond',
+                [
+                    'Taille : '.StorageWatch::human($databaseBytes)
+                        .' (plafond '.StorageWatch::human($storage->databaseMax()).').',
+                    'Une base qui grossit ainsi continue de répondre : c’est le moment d’élaguer.',
+                    'Le panneau montre les deux chiffres : /admin#espace.',
+                ],
+            ];
+        }
+
         return $silences;
+    }
+
+    /**
+     * Taille de la base : la mesure est réutilisée pendant une heure.
+     *
+     * `information_schema` coûte 255 ms sur MySQL en développement. À chaque
+     * requête, ce prix serait payé par chaque visite ; une fois par heure, il
+     * tombe dans le callback de fin, après la réponse. Une mesure qui rend
+     * `null` (base injoignable) est gardée elle aussi : sinon chaque visite
+     * retenterait la requête qui échoue.
+     */
+    private function databaseBytes(StorageWatch $storage, Carbon $now): ?int
+    {
+        $disk = Storage::disk('local');
+        $stored = $disk->exists(self::DATABASE_PATH)
+            ? json_decode((string) $disk->get(self::DATABASE_PATH), true)
+            : null;
+
+        if (is_array($stored) && isset($stored['at']) && is_string($stored['at'])) {
+            try {
+                if (Carbon::parse($stored['at'])->addSeconds(self::DATABASE_TTL)->gt($now)) {
+                    return is_int($stored['bytes'] ?? null) ? $stored['bytes'] : null;
+                }
+            } catch (Throwable) {
+                // Marqueur illisible : on mesure, comme s'il n'existait pas.
+            }
+        }
+
+        $bytes = $storage->databaseSize();
+
+        $disk->put(self::DATABASE_PATH, (string) json_encode([
+            'at' => $now->toIso8601String(),
+            'bytes' => $bytes,
+        ]));
+
+        return $bytes;
     }
 
     private function alertedRecently(string $key, Carbon $now): bool

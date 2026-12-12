@@ -7,10 +7,11 @@ return [
     | Surveillance de la production (docs/DEPLOIEMENT.md §8.8)
     |--------------------------------------------------------------------------
     |
-    | Trois signaux qui doivent se voir sans SSH : la tâche planifiée qui se
-    | tait, le contrôle des sources qui a plus d'une semaine, et les erreurs
-    | 500 répétées. Le panneau les montre ; ce réglage décide s'ils partent
-    | aussi par courriel.
+    | Cinq signaux qui doivent se voir sans SSH : la tâche planifiée qui se
+    | tait, le contrôle des sources qui a plus d'une semaine, les erreurs 500
+    | répétées, l'espace libre sous son plancher et la base au-dessus de son
+    | plafond. Le panneau les montre ; ce réglage décide s'ils partent aussi
+    | par courriel.
     |
     | Sans destinataire, les alertes restent dans `laravel.log`. Le
     | destinataire par défaut est celui de la sauvegarde : une seule adresse
@@ -24,7 +25,8 @@ return [
     'cooldown' => (int) env('MONITORING_ALERT_COOLDOWN', 86400),
 
     /*
-    | Espace disque et taille de la base, affichés sur `/admin`.
+    | Espace disque et taille de la base : affichés sur `/admin`, et envoyés
+    | par courriel sous les mêmes seuils (`MonitoringAlerts`).
     |
     | Un disque plein arrête d'abord les dumps, puis les sessions. Le plancher
     | de 512 Mo laisse de la place pour un dump, un déploiement et quelques
