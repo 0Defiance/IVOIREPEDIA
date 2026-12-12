@@ -4,7 +4,7 @@
 >
 > **Complément local :** [`INSTALLATION.md`](INSTALLATION.md). **État réel :** [`SUIVI_DEVELOPPEMENT.md`](SUIVI_DEVELOPPEMENT.md).
 >
-> **Version :** 2.9 · **Dernière mise à jour :** 10 décembre 2026
+> **Version :** 2.10 · **Dernière mise à jour :** 12 décembre 2026
 >
 > **Convention de lecture** : `ivoirepedia` désigne l'identifiant du compte Alwaysdata. S'il diffère, remplacer cette valeur partout (hôtes, bases, chemins) — le raisonnement ne change pas.
 
@@ -804,8 +804,8 @@ courriel :
 
 | Signal | Seuil | Où le lire |
 |---|---|---|
-| Espace libre du disque | `MONITORING_DISK_FLOOR`, 512 Mo par défaut | carte « Espace disque et base » de `/admin` |
-| Taille de la base | `MONITORING_DATABASE_MAX`, 1 Go par défaut | même carte |
+| Espace libre du disque | `MONITORING_DISK_FLOOR`, 512 Mo par défaut | carte « Espace disque et base » de `/admin`, et courriel |
+| Taille de la base | `MONITORING_DATABASE_MAX`, 1 Go par défaut | même carte, et courriel |
 | Tâche planifiée muette | 10 minutes (`SchedulerHeartbeat::STALE_MINUTES`) | carte « Tâche planifiée » |
 | Rapport des sources | 7 jours (`SourceCheckReport::STALE_DAYS`) | écran Sources, carte « À traiter » |
 | Erreurs 500 | `MONITORING_ERROR_THRESHOLD`, 5 par heure | carte « À traiter » |
@@ -816,13 +816,26 @@ disparaît quand tout va bien.
 
 **Le courriel** part après la réponse (`WatchProduction`), au plus une fois par
 sujet et par 24 h : le marqueur `storage/app/private/monitoring/alerts.json`
-garde la date du dernier envoi. Trois sujets :
+garde la date du dernier envoi. Cinq sujets :
 
 - la **tâche planifiée** qui a un repère mais ne le rafraîchit plus ;
 - le **contrôle des sources** dont le rapport a plus de sept jours ;
 - les **erreurs 500** au-delà du seuil dans l'heure en cours
   (`storage/app/private/monitoring/errors.json`, remis à zéro à chaque heure
-  UTC).
+  UTC) ;
+- le **disque** dont l'espace libre est sous `MONITORING_DISK_FLOOR` ;
+- la **base** dont la taille dépasse `MONITORING_DATABASE_MAX`.
+
+**Le prix des deux derniers** : le disque est relu à chaque requête — un `stat`,
+0,2 ms sur le serveur. La taille de la base coûte une requête
+`information_schema` : 255 ms sur le MySQL de développement, 0,8 ms sur la
+MariaDB de production. Elle n'est donc mesurée **qu'une fois par heure**, et le
+résultat dort dans `storage/app/private/monitoring/database-size.json` : chaque
+requête ne paie qu'une lecture de ce fichier. Une mesure vide (base
+injoignable, par exemple) est gardée elle aussi, sinon chaque visite relancerait
+la requête qui échoue. Mesuré le 12 décembre 2026 sur le serveur : une requête
+`/up` passe de 1,49 ms à 2,14–2,38 ms, et la surveillance de 0,55 ms à
+1,2–1,7 ms.
 
 Un repère **absent** n'envoie pas de courriel : c'est une installation à
 terminer, pas un incident, et `/admin` le dit déjà. Sans destinataire

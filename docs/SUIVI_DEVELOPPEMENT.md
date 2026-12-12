@@ -4,9 +4,51 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 2.16 · **Dernière mise à jour** : 10 décembre 2026
+**Version** : 2.17 · **Dernière mise à jour** : 12 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.44.1, PHP 8.4.28), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **311 tests backend (6 495 assertions)** et **97 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 672 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit rejoué en lecture seule le 9 décembre 2026 sur les 672 références, adresses archivées et pages source d'image comprises : **0 accueil** ; premier audit du 2 décembre sur les 36 fiches alors concernées) ; le contrôle HTTP des **990 références** des 492 articles publiés, relancé le 10 décembre 2026 après trois séries de remplacements, ne laisse **aucune adresse morte** (séances 228 à 233, les 53 refus de robots rouverts un par un le 10 décembre 2026) et se rejoue désormais par **`php artisan articles:check-sources`**, qui écrit la date du dernier contrôle ; cette date et la liste des adresses non joignables se lisent dans **le panneau, à l'écran Sources** (`/admin/sources`, séance 236). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site, racine de langue comprise comme `/fr` depuis la séance 217, et limitée depuis la séance 218 à une liste fermée de codes de langue — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 245 — 12 décembre 2026 · Le disque et la base préviennent par courriel
+
+**Demandé** : brancher les seuils du disque et de la base sur les alertes courriel, comme pour les erreurs 500, en réutilisant les valeurs déjà mesurées par `StorageWatch` ; ajouter le sujet et ses tests.
+
+**Fait** :
+- `MonitoringAlerts` porte deux sujets de plus, `disk` et `database` : espace libre sous `MONITORING_DISK_FLOOR`, taille de la base au-dessus de `MONITORING_DATABASE_MAX`. Même courriel, même repos de 24 h par sujet, même ligne `Surveillance :` au journal que les trois autres.
+- `StorageWatch::databaseOver(?int $bytes)` sépare le jugement de la mesure, pour que la surveillance puisse confier une taille déjà connue ; `databaseSize()` ne mesure plus qu'une fois par instance — le panneau l'appelait deux fois par affichage.
+- **La taille de la base n'est pas mesurée à chaque requête.** `information_schema` coûte 255 ms sur le MySQL de développement, 0,8 ms sur la MariaDB de production. `MonitoringAlerts::databaseBytes()` garde la dernière mesure une heure dans `storage/app/private/monitoring/database-size.json` ; chaque requête ne paie qu'une lecture de fichier. Une mesure vide (base injoignable) est gardée aussi, sinon chaque visite relancerait la requête qui échoue.
+- Le disque, lui, est relu à chaque requête : un `stat`, 0,2 ms sur le serveur. Le marqueur est lu par un seul `get()` (un `exists()` puis `get()` coûtaient deux appels système).
+
+**Vérifié en local** : 5 tests ajoutés à `MonitoringAlertsTest` — disque sous le plancher, base au-dessus du plafond (avec le marqueur écrit), taille gardée utilisée sans réinterroger la base, taille gardée de plus d'une heure remesurée, seuils à zéro qui n'alertent pas. `composer test` → **358 tests verts**, `composer format:check` → 252 fichiers, `composer analyse` → « No errors ».
+
+**Mesuré** (même sonde sur le même serveur, `$kernel->handle('/up')` puis `terminate()`, 11 tours, médiane ; déclencheur de sauvegarde neutralisé, callbacks de fin vidés entre deux tours) :
+
+```
+serveur, c2cbee1 (avant)          surveillance 0,549 ms   /up 1,49 ms
+serveur, efffa6c (après)          surveillance 1,24–1,71 ms   /up 2,14–2,38 ms
+  disque seul (stat)              0,16–0,21 ms
+  base seule (information_schema) 0,78–0,90 ms   (une fois par heure)
+  lecture du marqueur             0,37–0,59 ms
+local (MySQL), surveillance       0,72 ms (séance 244) → 1,06 ms
+```
+
+Le prix ajouté est donc de 0,6 à 0,9 ms par requête, sur un hébergement partagé : un `stat` et une lecture de fichier. La requête `information_schema` ne tombe qu'une fois par heure, dans le callback de fin, après la réponse.
+
+**Prouvé sur le serveur** (`ee8e1de` puis `efffa6c`, sonde en lecture seule : `silences()` seul, donc aucun courriel) :
+
+```
+disque libre       : 1,4 To (plancher 512 Mo)      disque bas : non
+base de données    : 6,9 Mo (plafond 1 Go)         base large : non
+sujets réels       : aucun
+seuil forcé disque : sujet disk présent
+seuil forcé base   : sujet database présent
+marqueur base      : {"at":"2026-12-12T03:39:27+00:00","bytes":7258112}
+```
+
+Les deux sujets s'activent quand le seuil est franchi ; avec les valeurs réelles, aucun ne s'active, donc aucun courriel ne part. Aucun courriel n'a été reçu dans une boîte : ce constat reste à faire.
+
+**Reste** : la tâche planifiée du panneau ; un service de surveillance externe ; constater la réception d'un courriel ; les clés du disque hors-site. Le panneau, lui, mesure encore la base à chaque affichage de `/admin` : il pourrait lire le même marqueur.
 
 ---
 
