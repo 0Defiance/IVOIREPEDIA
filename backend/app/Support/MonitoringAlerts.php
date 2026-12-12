@@ -188,9 +188,16 @@ final class MonitoringAlerts
     private function databaseBytes(StorageWatch $storage, Carbon $now): ?int
     {
         $disk = Storage::disk('local');
-        $stored = $disk->exists(self::DATABASE_PATH)
-            ? json_decode((string) $disk->get(self::DATABASE_PATH), true)
-            : null;
+
+        // Une seule lecture : `exists()` puis `get()` coûtaient deux appels
+        // système par requête pour le même fichier.
+        try {
+            $raw = (string) $disk->get(self::DATABASE_PATH);
+        } catch (Throwable) {
+            $raw = null;
+        }
+
+        $stored = $raw === null ? null : json_decode($raw, true);
 
         if (is_array($stored) && isset($stored['at']) && is_string($stored['at'])) {
             try {
