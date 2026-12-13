@@ -4,9 +4,27 @@
 > Chaque séance de travail ajoute une entrée datée.
 > Règle : ce journal, le dépôt local et le dépôt distant restent **au même niveau d'information**.
 
-**Version** : 2.18 · **Dernière mise à jour** : 13 décembre 2026
+**Version** : 2.19 · **Dernière mise à jour** : 13 décembre 2026
 
 **État en une phrase** : **IVOIREPEDIA est en ligne** sur son compte Alwaysdata dédié — Sprint 0 terminé et backend déployé (Laravel 13.44.1, PHP 8.4.28), le **site se lit en ligne à la racine du domaine** (`https://ivoirepedia.alwaysdata.net/` ; l'ancienne adresse `/site/` y redirige en 301) sur une API `/api/v1` qui sert articles, catégories, recherche, statistiques, histoire, frise, lieux et sources — ces routes vérifiées en production le 27 novembre 2026 ; le **Sprint 1 est fait** (comptes lecteurs : inscription, connexion par jeton, mot de passe oublié, rôles READER / CONTRIBUTOR / ADMIN) et le **panneau éditorial `/admin`** couvre tout le cycle d'un article (rédaction, modification, transitions de relecture, catégories, étiquettes, utilisateurs, messages de contact), sur **492 articles publiés** (403 biographies, 54 territoires, 30 sujets, 5 institutions) ; l'**éditeur d'article dans l'application** (Sprint 2) est livré — rédaction, sauvegarde automatique et dépôt en relecture depuis `/ecrire` — et **restent l'éditeur riche (`flutter_quill`), les contributions et discussions (Sprint 3)** et l'élargissement du contenu — le tout tenu par **311 tests backend (6 495 assertions)** et **97 tests Flutter**, avec une CI qui vérifie aussi le formatage Dart depuis la séance 124 ; enfin, **aucune des 672 références des 492 articles ne pointe plus vers l'accueil d'un site** (audit rejoué en lecture seule le 9 décembre 2026 sur les 672 références, adresses archivées et pages source d'image comprises : **0 accueil** ; premier audit du 2 décembre sur les 36 fiches alors concernées) ; le contrôle HTTP des **990 références** des 492 articles publiés, relancé le 10 décembre 2026 après trois séries de remplacements, ne laisse **aucune adresse morte** (séances 228 à 233, les 53 refus de robots rouverts un par un le 10 décembre 2026) et se rejoue désormais par **`php artisan articles:check-sources`**, qui écrit la date du dernier contrôle ; cette date et la liste des adresses non joignables se lisent dans **le panneau, à l'écran Sources** (`/admin/sources`, séance 236). Depuis la séance 159, **deux gardes distinctes** : `guard_precise_pages` (allumée) refuse à la publication et à la restauration toute source ou adresse d'image qui pointe l'accueil d'un site, racine de langue comprise comme `/fr` depuis la séance 217, et limitée depuis la séance 218 à une liste fermée de codes de langue — les **492 articles publiés la passent** ; `guard_publication` (éteinte) exigerait les jalons de presse, que seules 10 fiches sur 492 portent encore ; `guard_types` (séance 160) permet de l'allumer type par type pendant la campagne, et ses valeurs sont validées contre les types connus (séance 161). La campagne institutions est faite : dix jalons saisis au panneau, et la garde de presse est active sur `INSTITUTION` (séance 163). Le formulaire d'édition conserve désormais les blocs du corps (séance 164) ; 34 fiches ont été restaurées depuis les seeders (séance 165) et les 15 dernières reconstruites depuis leur texte publié (séance 166) : plus aucune fiche fusionnée.
+
+---
+
+## Séance 247 — 13 décembre 2026 · La feuille de route devient une proposition à long terme
+
+**Demandé** : compléter la feuille de route en un document complet de proposition à long terme.
+
+**Fait** : `docs/FEUILLE_DE_ROUTE_ENCYCLOPEDIE_INCLUSIVE.md` passe en version 2.0, de 360 à 30 sections :
+- **Définition opérationnelle** de « inclusive complète » en six critères mesurables (territoires, domaines, langues, oralité, accès, contribution).
+- **Quatre horizons** datés sur cinq ans : socle citable (2027), oral et accès léger (2027-2028), communauté et diffusion (2028-2029), échelle (2029-2031).
+- **Modèle éditorial cible** : quatre niveaux de relecture, règles de neutralité, biographies de personnes vivantes, savoirs restreints, corrections, images, conflits d'intérêts.
+- **Architecture cible** : ajouts de données par phase, évolution de la recherche, médias et seuil de bascule du stockage, exploitation.
+- **Sections nouvelles** : inclusion et accessibilité (WCAG 2.2 AA visé), stratégie de contenu avec seuils de couverture, gouvernance et reconnaissance, partenariats, économie sans chiffre inventé, cadre juridique, budgets techniques, dette, mesure, registre de risques, backlog de 40 tâches ordonnées, dix décisions ouvertes (Q-A à Q-J), annexes (glossaire, contrat API cible, liste de contrôle de phase).
+- Aucun montant financier n'est avancé : chaque poste est décrit par son déclencheur et son option sobre, avec devis à faire.
+
+**Vérifié** : les constats sur l'état du code restent ceux de la séance 246 (492 articles, 990 références, 358 tests backend, 97 tests Flutter ; absence de langue, d'audio, de hors-ligne et d'outils communautaires). Aucun comportement modifié : `composer test` → 358 tests verts, `composer format:check` → 252 fichiers, `composer analyse` → « No errors ».
+
+**Reste** : le document n'engage rien. Les décisions Q-A à Q-J demandent une réponse humaine ; la première langue, le consentement et le stockage audio conditionnent les phases 3 et 4. La prochaine séance proposée reste la phase 1 : référentiel de couverture, rapport, carte `/admin`, route `GET /api/v1/coverage`.
 
 ---
 
