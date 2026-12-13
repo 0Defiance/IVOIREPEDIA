@@ -63,6 +63,7 @@
 | Vision produit | Multilingue, sources orales, géolocalisation, hors-ligne (statuts ✅ 🟡 ❓) | `docs/IVOIREPEDIA_Document_de_Contextualisation.md` |
 | Revue de sécurité | En-têtes HTTP servis, checklist du §13 vérifiée en production, ce qui reste ouvert | `docs/SECURITE.md` |
 | Répertoire des sources | Où chercher l'information : institutions ivoiriennes, statistiques, patrimoine, archives, recherche, presse, droit, langues, images ; statut de chaque adresse | `docs/SOURCES_INFORMATION.md` |
+| Feuille de route | Vers une encyclopédie inclusive complète : comparaison avec Wikipédia, sept phases ordonnées, fonctionnalités, indicateurs, risques | `docs/FEUILLE_DE_ROUTE_ENCYCLOPEDIE_INCLUSIVE.md` |
 | Règle de travail | Définition de « fait », vérifications avant commit | `AGENTS.md` |
 
 ### 2.1 Divergences connues entre les documents (⚠️ à lire)
