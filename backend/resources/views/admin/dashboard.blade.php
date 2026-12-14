@@ -137,6 +137,41 @@
                 </p>
             </div>
 
+            <div class="card" id="couverture">
+                <h2>Couverture du référentiel</h2>
+                <p class="meta" style="margin:0 0 12px">
+                    @if ($coverage['calculated_at'] !== null)
+                        Calcul du {{ \Illuminate\Support\Carbon::parse($coverage['calculated_at'])->utc()->isoFormat('D MMMM YYYY à HH:mm') }} UTC
+                    @else
+                        Calcul du {{ $coverage['calculated_on'] }}
+                    @endif
+                    · {{ $coverage['published'] }} cible{{ $coverage['published'] > 1 ? 's' : '' }} couverte{{ $coverage['published'] > 1 ? 's' : '' }}
+                    sur {{ $coverage['targets'] }}
+                    ({{ number_format($coverage['percent'], 1, ',', ' ') }} %).
+                </p>
+
+                @if ($coverageDistricts === [])
+                    <div class="empty">
+                        <strong>Rien ne manque</strong>
+                        Tous les districts du référentiel ont leurs articles.
+                    </div>
+                @else
+                    <ul class="quality">
+                        @foreach ($coverageDistricts as $district)
+                            <li class="{{ $district['missing'] === $district['targets'] ? 'bad' : '' }}">
+                                <span>{{ $district['name'] }}</span>
+                                <span class="n">{{ $district['published'] }}/{{ $district['targets'] }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+
+                <p class="meta" style="margin:10px 0 0">
+                    Les cinq districts les plus incomplets.
+                    <a href="{{ route('admin.coverage') }}">Ouvrir la couverture</a>
+                </p>
+            </div>
+
             <div class="card" id="tache-planifiee">
                 <h2>Tâche planifiée</h2>
 

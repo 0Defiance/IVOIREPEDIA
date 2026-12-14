@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AccountJournalController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CoverageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\JournalController;
 use App\Http\Controllers\Admin\MessageController;
@@ -64,6 +65,10 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
 
         // Résultat du dernier contrôle des adresses de référence.
         Route::get('/sources', SourceCheckController::class)->name('sources');
+
+        // Couverture du référentiel : les articles attendus et les manques,
+        // par domaine et par district.
+        Route::get('/couverture', CoverageController::class)->name('coverage');
 
         // Messages du formulaire de contact public.
         Route::get('/messages', [MessageController::class, 'index'])->name('messages.index');

@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\ArticleController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\ContactController;
+use App\Http\Controllers\Api\V1\CoverageController;
 use App\Http\Controllers\Api\V1\DraftController;
 use App\Http\Controllers\Api\V1\HistoryController;
 use App\Http\Controllers\Api\V1\PlaceController;
@@ -84,6 +85,9 @@ Route::prefix('v1')->group(function () {
     // Bibliothèque des sources : toutes les références des articles publiés,
     // regroupées par institution.
     Route::get('/sources', SourcesController::class);
+
+    // Couverture du référentiel : les articles attendus et ceux qui manquent.
+    Route::get('/coverage', CoverageController::class);
 
     Route::get('/articles', [ArticleController::class, 'index']);
     // Avant `{slug}` : sinon « random » serait lu comme un titre d'article.

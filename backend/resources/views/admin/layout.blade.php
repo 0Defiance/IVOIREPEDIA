@@ -259,6 +259,9 @@
             <a href="{{ route('admin.sources') }}" class="{{ request()->routeIs('admin.sources') ? 'active' : '' }}">
                 <span class="dot"></span> Sources
             </a>
+            <a href="{{ route('admin.coverage') }}" class="{{ request()->routeIs('admin.coverage') ? 'active' : '' }}">
+                <span class="dot"></span> Couverture
+            </a>
             <a href="{{ route('admin.messages.index') }}" class="{{ request()->routeIs('admin.messages.*') ? 'active' : '' }}">
                 <span class="dot green"></span> Messages
             </a>

@@ -8,6 +8,7 @@ use App\Models\Article;
 use App\Models\EditorialAction;
 use App\Models\User;
 use App\Support\BackupWatch;
+use App\Support\CoverageReport;
 use App\Support\ErrorWatch;
 use App\Support\OffsiteBackups;
 use App\Support\SchedulerHeartbeat;
@@ -116,12 +117,25 @@ class DashboardController extends Controller
         // Date seule : le rapport complet n'est décodé que sur `/admin/sources`.
         $sourcesCheckedAt = SourceCheckReport::checkedAt();
 
+        // Couverture : le rapport enregistré s'il existe, sinon un calcul
+        // direct. La carte ne montre que les cinq districts les plus
+        // incomplets ; la liste complète est sur `/admin/couverture`.
+        $coverage = CoverageReport::fromFile()->current();
+        $coverageDistricts = collect($coverage['districts'])
+            ->filter(fn (array $district): bool => (int) $district['missing'] > 0)
+            ->sortBy([['percent', 'asc'], ['missing', 'desc'], ['name', 'asc']])
+            ->take(5)
+            ->values()
+            ->all();
+
         return view('admin.dashboard', [
             'counts' => $counts,
             'backup' => $backup,
             'schedulerLastRun' => $schedulerLastRun,
             'schedulerStale' => $schedulerStale,
             'storage' => $storage,
+            'coverage' => $coverage,
+            'coverageDistricts' => $coverageDistricts,
             'problems' => $this->problems($schedulerLastRun, $schedulerStale, $backup, $storage, $sourcesCheckedAt),
             'queue' => $queue,
             'drafts' => $drafts,
