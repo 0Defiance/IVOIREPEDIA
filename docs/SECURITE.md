@@ -3,7 +3,7 @@
 > **Objet :** état des règles de la section 13 du CONTEXT, en-têtes HTTP servis
 > en production, et ce qui reste ouvert avant une bêta publique.
 >
-> **Version :** 1.2 · **Dernière vérification en production :** 9 décembre 2026
+> **Version :** 1.3 · **Dernière vérification en production :** 18 décembre 2026
 > (site public `https://ivoirepedia.alwaysdata.net`, CSP bloquante en service) ·
 > **Compléments :** [`DEPLOIEMENT.md`](DEPLOIEMENT.md) §6 et §8,
 > [`SUIVI_DEVELOPPEMENT.md`](SUIVI_DEVELOPPEMENT.md) séance 136.
@@ -154,3 +154,35 @@ curl -s "$B/api/v1/search?q=%27%20OR%201%3D1--" | head -c 80    # JSON, pas d'er
 curl -s "$B/.env" | head -c 40                                  # coquille Flutter, pas le .env
 cd backend && composer audit --locked --no-interaction           # aucun avis
 ```
+
+---
+
+## 5. Incident alwaysdata du 15 décembre 2026
+
+Le 18 décembre 2026, alwaysdata a publié un bulletin confirmant une intrusion
+sur ses serveurs du 15 décembre 6 h 55 au 16 décembre vers 13 h 30 (heure de
+Paris) : toutes les données des serveurs étaient accessibles, une extraction
+ciblée de secrets est confirmée, aucune récupération de fichiers ni de bases
+n'est observée. Les jetons API clients ont été renouvelés automatiquement le
+17 décembre à 12 h 55. Bulletin :
+`https://help.alwaysdata.com/fr/blog/2026-12-18-security-bulletin-december-15-intrusion/`.
+
+**Mesures prises le 18 décembre 2026** :
+
+- `APP_KEY` renouvelée sur le serveur, cache de configuration reconstruit ;
+  sessions vidées (162 → 0) et jetons de réinitialisation supprimés ;
+- nouvelle paire SSH ed25519 testée puis mise à la place de l'ancienne clé de
+  déploiement ; l'ancienne clé privée est supprimée du poste ;
+- `.env` de production, `panel-backup.txt` et `abobo-backup.json` passés en
+  permissions `600` ;
+- contrôle de la production : 1 compte `ADMIN`, 0 jeton API, 0 session, aucun
+  fichier suivi modifié pendant la fenêtre d'intrusion ;
+- aucun secret n'est versionné : ni `.env`, ni clé privée, ni dans l'historique.
+
+**Mesures restantes, à la charge du propriétaire du compte** : changer le mot
+de passe alwaysdata et activer la 2FA ; changer le mot de passe MySQL de
+`ivoirepedia_app` puis reporter la nouvelle valeur dans les deux `.env` ;
+changer le mot de passe de la boîte `ivoirepedia@alwaysdata.net` ; changer le
+mot de passe du compte `/admin` ; retirer l'ancienne clé publique dans le
+panneau. Aucune clé Mailjet ni S3 n'est configurée : rien à renouveler de ce
+côté.

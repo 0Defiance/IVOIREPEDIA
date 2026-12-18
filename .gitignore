@@ -44,3 +44,7 @@ backend/database/*.sqlite-*
 
 # Sauvegardes locales (`tools/backup_db.py`)
 backups/
+
+# Fichiers temporaires locaux et base SQLite de développement (vide)
+backend/.tmp-*
+backend/ivoirepedia_dev
