@@ -6,7 +6,8 @@
 > **Version :** 1.3 · **Dernière vérification en production :** 18 décembre 2026
 > (site public `https://ivoirepedia.alwaysdata.net`, CSP bloquante en service) ·
 > **Compléments :** [`DEPLOIEMENT.md`](DEPLOIEMENT.md) §6 et §8,
-> [`SUIVI_DEVELOPPEMENT.md`](SUIVI_DEVELOPPEMENT.md) séance 136.
+> [`SUIVI_DEVELOPPEMENT.md`](SUIVI_DEVELOPPEMENT.md) séance 136,
+> [`PROTOCOLE_CYBERATTAQUE.md`](PROTOCOLE_CYBERATTAQUE.md).
 
 ---
 
