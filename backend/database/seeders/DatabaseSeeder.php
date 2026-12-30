@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             PublicContentSeeder::class,
             PersonalitiesSeeder::class,
             CityArticleSeeder::class,
+            TerritoryArticleSeeder::class,
         ]);
     }
 }

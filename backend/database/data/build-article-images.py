@@ -121,6 +121,50 @@ CHOICES = {
     "toumodi": ("1904 Toumodi. Le marché.jpg", "Le marché de Toumodi en 1904."),
     "vavoua": ("Enrée Préfecture Vavoua.JPG", "L'entrée de la préfecture de Vavoua."),
     "zouan-hounien": ("Zouan-Hounien - Panorama dalla gendarmeria - 2026 Piergiorgio Mariniello.jpg", "Panorama de Zouan-Hounien vu depuis la gendarmerie."),
+
+    # Série « Territoires de Côte d'Ivoire » : districts et régions, illustrés
+    # par une photographie vérifiée de leur chef-lieu ou d'un lieu de la
+    # circonscription. Le Folon et le Moronou restent sans image libre vérifiée.
+    "agneby-tiassa": ("La Mairie d’Agboville 04.jpg", "La mairie d'Agboville, chef-lieu de la région de l'Agnéby-Tiassa."),
+    "bafing": ("1906 poste de Touba.jpg", "Le poste de Touba en 1906, chef-lieu de la région du Bafing."),
+    "bagoue": ("RueBoundiali.jpg", "Une rue de Boundiali, chef-lieu de la région de la Bagoué."),
+    "bas-sassandra": ("San-Pédro pendant la CAN 2023 03.jpg", "San-Pédro, chef-lieu du district du Bas-Sassandra."),
+    "belier": ("1904 Toumodi. Le marché.jpg", "Le marché de Toumodi en 1904, chef-lieu de la région du Bélier."),
+    "bere": ("La montagne de la glissade.jpg", "La montagne de la glissade, site touristique de Mankono, chef-lieu de la région du Béré."),
+    "bounkani": ("Préfecture de Bouna en 2026 01.jpg", "La préfecture de Bouna, chef-lieu de la région du Bounkani."),
+    "cavally": ("Pontnzo.jpg", "Un pont sur le N'Zo, près de Guiglo, chef-lieu de la région du Cavally."),
+    "comoe": ("RCI-Abengourou-Cour Royale de l'Indénié.jpg", "La cour royale de l'Indénié, à Abengourou, chef-lieu du district de la Comoé."),
+    "denguele": ("Medersa Odienne.JPG", "Le centre d'éducation islamique d'Odienné, chef-lieu du district du Denguélé."),
+    "gbeke": ("Place de la paix de Bouaké (La promenade) 01.jpg", "La place de la Paix de Bouaké, chef-lieu de la région du Gbêkê."),
+    "gbokle": ("Pont Weygand de Sassandra en 2026 01.jpg", "Le pont Weygand de Sassandra en 2026, chef-lieu de la région du Gbôklé."),
+    "goh": ("Pharmaciegagnoa.JPG", "Une pharmacie à Gagnoa, chef-lieu de la région du Gôh."),
+    "goh-djiboua": ("Pharmaciegagnoa.JPG", "Une pharmacie à Gagnoa, chef-lieu du district du Gôh-Djiboua."),
+    "gontougo": ("Bondoukou Moske ap 001.jpg", "Une mosquée en terre de Bondoukou, chef-lieu de la région du Gontougo."),
+    "grands-ponts": ("Fort Faidherbe - Dabou - Côte d'Ivoire.jpg", "Le fort Faidherbe, à Dabou, chef-lieu de la région des Grands-Ponts."),
+    "guemon": ("Duékoué, Ouest de la Côte d'Ivoire.JPG", "Une vue de Duékoué, chef-lieu de la région du Guémon."),
+    "hambol": ("MosqueeKatiola.JPG", "La mosquée de Katiola, chef-lieu de la région du Hambol."),
+    "haut-sassandra": ("Rond-point de Daloa 02.jpg", "Le rond-point de Daloa en 2023, chef-lieu de la région du Haut-Sassandra."),
+    "iffou": ("Daoukro Prefecture de la ville.jpg", "La préfecture de Daoukro, chef-lieu de la région de l'Iffou."),
+    "indenie-djuablin": ("RCI-Abengourou-Cour Royale de l'Indénié.jpg", "La cour royale de l'Indénié, à Abengourou, chef-lieu de la région de l'Indénié-Djuablin."),
+    "kabadougou": ("Medersa Odienne.JPG", "Le centre d'éducation islamique d'Odienné, chef-lieu de la région du Kabadougou."),
+    "la-me": ("Le clocher de la mission catholique d'Adzopé.jpg", "Le clocher de la mission catholique d'Adzopé, chef-lieu de la région de La Mé."),
+    "lacs": ("Vue du pont ferroviaire de Dimbokro en janvier 2026 (2).jpg", "Vue du pont ferroviaire de Dimbokro en janvier 2026, chef-lieu du district des Lacs."),
+    "lagunes": ("Fort Faidherbe - Dabou - Côte d'Ivoire.jpg", "Le fort Faidherbe, à Dabou, chef-lieu du district des Lagunes."),
+    "loh-djiboua": ("Boulevard Divo.jpg", "Un boulevard de Divo, chef-lieu de la région du Lôh-Djiboua."),
+    "marahoue": ("Mairie de Bouaflé.jpg", "La mairie de Bouaflé, chef-lieu de la région de la Marahoué."),
+    "montagnes": ("Les cascades de Man.jpg", "Les cascades de Man, chef-lieu du district des Montagnes."),
+    "nawa": ("Paroisse Saints Martyrs de l'Ouganda de Soubré 1.JPG", "La paroisse des Saints-Martyrs-de-l'Ouganda, à Soubré, chef-lieu de la région de la Nawa."),
+    "nzi": ("Mairie de Dimbokro 01.jpg", "La mairie de Dimbokro, chef-lieu de la région du N'Zi."),
+    "poro": ("Place centrale Korhogo, photo.jpg", "La place centrale de Korhogo, chef-lieu de la région du Poro."),
+    "sassandra-marahoue": ("Rond-point de Daloa 02.jpg", "Le rond-point de Daloa en 2023, chef-lieu du district du Sassandra-Marahoué."),
+    "savanes": ("Place centrale Korhogo, photo.jpg", "La place centrale de Korhogo, chef-lieu du district des Savanes."),
+    "sud-comoe": ("Pousseur de wotro 02.jpg", "Un pousseur de wotro sur la lagune, à Aboisso, chef-lieu de la région du Sud-Comoé."),
+    "tchologo": ("Agent de l'état civil (Mairie de Ferkessédougou, Côte d'Ivoire) 02.jpg", "Le service d'état civil de la mairie de Ferkessédougou, chef-lieu de la région du Tchologo."),
+    "tonkpi": ("Les cascades de Man.jpg", "Les cascades de Man, chef-lieu de la région du Tonkpi."),
+    "vallee-du-bandaman": ("Place de la paix de Bouaké (La promenade) 01.jpg", "La place de la Paix de Bouaké, chef-lieu du district de la Vallée du Bandama."),
+    "woroba": ("Forêt de Seguela.jpg", "La forêt entre Séguéla et son aérodrome, chef-lieu du district du Woroba."),
+    "worodougou": ("Forêt de Seguela.jpg", "La forêt entre Séguéla et son aérodrome, chef-lieu de la région du Worodougou."),
+    "zanzan": ("Bondoukou Moske ap 001.jpg", "Une mosquée en terre de Bondoukou, chef-lieu du district du Zanzan."),
 }
 
 
@@ -147,6 +191,7 @@ CREDIT_FIX = {
     "le-bete": "Auteur inconnu",
     "independance-de-la-cote-d-ivoire": "Présence Congolaise",
     "samory-toure": "Joker-x",
+    "bafing": "Gallica - BnF",
 }
 
 # Largeur d'origine conservée pour les quatre fiches qui la portaient déjà :

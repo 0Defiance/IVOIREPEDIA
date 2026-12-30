@@ -754,6 +754,326 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Zouan-Hounien_-_Panorama_dalla_gendarmeria_-_2026_Piergiorgio_Mariniello.jpg',
     ],
 
+    'agneby-tiassa' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/La_Mairie_d%E2%80%99Agboville_04.jpg/1280px-La_Mairie_d%E2%80%99Agboville_04.jpg',
+        'alt' => 'La mairie d\'Agboville, chef-lieu de la région de l\'Agnéby-Tiassa.',
+        'credit' => 'Blessingedi76',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:La_Mairie_d%E2%80%99Agboville_04.jpg',
+    ],
+
+    'bafing' => [
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/d/dd/1906_poste_de_Touba.jpg',
+        'alt' => 'Le poste de Touba en 1906, chef-lieu de la région du Bafing.',
+        'credit' => 'Gallica - BnF',
+        'license' => 'CC BY 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:1906_poste_de_Touba.jpg',
+    ],
+
+    'bagoue' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/RueBoundiali.jpg/1280px-RueBoundiali.jpg',
+        'alt' => 'Une rue de Boundiali, chef-lieu de la région de la Bagoué.',
+        'credit' => 'Bound8',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:RueBoundiali.jpg',
+    ],
+
+    'bas-sassandra' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/San-P%C3%A9dro_pendant_la_CAN_2023_03.jpg/1280px-San-P%C3%A9dro_pendant_la_CAN_2023_03.jpg',
+        'alt' => 'San-Pédro, chef-lieu du district du Bas-Sassandra.',
+        'credit' => 'Dadrik',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:San-P%C3%A9dro_pendant_la_CAN_2023_03.jpg',
+    ],
+
+    'belier' => [
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/4/4d/1904_Toumodi._Le_march%C3%A9.jpg',
+        'alt' => 'Le marché de Toumodi en 1904, chef-lieu de la région du Bélier.',
+        'credit' => 'Pierre Citerne',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:1904_Toumodi._Le_march%C3%A9.jpg',
+    ],
+
+    'bere' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/La_montagne_de_la_glissade.jpg/1280px-La_montagne_de_la_glissade.jpg',
+        'alt' => 'La montagne de la glissade, site touristique de Mankono, chef-lieu de la région du Béré.',
+        'credit' => 'Bakary Bamba',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:La_montagne_de_la_glissade.jpg',
+    ],
+
+    'bounkani' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Pr%C3%A9fecture_de_Bouna_en_2026_01.jpg/1280px-Pr%C3%A9fecture_de_Bouna_en_2026_01.jpg',
+        'alt' => 'La préfecture de Bouna, chef-lieu de la région du Bounkani.',
+        'credit' => 'Dadrik',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Pr%C3%A9fecture_de_Bouna_en_2026_01.jpg',
+    ],
+
+    'cavally' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Pontnzo.jpg/1280px-Pontnzo.jpg',
+        'alt' => 'Un pont sur le N\'Zo, près de Guiglo, chef-lieu de la région du Cavally.',
+        'credit' => 'Zenman',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Pontnzo.jpg',
+    ],
+
+    'comoe' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/RCI-Abengourou-Cour_Royale_de_l%27Ind%C3%A9ni%C3%A9.jpg/1280px-RCI-Abengourou-Cour_Royale_de_l%27Ind%C3%A9ni%C3%A9.jpg',
+        'alt' => 'La cour royale de l\'Indénié, à Abengourou, chef-lieu du district de la Comoé.',
+        'credit' => 'WILLAV-FR',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:RCI-Abengourou-Cour_Royale_de_l%27Ind%C3%A9ni%C3%A9.jpg',
+    ],
+
+    'denguele' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Medersa_Odienne.JPG/1280px-Medersa_Odienne.JPG',
+        'alt' => 'Le centre d\'éducation islamique d\'Odienné, chef-lieu du district du Denguélé.',
+        'credit' => 'Zenman',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Medersa_Odienne.JPG',
+    ],
+
+    'gbeke' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Place_de_la_paix_de_Bouak%C3%A9_%28La_promenade%29_01.jpg/1280px-Place_de_la_paix_de_Bouak%C3%A9_%28La_promenade%29_01.jpg',
+        'alt' => 'La place de la Paix de Bouaké, chef-lieu de la région du Gbêkê.',
+        'credit' => 'Marc2taki',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Place_de_la_paix_de_Bouak%C3%A9_(La_promenade)_01.jpg',
+    ],
+
+    'gbokle' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Pont_Weygand_de_Sassandra_en_2026_01.jpg/1280px-Pont_Weygand_de_Sassandra_en_2026_01.jpg',
+        'alt' => 'Le pont Weygand de Sassandra en 2026, chef-lieu de la région du Gbôklé.',
+        'credit' => 'Néhémienathan',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Pont_Weygand_de_Sassandra_en_2026_01.jpg',
+    ],
+
+    'goh' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Pharmaciegagnoa.JPG/1280px-Pharmaciegagnoa.JPG',
+        'alt' => 'Une pharmacie à Gagnoa, chef-lieu de la région du Gôh.',
+        'credit' => 'Zenman',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Pharmaciegagnoa.JPG',
+    ],
+
+    'goh-djiboua' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Pharmaciegagnoa.JPG/1280px-Pharmaciegagnoa.JPG',
+        'alt' => 'Une pharmacie à Gagnoa, chef-lieu du district du Gôh-Djiboua.',
+        'credit' => 'Zenman',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Pharmaciegagnoa.JPG',
+    ],
+
+    'gontougo' => [
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/3c/Bondoukou_Moske_ap_001.jpg',
+        'alt' => 'Une mosquée en terre de Bondoukou, chef-lieu de la région du Gontougo.',
+        'credit' => 'Slav4|Ariel Palmon',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Bondoukou_Moske_ap_001.jpg',
+    ],
+
+    'grands-ponts' => [
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/0/05/Fort_Faidherbe_-_Dabou_-_C%C3%B4te_d%27Ivoire.jpg',
+        'alt' => 'Le fort Faidherbe, à Dabou, chef-lieu de la région des Grands-Ponts.',
+        'credit' => 'Wisi eu',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Fort_Faidherbe_-_Dabou_-_C%C3%B4te_d%27Ivoire.jpg',
+    ],
+
+    'guemon' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Du%C3%A9kou%C3%A9%2C_Ouest_de_la_C%C3%B4te_d%27Ivoire.JPG/1280px-Du%C3%A9kou%C3%A9%2C_Ouest_de_la_C%C3%B4te_d%27Ivoire.JPG',
+        'alt' => 'Une vue de Duékoué, chef-lieu de la région du Guémon.',
+        'credit' => 'Gillian Zouzoukov',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Du%C3%A9kou%C3%A9,_Ouest_de_la_C%C3%B4te_d%27Ivoire.JPG',
+    ],
+
+    'hambol' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/MosqueeKatiola.JPG/1280px-MosqueeKatiola.JPG',
+        'alt' => 'La mosquée de Katiola, chef-lieu de la région du Hambol.',
+        'credit' => 'Zenman',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:MosqueeKatiola.JPG',
+    ],
+
+    'haut-sassandra' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Rond-point_de_Daloa_02.jpg/1280px-Rond-point_de_Daloa_02.jpg',
+        'alt' => 'Le rond-point de Daloa en 2023, chef-lieu de la région du Haut-Sassandra.',
+        'credit' => 'Kzie45',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Rond-point_de_Daloa_02.jpg',
+    ],
+
+    'iffou' => [
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/d/d8/Daoukro_Prefecture_de_la_ville.jpg',
+        'alt' => 'La préfecture de Daoukro, chef-lieu de la région de l\'Iffou.',
+        'credit' => 'Mr2KM',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Daoukro_Prefecture_de_la_ville.jpg',
+    ],
+
+    'indenie-djuablin' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/RCI-Abengourou-Cour_Royale_de_l%27Ind%C3%A9ni%C3%A9.jpg/1280px-RCI-Abengourou-Cour_Royale_de_l%27Ind%C3%A9ni%C3%A9.jpg',
+        'alt' => 'La cour royale de l\'Indénié, à Abengourou, chef-lieu de la région de l\'Indénié-Djuablin.',
+        'credit' => 'WILLAV-FR',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:RCI-Abengourou-Cour_Royale_de_l%27Ind%C3%A9ni%C3%A9.jpg',
+    ],
+
+    'kabadougou' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Medersa_Odienne.JPG/1280px-Medersa_Odienne.JPG',
+        'alt' => 'Le centre d\'éducation islamique d\'Odienné, chef-lieu de la région du Kabadougou.',
+        'credit' => 'Zenman',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Medersa_Odienne.JPG',
+    ],
+
+    'la-me' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Le_clocher_de_la_mission_catholique_d%27Adzop%C3%A9.jpg/1280px-Le_clocher_de_la_mission_catholique_d%27Adzop%C3%A9.jpg',
+        'alt' => 'Le clocher de la mission catholique d\'Adzopé, chef-lieu de la région de La Mé.',
+        'credit' => 'Didierwiki',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Le_clocher_de_la_mission_catholique_d%27Adzop%C3%A9.jpg',
+    ],
+
+    'lacs' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Vue_du_pont_ferroviaire_de_Dimbokro_en_janvier_2026_%282%29.jpg/1280px-Vue_du_pont_ferroviaire_de_Dimbokro_en_janvier_2026_%282%29.jpg',
+        'alt' => 'Vue du pont ferroviaire de Dimbokro en janvier 2026, chef-lieu du district des Lacs.',
+        'credit' => 'Poro26',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Vue_du_pont_ferroviaire_de_Dimbokro_en_janvier_2026_(2).jpg',
+    ],
+
+    'lagunes' => [
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/0/05/Fort_Faidherbe_-_Dabou_-_C%C3%B4te_d%27Ivoire.jpg',
+        'alt' => 'Le fort Faidherbe, à Dabou, chef-lieu du district des Lagunes.',
+        'credit' => 'Wisi eu',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Fort_Faidherbe_-_Dabou_-_C%C3%B4te_d%27Ivoire.jpg',
+    ],
+
+    'loh-djiboua' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Boulevard_Divo.jpg/1280px-Boulevard_Divo.jpg',
+        'alt' => 'Un boulevard de Divo, chef-lieu de la région du Lôh-Djiboua.',
+        'credit' => 'Aman ADO',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Boulevard_Divo.jpg',
+    ],
+
+    'marahoue' => [
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/1/11/Mairie_de_Bouafl%C3%A9.jpg',
+        'alt' => 'La mairie de Bouaflé, chef-lieu de la région de la Marahoué.',
+        'credit' => 'Attreman',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Mairie_de_Bouafl%C3%A9.jpg',
+    ],
+
+    'montagnes' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Les_cascades_de_Man.jpg/1280px-Les_cascades_de_Man.jpg',
+        'alt' => 'Les cascades de Man, chef-lieu du district des Montagnes.',
+        'credit' => 'Sahi Tia',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Les_cascades_de_Man.jpg',
+    ],
+
+    'nawa' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9_1.JPG/1280px-Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9_1.JPG',
+        'alt' => 'La paroisse des Saints-Martyrs-de-l\'Ouganda, à Soubré, chef-lieu de la région de la Nawa.',
+        'credit' => 'Cyriac Gbogou',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Paroisse_Saints_Martyrs_de_l%27Ouganda_de_Soubr%C3%A9_1.JPG',
+    ],
+
+    'nzi' => [
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/d/db/Mairie_de_Dimbokro_01.jpg',
+        'alt' => 'La mairie de Dimbokro, chef-lieu de la région du N\'Zi.',
+        'credit' => 'Kod B',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Mairie_de_Dimbokro_01.jpg',
+    ],
+
+    'poro' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Place_centrale_Korhogo%2C_photo.jpg/1280px-Place_centrale_Korhogo%2C_photo.jpg',
+        'alt' => 'La place centrale de Korhogo, chef-lieu de la région du Poro.',
+        'credit' => 'LEGROGNON2015',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Place_centrale_Korhogo,_photo.jpg',
+    ],
+
+    'sassandra-marahoue' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Rond-point_de_Daloa_02.jpg/1280px-Rond-point_de_Daloa_02.jpg',
+        'alt' => 'Le rond-point de Daloa en 2023, chef-lieu du district du Sassandra-Marahoué.',
+        'credit' => 'Kzie45',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Rond-point_de_Daloa_02.jpg',
+    ],
+
+    'savanes' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Place_centrale_Korhogo%2C_photo.jpg/1280px-Place_centrale_Korhogo%2C_photo.jpg',
+        'alt' => 'La place centrale de Korhogo, chef-lieu du district des Savanes.',
+        'credit' => 'LEGROGNON2015',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Place_centrale_Korhogo,_photo.jpg',
+    ],
+
+    'sud-comoe' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Pousseur_de_wotro_02.jpg/1280px-Pousseur_de_wotro_02.jpg',
+        'alt' => 'Un pousseur de wotro sur la lagune, à Aboisso, chef-lieu de la région du Sud-Comoé.',
+        'credit' => 'Modjou',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Pousseur_de_wotro_02.jpg',
+    ],
+
+    'tchologo' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Agent_de_l%27%C3%A9tat_civil_%28Mairie_de_Ferkess%C3%A9dougou%2C_C%C3%B4te_d%27Ivoire%29_02.jpg/1280px-Agent_de_l%27%C3%A9tat_civil_%28Mairie_de_Ferkess%C3%A9dougou%2C_C%C3%B4te_d%27Ivoire%29_02.jpg',
+        'alt' => 'Le service d\'état civil de la mairie de Ferkessédougou, chef-lieu de la région du Tchologo.',
+        'credit' => 'Papischou',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Agent_de_l%27%C3%A9tat_civil_(Mairie_de_Ferkess%C3%A9dougou,_C%C3%B4te_d%27Ivoire)_02.jpg',
+    ],
+
+    'tonkpi' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Les_cascades_de_Man.jpg/1280px-Les_cascades_de_Man.jpg',
+        'alt' => 'Les cascades de Man, chef-lieu de la région du Tonkpi.',
+        'credit' => 'Sahi Tia',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Les_cascades_de_Man.jpg',
+    ],
+
+    'vallee-du-bandaman' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Place_de_la_paix_de_Bouak%C3%A9_%28La_promenade%29_01.jpg/1280px-Place_de_la_paix_de_Bouak%C3%A9_%28La_promenade%29_01.jpg',
+        'alt' => 'La place de la Paix de Bouaké, chef-lieu du district de la Vallée du Bandama.',
+        'credit' => 'Marc2taki',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Place_de_la_paix_de_Bouak%C3%A9_(La_promenade)_01.jpg',
+    ],
+
+    'woroba' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/For%C3%AAt_de_Seguela.jpg/1280px-For%C3%AAt_de_Seguela.jpg',
+        'alt' => 'La forêt entre Séguéla et son aérodrome, chef-lieu du district du Woroba.',
+        'credit' => 'Yacoubaibrahimkone',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:For%C3%AAt_de_Seguela.jpg',
+    ],
+
+    'worodougou' => [
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/For%C3%AAt_de_Seguela.jpg/1280px-For%C3%AAt_de_Seguela.jpg',
+        'alt' => 'La forêt entre Séguéla et son aérodrome, chef-lieu de la région du Worodougou.',
+        'credit' => 'Yacoubaibrahimkone',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:For%C3%AAt_de_Seguela.jpg',
+    ],
+
+    'zanzan' => [
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/3c/Bondoukou_Moske_ap_001.jpg',
+        'alt' => 'Une mosquée en terre de Bondoukou, chef-lieu du district du Zanzan.',
+        'credit' => 'Slav4|Ariel Palmon',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Bondoukou_Moske_ap_001.jpg',
+    ],
+
     'aboua-kouakou' => [
         'width' => 936,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/3f/Aboua_Kouakou.png',
