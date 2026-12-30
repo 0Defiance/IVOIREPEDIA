@@ -4,14 +4,18 @@
 La sélection ci-dessous est faite à la main à partir des candidats renvoyés
 par `fetch-article-images.py` : image de tête de l'article Wikipédia quand
 elle existe, sinon une photographie Commons du sujet ou du lieu concerné.
-Chaque entrée garde le fichier d'origine, sa page de description, sa licence
-et son auteur, pour que la mention affichée sous l'image soit vérifiable.
+Les portraits des biographies viennent de `biography-images.json`, écrit par
+`fetch-biography-images.py` avec la même méthode. Chaque entrée garde le
+fichier d'origine, sa page de description, sa licence et son auteur, pour que
+la mention affichée sous l'image soit vérifiable.
 
 Usage : python database/data/build-article-images.py
 """
 
 import json
 import os
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -20,14 +24,27 @@ UA = "Ivoirepedia/1.0 (encyclopedie libre; contact: ivoirepedia@alwaysdata.net)"
 
 # slug -> (fichier Commons, texte alternatif)
 CHOICES = {
-    "abidjan": ("Abidjan Plateau.png", "Le quartier du Plateau et ses tours, cœur des affaires d'Abidjan."),
+    "abidjan": ("WikiConvFr23 à Abidjan en Cote d'Ivoire vue panoramique de la ville du Plateau depuis Grand Hotel.jpg", "Vue panoramique du Plateau depuis le Grand Hôtel, à Abidjan."),
+    "cocody": ("Abidjan Cocody view 14226838979.jpg", "Vue de la commune de Cocody, à Abidjan."),
+    "koumassi": ("Gand carrefoure de Koumassi A 01.jpg", "Le grand carrefour de Koumassi après les travaux de réhabilitation."),
+    "le-plateau": ("Le Plateau depuis Treichville – Abidjan.jpg", "Le Plateau vu depuis Treichville, de l'autre côté de la lagune Ébrié."),
+    "marcory": ("Abidjan depuis le Liva Novotel.jpg", "Vue de la commune de Marcory depuis le Liva Novotel, à Abidjan."),
+    "treichville": ("Pont de Gaulle et Treichville, Abidjan.jpg", "Le pont Charles-de-Gaulle et Treichville, à Abidjan."),
+    "abobo": ("Mairie Abobo.jpg", "La mairie d'Abobo, sur l'avenue qui traverse le centre de la commune."),
+    "adjame": ("Rond-point Liberté Adjamé.jpg", "Le rond-point de la Liberté, au cœur d'Adjamé."),
+    "anyama": ("Boulevard Mohamed VI( Anyama).jpg", "Le boulevard Mohamed-VI, l'un des axes d'Anyama."),
+    "attecoube": ("Entrée du Sanctuaire Marial d'Attécoubé.JPG", "L'entrée du sanctuaire marial d'Attécoubé."),
+    "bingerville": ("La sablière.jpg", "Une allée de la sablière, à Bingerville."),
+    "port-bouet": ("Le paysage en mouvement de la commune de Port-Bouet.jpg", "Le paysage en mouvement de la commune de Port-Bouët."),
+    "songon": ("Bléssoué Agban d'Adiapoté (Songon).JPG", "Bléssoué Agban d'Adiapoté, dans la commune de Songon."),
+    "yopougon": ("Carrefour Saint André Yopougon SICOGI.jpg", "Le carrefour Saint-André, à Yopougon SICOGI."),
     "ahmadou-kourouma": ("Ahmadou Kourouma-FIG 2000 (3).jpeg", "L'écrivain Ahmadou Kourouma au Festival international de géographie de 2000."),
     "alassane-ouattara": ("Alassane Ouattara UNESCO 09-2011.jpg", "Alassane Ouattara en 2011, à l'Unesco."),
     "alpha-blondy": ("Alpha Blondy 013 Tilburg.jpg", "Alpha Blondy en concert à Tilburg."),
     "assemblee-nationale": ("Le Plateau depuis le Pont ADO – Abidjan.jpg", "Le Plateau, quartier des institutions à Abidjan, vu depuis le pont Alassane-Ouattara."),
     "attieke": ("Plat attiéké.jpg", "Une assiette d'attiéké servie avec du poisson et des tomates."),
-    "basilique-notre-dame-de-la-paix": ("Basilique Notre-Dame de la Paix Yamoussoukro.jpg", "La basilique Notre-Dame-de-la-Paix de Yamoussoukro et ses colonnades."),
-    "bouake": ("Bouaké Collage.jpg", "Vues de Bouaké."),
+    "basilique-notre-dame-de-la-paix": ("Basilique notre Dame de la Paix de Yamoussoukro 1.jpg", "La basilique Notre-Dame-de-la-Paix de Yamoussoukro."),
+    "bouake": ("Place de la paix de Bouaké (La promenade) 01.jpg", "La place de la Paix de Bouaké et sa promenade."),
     "conseil-constitutionnel": ("PlateauSudAbidjanApril2016.JPG", "Immeubles du Plateau, à Abidjan, où siègent les institutions de la République."),
     "constitution-ivoirienne-de-2016": ("Drapeau ivoirien sur le rocher des amoureux, une plage de San-Pédro 01.jpg", "Le drapeau ivoirien flottant sur la plage du rocher des amoureux, à San-Pédro."),
     "coup-d-etat-de-1999": ("Robert Guéï 2.jpg", "Le général Robert Guéï, chef de l'État ivoirien de décembre 1999 à octobre 2000."),
@@ -37,7 +54,7 @@ CHOICES = {
     "grand-bassam": ("Entrée du palais royal de Grand-Bassam.jpg", "L'entrée du palais royal de Grand-Bassam."),
     "henri-konan-bedie": ("Henri Konan Bédié (P001954018AH).jpg", "Henri Konan Bédié."),
     "independance-de-la-cote-d-ivoire": ("Félix Houphouët-Boigny in 1958.jpg", "Félix Houphouët-Boigny en 1958, deux ans avant l'indépendance du pays."),
-    "korhogo": ("Rue de Korhogo.jpg", "Une rue de Korhogo."),
+    "korhogo": ("Place centrale Korhogo, photo.jpg", "La place centrale de Korhogo."),
     "l-anacarde": ("Cashew nut tree Anacardium occidentale with unripe cashew apples and nuts at Goa DSCF0333 (8).JPG", "Un anacardier portant des noix de cajou encore vertes."),
     "l-hevea": ("Rubber tapping 3.jpg", "Saignée d'un hévéa : le latex coule dans un godet."),
     "la-brvm": ("BRVM.jpg", "Le siège de la Bourse régionale des valeurs mobilières à Abidjan."),
@@ -85,13 +102,17 @@ CHOICES = {
     "bouna": ("Préfecture de Bouna en 2026 01.jpg", "La préfecture de Bouna."),
     "boundiali": ("RueBoundiali.jpg", "Une rue de Boundiali."),
     "dabou": ("Fort Faidherbe - Dabou - Côte d'Ivoire.jpg", "Le fort Faidherbe, à Dabou."),
-    "daloa": ("Préfecture de Daloa.jpg", "La préfecture de Daloa."),
-    "danane": ("Pont entre Danané et Man (Côte d'Ivoire) - btv1b10120161v (1 of 2).jpg", "Un pont sur la route entre Danané et Man, photographié au début du XXe siècle."),
+    "daloa": ("Rond-point de Daloa 02.jpg", "Le rond-point de Daloa en 2023."),
+    "danane": ("Pont entre Danané et Man (Côte d'Ivoire) - btv1b10120161v (1 of 2).jpg", "Un pont sur la route entre Danané et Man, photographié au XXe siècle."),
     "daoukro": ("Daoukro Prefecture de la ville.jpg", "La préfecture de Daoukro."),
-    "divo": ("La place de la réconciliation de la ville de Divo.jpg", "La place de la réconciliation, à Divo."),
+    "divo": ("Boulevard Divo.jpg", "Un boulevard de Divo."),
     "duekoue": ("Duékoué, Ouest de la Côte d'Ivoire.JPG", "Une vue de Duékoué, dans l'ouest de la Côte d'Ivoire."),
     "ferkessedougou": ("Agent de l'état civil (Mairie de Ferkessédougou, Côte d'Ivoire) 02.jpg", "Le service d'état civil de la mairie de Ferkessédougou."),
     "gagnoa": ("Pharmaciegagnoa.JPG", "Une pharmacie à Gagnoa."),
+    "sinfra": ("Image d'entrée de la mairie de Sinfra.jpg", "L'entrée de la mairie de Sinfra."),
+    "agnibilekrou": ("Mosqué à Agnibilékro en 2026.jpg", "La mosquée d'Agnibilékrou, à l'entrée de la ville."),
+    "lakota": ("Lougah1.JPG", "Le mausolée de François Lougah, près de Lakota."),
+    "seguela": ("Forêt de Seguela.jpg", "La forêt entre la ville de Séguéla et son aérodrome."),
     "guiglo": ("Pontnzo.jpg", "Un pont sur le N'Zo, près de Guiglo."),
     "issia": ("Hôtel le Versant, Issia.jpg", "L'hôtel Le Versant, à Issia."),
     "katiola": ("MosqueeKatiola.JPG", "La mosquée de Katiola."),
@@ -106,20 +127,35 @@ CHOICES = {
 def api(params):
     query = urllib.parse.urlencode(params)
     request = urllib.request.Request(f"{COMMONS}?{query}", headers={"User-Agent": UA})
-    with urllib.request.urlopen(request, timeout=40) as response:
-        return json.load(response)
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(request, timeout=40) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            if error.code != 429 or attempt == 4:
+                raise
+            time.sleep(10 * (attempt + 1))
+    raise RuntimeError("API indisponible")
 
 
 # Quelques fiches Commons donnent un champ « auteur » illisible (pseudo en
 # écriture khmère, doublon « Unknown authorUnknown author »). La mention
 # affichée est corrigée à la main, sans changer la licence ni la source.
 CREDIT_FIX = {
-    "abidjan": "Wikimedia Commons",
     "laurent-gbagbo": "Auteur inconnu",
     "le-baoule": "Auteur inconnu",
     "le-bete": "Auteur inconnu",
     "independance-de-la-cote-d-ivoire": "Présence Congolaise",
     "samory-toure": "Joker-x",
+}
+
+# Largeur d'origine conservée pour les quatre fiches qui la portaient déjà :
+# elle permet à l'API de servir la vignette 960 px au lieu du 1280 px.
+WIDTHS = {
+    "grand-bassam": 3840,
+    "korhogo": 3200,
+    "le-zaouli": 681,
+    "man": 4424,
 }
 
 
@@ -161,6 +197,7 @@ def main():
                 "page": info.get("descriptionurl"),
                 "license": strip_html((values.get("LicenseShortName") or {}).get("value")),
                 "artist": strip_html((values.get("Artist") or {}).get("value")),
+                "credit": strip_html((values.get("Credit") or {}).get("value")),
             }
 
     missing = []
@@ -171,7 +208,37 @@ def main():
             missing.append(slug)
             print(f"!! {slug} : métadonnées incomplètes ({file})")
             continue
-        entries.append((slug, details["url"], alt, CREDIT_FIX.get(slug, details["artist"]), details["license"], details["page"]))
+        entries.append({
+            "slug": slug,
+            "url": details["url"],
+            "width": WIDTHS.get(slug),
+            "alt": alt,
+            "credit": CREDIT_FIX.get(slug, details["artist"] or details["credit"] or "Wikimedia Commons"),
+            "license": details["license"],
+            "page": details["page"],
+        })
+
+    # Illustrations de biographies : image de tête de la notice Wikipédia
+    # francophone, auxquelles s'ajoutent quelques portraits choisis sur
+    # Commons. La sélection est figée dans `biography-images.json` par
+    # `fetch-biography-images.py` (licence, auteur et page vérifiés).
+    bio_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "biography-images.json")
+    if os.path.exists(bio_path):
+        with open(bio_path, encoding="utf-8") as handle:
+            biographies = json.load(handle)
+        for slug in sorted(biographies):
+            if slug in CHOICES:
+                continue
+            item = biographies[slug]
+            entries.append({
+                "slug": slug,
+                "url": item["url"],
+                "width": item.get("width"),
+                "alt": item["alt"],
+                "credit": item["credit"],
+                "license": item["license"],
+                "page": item["page"],
+            })
 
     lines = [
         "<?php",
@@ -191,13 +258,15 @@ def main():
         "return [",
         "",
     ]
-    for slug, url, alt, artist, license_name, page in entries:
-        lines.append(f"    '{slug}' => [")
-        lines.append(f"        'url' => '{url}',")
-        lines.append(f"        'alt' => {php_string(alt)},")
-        lines.append(f"        'credit' => {php_string(artist)},")
-        lines.append(f"        'license' => '{license_name}',")
-        lines.append(f"        'page' => '{page}',")
+    for entry in entries:
+        lines.append(f"    '{entry['slug']}' => [")
+        if entry["width"]:
+            lines.append(f"        'width' => {entry['width']},")
+        lines.append(f"        'url' => '{entry['url']}',")
+        lines.append(f"        'alt' => {php_string(entry['alt'])},")
+        lines.append(f"        'credit' => {php_string(entry['credit'])},")
+        lines.append(f"        'license' => '{entry['license']}',")
+        lines.append(f"        'page' => '{entry['page']}',")
         lines.append("    ],")
         lines.append("")
     lines.append("];")
