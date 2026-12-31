@@ -20,7 +20,9 @@
 
 **Déploiement** : le 31 décembre 2026, le serveur est passé de `c197e9c` à **`0cc98cb`** (`git pull --ff-only`, `composer install --no-dev --optimize-autoloader`, `php artisan migrate --force` → « Nothing to migrate », `php artisan optimize:clear`, puis `php artisan db:seed --class=PersonalitiesSeeder --force` en **7 234 ms**, `php artisan articles:attach-images` → **109 articles illustrés, 403 déjà à jour**, et caches `config`, `route` et `view` reconstruits). La base compte **825 articles publiés dont 512 illustrés** : 694 biographies dont 389 illustrées (291 ministres dont 109 illustrés), 96 territoires dont 88 illustrés, 30 sujets et 5 institutions tous illustrés. L'API de production répond 200 pour `amadou-kone-ministre` (type Biographie, infobox « Amadou Koné (homme politique) », 19 références, image), `mohamed-diawara` (6 références, aucune vers Wikipédia) et `sansan-kambile` (16 références, image) ; la liste `biographies-ministres` annonce **291 articles** ; la page d'accueil répond 200.
 
-**Reste** : le rendu des nouvelles pages ministres dans le navigateur n'a pas été regardé ; la base de développement distante n'a pas été re-seedée jusqu'au bout (seeder encore en cours sur cette base très lente au moment de la clôture, la production étant à jour) ; le serveur sert `0cc98cb`.
+**Base de développement** : `ivoirepedia_dev` a été complétée le 31 décembre 2026 en lançant `PersonalitiesSeeder` depuis le serveur Alwaysdata, avec la configuration MySQL limitée explicitement à `ivoirepedia_dev` (même compte, base vérifiée avant et après) : les **291 ministres** sont présents et étiquetés `biographies-ministres` — 0 manquant, 0 doublon, 0 sans référence, 0 texte de moins de 200 caractères — et la base compte **694 biographies**. La production reste inchangée : **825 articles dont 512 illustrés** et **291 ministres**.
+
+**Reste** : le rendu des nouvelles pages ministres dans le navigateur n'a pas été regardé ; le serveur sert `0cc98cb`.
 
 ---
 
