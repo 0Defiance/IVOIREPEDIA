@@ -44,11 +44,14 @@ EXTRA_FILES = {
 # Portraits officiels publiés sur des sites du programme gouv.ci. Leurs
 # mentions légales offrent les contenus sous licence ouverte, avec le crédit
 # par défaut du pôle de production photographique des services gouvernementaux.
+# Les fichiers sont copiés dans public/images/portraits/ et servis par notre
+# domaine, car les sites gouv.ci n'autorisent pas leur lecture directe depuis
+# l'application web (absence d'en-tête CORS).
 GOUV_CI_CREDIT = "Pôle de production photographique des services gouvernementaux"
 GOUV_CI_LICENSE = "Licence ouverte gouv.ci"
 GOUV_CI_PORTRAITS = {
     "abdoulaye-sawadogo": {
-        "url": "https://agriculture.gouv.ci/uploads/ministre/173650431228.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/abdoulaye-sawadogo.jpg",
         "width": 1222,
         "alt": "Photographie d’Abdoulaye Sawadogo.",
         "credit": GOUV_CI_CREDIT,
@@ -56,7 +59,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://agriculture.gouv.ci/anciens-ministres",
     },
     "abou-bamba": {
-        "url": "https://www.gouv.ci/uploads/gouvernement/176920299166.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/abou-bamba.jpg",
         "width": 350,
         "alt": "Photographie d’Abou Bamba.",
         "credit": GOUV_CI_CREDIT,
@@ -64,7 +67,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.gouv.ci/gouvernement",
     },
     "adama-dosso": {
-        "url": "https://www.gouv.ci/uploads/gouvernement/176920195685.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/adama-dosso.jpg",
         "width": 350,
         "alt": "Photographie d’Adama Dosso.",
         "credit": GOUV_CI_CREDIT,
@@ -72,7 +75,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.gouv.ci/gouvernement",
     },
     "adje-silas-metch": {
-        "url": "https://www.gouv.ci/uploads/gouvernement/176920032624.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/adje-silas-metch.jpg",
         "width": 350,
         "alt": "Photographie d’Adjé Silas Metch.",
         "credit": GOUV_CI_CREDIT,
@@ -80,7 +83,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.gouv.ci/gouvernement",
     },
     "albert-kakou-tiapani": {
-        "url": "https://www.environnement.gouv.ci/uploads/ministre/177020665672.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/albert-kakou-tiapani.jpg",
         "width": 180,
         "alt": "Photographie d’Albert Kakou Tiapani.",
         "credit": GOUV_CI_CREDIT,
@@ -88,15 +91,15 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.environnement.gouv.ci/anciens-ministres",
     },
     "amadou-thiam": {
-        "url": "https://communication.gouv.ci/uploads/ministre/172113742577.jpg",
-        "width": 3947,
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/amadou-thiam.jpg",
+        "width": 1280,
         "alt": "Photographie d’Amadou Thiam.",
         "credit": GOUV_CI_CREDIT,
         "license": GOUV_CI_LICENSE,
         "page": "https://communication.gouv.ci/anciens-ministres",
     },
     "anaky-kobena": {
-        "url": "https://web.transports.gouv.ci/uploads/ministre/179430175692.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/anaky-kobena.jpg",
         "width": 378,
         "alt": "Photographie d’Anaky Kobéna.",
         "credit": GOUV_CI_CREDIT,
@@ -104,7 +107,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://web.transports.gouv.ci/anciens-ministres",
     },
     "bernard-kini-comoe": {
-        "url": "https://www.gouv.ci/uploads/gouvernement/176920254960.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/bernard-kini-comoe.jpg",
         "width": 350,
         "alt": "Photographie de Bernard Kini Comoé.",
         "credit": GOUV_CI_CREDIT,
@@ -112,7 +115,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.gouv.ci/gouvernement",
     },
     "boueka-nabo-clement": {
-        "url": "https://www.gouv.ci/uploads/gouvernement/1307124259s01062011nabo.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/boueka-nabo-clement.jpg",
         "width": 62,
         "alt": "Photographie de Bouéka Nabo Clément.",
         "credit": GOUV_CI_CREDIT,
@@ -120,7 +123,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.gouv.ci/ancien-gouvernement/11",
     },
     "camille-alliali": {
-        "url": "https://diplomatie.gouv.ci/uploads/ministre/178636317987.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/camille-alliali.jpg",
         "width": 1200,
         "alt": "Photographie de Camille Alliali.",
         "credit": GOUV_CI_CREDIT,
@@ -128,7 +131,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://diplomatie.gouv.ci/anciens-ministres",
     },
     "charles-darius-ake-atchimon": {
-        "url": "https://www.gouv.ci/uploads/gouvernement/1307355457s01062011charlesake.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/charles-darius-ake-atchimon.jpg",
         "width": 62,
         "alt": "Photographie de Charles Darius Aké Atchimon.",
         "credit": GOUV_CI_CREDIT,
@@ -136,7 +139,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.gouv.ci/ancien-gouvernement/11",
     },
     "clotilde-ohouochi": {
-        "url": "https://www.emploi.gouv.ci/uploads/ministre/173712273033.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/clotilde-ohouochi.jpg",
         "width": 274,
         "alt": "Photographie de Clotilde Ohouochi.",
         "credit": GOUV_CI_CREDIT,
@@ -144,7 +147,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.emploi.gouv.ci/anciens-ministres",
     },
     "daniel-aka-ahizi": {
-        "url": "https://www.environnement.gouv.ci/uploads/ministre/177021145466.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/daniel-aka-ahizi.jpg",
         "width": 388,
         "alt": "Photographie de Daniel Aka Ahizi.",
         "credit": GOUV_CI_CREDIT,
@@ -152,7 +155,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.environnement.gouv.ci/anciens-ministres",
     },
     "daniel-cheick-bamba": {
-        "url": "https://www.gouv.ci/uploads/gouvernement/bamba.gif",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/daniel-cheick-bamba.gif",
         "width": 62,
         "alt": "Photographie de Daniel Cheick Bamba.",
         "credit": GOUV_CI_CREDIT,
@@ -160,7 +163,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.gouv.ci/ancien-gouvernement/1",
     },
     "denis-bra-kanon": {
-        "url": "https://agriculture.gouv.ci/uploads/ministre/173650435392.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/denis-bra-kanon.jpg",
         "width": 1214,
         "alt": "Photographie de Denis Bra Kanon.",
         "credit": GOUV_CI_CREDIT,
@@ -168,7 +171,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://agriculture.gouv.ci/anciens-ministres",
     },
     "djibril-ouattara": {
-        "url": "https://www.gouv.ci/uploads/gouvernement/176920274423.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/djibril-ouattara.jpg",
         "width": 350,
         "alt": "Photographie de Djibril Ouattara.",
         "credit": GOUV_CI_CREDIT,
@@ -176,7 +179,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.gouv.ci/gouvernement",
     },
     "eric-kahe": {
-        "url": "https://www.commerce.gouv.ci/uploads/ministre/176967583426.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/eric-kahe.jpg",
         "width": 231,
         "alt": "Photographie d’Éric Kahé.",
         "credit": GOUV_CI_CREDIT,
@@ -184,7 +187,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.commerce.gouv.ci/anciens-ministres",
     },
     "ezan-akele": {
-        "url": "https://www.environnement.gouv.ci/uploads/ministre/177020603757.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/ezan-akele.jpg",
         "width": 392,
         "alt": "Photographie d’Ezan Akélé.",
         "credit": GOUV_CI_CREDIT,
@@ -192,7 +195,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.environnement.gouv.ci/anciens-ministres",
     },
     "fatoumata-bamba": {
-        "url": "https://www.gouv.ci/uploads/gouvernement/bamba_fatoumata.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/fatoumata-bamba.jpg",
         "width": 62,
         "alt": "Photographie de Fatoumata Bamba.",
         "credit": GOUV_CI_CREDIT,
@@ -200,7 +203,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.gouv.ci/ancien-gouvernement/2",
     },
     "guy-alain-emmanuel-gauze": {
-        "url": "https://www.commerce.gouv.ci/uploads/ministre/176961555056.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/guy-alain-emmanuel-gauze.jpg",
         "width": 231,
         "alt": "Photographie de Guy-Alain Emmanuel Gauze.",
         "credit": GOUV_CI_CREDIT,
@@ -208,7 +211,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.commerce.gouv.ci/anciens-ministres",
     },
     "henriette-lagou-adjoua": {
-        "url": "https://famille.gouv.ci/uploads/ministre/177004261459.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/henriette-lagou-adjoua.jpg",
         "width": 225,
         "alt": "Photographie d’Henriette Lagou Adjoua.",
         "credit": GOUV_CI_CREDIT,
@@ -216,7 +219,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://famille.gouv.ci/anciens-ministres",
     },
     "kabran-appiah": {
-        "url": "https://web.transports.gouv.ci/uploads/ministre/179430506294.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/kabran-appiah.jpg",
         "width": 1084,
         "alt": "Photographie de Kabran Appiah.",
         "credit": GOUV_CI_CREDIT,
@@ -224,15 +227,15 @@ GOUV_CI_PORTRAITS = {
         "page": "https://web.transports.gouv.ci/anciens-ministres",
     },
     "lambert-kouassi-konan": {
-        "url": "https://agriculture.gouv.ci/uploads/ministre/173650517966.jpg",
-        "width": 2654,
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/lambert-kouassi-konan.jpg",
+        "width": 1280,
         "alt": "Photographie de Lambert Kouassi Konan.",
         "credit": GOUV_CI_CREDIT,
         "license": GOUV_CI_LICENSE,
         "page": "https://agriculture.gouv.ci/anciens-ministres",
     },
     "lancine-gon-coulibaly": {
-        "url": "https://www.environnement.gouv.ci/uploads/ministre/17702063948.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/lancine-gon-coulibaly.jpg",
         "width": 180,
         "alt": "Photographie de Lanciné Gon Coulibaly.",
         "credit": GOUV_CI_CREDIT,
@@ -240,7 +243,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.environnement.gouv.ci/anciens-ministres",
     },
     "laurent-atsain-achi": {
-        "url": "https://www.emploi.gouv.ci/uploads/ministre/17371228112.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/laurent-atsain-achi.jpg",
         "width": 450,
         "alt": "Photographie de Laurent Atsain Achi.",
         "credit": GOUV_CI_CREDIT,
@@ -248,7 +251,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.emploi.gouv.ci/anciens-ministres",
     },
     "maurice-seri-gnoleba": {
-        "url": "https://www.commerce.gouv.ci/uploads/ministre/176961405930.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/maurice-seri-gnoleba.jpg",
         "width": 231,
         "alt": "Photographie de Maurice Séri Gnoléba.",
         "credit": GOUV_CI_CREDIT,
@@ -256,7 +259,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.commerce.gouv.ci/anciens-ministres",
     },
     "yacouba-hien-sie": {
-        "url": "https://www.gouv.ci/uploads/gouvernement/176920507465.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/yacouba-hien-sie.jpg",
         "width": 350,
         "alt": "Photographie de Yacouba Hien Sié.",
         "credit": GOUV_CI_CREDIT,
@@ -264,7 +267,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.gouv.ci/gouvernement",
     },
     "yapo-calice": {
-        "url": "https://www.commerce.gouv.ci/uploads/ministre/176961635713.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/yapo-calice.jpg",
         "width": 231,
         "alt": "Photographie de Yapo Calice.",
         "credit": GOUV_CI_CREDIT,
@@ -272,7 +275,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://www.commerce.gouv.ci/anciens-ministres",
     },
     "yaya-ouattara": {
-        "url": "https://famille.gouv.ci/uploads/ministre/17700549443.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/yaya-ouattara.jpg",
         "width": 500,
         "alt": "Photographie de Yaya Ouattara.",
         "credit": GOUV_CI_CREDIT,
@@ -280,7 +283,7 @@ GOUV_CI_PORTRAITS = {
         "page": "https://famille.gouv.ci/anciens-ministres",
     },
     "youssouf-soumahoro": {
-        "url": "https://www.commerce.gouv.ci/uploads/ministre/176961626348.jpg",
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/youssouf-soumahoro.jpg",
         "width": 76,
         "alt": "Photographie de Youssouf Soumahoro.",
         "credit": GOUV_CI_CREDIT,

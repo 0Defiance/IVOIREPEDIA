@@ -1087,7 +1087,7 @@ return [
 
     'abdoulaye-sawadogo' => [
         'width' => 1222,
-        'url' => 'https://agriculture.gouv.ci/uploads/ministre/173650431228.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/abdoulaye-sawadogo.jpg',
         'alt' => 'Photographie d’Abdoulaye Sawadogo.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -1105,7 +1105,7 @@ return [
 
     'abou-bamba' => [
         'width' => 350,
-        'url' => 'https://www.gouv.ci/uploads/gouvernement/176920299166.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/abou-bamba.jpg',
         'alt' => 'Photographie d’Abou Bamba.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -1168,7 +1168,7 @@ return [
 
     'adama-dosso' => [
         'width' => 350,
-        'url' => 'https://www.gouv.ci/uploads/gouvernement/176920195685.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/adama-dosso.jpg',
         'alt' => 'Photographie d’Adama Dosso.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -1213,7 +1213,7 @@ return [
 
     'adje-silas-metch' => [
         'width' => 350,
-        'url' => 'https://www.gouv.ci/uploads/gouvernement/176920032624.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/adje-silas-metch.jpg',
         'alt' => 'Photographie d’Adjé Silas Metch.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -1339,7 +1339,7 @@ return [
 
     'albert-kakou-tiapani' => [
         'width' => 180,
-        'url' => 'https://www.environnement.gouv.ci/uploads/ministre/177020665672.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/albert-kakou-tiapani.jpg',
         'alt' => 'Photographie d’Albert Kakou Tiapani.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -1464,8 +1464,8 @@ return [
     ],
 
     'amadou-thiam' => [
-        'width' => 3947,
-        'url' => 'https://communication.gouv.ci/uploads/ministre/172113742577.jpg',
+        'width' => 1280,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/amadou-thiam.jpg',
         'alt' => 'Photographie d’Amadou Thiam.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -1510,7 +1510,7 @@ return [
 
     'anaky-kobena' => [
         'width' => 378,
-        'url' => 'https://web.transports.gouv.ci/uploads/ministre/179430175692.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/anaky-kobena.jpg',
         'alt' => 'Photographie d’Anaky Kobéna.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -1753,7 +1753,7 @@ return [
 
     'bernard-kini-comoe' => [
         'width' => 350,
-        'url' => 'https://www.gouv.ci/uploads/gouvernement/176920254960.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/bernard-kini-comoe.jpg',
         'alt' => 'Photographie de Bernard Kini Comoé.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -1825,7 +1825,7 @@ return [
 
     'boueka-nabo-clement' => [
         'width' => 62,
-        'url' => 'https://www.gouv.ci/uploads/gouvernement/1307124259s01062011nabo.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/boueka-nabo-clement.jpg',
         'alt' => 'Photographie de Bouéka Nabo Clément.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -1843,7 +1843,7 @@ return [
 
     'camille-alliali' => [
         'width' => 1200,
-        'url' => 'https://diplomatie.gouv.ci/uploads/ministre/178636317987.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/camille-alliali.jpg',
         'alt' => 'Photographie de Camille Alliali.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -1906,7 +1906,7 @@ return [
 
     'charles-darius-ake-atchimon' => [
         'width' => 62,
-        'url' => 'https://www.gouv.ci/uploads/gouvernement/1307355457s01062011charlesake.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/charles-darius-ake-atchimon.jpg',
         'alt' => 'Photographie de Charles Darius Aké Atchimon.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -2014,7 +2014,7 @@ return [
 
     'clotilde-ohouochi' => [
         'width' => 274,
-        'url' => 'https://www.emploi.gouv.ci/uploads/ministre/173712273033.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/clotilde-ohouochi.jpg',
         'alt' => 'Photographie de Clotilde Ohouochi.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -2050,7 +2050,7 @@ return [
 
     'daniel-aka-ahizi' => [
         'width' => 388,
-        'url' => 'https://www.environnement.gouv.ci/uploads/ministre/177021145466.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/daniel-aka-ahizi.jpg',
         'alt' => 'Photographie de Daniel Aka Ahizi.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -2059,7 +2059,7 @@ return [
 
     'daniel-cheick-bamba' => [
         'width' => 62,
-        'url' => 'https://www.gouv.ci/uploads/gouvernement/bamba.gif',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/daniel-cheick-bamba.gif',
         'alt' => 'Photographie de Daniel Cheick Bamba.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -2095,7 +2095,7 @@ return [
 
     'denis-bra-kanon' => [
         'width' => 1214,
-        'url' => 'https://agriculture.gouv.ci/uploads/ministre/173650435392.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/denis-bra-kanon.jpg',
         'alt' => 'Photographie de Denis Bra Kanon.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -2158,7 +2158,7 @@ return [
 
     'djibril-ouattara' => [
         'width' => 350,
-        'url' => 'https://www.gouv.ci/uploads/gouvernement/176920274423.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/djibril-ouattara.jpg',
         'alt' => 'Photographie de Djibril Ouattara.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -2284,7 +2284,7 @@ return [
 
     'eric-kahe' => [
         'width' => 231,
-        'url' => 'https://www.commerce.gouv.ci/uploads/ministre/176967583426.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/eric-kahe.jpg',
         'alt' => 'Photographie d’Éric Kahé.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -2347,7 +2347,7 @@ return [
 
     'ezan-akele' => [
         'width' => 392,
-        'url' => 'https://www.environnement.gouv.ci/uploads/ministre/177020603757.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/ezan-akele.jpg',
         'alt' => 'Photographie d’Ezan Akélé.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -2383,7 +2383,7 @@ return [
 
     'fatoumata-bamba' => [
         'width' => 62,
-        'url' => 'https://www.gouv.ci/uploads/gouvernement/bamba_fatoumata.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/fatoumata-bamba.jpg',
         'alt' => 'Photographie de Fatoumata Bamba.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -2680,7 +2680,7 @@ return [
 
     'guy-alain-emmanuel-gauze' => [
         'width' => 231,
-        'url' => 'https://www.commerce.gouv.ci/uploads/ministre/176961555056.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/guy-alain-emmanuel-gauze.jpg',
         'alt' => 'Photographie de Guy-Alain Emmanuel Gauze.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -2743,7 +2743,7 @@ return [
 
     'henriette-lagou-adjoua' => [
         'width' => 225,
-        'url' => 'https://famille.gouv.ci/uploads/ministre/177004261459.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/henriette-lagou-adjoua.jpg',
         'alt' => 'Photographie d’Henriette Lagou Adjoua.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -3139,7 +3139,7 @@ return [
 
     'kabran-appiah' => [
         'width' => 1084,
-        'url' => 'https://web.transports.gouv.ci/uploads/ministre/179430506294.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/kabran-appiah.jpg',
         'alt' => 'Photographie de Kabran Appiah.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -3264,8 +3264,8 @@ return [
     ],
 
     'lambert-kouassi-konan' => [
-        'width' => 2654,
-        'url' => 'https://agriculture.gouv.ci/uploads/ministre/173650517966.jpg',
+        'width' => 1280,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/lambert-kouassi-konan.jpg',
         'alt' => 'Photographie de Lambert Kouassi Konan.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -3274,7 +3274,7 @@ return [
 
     'lancine-gon-coulibaly' => [
         'width' => 180,
-        'url' => 'https://www.environnement.gouv.ci/uploads/ministre/17702063948.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/lancine-gon-coulibaly.jpg',
         'alt' => 'Photographie de Lanciné Gon Coulibaly.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -3292,7 +3292,7 @@ return [
 
     'laurent-atsain-achi' => [
         'width' => 450,
-        'url' => 'https://www.emploi.gouv.ci/uploads/ministre/17371228112.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/laurent-atsain-achi.jpg',
         'alt' => 'Photographie de Laurent Atsain Achi.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -3652,7 +3652,7 @@ return [
 
     'maurice-seri-gnoleba' => [
         'width' => 231,
-        'url' => 'https://www.commerce.gouv.ci/uploads/ministre/176961405930.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/maurice-seri-gnoleba.jpg',
         'alt' => 'Photographie de Maurice Séri Gnoléba.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -4651,7 +4651,7 @@ return [
 
     'yacouba-hien-sie' => [
         'width' => 350,
-        'url' => 'https://www.gouv.ci/uploads/gouvernement/176920507465.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/yacouba-hien-sie.jpg',
         'alt' => 'Photographie de Yacouba Hien Sié.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -4678,7 +4678,7 @@ return [
 
     'yapo-calice' => [
         'width' => 231,
-        'url' => 'https://www.commerce.gouv.ci/uploads/ministre/176961635713.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/yapo-calice.jpg',
         'alt' => 'Photographie de Yapo Calice.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -4696,7 +4696,7 @@ return [
 
     'yaya-ouattara' => [
         'width' => 500,
-        'url' => 'https://famille.gouv.ci/uploads/ministre/17700549443.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/yaya-ouattara.jpg',
         'alt' => 'Photographie de Yaya Ouattara.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
@@ -4732,7 +4732,7 @@ return [
 
     'youssouf-soumahoro' => [
         'width' => 76,
-        'url' => 'https://www.commerce.gouv.ci/uploads/ministre/176961626348.jpg',
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/youssouf-soumahoro.jpg',
         'alt' => 'Photographie de Youssouf Soumahoro.',
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',

@@ -98,8 +98,8 @@ it('porte les crédits des portraits officiels sous licence ouverte gouv.ci', fu
 
     foreach ($officiels as $slug => $image) {
         expect($image['credit'])->toBe('Pôle de production photographique des services gouvernementaux')
-            ->and($image['url'])->toContain('.gouv.ci/')
-            ->and($image['page'])->toStartWith('https://');
+            ->and($image['url'])->toStartWith('https://ivoirepedia.alwaysdata.net/images/portraits/')
+            ->and($image['page'])->toContain('.gouv.ci/');
     }
 
     expect($images['yacouba-hien-sie']['license'])->toBe('Licence ouverte gouv.ci')
