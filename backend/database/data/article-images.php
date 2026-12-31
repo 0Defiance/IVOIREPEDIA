@@ -3,9 +3,11 @@
 /**
  * Illustrations des articles — une image réelle et sourcée par article.
  *
- * Toutes viennent de Wikimedia Commons : l'image de tête de l'article
+ * La plupart viennent de Wikimedia Commons : l'image de tête de l'article
  * Wikipédia francophone correspondant quand elle existe, sinon une
- * photographie du sujet, du lieu ou de l'objet décrit. Chaque entrée
+ * photographie du sujet, du lieu ou de l'objet décrit. Trente portraits
+ * officiels ivoiriens viennent de sites du programme gouv.ci sous licence
+ * ouverte. Chaque entrée
  * garde son fichier d'origine, sa page de description, sa licence et son
  * auteur, affichés sous l'image dans l'application (ENF-UX-04).
  *
@@ -1083,6 +1085,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Abdel_Aziz_Thiam.jpg',
     ],
 
+    'abdoulaye-sawadogo' => [
+        'width' => 1222,
+        'url' => 'https://agriculture.gouv.ci/uploads/ministre/173650431228.jpg',
+        'alt' => 'Photographie d’Abdoulaye Sawadogo.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://agriculture.gouv.ci/anciens-ministres',
+    ],
+
     'abdourahmane-cisse' => [
         'width' => 550,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/32/Abdourahmane_Ciss%C3%A9_2022.jpg',
@@ -1090,6 +1101,15 @@ return [
         'credit' => 'Wik8dude',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Abdourahmane_Ciss%C3%A9_2022.jpg',
+    ],
+
+    'abou-bamba' => [
+        'width' => 350,
+        'url' => 'https://www.gouv.ci/uploads/gouvernement/176920299166.jpg',
+        'alt' => 'Photographie d’Abou Bamba.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.gouv.ci/gouvernement',
     ],
 
     'aboua-kouakou' => [
@@ -1146,6 +1166,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Adama_Diawara_2.jpg',
     ],
 
+    'adama-dosso' => [
+        'width' => 350,
+        'url' => 'https://www.gouv.ci/uploads/gouvernement/176920195685.jpg',
+        'alt' => 'Photographie d’Adama Dosso.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.gouv.ci/gouvernement',
+    ],
+
     'adama-kamara' => [
         'width' => 1181,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/b/bb/Adama_Kamara_1.jpg',
@@ -1180,6 +1209,15 @@ return [
         'credit' => 'Meloma100',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Mme_Sanogoh_1.jpg',
+    ],
+
+    'adje-silas-metch' => [
+        'width' => 350,
+        'url' => 'https://www.gouv.ci/uploads/gouvernement/176920032624.jpg',
+        'alt' => 'Photographie d’Adjé Silas Metch.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.gouv.ci/gouvernement',
     ],
 
     'adjoua-flore-kouame' => [
@@ -1299,6 +1337,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Albert_Flind%C3%A9.jpg',
     ],
 
+    'albert-kakou-tiapani' => [
+        'width' => 180,
+        'url' => 'https://www.environnement.gouv.ci/uploads/ministre/177020665672.jpg',
+        'alt' => 'Photographie d’Albert Kakou Tiapani.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.environnement.gouv.ci/anciens-ministres',
+    ],
+
     'albert-toikeusse-mabri' => [
         'width' => 3840,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Les_Ministres_Albert_Toikeusse_Mabri.jpg/1280px-Les_Ministres_Albert_Toikeusse_Mabri.jpg',
@@ -1416,6 +1463,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Amadou_SOUMAHORO.jpg',
     ],
 
+    'amadou-thiam' => [
+        'width' => 3947,
+        'url' => 'https://communication.gouv.ci/uploads/ministre/172113742577.jpg',
+        'alt' => 'Photographie d’Amadou Thiam.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://communication.gouv.ci/anciens-ministres',
+    ],
+
     'amah-marie-tehoua' => [
         'width' => 1039,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/9/98/Amah_T%C3%A9hua.jpg',
@@ -1450,6 +1506,15 @@ return [
         'credit' => 'PriscilleKouame',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Amy_Toungara.jpg',
+    ],
+
+    'anaky-kobena' => [
+        'width' => 378,
+        'url' => 'https://web.transports.gouv.ci/uploads/ministre/179430175692.jpg',
+        'alt' => 'Photographie d’Anaky Kobéna.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://web.transports.gouv.ci/anciens-ministres',
     ],
 
     'ananias-leki-dago' => [
@@ -1686,6 +1751,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Bernard_Dadi%C3%A9.jpg',
     ],
 
+    'bernard-kini-comoe' => [
+        'width' => 350,
+        'url' => 'https://www.gouv.ci/uploads/gouvernement/176920254960.jpg',
+        'alt' => 'Photographie de Bernard Kini Comoé.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.gouv.ci/gouvernement',
+    ],
+
     'bernard-kone-dossongui' => [
         'width' => 1550,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Bernard_Kon%C3%A9_Dossongui_03.jpg/1280px-Bernard_Kon%C3%A9_Dossongui_03.jpg',
@@ -1749,6 +1823,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Boubacar_Barry_2007.jpg',
     ],
 
+    'boueka-nabo-clement' => [
+        'width' => 62,
+        'url' => 'https://www.gouv.ci/uploads/gouvernement/1307124259s01062011nabo.jpg',
+        'alt' => 'Photographie de Bouéka Nabo Clément.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.gouv.ci/ancien-gouvernement/11',
+    ],
+
     'bruno-kone' => [
         'width' => 1675,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Bruno_Nabagn%C3%A9_Kon%C3%A9_-_2013_%28cropped%29.jpg/1280px-Bruno_Nabagn%C3%A9_Kon%C3%A9_-_2013_%28cropped%29.jpg',
@@ -1756,6 +1839,15 @@ return [
         'credit' => 'ITU Pictures from Geneva, Switzerland',
         'license' => 'CC BY 2.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Bruno_Nabagn%C3%A9_Kon%C3%A9_-_2013_(cropped).jpg',
+    ],
+
+    'camille-alliali' => [
+        'width' => 1200,
+        'url' => 'https://diplomatie.gouv.ci/uploads/ministre/178636317987.jpg',
+        'alt' => 'Photographie de Camille Alliali.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://diplomatie.gouv.ci/anciens-ministres',
     ],
 
     'celeslin-doh-serey' => [
@@ -1810,6 +1902,15 @@ return [
         'credit' => 'Aristidek5maya',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Charles_Bl%C3%A9_Goud%C3%A9_au_FEMUA_15.jpg',
+    ],
+
+    'charles-darius-ake-atchimon' => [
+        'width' => 62,
+        'url' => 'https://www.gouv.ci/uploads/gouvernement/1307355457s01062011charlesake.jpg',
+        'alt' => 'Photographie de Charles Darius Aké Atchimon.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.gouv.ci/ancien-gouvernement/11',
     ],
 
     'charles-gomis' => [
@@ -1911,6 +2012,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Cl%C3%A9mentine_Papouet.jpg',
     ],
 
+    'clotilde-ohouochi' => [
+        'width' => 274,
+        'url' => 'https://www.emploi.gouv.ci/uploads/ministre/173712273033.jpg',
+        'alt' => 'Photographie de Clotilde Ohouochi.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.emploi.gouv.ci/anciens-ministres',
+    ],
+
     'constance-yai' => [
         'width' => 2687,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Constance_Ya%C3%AF.jpg/1280px-Constance_Ya%C3%AF.jpg',
@@ -1938,6 +2048,24 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Dagobert_Banzio.jpg',
     ],
 
+    'daniel-aka-ahizi' => [
+        'width' => 388,
+        'url' => 'https://www.environnement.gouv.ci/uploads/ministre/177021145466.jpg',
+        'alt' => 'Photographie de Daniel Aka Ahizi.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.environnement.gouv.ci/anciens-ministres',
+    ],
+
+    'daniel-cheick-bamba' => [
+        'width' => 62,
+        'url' => 'https://www.gouv.ci/uploads/gouvernement/bamba.gif',
+        'alt' => 'Photographie de Daniel Cheick Bamba.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.gouv.ci/ancien-gouvernement/1',
+    ],
+
     'daniel-kablan-duncan' => [
         'width' => 546,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/39/Daniel_Kablan_Duncan_2014.png',
@@ -1963,6 +2091,15 @@ return [
         'credit' => 'The original uploader was Francky Dicaprio at French Wikipedia.',
         'license' => 'Public domain',
         'page' => 'https://commons.wikimedia.org/wiki/File:Debordo_face_a_face.jpg',
+    ],
+
+    'denis-bra-kanon' => [
+        'width' => 1214,
+        'url' => 'https://agriculture.gouv.ci/uploads/ministre/173650435392.jpg',
+        'alt' => 'Photographie de Denis Bra Kanon.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://agriculture.gouv.ci/anciens-ministres',
     ],
 
     'desire-tagro' => [
@@ -2017,6 +2154,15 @@ return [
         'credit' => 'Stfaneguy',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Le_monument_Djeni_Kobina.jpg',
+    ],
+
+    'djibril-ouattara' => [
+        'width' => 350,
+        'url' => 'https://www.gouv.ci/uploads/gouvernement/176920274423.jpg',
+        'alt' => 'Photographie de Djibril Ouattara.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.gouv.ci/gouvernement',
     ],
 
     'dobet-gnahore' => [
@@ -2136,6 +2282,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Eric_Bailly_in_2023_(cropped).jpg',
     ],
 
+    'eric-kahe' => [
+        'width' => 231,
+        'url' => 'https://www.commerce.gouv.ci/uploads/ministre/176967583426.jpg',
+        'alt' => 'Photographie d’Éric Kahé.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.commerce.gouv.ci/anciens-ministres',
+    ],
+
     'ernest-duku' => [
         'width' => 1086,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/f/f0/Portrait_Ernest_D%C3%9CK%C3%9C_2011.jpg',
@@ -2190,6 +2345,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Evan_Ndicka_-_Eintracht_Frankfurt_(2022).jpg',
     ],
 
+    'ezan-akele' => [
+        'width' => 392,
+        'url' => 'https://www.environnement.gouv.ci/uploads/ministre/177020603757.jpg',
+        'alt' => 'Photographie d’Ezan Akélé.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.environnement.gouv.ci/anciens-ministres',
+    ],
+
     'fadal-dey' => [
         'width' => 6720,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Fadal_Day_04.jpg/1280px-Fadal_Day_04.jpg',
@@ -2215,6 +2379,15 @@ return [
         'credit' => 'African Hope',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Sila2014_11_(cropped).JPG',
+    ],
+
+    'fatoumata-bamba' => [
+        'width' => 62,
+        'url' => 'https://www.gouv.ci/uploads/gouvernement/bamba_fatoumata.jpg',
+        'alt' => 'Photographie de Fatoumata Bamba.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.gouv.ci/ancien-gouvernement/2',
     ],
 
     'felix-miezan-anoble' => [
@@ -2505,6 +2678,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Guillaume_Soro,_Paris_Oct._2020.jpg',
     ],
 
+    'guy-alain-emmanuel-gauze' => [
+        'width' => 231,
+        'url' => 'https://www.commerce.gouv.ci/uploads/ministre/176961555056.jpg',
+        'alt' => 'Photographie de Guy-Alain Emmanuel Gauze.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.commerce.gouv.ci/anciens-ministres',
+    ],
+
     'guy-demel' => [
         'width' => 1600,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Guy_Demel_2010.jpg/1280px-Guy_Demel_2010.jpg',
@@ -2557,6 +2739,15 @@ return [
         'credit' => 'Sielhey',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Henriette_Dagri_Diabat%C3%A9_(cropped).jpg',
+    ],
+
+    'henriette-lagou-adjoua' => [
+        'width' => 225,
+        'url' => 'https://famille.gouv.ci/uploads/ministre/177004261459.jpg',
+        'alt' => 'Photographie d’Henriette Lagou Adjoua.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://famille.gouv.ci/anciens-ministres',
     ],
 
     'herve-alliali' => [
@@ -2946,6 +3137,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Justin_Kon%C3%A9_Katinan_1.jpg',
     ],
 
+    'kabran-appiah' => [
+        'width' => 1084,
+        'url' => 'https://web.transports.gouv.ci/uploads/ministre/179430506294.jpg',
+        'alt' => 'Photographie de Kabran Appiah.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://web.transports.gouv.ci/anciens-ministres',
+    ],
+
     'kacou-adom' => [
         'width' => 1181,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/9/99/Kacou_Houaja.jpg',
@@ -3063,6 +3263,24 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Lambert_Amon_Tanoh.jpg',
     ],
 
+    'lambert-kouassi-konan' => [
+        'width' => 2654,
+        'url' => 'https://agriculture.gouv.ci/uploads/ministre/173650517966.jpg',
+        'alt' => 'Photographie de Lambert Kouassi Konan.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://agriculture.gouv.ci/anciens-ministres',
+    ],
+
+    'lancine-gon-coulibaly' => [
+        'width' => 180,
+        'url' => 'https://www.environnement.gouv.ci/uploads/ministre/17702063948.jpg',
+        'alt' => 'Photographie de Lanciné Gon Coulibaly.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.environnement.gouv.ci/anciens-ministres',
+    ],
+
     'lassana-palenfo' => [
         'width' => 208,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/d/d1/Lassana_Palenfo.jpg',
@@ -3070,6 +3288,15 @@ return [
         'credit' => 'Lassana Palenfo',
         'license' => 'CC BY-SA 3.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Lassana_Palenfo.jpg',
+    ],
+
+    'laurent-atsain-achi' => [
+        'width' => 450,
+        'url' => 'https://www.emploi.gouv.ci/uploads/ministre/17371228112.jpg',
+        'alt' => 'Photographie de Laurent Atsain Achi.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.emploi.gouv.ci/anciens-ministres',
     ],
 
     'laurent-dona-fologo' => [
@@ -3421,6 +3648,15 @@ return [
         'credit' => 'Kahoutoure',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Pr_Maurice_Kacou_Guikaw%C3%A9_01.jpg',
+    ],
+
+    'maurice-seri-gnoleba' => [
+        'width' => 231,
+        'url' => 'https://www.commerce.gouv.ci/uploads/ministre/176961405930.jpg',
+        'alt' => 'Photographie de Maurice Séri Gnoléba.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.commerce.gouv.ci/anciens-ministres',
     ],
 
     'max-gradel' => [
@@ -4413,6 +4649,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Wilfried_Zaha_NYCFC_v_Charlotte_20_Sep_2025-022_(cropped).jpg',
     ],
 
+    'yacouba-hien-sie' => [
+        'width' => 350,
+        'url' => 'https://www.gouv.ci/uploads/gouvernement/176920507465.jpg',
+        'alt' => 'Photographie de Yacouba Hien Sié.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.gouv.ci/gouvernement',
+    ],
+
     'yacouba-konate' => [
         'width' => 302,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/8/87/Yacouba_Konat%C3%A9.jpg',
@@ -4431,6 +4676,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Yannick_Sagbo.JPG',
     ],
 
+    'yapo-calice' => [
+        'width' => 231,
+        'url' => 'https://www.commerce.gouv.ci/uploads/ministre/176961635713.jpg',
+        'alt' => 'Photographie de Yapo Calice.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.commerce.gouv.ci/anciens-ministres',
+    ],
+
     'yasmina-ouegnin' => [
         'width' => 639,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/4/4a/Yasmina_Ouegnin_01.jpg',
@@ -4438,6 +4692,15 @@ return [
         'credit' => 'Cyriac Gbogou',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Yasmina_Ouegnin_01.jpg',
+    ],
+
+    'yaya-ouattara' => [
+        'width' => 500,
+        'url' => 'https://famille.gouv.ci/uploads/ministre/17700549443.jpg',
+        'alt' => 'Photographie de Yaya Ouattara.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://famille.gouv.ci/anciens-ministres',
     ],
 
     'yaya-toure' => [
@@ -4465,6 +4728,15 @@ return [
         'credit' => 'Zenman',
         'license' => 'CC BY-SA 3.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Youssoufbakayoko.jpg',
+    ],
+
+    'youssouf-soumahoro' => [
+        'width' => 76,
+        'url' => 'https://www.commerce.gouv.ci/uploads/ministre/176961626348.jpg',
+        'alt' => 'Photographie de Youssouf Soumahoro.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.commerce.gouv.ci/anciens-ministres',
     ],
 
     'youssoufou-bamba' => [

@@ -5,7 +5,8 @@ La sélection ci-dessous est faite à la main à partir des candidats renvoyés
 par `fetch-article-images.py` : image de tête de l'article Wikipédia quand
 elle existe, sinon une photographie Commons du sujet ou du lieu concerné.
 Les portraits des biographies viennent de `biography-images.json`, écrit par
-`fetch-biography-images.py` avec la même méthode. Chaque entrée garde le
+`fetch-biography-images.py` : photos Commons et trente portraits officiels
+ivoiriens publiés sous licence ouverte gouv.ci. Chaque entrée garde le
 fichier d'origine, sa page de description, sa licence et son auteur, pour que
 la mention affichée sous l'image soit vérifiable.
 
@@ -264,9 +265,10 @@ def main():
         })
 
     # Illustrations de biographies : image de tête de la notice Wikipédia
-    # francophone, auxquelles s'ajoutent quelques portraits choisis sur
-    # Commons. La sélection est figée dans `biography-images.json` par
-    # `fetch-biography-images.py` (licence, auteur et page vérifiés).
+    # francophone, complétée par des portraits choisis sur Commons et par
+    # des portraits officiels gouv.ci sous licence ouverte. La sélection est
+    # figée dans `biography-images.json` par `fetch-biography-images.py`
+    # (licence, auteur et page vérifiés).
     bio_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "biography-images.json")
     if os.path.exists(bio_path):
         with open(bio_path, encoding="utf-8") as handle:
@@ -291,9 +293,11 @@ def main():
         "/**",
         " * Illustrations des articles — une image réelle et sourcée par article.",
         " *",
-        " * Toutes viennent de Wikimedia Commons : l'image de tête de l'article",
+        " * La plupart viennent de Wikimedia Commons : l'image de tête de l'article",
         " * Wikipédia francophone correspondant quand elle existe, sinon une",
-        " * photographie du sujet, du lieu ou de l'objet décrit. Chaque entrée",
+        " * photographie du sujet, du lieu ou de l'objet décrit. Trente portraits",
+        " * officiels ivoiriens viennent de sites du programme gouv.ci sous licence",
+        " * ouverte. Chaque entrée",
         " * garde son fichier d'origine, sa page de description, sa licence et son",
         " * auteur, affichés sous l'image dans l'application (ENF-UX-04).",
         " *",

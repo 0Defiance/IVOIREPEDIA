@@ -10,9 +10,10 @@ use Illuminate\Support\Facades\File;
  * Attache à chaque article son illustration sourcée.
  *
  * Le jeu de données (`database/data/article-images.php`) a été constitué à
- * partir de Wikimedia Commons : image de tête de l'article Wikipédia quand
- * elle existe, sinon photographie du sujet. Chaque entrée porte l'URL, le
- * texte alternatif, l'auteur, la licence et la page de description, que
+ * partir de Wikimedia Commons — image de tête de l'article Wikipédia quand
+ * elle existe, sinon photographie du sujet — et de trente portraits officiels
+ * ivoiriens publiés sous licence ouverte gouv.ci. Chaque entrée porte l'URL,
+ * le texte alternatif, l'auteur, la licence et la page de description, que
  * l'application affiche sous l'image.
  *
  * La commande est idempotente et non destructive : elle ne réécrit un article
@@ -26,7 +27,7 @@ class AttachArticleImages extends Command
                             {--dry-run : afficher les changements sans les enregistrer}
                             {--force : remplacer aussi les images choisies à la main}';
 
-    protected $description = 'Attache les illustrations sourcées de Wikimedia Commons aux articles';
+    protected $description = 'Attache les illustrations sourcées aux articles';
 
     public function handle(): int
     {

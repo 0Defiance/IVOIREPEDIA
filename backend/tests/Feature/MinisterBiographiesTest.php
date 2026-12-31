@@ -87,6 +87,25 @@ it('garde les notices sans Wikipédia hors des liens erronés', function () {
         ->and(Article::query()->where('slug', 'clarisse-kayo-mahi')->exists())->toBeFalse();
 });
 
+it('porte les crédits des portraits officiels sous licence ouverte gouv.ci', function () {
+    $images = require database_path('data/article-images.php');
+    $officiels = array_filter(
+        $images,
+        fn (array $image) => ($image['license'] ?? null) === 'Licence ouverte gouv.ci',
+    );
+
+    expect($officiels)->toHaveCount(30);
+
+    foreach ($officiels as $slug => $image) {
+        expect($image['credit'])->toBe('Pôle de production photographique des services gouvernementaux')
+            ->and($image['url'])->toContain('.gouv.ci/')
+            ->and($image['page'])->toStartWith('https://');
+    }
+
+    expect($images['yacouba-hien-sie']['license'])->toBe('Licence ouverte gouv.ci')
+        ->and($images['lancine-gon-coulibaly']['credit'])->toBe('Pôle de production photographique des services gouvernementaux');
+});
+
 it('reste idempotent quand on le relance', function () {
     $this->seed(CategorySeeder::class);
     $this->seed(PersonalitiesSeeder::class);

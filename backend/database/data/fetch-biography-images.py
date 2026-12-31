@@ -11,7 +11,8 @@ son auteur et sa page de description depuis Commons.
 L'image n'est gardée que si Commons fournit une licence, une adresse et une
 page de description : une image sans mention de licence est écartée. Trois
 personnes dont la notice n'a pas d'image de tête reçoivent un portrait choisi
-à la main dans `EXTRA_FILES`.
+à la main dans `EXTRA_FILES`. Trente portraits officiels ivoiriens publiés
+sous licence ouverte gouv.ci sont figés dans `GOUV_CI_PORTRAITS`.
 
 Le résultat est figé dans `biography-images.json`, relu par
 `build-article-images.py` pour écrire `article-images.php`.
@@ -38,6 +39,254 @@ EXTRA_FILES = {
     "chantal-taiba": "Chantal Taiba 2024 (cropped).jpg",
     "christian-kouame": "Christian Kouamé (cropped).jpg",
     "lambert-amon-tanoh": "Lambert Amon Tanoh.jpg",
+}
+
+# Portraits officiels publiés sur des sites du programme gouv.ci. Leurs
+# mentions légales offrent les contenus sous licence ouverte, avec le crédit
+# par défaut du pôle de production photographique des services gouvernementaux.
+GOUV_CI_CREDIT = "Pôle de production photographique des services gouvernementaux"
+GOUV_CI_LICENSE = "Licence ouverte gouv.ci"
+GOUV_CI_PORTRAITS = {
+    "abdoulaye-sawadogo": {
+        "url": "https://agriculture.gouv.ci/uploads/ministre/173650431228.jpg",
+        "width": 1222,
+        "alt": "Photographie d’Abdoulaye Sawadogo.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://agriculture.gouv.ci/anciens-ministres",
+    },
+    "abou-bamba": {
+        "url": "https://www.gouv.ci/uploads/gouvernement/176920299166.jpg",
+        "width": 350,
+        "alt": "Photographie d’Abou Bamba.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.gouv.ci/gouvernement",
+    },
+    "adama-dosso": {
+        "url": "https://www.gouv.ci/uploads/gouvernement/176920195685.jpg",
+        "width": 350,
+        "alt": "Photographie d’Adama Dosso.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.gouv.ci/gouvernement",
+    },
+    "adje-silas-metch": {
+        "url": "https://www.gouv.ci/uploads/gouvernement/176920032624.jpg",
+        "width": 350,
+        "alt": "Photographie d’Adjé Silas Metch.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.gouv.ci/gouvernement",
+    },
+    "albert-kakou-tiapani": {
+        "url": "https://www.environnement.gouv.ci/uploads/ministre/177020665672.jpg",
+        "width": 180,
+        "alt": "Photographie d’Albert Kakou Tiapani.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.environnement.gouv.ci/anciens-ministres",
+    },
+    "amadou-thiam": {
+        "url": "https://communication.gouv.ci/uploads/ministre/172113742577.jpg",
+        "width": 3947,
+        "alt": "Photographie d’Amadou Thiam.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://communication.gouv.ci/anciens-ministres",
+    },
+    "anaky-kobena": {
+        "url": "https://web.transports.gouv.ci/uploads/ministre/179430175692.jpg",
+        "width": 378,
+        "alt": "Photographie d’Anaky Kobéna.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://web.transports.gouv.ci/anciens-ministres",
+    },
+    "bernard-kini-comoe": {
+        "url": "https://www.gouv.ci/uploads/gouvernement/176920254960.jpg",
+        "width": 350,
+        "alt": "Photographie de Bernard Kini Comoé.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.gouv.ci/gouvernement",
+    },
+    "boueka-nabo-clement": {
+        "url": "https://www.gouv.ci/uploads/gouvernement/1307124259s01062011nabo.jpg",
+        "width": 62,
+        "alt": "Photographie de Bouéka Nabo Clément.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.gouv.ci/ancien-gouvernement/11",
+    },
+    "camille-alliali": {
+        "url": "https://diplomatie.gouv.ci/uploads/ministre/178636317987.jpg",
+        "width": 1200,
+        "alt": "Photographie de Camille Alliali.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://diplomatie.gouv.ci/anciens-ministres",
+    },
+    "charles-darius-ake-atchimon": {
+        "url": "https://www.gouv.ci/uploads/gouvernement/1307355457s01062011charlesake.jpg",
+        "width": 62,
+        "alt": "Photographie de Charles Darius Aké Atchimon.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.gouv.ci/ancien-gouvernement/11",
+    },
+    "clotilde-ohouochi": {
+        "url": "https://www.emploi.gouv.ci/uploads/ministre/173712273033.jpg",
+        "width": 274,
+        "alt": "Photographie de Clotilde Ohouochi.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.emploi.gouv.ci/anciens-ministres",
+    },
+    "daniel-aka-ahizi": {
+        "url": "https://www.environnement.gouv.ci/uploads/ministre/177021145466.jpg",
+        "width": 388,
+        "alt": "Photographie de Daniel Aka Ahizi.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.environnement.gouv.ci/anciens-ministres",
+    },
+    "daniel-cheick-bamba": {
+        "url": "https://www.gouv.ci/uploads/gouvernement/bamba.gif",
+        "width": 62,
+        "alt": "Photographie de Daniel Cheick Bamba.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.gouv.ci/ancien-gouvernement/1",
+    },
+    "denis-bra-kanon": {
+        "url": "https://agriculture.gouv.ci/uploads/ministre/173650435392.jpg",
+        "width": 1214,
+        "alt": "Photographie de Denis Bra Kanon.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://agriculture.gouv.ci/anciens-ministres",
+    },
+    "djibril-ouattara": {
+        "url": "https://www.gouv.ci/uploads/gouvernement/176920274423.jpg",
+        "width": 350,
+        "alt": "Photographie de Djibril Ouattara.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.gouv.ci/gouvernement",
+    },
+    "eric-kahe": {
+        "url": "https://www.commerce.gouv.ci/uploads/ministre/176967583426.jpg",
+        "width": 231,
+        "alt": "Photographie d’Éric Kahé.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.commerce.gouv.ci/anciens-ministres",
+    },
+    "ezan-akele": {
+        "url": "https://www.environnement.gouv.ci/uploads/ministre/177020603757.jpg",
+        "width": 392,
+        "alt": "Photographie d’Ezan Akélé.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.environnement.gouv.ci/anciens-ministres",
+    },
+    "fatoumata-bamba": {
+        "url": "https://www.gouv.ci/uploads/gouvernement/bamba_fatoumata.jpg",
+        "width": 62,
+        "alt": "Photographie de Fatoumata Bamba.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.gouv.ci/ancien-gouvernement/2",
+    },
+    "guy-alain-emmanuel-gauze": {
+        "url": "https://www.commerce.gouv.ci/uploads/ministre/176961555056.jpg",
+        "width": 231,
+        "alt": "Photographie de Guy-Alain Emmanuel Gauze.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.commerce.gouv.ci/anciens-ministres",
+    },
+    "henriette-lagou-adjoua": {
+        "url": "https://famille.gouv.ci/uploads/ministre/177004261459.jpg",
+        "width": 225,
+        "alt": "Photographie d’Henriette Lagou Adjoua.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://famille.gouv.ci/anciens-ministres",
+    },
+    "kabran-appiah": {
+        "url": "https://web.transports.gouv.ci/uploads/ministre/179430506294.jpg",
+        "width": 1084,
+        "alt": "Photographie de Kabran Appiah.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://web.transports.gouv.ci/anciens-ministres",
+    },
+    "lambert-kouassi-konan": {
+        "url": "https://agriculture.gouv.ci/uploads/ministre/173650517966.jpg",
+        "width": 2654,
+        "alt": "Photographie de Lambert Kouassi Konan.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://agriculture.gouv.ci/anciens-ministres",
+    },
+    "lancine-gon-coulibaly": {
+        "url": "https://www.environnement.gouv.ci/uploads/ministre/17702063948.jpg",
+        "width": 180,
+        "alt": "Photographie de Lanciné Gon Coulibaly.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.environnement.gouv.ci/anciens-ministres",
+    },
+    "laurent-atsain-achi": {
+        "url": "https://www.emploi.gouv.ci/uploads/ministre/17371228112.jpg",
+        "width": 450,
+        "alt": "Photographie de Laurent Atsain Achi.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.emploi.gouv.ci/anciens-ministres",
+    },
+    "maurice-seri-gnoleba": {
+        "url": "https://www.commerce.gouv.ci/uploads/ministre/176961405930.jpg",
+        "width": 231,
+        "alt": "Photographie de Maurice Séri Gnoléba.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.commerce.gouv.ci/anciens-ministres",
+    },
+    "yacouba-hien-sie": {
+        "url": "https://www.gouv.ci/uploads/gouvernement/176920507465.jpg",
+        "width": 350,
+        "alt": "Photographie de Yacouba Hien Sié.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.gouv.ci/gouvernement",
+    },
+    "yapo-calice": {
+        "url": "https://www.commerce.gouv.ci/uploads/ministre/176961635713.jpg",
+        "width": 231,
+        "alt": "Photographie de Yapo Calice.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.commerce.gouv.ci/anciens-ministres",
+    },
+    "yaya-ouattara": {
+        "url": "https://famille.gouv.ci/uploads/ministre/17700549443.jpg",
+        "width": 500,
+        "alt": "Photographie de Yaya Ouattara.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://famille.gouv.ci/anciens-ministres",
+    },
+    "youssouf-soumahoro": {
+        "url": "https://www.commerce.gouv.ci/uploads/ministre/176961626348.jpg",
+        "width": 76,
+        "alt": "Photographie de Youssouf Soumahoro.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.commerce.gouv.ci/anciens-ministres",
+    },
 }
 
 # Fiche sans adresse Wikipédia dans ses références : le nom et la notice sont
@@ -210,6 +459,8 @@ def main():
         if not entry["width"]:
             entry.pop("width")
         result[slug] = entry
+
+    result = dict(sorted({**result, **GOUV_CI_PORTRAITS}.items()))
 
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "biography-images.json")
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
