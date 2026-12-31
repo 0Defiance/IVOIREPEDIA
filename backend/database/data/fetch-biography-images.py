@@ -37,6 +37,7 @@ EXTRA_FILES = {
     "aruna-dindane": "Aruna Dindane.jpeg",
     "chantal-taiba": "Chantal Taiba 2024 (cropped).jpg",
     "christian-kouame": "Christian Kouamé (cropped).jpg",
+    "lambert-amon-tanoh": "Lambert Amon Tanoh.jpg",
 }
 
 # Fiche sans adresse Wikipédia dans ses références : le nom et la notice sont
@@ -52,6 +53,7 @@ SKIPPED_LICENSES = {"Attribution"}
 # Mentions d'auteur corrigées à la main, sans changer la licence ni la source.
 CREDIT_FIX = {
     "romaric": "Sevilla FC",
+    "lambert-amon-tanoh": "Commission européenne / EC Audiovisual Service",
 }
 
 

@@ -3054,6 +3054,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Lightbulb-braids.jpg',
     ],
 
+    'lambert-amon-tanoh' => [
+        'width' => 882,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/0/09/Lambert_Amon_Tanoh.jpg',
+        'alt' => 'Photographie de Lambert Amon Tanoh.',
+        'credit' => 'Commission européenne / EC Audiovisual Service',
+        'license' => 'CC BY 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Lambert_Amon_Tanoh.jpg',
+    ],
+
     'lassana-palenfo' => [
         'width' => 208,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/d/d1/Lassana_Palenfo.jpg',
