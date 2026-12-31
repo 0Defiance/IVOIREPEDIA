@@ -1074,6 +1074,24 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Bondoukou_Moske_ap_001.jpg',
     ],
 
+    'abdel-aziz-thiam' => [
+        'width' => 1032,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/9/9e/Abdel_Aziz_Thiam.jpg',
+        'alt' => 'Photographie d’Abdel Aziz Thiam.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC BY 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Abdel_Aziz_Thiam.jpg',
+    ],
+
+    'abdourahmane-cisse' => [
+        'width' => 550,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/32/Abdourahmane_Ciss%C3%A9_2022.jpg',
+        'alt' => 'Photographie d’Abdourahmane Cissé.',
+        'credit' => 'Wik8dude',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Abdourahmane_Ciss%C3%A9_2022.jpg',
+    ],
+
     'aboua-kouakou' => [
         'width' => 936,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/3f/Aboua_Kouakou.png',
@@ -1101,6 +1119,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Adama_Bictogo_3.jpg',
     ],
 
+    'adama-coulibaly' => [
+        'width' => 771,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/4/4d/Adama_coulibaly.jpg',
+        'alt' => 'Photographie d’Adama Coulibaly.',
+        'credit' => 'Soloconnect',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Adama_coulibaly.jpg',
+    ],
+
     'adama-dahico' => [
         'width' => 1343,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Adama_Dahico.jpg/1280px-Adama_Dahico.jpg',
@@ -1108,6 +1135,42 @@ return [
         'credit' => 'Aristidek5maya',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Adama_Dahico.jpg',
+    ],
+
+    'adama-diawara' => [
+        'width' => 668,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/2/29/Adama_Diawara_2.jpg',
+        'alt' => 'Photographie d’Adama Diawara.',
+        'credit' => 'Blessingedi76',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Adama_Diawara_2.jpg',
+    ],
+
+    'adama-kamara' => [
+        'width' => 1181,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/b/bb/Adama_Kamara_1.jpg',
+        'alt' => 'Photographie d’Adama Kamara.',
+        'credit' => 'DJATINK20',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Adama_Kamara_1.jpg',
+    ],
+
+    'adama-kone' => [
+        'width' => 3072,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Adama_Kon%C3%A9.jpg/1280px-Adama_Kon%C3%A9.jpg',
+        'alt' => 'Photographie d’Adama Koné.',
+        'credit' => 'ANGY2001LDA',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Adama_Kon%C3%A9.jpg',
+    ],
+
+    'adama-toungara' => [
+        'width' => 250,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Adama-Toungara-Ministre-Cote-D-Ivoire.jpg',
+        'alt' => 'Photographie d’Adama Toungara.',
+        'credit' => 'Agence Adama Toungara',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Adama-Toungara-Ministre-Cote-D-Ivoire.jpg',
     ],
 
     'adja-mariam-mahre-soro' => [
@@ -1200,6 +1263,24 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Alaf%C3%A9_WAKILI.jpg',
     ],
 
+    'alain-lobognon' => [
+        'width' => 2364,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Alain_Lobognon_Michel.jpg/1280px-Alain_Lobognon_Michel.jpg',
+        'alt' => 'Photographie d’Alain Lobognon.',
+        'credit' => 'Hounsou Hyacinthe',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Alain_Lobognon_Michel.jpg',
+    ],
+
+    'alain-richard-donwahi' => [
+        'width' => 1536,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Alain_DONWAHI.JPG/1280px-Alain_DONWAHI.JPG',
+        'alt' => 'Photographie d’Alain-Richard Donwahi.',
+        'credit' => 'Cyriac Gbogou',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Alain_DONWAHI.JPG',
+    ],
+
     'alain-tailly' => [
         'width' => 762,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/4/42/Alain_Tailly_01.jpg',
@@ -1207,6 +1288,42 @@ return [
         'credit' => 'Kahoutoure',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Alain_Tailly_01.jpg',
+    ],
+
+    'albert-flinde' => [
+        'width' => 1760,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Albert_Flind%C3%A9.jpg/1280px-Albert_Flind%C3%A9.jpg',
+        'alt' => 'Photographie d’Albert Flindé.',
+        'credit' => 'Modestine la fille de gloire',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Albert_Flind%C3%A9.jpg',
+    ],
+
+    'albert-toikeusse-mabri' => [
+        'width' => 3840,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Les_Ministres_Albert_Toikeusse_Mabri.jpg/1280px-Les_Ministres_Albert_Toikeusse_Mabri.jpg',
+        'alt' => 'Photographie d’Albert Toikeusse Mabri.',
+        'credit' => 'Jean Yves ESSIGAN',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Les_Ministres_Albert_Toikeusse_Mabri.jpg',
+    ],
+
+    'albertine-gnanazan-hepie' => [
+        'width' => 1298,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Albertine_Gnanazan_H%C3%A9pi%C3%A9.jpg/1280px-Albertine_Gnanazan_H%C3%A9pi%C3%A9.jpg',
+        'alt' => 'Photographie d’Albertine Gnanazan Hépié.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Albertine_Gnanazan_H%C3%A9pi%C3%A9.jpg',
+    ],
+
+    'alcide-djedje' => [
+        'width' => 1078,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/f/f4/L%E2%80%99Ambassadeur_Alcide_Dj%C3%A9dj%C3%A9.jpg',
+        'alt' => 'Photographie d’Alcide Djédjé.',
+        'credit' => 'Soronser',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:L%E2%80%99Ambassadeur_Alcide_Dj%C3%A9dj%C3%A9.jpg',
     ],
 
     'alexis-ecrivaine' => [
@@ -1225,6 +1342,15 @@ return [
         'credit' => 'Aman ADO',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Ally_Coulibaly.jpg',
+    ],
+
+    'alphonse-djedje-mady' => [
+        'width' => 1000,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/6/69/Alphonse_Dj%C3%A9dj%C3%A9_Mady.jpg',
+        'alt' => 'Photographie d’Alphonse Djédjé Mady.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC BY 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Alphonse_Dj%C3%A9dj%C3%A9_Mady.jpg',
     ],
 
     'alphonse-douati' => [
@@ -1272,6 +1398,24 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Professor_and_Writer_Amadou_Kon%C3%A9.jpg',
     ],
 
+    'amadou-kone-ministre' => [
+        'width' => 3357,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Amadou_Kone_08.jpg/1280px-Amadou_Kone_08.jpg',
+        'alt' => 'Photographie d’Amadou Koné (homme politique).',
+        'credit' => 'Aman ADO',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Amadou_Kone_08.jpg',
+    ],
+
+    'amadou-soumahoro' => [
+        'width' => 371,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/0/0e/Amadou_SOUMAHORO.jpg',
+        'alt' => 'Photographie d’Amadou Soumahoro.',
+        'credit' => 'CICNANCI',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Amadou_SOUMAHORO.jpg',
+    ],
+
     'amah-marie-tehoua' => [
         'width' => 1039,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/9/98/Amah_T%C3%A9hua.jpg',
@@ -1279,6 +1423,15 @@ return [
         'credit' => 'Kouakou Love',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Amah_T%C3%A9hua.jpg',
+    ],
+
+    'amede-koffi-kouakou' => [
+        'width' => 1181,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Am%C3%A9d%C3%A9_Koffi_Kouakou_1.jpg',
+        'alt' => 'Photographie d’Amedé Koffi Kouakou.',
+        'credit' => 'Koub0105',
+        'license' => 'CC BY 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Am%C3%A9d%C3%A9_Koffi_Kouakou_1.jpg',
     ],
 
     'amedee-pierre' => [
@@ -1326,6 +1479,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Ange_Freddy_photo.jpg',
     ],
 
+    'angele-gnonsoa' => [
+        'width' => 2336,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Ang%C3%A8le_Gnonsoa_%281%29.jpg/1280px-Ang%C3%A8le_Gnonsoa_%281%29.jpg',
+        'alt' => 'Photographie d’Angèle Gnonsoa.',
+        'credit' => 'Anuarite Faustine 22',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Ang%C3%A8le_Gnonsoa_(1).jpg',
+    ],
+
     'angeline-nadie' => [
         'width' => 720,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Ang%C3%A9line_Nadi%C3%A9.jpg',
@@ -1360,6 +1522,15 @@ return [
         'credit' => 'Ailura',
         'license' => 'CC BY-SA 3.0 at',
         'page' => 'https://commons.wikimedia.org/wiki/File:Arouna_Kone_8963.JPG',
+    ],
+
+    'arsene-usher-assouan' => [
+        'width' => 675,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/9/99/Ars%C3%A8ne_Usher_Assouan.jpg',
+        'alt' => 'Photographie d’Arsène Usher Assouan.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Ars%C3%A8ne_Usher_Assouan.jpg',
     ],
 
     'arthur-boka' => [
@@ -1416,6 +1587,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Assita_Sidib%C3%A9.jpg',
     ],
 
+    'augustin-komoe-kouadio' => [
+        'width' => 2256,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Augustin_Komo%C3%A9_Kouadio_%282%29.jpg/1280px-Augustin_Komo%C3%A9_Kouadio_%282%29.jpg',
+        'alt' => 'Photographie d’Augustin Komoé Kouadio.',
+        'credit' => 'N\'KPOME',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Augustin_Komo%C3%A9_Kouadio_(2).jpg',
+    ],
+
     'augustin-thiam' => [
         'width' => 520,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/c/ce/Dr_augustin_thiam.png',
@@ -1423,6 +1603,15 @@ return [
         'credit' => 'District Yakro',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Dr_augustin_thiam.png',
+    ],
+
+    'azoumana-moutaye' => [
+        'width' => 600,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/2/20/Anzoumana_Moutay%C3%A9.jpg',
+        'alt' => 'Photographie d’Azoumana Moutaye.',
+        'credit' => 'Kouakou Love',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Anzoumana_Moutay%C3%A9.jpg',
     ],
 
     'bailly-spinto' => [
@@ -1443,6 +1632,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Bakari_Kon%C3%A9_(Baky).jpg',
     ],
 
+    'balla-keita' => [
+        'width' => 1143,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/39/Balla_K%C3%A9ita.jpg',
+        'alt' => 'Photographie de Balla Kéita.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Balla_K%C3%A9ita.jpg',
+    ],
+
     'bamba-bakary' => [
         'width' => 6000,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Bamba_Bakary.jpg/1280px-Bamba_Bakary.jpg',
@@ -1450,6 +1648,15 @@ return [
         'credit' => 'Kahoutoure',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Bamba_Bakary.jpg',
+    ],
+
+    'bamba-mamadou' => [
+        'width' => 2598,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Bamba_Mamadou.jpg/1280px-Bamba_Mamadou.jpg',
+        'alt' => 'Photographie de Bamba Mamadou.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Bamba_Mamadou.jpg',
     ],
 
     'belmonde-dogo' => [
@@ -1479,6 +1686,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Bernard_Dadi%C3%A9.jpg',
     ],
 
+    'bernard-kone-dossongui' => [
+        'width' => 1550,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Bernard_Kon%C3%A9_Dossongui_03.jpg/1280px-Bernard_Kon%C3%A9_Dossongui_03.jpg',
+        'alt' => 'Photographie de Bernard Koné Dossongui.',
+        'credit' => 'Kahoutoure',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Bernard_Kon%C3%A9_Dossongui_03.jpg',
+    ],
+
     'bernard-zadi-zaourou' => [
         'width' => 2336,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bernard_Zadi_Zaourou.jpg/1280px-Bernard_Zadi_Zaourou.jpg',
@@ -1486,6 +1702,15 @@ return [
         'credit' => 'Aman ADO',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Bernard_Zadi_Zaourou.jpg',
+    ],
+
+    'blaise-n-dia-koffi' => [
+        'width' => 803,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/3c/N%27DIA_Koffi_Blaise.jpg',
+        'alt' => 'Photographie de Blaise N\'Dia Koffi.',
+        'credit' => 'Olymars',
+        'license' => 'Public domain',
+        'page' => 'https://commons.wikimedia.org/wiki/File:N%27DIA_Koffi_Blaise.jpg',
     ],
 
     'bonaventure-kalou' => [
@@ -1506,6 +1731,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Boris_Anselme_Takou%C3%A9.jpg',
     ],
 
+    'bouake-fofana' => [
+        'width' => 959,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/7/7c/Bouake_Fofana.jpg',
+        'alt' => 'Photographie de Bouake Fofana.',
+        'credit' => 'Seven Stars Group',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Bouake_Fofana.jpg',
+    ],
+
     'boubacar-barry-copa' => [
         'width' => 379,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/d/db/Boubacar_Barry_2007.jpg',
@@ -1513,6 +1747,24 @@ return [
         'credit' => 'Jean-Marc Liotier',
         'license' => 'CC BY-SA 2.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Boubacar_Barry_2007.jpg',
+    ],
+
+    'bruno-kone' => [
+        'width' => 1675,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Bruno_Nabagn%C3%A9_Kon%C3%A9_-_2013_%28cropped%29.jpg/1280px-Bruno_Nabagn%C3%A9_Kon%C3%A9_-_2013_%28cropped%29.jpg',
+        'alt' => 'Photographie de Bruno Koné.',
+        'credit' => 'ITU Pictures from Geneva, Switzerland',
+        'license' => 'CC BY 2.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Bruno_Nabagn%C3%A9_Kon%C3%A9_-_2013_(cropped).jpg',
+    ],
+
+    'celeslin-doh-serey' => [
+        'width' => 2496,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Serey_Doh_Celeslin.jpg/1280px-Serey_Doh_Celeslin.jpg',
+        'alt' => 'Photographie de Céleslin Doh Serey.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Serey_Doh_Celeslin.jpg',
     ],
 
     'celestin-koffi-yao' => [
@@ -1560,6 +1812,24 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Charles_Bl%C3%A9_Goud%C3%A9_au_FEMUA_15.jpg',
     ],
 
+    'charles-gomis' => [
+        'width' => 683,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/5/59/Charles_Gomis.jpg',
+        'alt' => 'Photographie de Charles Gomis.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Charles_Gomis.jpg',
+    ],
+
+    'charles-koffi-diby' => [
+        'width' => 1549,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Charles_Koffi_Diby_%281%29.jpg/1280px-Charles_Koffi_Diby_%281%29.jpg',
+        'alt' => 'Photographie de Charles Koffi Diby.',
+        'credit' => 'La puissance 12',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Charles_Koffi_Diby_(1).jpg',
+    ],
+
     'charles-konan-banny' => [
         'width' => 1980,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Visit_by_Charles_Konan_Banny%2C_Ivorian_Prime_Minister%2C_to_the_EC_02_%28cropped%29.jpg/1280px-Visit_by_Charles_Konan_Banny%2C_Ivorian_Prime_Minister%2C_to_the_EC_02_%28cropped%29.jpg',
@@ -1603,6 +1873,15 @@ return [
         'credit' => 'Mister Kolson',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Claude_Isaac_D%C3%A9.jpg',
+    ],
+
+    'claude-paulin-danho' => [
+        'width' => 3344,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Danho_Paulin_Claude_%281%29.jpg/1280px-Danho_Paulin_Claude_%281%29.jpg',
+        'alt' => 'Photographie de Claude Paulin Danho.',
+        'credit' => 'TopoAime',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Danho_Paulin_Claude_(1).jpg',
     ],
 
     'claudia-tagbo' => [
@@ -1650,6 +1929,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Cyril_Domoraud.jpg',
     ],
 
+    'dagobert-banzio' => [
+        'width' => 1502,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Dagobert_Banzio.jpg/1280px-Dagobert_Banzio.jpg',
+        'alt' => 'Photographie de Dagobert Banzio.',
+        'credit' => 'Zenman',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Dagobert_Banzio.jpg',
+    ],
+
     'daniel-kablan-duncan' => [
         'width' => 546,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/39/Daniel_Kablan_Duncan_2014.png',
@@ -1659,6 +1947,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Daniel_Kablan_Duncan_2014.png',
     ],
 
+    'daniele-boni-claverie' => [
+        'width' => 4098,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Dani%C3%A8le_Boni-Claverie_2.jpg/1280px-Dani%C3%A8le_Boni-Claverie_2.jpg',
+        'alt' => 'Photographie de Danièle Boni-Claverie.',
+        'credit' => 'TopoAime',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Dani%C3%A8le_Boni-Claverie_2.jpg',
+    ],
+
     'debordo-leekunfa' => [
         'width' => 450,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/c/ca/Debordo_face_a_face.jpg',
@@ -1666,6 +1963,15 @@ return [
         'credit' => 'The original uploader was Francky Dicaprio at French Wikipedia.',
         'license' => 'Public domain',
         'page' => 'https://commons.wikimedia.org/wiki/File:Debordo_face_a_face.jpg',
+    ],
+
+    'desire-tagro' => [
+        'width' => 888,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/a/a6/DesireTagro.jpg',
+        'alt' => 'Photographie de Désiré Tagro.',
+        'credit' => 'Zenman',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:DesireTagro.jpg',
     ],
 
     'didi-b' => [
@@ -1722,6 +2028,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Dobet_gnahore_cumbucha.jpg',
     ],
 
+    'dosso-moussa' => [
+        'width' => 1179,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/2/27/Dosso_Moussa_1.jpg',
+        'alt' => 'Photographie de Dosso Moussa.',
+        'credit' => 'AZIMIE',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Dosso_Moussa_1.jpg',
+    ],
+
     'edith-yah-brou' => [
         'width' => 3293,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Edith_Brou_7.jpg/1280px-Edith_Brou_7.jpg',
@@ -1731,6 +2046,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Edith_Brou_7.jpg',
     ],
 
+    'edmond-joseph-bouazo-zegbehi' => [
+        'width' => 2749,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Edmond_bouazo.jpg/1280px-Edmond_bouazo.jpg',
+        'alt' => 'Photographie d’Edmond Joseph Bouazo-Zégbéhi.',
+        'credit' => 'Abouazo',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Edmond_bouazo.jpg',
+    ],
+
     'emerse-fae' => [
         'width' => 1131,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Emerse_Fa%C3%A9.jpg',
@@ -1738,6 +2062,24 @@ return [
         'credit' => 'SonoGrazy',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Emerse_Fa%C3%A9.jpg',
+    ],
+
+    'emile-boga-doudou' => [
+        'width' => 1280,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/1/13/BogaDoudou1.JPG',
+        'alt' => 'Photographie de Émile Boga Doudou.',
+        'credit' => 'Zenman',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:BogaDoudou1.JPG',
+    ],
+
+    'emile-constant-bombet' => [
+        'width' => 3370,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Emile_Constant_Bombet.jpg/1280px-Emile_Constant_Bombet.jpg',
+        'alt' => 'Photographie de Émile Constant Bombet.',
+        'credit' => 'Palmolley',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Emile_Constant_Bombet.jpg',
     ],
 
     'emma-lohoues' => [
@@ -1776,6 +2118,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Essis_Esmel_Emmanuel_(2).jpg',
     ],
 
+    'epiphane-zoro-bi-ballo' => [
+        'width' => 1255,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/7/73/Epiphane_Zoro_Ballo.jpg',
+        'alt' => 'Photographie d’Epiphane Zoro Bi Ballo.',
+        'credit' => 'Mathieurougov',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Epiphane_Zoro_Ballo.jpg',
+    ],
+
     'eric-bailly' => [
         'width' => 1132,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/2/2b/Eric_Bailly_in_2023_%28cropped%29.jpg',
@@ -1801,6 +2152,24 @@ return [
         'credit' => 'Manouka',
         'license' => 'CC BY 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Ernesto_Dj%C3%A9dj%C3%A9_dansant.jpg',
+    ],
+
+    'essy-amara' => [
+        'width' => 842,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/0/0c/Essy.jpg',
+        'alt' => 'Photographie d’Essy Amara.',
+        'credit' => 'Zenman',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Essy.jpg',
+    ],
+
+    'eugene-aouele-aka' => [
+        'width' => 3840,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Eug%C3%A8ne_Aou%C3%A9l%C3%A9_Aka_02.jpg/1280px-Eug%C3%A8ne_Aou%C3%A9l%C3%A9_Aka_02.jpg',
+        'alt' => 'Photographie d’Eugène Aouélé Aka.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Aou%C3%A9l%C3%A9_Aka_02.jpg',
     ],
 
     'euphrasie-kouassi-yao' => [
@@ -1848,6 +2217,24 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Sila2014_11_(cropped).JPG',
     ],
 
+    'felix-miezan-anoble' => [
+        'width' => 3268,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/F%C3%A9lix_Mi%C3%A9zan_Anobl%C3%A9_1.jpg/1280px-F%C3%A9lix_Mi%C3%A9zan_Anobl%C3%A9_1.jpg',
+        'alt' => 'Photographie de Félix Miézan Anoblé.',
+        'credit' => 'AZIMIE',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:F%C3%A9lix_Mi%C3%A9zan_Anobl%C3%A9_1.jpg',
+    ],
+
+    'fidele-sarassoro' => [
+        'width' => 1893,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/MONUSCO_DSRSG_F.Sarrasorro_IMG_9068_%287683133244%29.jpg/1280px-MONUSCO_DSRSG_F.Sarrasorro_IMG_9068_%287683133244%29.jpg',
+        'alt' => 'Photographie de Fidèle Sarassoro.',
+        'credit' => 'MONUSCO Photos',
+        'license' => 'CC BY-SA 2.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:MONUSCO_DSRSG_F.Sarrasorro_IMG_9068_(7683133244).jpg',
+    ],
+
     'fodjo-kadjo-abo' => [
         'width' => 1080,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/4/44/Fodjo_Kadjo_Abo%2C_en_costume_de_dignitaire_de_la_tribu_Abron_%28C%C3%B4te_d%27Ivoire%29.jpg',
@@ -1893,6 +2280,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Franck_Kessie_Cote_D%27Ivoire_v_Ecuador_14_June_2026-15_(cropped).jpg',
     ],
 
+    'francois-amichia' => [
+        'width' => 4000,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Fran%C3%A7ois_Amichia.jpg/1280px-Fran%C3%A7ois_Amichia.jpg',
+        'alt' => 'Photographie de François Amichia.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Amichia.jpg',
+    ],
+
     'francois-lougah' => [
         'width' => 2448,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/La_couverture_du_Disque_de_Fran%C3%A7ois_Lougah_%28_au_Za%C3%AFre_%29_vue_de_dos.jpg/1280px-La_couverture_du_Disque_de_Fran%C3%A7ois_Lougah_%28_au_Za%C3%AFre_%29_vue_de_dos.jpg',
@@ -1909,6 +2305,15 @@ return [
         'credit' => 'Aristidek5maya',
         'license' => 'CC BY 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Zahoui.jpg',
+    ],
+
+    'francoise-remarck' => [
+        'width' => 1080,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/f/f7/Fran%C3%A7oise_Remarck.jpg',
+        'alt' => 'Photographie de Françoise Remarck.',
+        'credit' => 'Macflouz',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Fran%C3%A7oise_Remarck.jpg',
     ],
 
     'frederic-bruly-bouabre' => [
@@ -1947,6 +2352,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:100m_dash_1964_Olympics.jpg',
     ],
 
+    'gaoussou-toure' => [
+        'width' => 835,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/4/49/Gaoussou_Toure.jpg',
+        'alt' => 'Photographie de Gaoussou Touré.',
+        'credit' => 'Zenman',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Gaoussou_Toure.jpg',
+    ],
+
     'gaston-ouassenan-kone' => [
         'width' => 1502,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Ouassenan_Kon%C3%A9.jpg/1280px-Ouassenan_Kon%C3%A9.jpg',
@@ -1963,6 +2377,15 @@ return [
         'credit' => 'Selbymay',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Gauz_-_oct_2014.jpg',
+    ],
+
+    'genevieve-bro-grebet' => [
+        'width' => 1109,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/32/Genevi%C3%A8ve_Bro_Gr%C3%A9bet.jpg',
+        'alt' => 'Photographie de Geneviève Bro Grébet.',
+        'credit' => 'Kahoutoure',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Genevi%C3%A8ve_Bro_Gr%C3%A9bet.jpg',
     ],
 
     'germain-coffi-gadeau' => [
@@ -2001,6 +2424,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Ghislain_Konan_Cote_D%27Ivoire_v_Ecuador_14_June_2026-53.jpg',
     ],
 
+    'gilbert-bleu-laine' => [
+        'width' => 3888,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Gilbert_Bleu-Lain%C3%A9_%281%29.jpg/1280px-Gilbert_Bleu-Lain%C3%A9_%281%29.jpg',
+        'alt' => 'Photographie de Gilbert Bleu-Lainé.',
+        'credit' => 'Phanie Bamba',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Gilbert_Bleu-Lain%C3%A9_(1).jpg',
+    ],
+
     'gilbert-groud' => [
         'width' => 138,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/5/5f/GroudGGilbert.jpg',
@@ -2008,6 +2440,24 @@ return [
         'credit' => 'Lina Ourima',
         'license' => 'Public domain',
         'page' => 'https://commons.wikimedia.org/wiki/File:GroudGGilbert.jpg',
+    ],
+
+    'gilbert-kone-kafana' => [
+        'width' => 886,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/9/9f/Gilbert_Kon%C3%A9_Kafana.jpg',
+        'alt' => 'Photographie de Gilbert Koné Kafana.',
+        'credit' => 'Miriamdiabate',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Gilbert_Kon%C3%A9_Kafana.jpg',
+    ],
+
+    'gilbert-marie-n-gbo-ake' => [
+        'width' => 1080,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/d/d0/Gilbert_Marie_N%27gbo_Ak%C3%A9_%281%29.jpg',
+        'alt' => 'Photographie de Gilbert Marie N\'gbo Aké.',
+        'credit' => 'Modestine la fille de gloire',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Gilbert_Marie_N%27gbo_Ak%C3%A9_(1).jpg',
     ],
 
     'gilles-yapi-yapo' => [
@@ -2035,6 +2485,15 @@ return [
         'credit' => 'Ivcom',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Dessin_graphique_Gnahor%C3%A9_Jimmy.png',
+    ],
+
+    'gnamien-konan' => [
+        'width' => 220,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Gnamien_Konan_-_2014_%28cropped%29.png',
+        'alt' => 'Photographie de Gnamien Konan.',
+        'credit' => 'RTI CHAINE',
+        'license' => 'CC BY 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Gnamien_Konan_-_2014_(cropped).png',
     ],
 
     'guillaume-soro' => [
@@ -2082,6 +2541,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Hanny_Tchelley_02.jpg',
     ],
 
+    'harlette-badou-n-guessan-kouame' => [
+        'width' => 3976,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Harlette_Badou_N%27guessan_Kouam%C3%A9_%281%29.jpg/1280px-Harlette_Badou_N%27guessan_Kouam%C3%A9_%281%29.jpg',
+        'alt' => 'Photographie d’Harlette Badou N’Guessan Kouamé.',
+        'credit' => 'Audidy18',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Harlette_Badou_N%27guessan_Kouam%C3%A9_(1).jpg',
+    ],
+
     'henriette-diabate' => [
         'width' => 281,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/7/7f/Henriette_Dagri_Diabat%C3%A9_%28cropped%29.jpg',
@@ -2109,6 +2577,33 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Hortense_Aka-Anghui.jpg',
     ],
 
+    'hubert-oulaye' => [
+        'width' => 1022,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/0/0f/Hubertoulaye.jpg',
+        'alt' => 'Photographie d’Hubert Oulaye.',
+        'credit' => 'Zenman',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Hubertoulaye.jpg',
+    ],
+
+    'ibrahim-bacongo-cisse' => [
+        'width' => 1519,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Ibrahim_Bacongo_Ciss%C3%A9_1.jpg/1280px-Ibrahim_Bacongo_Ciss%C3%A9_1.jpg',
+        'alt' => 'Photographie d’Ibrahim Bacongo Cissé.',
+        'credit' => 'Miensah02',
+        'license' => 'CC BY 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Ibrahim_Bacongo_Ciss%C3%A9_1.jpg',
+    ],
+
+    'ibrahim-kalil-konate' => [
+        'width' => 2248,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Ibrahim_Kalil_Konat%C3%A9_%28C%C3%B4te_d%27Ivoire%29.jpg/1280px-Ibrahim_Kalil_Konat%C3%A9_%28C%C3%B4te_d%27Ivoire%29.jpg',
+        'alt' => 'Photographie d’Ibrahim Kalil Konaté.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC BY 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Ibrahim_Kalil_Konat%C3%A9_(C%C3%B4te_d%27Ivoire).jpg',
+    ],
+
     'ibrahim-sangare' => [
         'width' => 3333,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Ibrahim_Sangare_Cote_D%27Ivoire_v_Ecuador_14_June_2026-21.jpg/1280px-Ibrahim_Sangare_Cote_D%27Ivoire_v_Ecuador_14_June_2026-21.jpg',
@@ -2116,6 +2611,15 @@ return [
         'credit' => 'Bryan Berlin',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Ibrahim_Sangare_Cote_D%27Ivoire_v_Ecuador_14_June_2026-21.jpg',
+    ],
+
+    'ibrahim-sy-savane' => [
+        'width' => 2238,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Ibrahim_Sy_Savan%C3%A9_%282%29.jpg/1280px-Ibrahim_Sy_Savan%C3%A9_%282%29.jpg',
+        'alt' => 'Photographie d’Ibrahim Sy Savané.',
+        'credit' => 'GNABROU',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Ibrahim_Sy_Savan%C3%A9_(2).jpg',
     ],
 
     'ida-guehai' => [
@@ -2181,6 +2685,33 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Ismael_Kamagate_(cropped)_2.jpg',
     ],
 
+    'issa-malick-coulibaly' => [
+        'width' => 1611,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Issa_Malick_Coulibaly.jpg/1280px-Issa_Malick_Coulibaly.jpg',
+        'alt' => 'Photographie d’Issa Malick Coulibaly.',
+        'credit' => 'DessBly2.0',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Issa_Malick_Coulibaly.jpg',
+    ],
+
+    'jacqueline-oble' => [
+        'width' => 2336,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Jacqueline_Oble_01.jpg/1280px-Jacqueline_Oble_01.jpg',
+        'alt' => 'Photographie de Jacqueline Oble.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Jacqueline_Oble_01.jpg',
+    ],
+
+    'jacques-assahore-konan' => [
+        'width' => 602,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/5/52/Konan_Jacques_Assahor%C3%A9_-_2023_%28cropped%29.jpg',
+        'alt' => 'Photographie de Jacques Assahoré Konan.',
+        'credit' => 'Michele Spatari / European Union, 2023 / EC - Audiovisual Service',
+        'license' => 'CC BY 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Konan_Jacques_Assahor%C3%A9_-_2023_(cropped).jpg',
+    ],
+
     'jacques-samir-stenka' => [
         'width' => 548,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/2/23/Le_peintre_Jacques_Samir_Stenka_dans_les_ann%C3%A9es_90.png',
@@ -2197,6 +2728,24 @@ return [
         'credit' => 'Membre de ma famille',
         'license' => 'FAL',
         'page' => 'https://commons.wikimedia.org/wiki/File:Jean-Baptiste_Mokey.jpg',
+    ],
+
+    'jean-claude-kassi-brou' => [
+        'width' => 3944,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Jean_Claude_Brou_4.jpg/1280px-Jean_Claude_Brou_4.jpg',
+        'alt' => 'Photographie de Jean-Claude Kassi Brou.',
+        'credit' => 'Miriamdiabate',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Jean_Claude_Brou_4.jpg',
+    ],
+
+    'jean-claude-kouassi' => [
+        'width' => 4312,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Jean_Claude_Kouassi_%281%29.jpg/1280px-Jean_Claude_Kouassi_%281%29.jpg',
+        'alt' => 'Photographie de Jean-Claude Kouassi.',
+        'credit' => 'DessBly2.0',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Jean_Claude_Kouassi_(1).jpg',
     ],
 
     'jean-daniel-akpa-akpro' => [
@@ -2233,6 +2782,24 @@ return [
         'credit' => 'Skiper, original work from World Economic Forum (www.weforum.org/ Photo Eric Miller emiller@iafrica.com)',
         'license' => 'CC BY-SA 3.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Jean-Louis_Billon_World_Economic_Forum_Afrique_2011_cropped.jpg',
+    ],
+
+    'jean-louis-moulot' => [
+        'width' => 3840,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Jean_Louis_MOULOT_2022.jpg/1280px-Jean_Louis_MOULOT_2022.jpg',
+        'alt' => 'Photographie de Jean Louis Moulot.',
+        'credit' => 'Joes Dongui',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Jean_Louis_MOULOT_2022.jpg',
+    ],
+
+    'jean-luc-assi' => [
+        'width' => 720,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/c/cf/Jean-Luc_Assi.jpg',
+        'alt' => 'Photographie de Jean-Luc Assi.',
+        'credit' => 'Brahim BAMBA',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Jean-Luc_Assi.jpg',
     ],
 
     'jean-marc-yace' => [
@@ -2280,6 +2847,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:FC_Zenit_Saint_Petersburg_vs._Red_Star_Belgrade,_4_July_2023_(62)_(cropped).jpg',
     ],
 
+    'jeanne-adjoua-peuhmond' => [
+        'width' => 919,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/9/9a/Peuhmondjeanne.jpg',
+        'alt' => 'Photographie de Jeanne Adjoua Peuhmond.',
+        'credit' => 'Zenman',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Peuhmondjeanne.jpg',
+    ],
+
     'jeanne-de-cavally' => [
         'width' => 2086,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Jeanne_de_Cavally.jpg/1280px-Jeanne_de_Cavally.jpg',
@@ -2325,6 +2901,24 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Jo%C3%ABl_Ti%C3%A9hi.jpg',
     ],
 
+    'joseph-dja-ble' => [
+        'width' => 1660,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Joseph_Dja_Bl%C3%A9_01.jpg/1280px-Joseph_Dja_Bl%C3%A9_01.jpg',
+        'alt' => 'Photographie de Joseph Dja Blé.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Joseph_Dja_Bl%C3%A9_01.jpg',
+    ],
+
+    'joseph-seka-seka' => [
+        'width' => 3456,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Joseph_S%C3%A9ka_S%C3%A9ka.jpg/1280px-Joseph_S%C3%A9ka_S%C3%A9ka.jpg',
+        'alt' => 'Photographie de Joseph Séka Séka.',
+        'credit' => 'Aman ADO',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Joseph_S%C3%A9ka_S%C3%A9ka.jpg',
+    ],
+
     'josette-abondio' => [
         'width' => 2377,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Josette_Abondio.JPG/1280px-Josette_Abondio.JPG',
@@ -2341,6 +2935,24 @@ return [
         'credit' => 'File:Josué Guébo.jpg : Assambois Dja Marc Derivative work: Zenman',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Josu%C3%A9_Gu%C3%A9bo_1.jpg',
+    ],
+
+    'justin-kone-katinan' => [
+        'width' => 546,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/6/60/Justin_Kon%C3%A9_Katinan_1.jpg',
+        'alt' => 'Photographie de Justin Koné Katinan.',
+        'credit' => 'TopoAime',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Justin_Kon%C3%A9_Katinan_1.jpg',
+    ],
+
+    'kacou-adom' => [
+        'width' => 1181,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/9/99/Kacou_Houaja.jpg',
+        'alt' => 'Photographie de Kacou Adom.',
+        'credit' => 'Priscilia09',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Kacou_Houaja.jpg',
     ],
 
     'kader-keita' => [
@@ -2388,6 +3000,24 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Kerozen_DJ_01.jpg',
     ],
 
+    'kobenan-kouassi-adjoumani' => [
+        'width' => 1181,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Kobenan_Kouassi_Adjoumani_3.jpg',
+        'alt' => 'Photographie de Kobenan Kouassi Adjoumani.',
+        'credit' => 'DJATINK20',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Kobenan_Kouassi_Adjoumani_3.jpg',
+    ],
+
+    'koffi-n-guessan' => [
+        'width' => 1181,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Koffi_N%27Guessan.jpg',
+        'alt' => 'Photographie de Koffi N\'Guessan.',
+        'credit' => 'Ange 077',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Koffi_N%27Guessan.jpg',
+    ],
+
     'kolo-toure' => [
         'width' => 953,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/b/b6/Kolo_Toure_8932.JPG',
@@ -2424,6 +3054,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Lightbulb-braids.jpg',
     ],
 
+    'lassana-palenfo' => [
+        'width' => 208,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/d/d1/Lassana_Palenfo.jpg',
+        'alt' => 'Photographie de Lassana Palenfo.',
+        'credit' => 'Lassana Palenfo',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Lassana_Palenfo.jpg',
+    ],
+
     'laurent-dona-fologo' => [
         'width' => 740,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/39/Fologo1.jpg',
@@ -2442,6 +3081,33 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Laurent_Pokou2.jpg',
     ],
 
+    'laurent-tchagba' => [
+        'width' => 2416,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Laurent_Tchagba.jpg/1280px-Laurent_Tchagba.jpg',
+        'alt' => 'Photographie de Laurent Tchagba.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Laurent_Tchagba.jpg',
+    ],
+
+    'leon-emmanuel-monnet' => [
+        'width' => 879,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/4/4a/L%C3%A9on_Emmanuel_Monnet_%281%29.jpg',
+        'alt' => 'Photographie de Léon Emmanuel Monnet.',
+        'credit' => 'Audidy18',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:L%C3%A9on_Emmanuel_Monnet_(1).jpg',
+    ],
+
+    'leon-konan-koffi' => [
+        'width' => 597,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/3b/L%C3%A9on_Konan_Koffi.jpg',
+        'alt' => 'Photographie de Léon Konan Koffi.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:L%C3%A9on_Konan_Koffi.jpg',
+    ],
+
     'leonard-groguhet' => [
         'width' => 1920,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/L%C3%A9onard_Groguhet.jpg/1280px-L%C3%A9onard_Groguhet.jpg',
@@ -2458,6 +3124,15 @@ return [
         'credit' => 'Aristidek5maya',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:L%C3%A9opoldine_Ti%C3%A9zan_Coffie.jpg',
+    ],
+
+    'levy-niamkey' => [
+        'width' => 4608,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Levy_Niamkey_02.jpg/1280px-Levy_Niamkey_02.jpg',
+        'alt' => 'Photographie de Levy Niamkey.',
+        'credit' => 'Dadrik',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Levy_Niamkey_02.jpg',
     ],
 
     'louis-andre-dacoury-tabley' => [
@@ -2514,6 +3189,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Mahoua_Bakayoko.jpg',
     ],
 
+    'mamadou-kone' => [
+        'width' => 976,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/32/Mamadou_Kon%C3%A9_%281%29.jpg',
+        'alt' => 'Photographie de Mamadou Koné.',
+        'credit' => 'AZIMIE',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Mamadou_Kon%C3%A9_(1).jpg',
+    ],
+
     'mamadou-koulibaly' => [
         'width' => 1606,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Mamadou_Koulibaly%2C_2015_%28cropped%29.jpg/1280px-Mamadou_Koulibaly%2C_2015_%28cropped%29.jpg',
@@ -2523,6 +3207,33 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Mamadou_Koulibaly,_2015_(cropped).jpg',
     ],
 
+    'mamadou-sangafowa-coulibaly' => [
+        'width' => 960,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/d/d2/Sangafowa_Mamadou_Coulibaly_mai_2022.jpg',
+        'alt' => 'Photographie de Mamadou Sangafowa Coulibaly.',
+        'credit' => 'YOUL55',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Sangafowa_Mamadou_Coulibaly_mai_2022.jpg',
+    ],
+
+    'mamadou-sanogo' => [
+        'width' => 1376,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Mamadou_sanogo_2.jpg/1280px-Mamadou_sanogo_2.jpg',
+        'alt' => 'Photographie de Mamadou Sanogo.',
+        'credit' => 'Miriamdiabate',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Mamadou_sanogo_2.jpg',
+    ],
+
+    'mamadou-toure' => [
+        'width' => 2933,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Toure_Mamadou_06.jpg/1280px-Toure_Mamadou_06.jpg',
+        'alt' => 'Photographie de Mamadou Touré.',
+        'credit' => 'Aman ADO',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Toure_Mamadou_06.jpg',
+    ],
+
     'manou-gallo' => [
         'width' => 1974,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/ManouGallo_070204.jpg/1280px-ManouGallo_070204.jpg',
@@ -2530,6 +3241,15 @@ return [
         'credit' => 'Jummai',
         'license' => 'CC BY-SA 3.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:ManouGallo_070204.jpg',
+    ],
+
+    'marcel-amon-tanoh' => [
+        'width' => 2000,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Marcel_Amon-Tanoh_2018.jpg/1280px-Marcel_Amon-Tanoh_2018.jpg',
+        'alt' => 'Photographie de Marcel Amon-Tanoh.',
+        'credit' => 'U.S. Department of State  [State Department Photo by Michael Gross]',
+        'license' => 'Public domain',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Marcel_Amon-Tanoh_2018.jpg',
     ],
 
     'marcel-zadi-kessy' => [
@@ -2613,6 +3333,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Marthe_Solange_Achy_Brou.jpg',
     ],
 
+    'martine-coffi-studer' => [
+        'width' => 2048,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Martine_Coffi-Studer.jpg/1280px-Martine_Coffi-Studer.jpg',
+        'alt' => 'Photographie de Martine Coffi-Studer.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Martine_Coffi-Studer.jpg',
+    ],
+
     'massandje-toure-litse' => [
         'width' => 958,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/2/21/Massandj%C3%A9_Tour%C3%A9-Lits%C3%A9.jpg',
@@ -2631,6 +3360,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Mass_toure.jpg',
     ],
 
+    'mathias-doue' => [
+        'width' => 735,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Mathias_Dou%C3%A9.tif/lossless-page1-500px-Mathias_Dou%C3%A9.tif.png',
+        'alt' => 'Photographie de Mathias Doué.',
+        'credit' => 'BeraDigle',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Mathias_Dou%C3%A9.tif',
+    ],
+
     'mathieu-babaud-darret' => [
         'width' => 2592,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Mathieu_Babaud_Darret_2.jpg/1280px-Mathieu_Babaud_Darret_2.jpg',
@@ -2638,6 +3376,15 @@ return [
         'credit' => 'Blessingedi76',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Mathieu_Babaud_Darret_2.jpg',
+    ],
+
+    'mathieu-ekra' => [
+        'width' => 972,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/30/Mathieu_Ekra.jpg',
+        'alt' => 'Photographie de Mathieu Ekra.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC BY 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Mathieu_Ekra.jpg',
     ],
 
     'mathilde-moreau' => [
@@ -2656,6 +3403,15 @@ return [
         'credit' => 'ActuaLitté',
         'license' => 'CC BY-SA 2.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Maurice_Bandaman_-_2014_(cropped).jpg',
+    ],
+
+    'maurice-kakou-guikahue' => [
+        'width' => 637,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/c/c8/Pr_Maurice_Kacou_Guikaw%C3%A9_01.jpg',
+        'alt' => 'Photographie de Maurice Kakou Guikahué.',
+        'credit' => 'Kahoutoure',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Pr_Maurice_Kacou_Guikaw%C3%A9_01.jpg',
     ],
 
     'max-gradel' => [
@@ -2683,6 +3439,15 @@ return [
         'credit' => 'Ptityorobo',
         'license' => 'CC BY-SA 3.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:MeiwayLeProf.jpg',
+    ],
+
+    'michel-amani-n-guessan' => [
+        'width' => 3872,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Amani_Nguessan_Michel.JPG/1280px-Amani_Nguessan_Michel.JPG',
+        'alt' => 'Photographie de Michel Amani N\'Guessan.',
+        'credit' => 'Zenman',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Amani_Nguessan_Michel.JPG',
     ],
 
     'michel-bohiri' => [
@@ -2748,6 +3513,24 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:MLF02.jpg',
     ],
 
+    'moise-koumoue-koffi' => [
+        'width' => 2496,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Mo%C3%AFse_Koumou%C3%A9_Koffi.jpg/1280px-Mo%C3%AFse_Koumou%C3%A9_Koffi.jpg',
+        'alt' => 'Photographie de Moïse Koumoué Koffi.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC BY 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Mo%C3%AFse_Koumou%C3%A9_Koffi.jpg',
+    ],
+
+    'moise-lida-kouassi' => [
+        'width' => 894,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/1/18/Mo%C3%AFse_Lida_Kouassi.jpg',
+        'alt' => 'Photographie de Moïse Lida Kouassi.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC BY 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Mo%C3%AFse_Lida_Kouassi.jpg',
+    ],
+
     'monique-seka' => [
         'width' => 5000,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/MONIQUE_SEKA.jpg/1280px-MONIQUE_SEKA.jpg',
@@ -2755,6 +3538,15 @@ return [
         'credit' => 'Ivcom',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:MONIQUE_SEKA.jpg',
+    ],
+
+    'moussa-sanogo' => [
+        'width' => 3357,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/MOUSSA_SANOGO_2.jpg/1280px-MOUSSA_SANOGO_2.jpg',
+        'alt' => 'Photographie de Moussa Sanogo.',
+        'credit' => 'Petrus yh',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:MOUSSA_SANOGO_2.jpg',
     ],
 
     'muriel-diallo' => [
@@ -2818,6 +3610,15 @@ return [
         'credit' => 'PriscilleKouame',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Nial%C3%A9_Kaba1.jpg',
+    ],
+
+    'niamien-n-goran' => [
+        'width' => 1770,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Niamien_N%27Goran_2.jpg/1280px-Niamien_N%27Goran_2.jpg',
+        'alt' => 'Photographie de Niamien N\'Goran.',
+        'credit' => 'Angedidier29',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Niamien_N%27Goran_2.jpg',
     ],
 
     'nicolas-pepe' => [
@@ -2955,6 +3756,24 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Paul_Akoto_Yao.jpg',
     ],
 
+    'paul-yao-n-dre' => [
+        'width' => 3137,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Paul_Yao_N%27Dr%C3%A9.jpg/1280px-Paul_Yao_N%27Dr%C3%A9.jpg',
+        'alt' => 'Photographie de Paul Yao N\'Dré.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Paul_Yao_N%27Dr%C3%A9.jpg',
+    ],
+
+    'paulette-badjo-ezouehu' => [
+        'width' => 2304,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Paulette_Badjo_Ezouehu.jpg/1280px-Paulette_Badjo_Ezouehu.jpg',
+        'alt' => 'Photographie de Paulette Badjo Ezouehu.',
+        'credit' => 'N\'KPOME',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Paulette_Badjo_Ezouehu.jpg',
+    ],
+
     'philippe-lacote' => [
         'width' => 685,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/2/2a/Philippe_Lac%C3%B4te_2014.jpg',
@@ -3027,6 +3846,24 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Regina_Yaou.jpg',
     ],
 
+    'remi-allah-kouadio' => [
+        'width' => 417,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/f/f9/R%C3%A9mi_Allah-Kouadio_%28cropped%29.jpg',
+        'alt' => 'Photographie de Rémi Allah Kouadio.',
+        'credit' => 'UNIDO',
+        'license' => 'CC BY 2.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:R%C3%A9mi_Allah-Kouadio_(cropped).jpg',
+    ],
+
+    'rene-aphing-kouassi' => [
+        'width' => 1372,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Ren%C3%A9_Aphing_Kouassi.jpg/1280px-Ren%C3%A9_Aphing_Kouassi.jpg',
+        'alt' => 'Photographie de René Aphing Kouassi.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC BY 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Ren%C3%A9_Aphing_Kouassi.jpg',
+    ],
+
     'robert-beugre-mambe' => [
         'width' => 1181,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/7/79/Robert_Beugr%C3%A9_Mamb%C3%A9_2.jpg',
@@ -3063,6 +3900,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Photo_ROGER_GNOAN_M%27BALA.jpg',
     ],
 
+    'roger-kacou' => [
+        'width' => 2991,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Roger_Kacou.jpg/1280px-Roger_Kacou.jpg',
+        'alt' => 'Photographie de Roger Kacou.',
+        'credit' => 'DessBly2.0',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Roger_Kacou.jpg',
+    ],
+
     'romaric' => [
         'width' => 196,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/5/54/Romaric_2010.jpg',
@@ -3081,6 +3927,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:NC_Courage_vs_Washington_Spirit_(Oct_2025)_08.jpg',
     ],
 
+    'saliou-toure' => [
+        'width' => 1185,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/f/f9/Saliou_Tour%C3%A9.png',
+        'alt' => 'Photographie de Saliou Touré.',
+        'credit' => 'Kahoutoure',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Saliou_Tour%C3%A9.png',
+    ],
+
     'salomon-kalou' => [
         'width' => 2000,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Hertha_BSC_vs._West_Ham_United_20190731_%28044%29.jpg/1280px-Hertha_BSC_vs._West_Ham_United_20190731_%28044%29.jpg',
@@ -3088,6 +3943,24 @@ return [
         'credit' => '--Steindy (talk) 15:40, 29 August 2019 (UTC)',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Hertha_BSC_vs._West_Ham_United_20190731_(044).jpg',
+    ],
+
+    'sansan-kambile' => [
+        'width' => 2362,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/TOF_OFFICIELLE_GDS.jpg/1280px-TOF_OFFICIELLE_GDS.jpg',
+        'alt' => 'Photographie de Sansan Kambilé.',
+        'credit' => 'Amoahndah',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:TOF_OFFICIELLE_GDS.jpg',
+    ],
+
+    'sebastien-djedje-dano' => [
+        'width' => 1500,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Danodjedje.jpg/1280px-Danodjedje.jpg',
+        'alt' => 'Photographie de Sébastien Djédjé Dano.',
+        'credit' => 'Zenman',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Danodjedje.jpg',
     ],
 
     'sebastien-haller' => [
@@ -3189,6 +4062,24 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Tiene_MHSC.jpg',
     ],
 
+    'siandou-fofana' => [
+        'width' => 1717,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/SIANDOU_FOFANA_01_%28cropped%29.jpg/1280px-SIANDOU_FOFANA_01_%28cropped%29.jpg',
+        'alt' => 'Photographie de Siandou Fofana.',
+        'credit' => 'Jean-Luc ADON',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:SIANDOU_FOFANA_01_(cropped).jpg',
+    ],
+
+    'sidi-tiemoko-toure' => [
+        'width' => 691,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/9/98/Sidi_Ti%C3%A9moko_Tour%C3%A9.JPG',
+        'alt' => 'Photographie de Sidi Tiémoko Touré.',
+        'credit' => 'Papischou',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Sidi_Ti%C3%A9moko_Tour%C3%A9.JPG',
+    ],
+
     'sidiki-bakaba' => [
         'width' => 867,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/1/14/Sidiki_Bakaba.jpg',
@@ -3205,6 +4096,15 @@ return [
         'credit' => 'Samenan',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Sidiki_Diakit%C3%A9_(2).jpg',
+    ],
+
+    'sidiki-konate' => [
+        'width' => 640,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/d/db/Sidiki_Konat%C3%A9.jpg',
+        'alt' => 'Photographie de Sidiki Konaté.',
+        'credit' => 'Satigui',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Sidiki_Konat%C3%A9.jpg',
     ],
 
     'sidney-karams' => [
@@ -3270,6 +4170,33 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Tchiressoua_Guel.jpg',
     ],
 
+    'tene-birahima-ouattara' => [
+        'width' => 1772,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/T%C3%A9n%C3%A9_Birahima_Ouattara.jpg/1280px-T%C3%A9n%C3%A9_Birahima_Ouattara.jpg',
+        'alt' => 'Photographie de Téné Birahima Ouattara.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC BY 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:T%C3%A9n%C3%A9_Birahima_Ouattara.jpg',
+    ],
+
+    'theodore-mel-eg' => [
+        'width' => 3456,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Th%C3%A9odore_Mel_Eg_%283%29.jpg/1280px-Th%C3%A9odore_Mel_Eg_%283%29.jpg',
+        'alt' => 'Photographie de Théodore Mel Eg.',
+        'credit' => 'Floraed',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Th%C3%A9odore_Mel_Eg_(3).jpg',
+    ],
+
+    'theophile-ahoua-n-doli' => [
+        'width' => 1096,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/4/4b/Th%C3%A9ophile_Ahoua_N%27doli.jpg',
+        'alt' => 'Photographie de Théophile Ahoua N\'Doli.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC BY 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Th%C3%A9ophile_Ahoua_N%27doli.jpg',
+    ],
+
     'therese-aya-ndri-yoman' => [
         'width' => 3282,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Th%C3%A9r%C3%A8se_Aya_N%27dri_Yoman.jpg/1280px-Th%C3%A9r%C3%A8se_Aya_N%27dri_Yoman.jpg',
@@ -3286,6 +4213,15 @@ return [
         'credit' => 'Patrick Subotkiewiez',
         'license' => 'CC BY 2.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Thierry_Dusautoir_2014.jpg',
+    ],
+
+    'thierry-tanoh' => [
+        'width' => 1512,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Thierry_Tanoh.jpg/1280px-Thierry_Tanoh.jpg',
+        'alt' => 'Photographie de Thierry Tanoh.',
+        'credit' => 'U.S. Department of Energy (User:Sammielh)',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Thierry_Tanoh.jpg',
     ],
 
     'tiburce-koffi' => [
@@ -3342,6 +4278,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:TIMITE_BASSORI.jpg',
     ],
 
+    'tuo-fozie' => [
+        'width' => 647,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/f/fb/Tuofozie.jpg',
+        'alt' => 'Photographie de Tuo Fozié.',
+        'credit' => 'Zenman',
+        'license' => 'CC BY-SA 3.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Tuofozie.jpg',
+    ],
+
     'vagondo-diomande' => [
         'width' => 3840,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/G%C3%A9n%C3%A9ral_Vagondo_Diomand%C3%A9.jpg/1280px-G%C3%A9n%C3%A9ral_Vagondo_Diomand%C3%A9.jpg',
@@ -3387,6 +4332,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Veronique_Tadjo_IMG_2385.JPG',
     ],
 
+    'victorine-gboko-wodie' => [
+        'width' => 847,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/33/Victorine_Wodi%C3%A9_01.jpg',
+        'alt' => 'Photographie de Victorine Gboko Wodié.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Victorine_Wodi%C3%A9_01.jpg',
+    ],
+
     'vincent-toh-bi-irie' => [
         'width' => 1054,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/f/f2/Vincent_Toh_Bi_2.jpg',
@@ -3394,6 +4348,15 @@ return [
         'credit' => 'Aman ADO',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Vincent_Toh_Bi_2.jpg',
+    ],
+
+    'wautabouna-ouattara' => [
+        'width' => 1638,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Wautabouna_Ouattara.jpg/1280px-Wautabouna_Ouattara.jpg',
+        'alt' => 'Photographie de Wautabouna Ouattara.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC BY 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Wautabouna_Ouattara.jpg',
     ],
 
     'werewere-liking' => [
@@ -3493,6 +4456,24 @@ return [
         'credit' => 'Zenman',
         'license' => 'CC BY-SA 3.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Youssoufbakayoko.jpg',
+    ],
+
+    'youssoufou-bamba' => [
+        'width' => 1178,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/8/8c/Youssoufou_Bamba_%282013%29_%28cropped%29.jpg',
+        'alt' => 'Photographie d’Youssoufou Bamba.',
+        'credit' => 'Control Arms',
+        'license' => 'CC BY 2.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Youssoufou_Bamba_(2013)_(cropped).jpg',
+    ],
+
+    'zakpa-komenan' => [
+        'width' => 5760,
+        'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Rue_Rolland_Zakpa_Komenan_%C3%A0_Divo.jpg/1280px-Rue_Rolland_Zakpa_Komenan_%C3%A0_Divo.jpg',
+        'alt' => 'Photographie de Zakpa Komenan.',
+        'credit' => 'Aman ADO',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Rue_Rolland_Zakpa_Komenan_%C3%A0_Divo.jpg',
     ],
 
     'zan-tiato-daniel' => [

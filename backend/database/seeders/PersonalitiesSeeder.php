@@ -33,6 +33,7 @@ class PersonalitiesSeeder extends Seeder
         'ecrivains' => 'Écrivains',
         'sportifs' => 'Sportifs',
         'artistes' => 'Artistes',
+        'ministres' => 'Ministres',
     ];
 
     public function run(): void

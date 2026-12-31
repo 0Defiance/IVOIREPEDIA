@@ -1,7 +1,7 @@
 # IVOIREPEDIA — Fichier de contexte (équipe dev + assistants IA)
 
 > **À placer à la racine du dépôt.** Peut être renommé `CONTEXT.md`, `CLAUDE.md` ou `AGENTS.md` selon l'outil IA utilisé.
-> Dernière mise à jour : 9 décembre 2026 · Statut : **en ligne, développement solo** — Sprints 0 et 1 réalisés, panneau éditorial `/admin` en service, contenu publié ; Sprint 2 (éditeur dans l'app) en cours
+> Dernière mise à jour : 31 décembre 2026 · Statut : **en ligne, développement solo** — Sprints 0 et 1 réalisés, panneau éditorial `/admin` en service, contenu publié ; Sprint 2 (éditeur dans l'app) en cours
 
 ---
 
@@ -1173,6 +1173,7 @@ jobs:
 
 | Date | Version | Changement |
 |---|---|---|
+| 2026-12-31 | 4.54 | **Phase ministres** : `database/data/ministers.php` réunit **291 biographies** (162 avec notice Wikipédia, 129 notices courtes sourcées par les compositions des gouvernements), chargées comme cinquième groupe `ministres` de `personalities.php` et publiées par `PersonalitiesSeeder` avec l'étiquette `biographies-ministres`. Les gouvernements vont du premier gouvernement Houphouët-Boigny (30 avril 1959) au gouvernement Beugré Mambé II (23 janvier 2026), à partir de 52 pages Abidjan.net et 44 pages Wikipédia ; les secrétaires d'État sans fonction ministérielle et les non-Ivoiriens sont exclus. 109 portraits Commons vérifiés rejoignent `biography-images.json` (386 entrées) et `article-images.php` passe à 512 entrées. Aucun changement de modèle, d'API ni d'application. |
 | 2026-12-10 | 4.53 | **Publication de test faite dans le panneau de production** (séance 220). Le formulaire refuse `https://au.int/fr` à la saisie (« L’adresse de la source doit pointer vers une page précise… ») ; `https://au.int/faq` se publie (page publique en 200) ; une source `/fr` écrite en base est refusée à la publication (« Chaque référence doit pointer vers une page précise… »), statut inchangé. Les 3 fiches et le compte temporaire ont été supprimés : retour à 492 articles publiés, 673 références, 1 compte. |
 | 2026-12-09 | 4.52 | **Production à `5761aa4`** — le serveur a reçu la règle des codes de langue (`git pull --ff-only` de `8c3b92b` à `5761aa4`, caches `config`, `route` et `view` reconstruits). Garde interrogée sur le serveur : `au.int/fr` et `au.int/en-us` sont des accueils, `example.test/faq` et `assnat.ci/?…` sont des pages. Accueil du site en 200. La garde n'a pas été essayée par une vraie publication dans `/admin`. |
 | 2026-12-09 | 4.51 | **Les codes de langue sont une liste fermée** — la règle de la 4.50 acceptait tout segment de deux ou trois lettres, donc une page comme `/faq` aurait été refusée à la publication. `ReferenceUrl::isLocale` lit maintenant **11 codes** (`ar`, `de`, `en`, `es`, `fr`, `it`, `nl`, `pt`, `ru`, `sw`, `zh`), avec région facultative de deux lettres (`/en-us`) ; plus d'expression régulière sur le code. `/fr` reste un accueil, `/faq` non. Un cas de test publie une source en `/faq` (305 tests). |

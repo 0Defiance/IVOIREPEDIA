@@ -8327,4 +8327,6 @@ return [
             ],
         ],
     ],
+
+    'ministres' => require __DIR__.'/ministers.php',
 ];

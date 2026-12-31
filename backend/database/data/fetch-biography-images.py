@@ -82,22 +82,26 @@ def strip_html(value):
 
 
 def read_personalities():
-    """Lit slug, nom et adresse Wikipédia des fiches de `personalities.php`."""
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "personalities.php")
-    with open(path, encoding="utf-8") as handle:
-        source = handle.read()
-
+    """Lit slug, nom et adresse Wikipédia des fiches de biographies."""
     people = {}
-    for block in re.split(r"\n        \[\n", source):
-        slug = re.search(r"'slug' => '([^']+)'", block)
-        if not slug:
+    base = os.path.dirname(os.path.abspath(__file__))
+    for filename in ("personalities.php", "ministers.php"):
+        path = os.path.join(base, filename)
+        if not os.path.exists(path):
             continue
-        name = re.search(r"'name' => '([^']+)'", block)
-        wiki = re.search(r"'url' => '(https://fr\.wikipedia\.org/wiki/[^']+)'", block)
-        if not wiki:
-            continue
-        title = urllib.parse.unquote(wiki.group(1).split("/wiki/", 1)[1])
-        people[slug.group(1)] = (name.group(1) if name else slug.group(1), title.replace("_", " ").split("#")[0])
+        with open(path, encoding="utf-8") as handle:
+            source = handle.read()
+
+        for block in re.split(r"\n\s+\[\n", source):
+            slug = re.search(r"'slug' => '([^']+)'", block)
+            if not slug:
+                continue
+            name = re.search(r"'name' => '([^']+)'", block)
+            wiki = re.search(r"'url' => '(https://fr\.wikipedia\.org/wiki/[^']+)'", block)
+            if not wiki:
+                continue
+            title = urllib.parse.unquote(wiki.group(1).split("/wiki/", 1)[1])
+            people.setdefault(slug.group(1), (name.group(1) if name else slug.group(1), title.replace("_", " ").split("#")[0]))
     return people
 
 

@@ -9,9 +9,9 @@ use Database\Seeders\PersonalitiesSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 /**
- * Biographies vérifiées — première tranche (politiques, écrivains,
- * sportifs, artistes). Chaque fiche doit être publiée, porter son
- * infobox `BIOGRAPHY`, son étiquette de groupe et sa bibliographie.
+ * Biographies vérifiées — politiques, écrivains, sportifs, artistes et
+ * ministres. Chaque fiche doit être publiée, porter son infobox
+ * `BIOGRAPHY`, son étiquette de groupe et sa bibliographie.
  */
 uses(RefreshDatabase::class);
 
@@ -21,7 +21,7 @@ function personalitiesData(): array
     return require database_path('data/personalities.php');
 }
 
-it('publie les quatre groupes de biographies vérifiées', function () {
+it('publie tous les groupes de biographies vérifiées', function () {
     $this->seed(CategorySeeder::class);
     $this->seed(PersonalitiesSeeder::class);
 
