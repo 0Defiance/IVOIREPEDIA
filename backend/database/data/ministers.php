@@ -6851,16 +6851,19 @@ return [
         'death' => null,
         'deathPlace' => null,
         'occupations' => ['Personnalité politique'],
-        'summary' => 'Duon Sadia, personnalité politique ivoirienne, a été ministre du Tourisme dans les gouvernements formés le 2 février 1981, le 18 novembre 1983 et le 10 juillet 1986.',
+        'summary' => 'Duon Sadia, personnalité politique ivoirienne, a été ministre du Tourisme dans les gouvernements formés le 2 février 1981, le 18 novembre 1983 et le 10 juillet 1986, puis ministre de la Culture de 1988 à 1989.',
         'blocks' => [
             ['h2', 'Carrière ministérielle'],
-            ['p', 'Les fonctions ministérielles de Duon Sadia sont établies par les compositions des gouvernements cités en bibliographie.'],
+            ['p', 'Les fonctions ministérielles de Duon Sadia sont établies par les compositions des gouvernements cités en bibliographie et par les pages des anciens ministres et de l’historique du ministère de la Culture et de la Francophonie.'],
             ['p', 'Duon Sadia a été ministre du Tourisme dans les gouvernements formés le 2 février 1981, le 18 novembre 1983 et le 10 juillet 1986.'],
+            ['p', 'Duon Sadia a été ministre de la Culture de 1988 à 1989, selon la page de l’historique du ministère de la Culture et de la Francophonie.'],
         ],
         'bibliography' => [
             ['title' => '12ème Gouvernement de la République de Côte d’Ivoire 02 Février 1981', 'publisher' => 'Abidjan.net', 'year' => 1981, 'url' => 'https://business.abidjan.net/gouvernement/19-12eme-gouvernement-de-la-republique-de-cote-divoire-02-fevrier-1981'],
             ['title' => '13ème Gouvernement de la République de Côte d’Ivoire 18 Novembre 1983', 'publisher' => 'Abidjan.net', 'year' => 1983, 'url' => 'https://business.abidjan.net/gouvernement/20-13eme-gouvernement-de-la-republique-de-cote-divoire-18-novembre-1983'],
             ['title' => '14ème Gouvernement de la République de Côte d’Ivoire 10 Juillet 1986', 'publisher' => 'Abidjan.net', 'year' => 1986, 'url' => 'https://business.abidjan.net/gouvernement/21-14eme-gouvernement-de-la-republique-de-cote-divoire-10-juillet-1986'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de la Culture et de la Francophonie', 'year' => null, 'url' => 'https://www.culture.gouv.ci/anciens-ministres'],
+            ['title' => 'Historique', 'publisher' => 'Ministère de la Culture et de la Francophonie', 'year' => null, 'url' => 'https://culture.gouv.ci/historique/'],
         ],
     ],
     [

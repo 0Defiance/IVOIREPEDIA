@@ -236,6 +236,18 @@ it('garde biography-images.json et article-images.php d’accord et chaque portr
     }
 });
 
+it('situe Duon Sadia au Tourisme puis à la Culture', function () {
+    $this->seed(CategorySeeder::class);
+    $this->seed(PersonalitiesSeeder::class);
+
+    $article = Article::query()->where('slug', 'duon-sadia')->firstOrFail();
+
+    expect($article->plainText())->toContain('ministre de la Culture de 1988 à 1989')
+        ->and($article->references()->pluck('url')->all())
+        ->toContain('https://culture.gouv.ci/historique/')
+        ->toContain('https://www.culture.gouv.ci/anciens-ministres');
+});
+
 it('reste idempotent quand on le relance', function () {
     $this->seed(CategorySeeder::class);
     $this->seed(PersonalitiesSeeder::class);
