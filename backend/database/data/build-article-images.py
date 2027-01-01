@@ -5,7 +5,7 @@ La sélection ci-dessous est faite à la main à partir des candidats renvoyés
 par `fetch-article-images.py` : image de tête de l'article Wikipédia quand
 elle existe, sinon une photographie Commons du sujet ou du lieu concerné.
 Les portraits des biographies viennent de `biography-images.json`, écrit par
-`fetch-biography-images.py` : photos Commons et quatre-vingt-neuf portraits officiels
+`fetch-biography-images.py` : photos Commons et quatre-vingt-dix portraits officiels
 ivoiriens publiés sous licence ouverte gouv.ci, complétés par six portraits
 Commons choisis à la main. Chaque entrée garde le
 fichier d'origine, sa page de description, sa licence et son auteur, pour que
@@ -296,7 +296,7 @@ def main():
         " *",
         " * La plupart viennent de Wikimedia Commons : l'image de tête de l'article",
         " * Wikipédia francophone correspondant quand elle existe, sinon une",
-        " * photographie du sujet, du lieu ou de l'objet décrit. Quatre-vingt-neuf",
+        " * photographie du sujet, du lieu ou de l'objet décrit. Quatre-vingt-dix",
         " * portraits officiels ivoiriens viennent de sites du programme gouv.ci sous",
         " * licence ouverte, et six portraits choisis sur Commons. Chaque entrée",
         " * garde son fichier d'origine, sa page de description, sa licence et son",

@@ -94,7 +94,7 @@ it('porte les crédits des portraits officiels sous licence ouverte gouv.ci', fu
         fn (array $image) => ($image['license'] ?? null) === 'Licence ouverte gouv.ci',
     );
 
-    expect($officiels)->toHaveCount(89);
+    expect($officiels)->toHaveCount(90);
 
     foreach ($officiels as $slug => $image) {
         expect($image['credit'])->toBe('Pôle de production photographique des services gouvernementaux')
@@ -112,7 +112,7 @@ it('porte les crédits des portraits officiels sous licence ouverte gouv.ci', fu
         ->and($images['charles-bauza-donwahi']['license'])->toBe('Licence ouverte gouv.ci');
 });
 
-it('porte les crédits et licences des 65 nouveaux portraits vérifiés', function () {
+it('porte les crédits et licences des 66 nouveaux portraits vérifiés', function () {
     $images = require database_path('data/article-images.php');
     $nouveaux = [
         'philippe-dakpa-legre', 'gnenema-mamadou-coulibaly', 'souleymane-coty-diakite',
@@ -132,10 +132,10 @@ it('porte les crédits et licences des 65 nouveaux portraits vérifiés', functi
         'adou-kouadio', 'djikalou-saint-cyr', 'michel-badia-yoro', 'sama-damalan-henri-cesar',
         'jean-michel-moulod', 'auguste-severin-miremont', 'lamine-fadiga',
         'ange-francois-barry-battesti', 'aoussou-koffi', 'desire-boni', 'grah-kadji',
-        'safiatou-ba-n-daw', 'vamoussa-bamba', 'zohin-honore',
+        'safiatou-ba-n-daw', 'vamoussa-bamba', 'zohin-honore', 'duon-sadia',
     ];
 
-    expect($nouveaux)->toHaveCount(65);
+    expect($nouveaux)->toHaveCount(66);
 
     foreach ($nouveaux as $slug) {
         expect($images)->toHaveKey($slug);
@@ -175,7 +175,12 @@ it('porte les crédits et licences des 65 nouveaux portraits vérifiés', functi
         ->and($images['zohin-honore']['page'])->toBe('https://environnement.gouv.ci/anciens-ministres')
         ->and($images['zohin-honore']['url'])->toBe('https://ivoirepedia.alwaysdata.net/images/portraits/zohin-honore.jpg')
         ->and($images['safiatou-ba-n-daw']['alt'])->toBe('Photographie de Safiatou Ba N’Daw.')
-        ->and($images['ange-francois-barry-battesti']['alt'])->toBe('Photographie d’Ange François Barry Battesti.');
+        ->and($images['ange-francois-barry-battesti']['alt'])->toBe('Photographie d’Ange François Barry Battesti.')
+        ->and($images['duon-sadia']['credit'])->toBe('Pôle de production photographique des services gouvernementaux')
+        ->and($images['duon-sadia']['license'])->toBe('Licence ouverte gouv.ci')
+        ->and($images['duon-sadia']['page'])->toBe('https://www.culture.gouv.ci/anciens-ministres')
+        ->and($images['duon-sadia']['url'])->toBe('https://ivoirepedia.alwaysdata.net/images/portraits/duon-sadia.jpg')
+        ->and($images['duon-sadia']['alt'])->toBe('Photographie de Duon Sadia.');
 });
 
 it('garde biography-images.json et article-images.php d’accord et chaque portrait sur disque', function () {
@@ -193,7 +198,7 @@ it('garde biography-images.json et article-images.php d’accord et chaque portr
     preg_match_all('/^    "([a-z0-9-]+)": \(/m', $block[1] ?? '', $matches);
     $choices = $matches[1];
 
-    expect($biographies)->toHaveCount(482)
+    expect($biographies)->toHaveCount(483)
         ->and($choices)->not->toBeEmpty();
 
     foreach ($biographies as $slug => $entry) {
@@ -223,7 +228,7 @@ it('garde biography-images.json et article-images.php d’accord et chaque portr
         fn (array $image) => str_contains($image['url'], '/images/portraits/'),
     );
 
-    expect($portraits)->toHaveCount(89);
+    expect($portraits)->toHaveCount(90);
 
     foreach ($portraits as $image) {
         $relative = substr($image['url'], strlen('https://ivoirepedia.alwaysdata.net/'));

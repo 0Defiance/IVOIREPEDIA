@@ -5,7 +5,7 @@
  *
  * La plupart viennent de Wikimedia Commons : l'image de tête de l'article
  * Wikipédia francophone correspondant quand elle existe, sinon une
- * photographie du sujet, du lieu ou de l'objet décrit. Quatre-vingt-neuf
+ * photographie du sujet, du lieu ou de l'objet décrit. Quatre-vingt-dix
  * portraits officiels ivoiriens viennent de sites du programme gouv.ci sous
  * licence ouverte, et six portraits choisis sur Commons. Chaque entrée
  * garde son fichier d'origine, sa page de description, sa licence et son
@@ -2397,6 +2397,15 @@ return [
         'credit' => 'AZIMIE',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Dosso_Moussa_1.jpg',
+    ],
+
+    'duon-sadia' => [
+        'width' => 548,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/duon-sadia.jpg',
+        'alt' => 'Photographie de Duon Sadia.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.culture.gouv.ci/anciens-ministres',
     ],
 
     'edith-yah-brou' => [

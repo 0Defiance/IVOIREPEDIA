@@ -11,7 +11,7 @@ son auteur et sa page de description depuis Commons.
 L'image n'est gardée que si Commons fournit une licence, une adresse et une
 page de description : une image sans mention de licence est écartée. Trois
 personnes dont la notice n'a pas d'image de tête reçoivent un portrait choisi
-à la main dans `EXTRA_FILES`. Quatre-vingt-neuf portraits officiels ivoiriens publiés
+à la main dans `EXTRA_FILES`. Quatre-vingt-dix portraits officiels ivoiriens publiés
 sous licence ouverte gouv.ci sont figés dans `GOUV_CI_PORTRAITS`, et six
 portraits Commons choisis à la main dans `COMMONS_PORTRAITS`.
 
@@ -469,6 +469,14 @@ GOUV_CI_PORTRAITS.update({
         "credit": GOUV_CI_CREDIT,
         "license": GOUV_CI_LICENSE,
         "page": "https://www.commerce.gouv.ci/anciens-ministres",
+    },
+    "duon-sadia": {
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/duon-sadia.jpg",
+        "width": 548,
+        "alt": "Photographie de Duon Sadia.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://www.culture.gouv.ci/anciens-ministres",
     },
     "emile-guirieoulou": {
         "url": "https://ivoirepedia.alwaysdata.net/images/portraits/emile-guirieoulou.jpg",
