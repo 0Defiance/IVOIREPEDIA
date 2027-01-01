@@ -12,7 +12,7 @@ L'image n'est gardée que si Commons fournit une licence, une adresse et une
 page de description : une image sans mention de licence est écartée. Trois
 personnes dont la notice n'a pas d'image de tête reçoivent un portrait choisi
 à la main dans `EXTRA_FILES`. Quatre-vingt-deux portraits officiels ivoiriens publiés
-sous licence ouverte gouv.ci sont figés dans `GOUV_CI_PORTRAITS`, et cinq
+sous licence ouverte gouv.ci sont figés dans `GOUV_CI_PORTRAITS`, et six
 portraits Commons choisis à la main dans `COMMONS_PORTRAITS`.
 
 Le résultat est figé dans `biography-images.json`, relu par
@@ -712,7 +712,7 @@ GOUV_CI_PORTRAITS.update({
     },
 })
 
-# Cinq portraits Commons choisis à la main (licence et auteur vérifiés).
+# Six portraits Commons choisis à la main (licence et auteur vérifiés).
 COMMONS_PORTRAITS = {
     "alcide-kacou": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Aankomst_op_Schiphol_van_minister_Aleide_Kacou_van_Ivoorkust_met_echtgenote_en_N%2C_Bestanddeelnr_915-7276_%28cropped%29.jpg",
@@ -729,6 +729,14 @@ COMMONS_PORTRAITS = {
         "credit": "Miensah02",
         "license": "CC BY 4.0",
         "page": "https://commons.wikimedia.org/wiki/File:Ibrahim_Bacongo_Ciss%C3%A9_1.jpg",
+    },
+    "lamine-fadiga": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/MLF02.jpg",
+        "width": 1497,
+        "alt": "Photographie de Lamine Fadiga.",
+        "credit": "Konon2",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:MLF02.jpg",
     },
     "marthe-biley-achi-brou": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Marthe_Solange_Achy_Brou.jpg",

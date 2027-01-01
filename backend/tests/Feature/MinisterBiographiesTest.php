@@ -112,7 +112,7 @@ it('porte les crédits des portraits officiels sous licence ouverte gouv.ci', fu
         ->and($images['charles-bauza-donwahi']['license'])->toBe('Licence ouverte gouv.ci');
 });
 
-it('porte les crédits et licences des 57 nouveaux portraits vérifiés', function () {
+it('porte les crédits et licences des 58 nouveaux portraits vérifiés', function () {
     $images = require database_path('data/article-images.php');
     $nouveaux = [
         'philippe-dakpa-legre', 'gnenema-mamadou-coulibaly', 'souleymane-coty-diakite',
@@ -130,10 +130,10 @@ it('porte les crédits et licences des 57 nouveaux portraits vérifiés', functi
         'nicolas-kouandi-angba', 'gilles-laubhouet', 'amoakon-edjampan-thiemele',
         'etienne-ahin', 'alphonse-yao-kouma', 'mohamed-diawara', 'camille-gris',
         'adou-kouadio', 'djikalou-saint-cyr', 'michel-badia-yoro', 'sama-damalan-henri-cesar',
-        'jean-michel-moulod', 'auguste-severin-miremont',
+        'jean-michel-moulod', 'auguste-severin-miremont', 'lamine-fadiga',
     ];
 
-    expect($nouveaux)->toHaveCount(57);
+    expect($nouveaux)->toHaveCount(58);
 
     foreach ($nouveaux as $slug) {
         expect($images)->toHaveKey($slug);
@@ -153,7 +153,10 @@ it('porte les crédits et licences des 57 nouveaux portraits vérifiés', functi
         ->and($images['michel-gueu']['credit'])->toBe('suis')
         ->and($images['michel-gueu']['license'])->toBe('CC0')
         ->and($images['ouattara-gnonzie']['credit'])->toBe('Kouakou Love')
-        ->and($images['ouattara-gnonzie']['license'])->toBe('CC0');
+        ->and($images['ouattara-gnonzie']['license'])->toBe('CC0')
+        ->and($images['lamine-fadiga']['credit'])->toBe('Konon2')
+        ->and($images['lamine-fadiga']['license'])->toBe('CC BY-SA 4.0')
+        ->and($images['lamine-fadiga']['page'])->toBe('https://commons.wikimedia.org/wiki/File:MLF02.jpg');
 });
 
 it('reste idempotent quand on le relance', function () {

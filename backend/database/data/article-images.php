@@ -7,7 +7,7 @@
  * Wikipédia francophone correspondant quand elle existe, sinon une
  * photographie du sujet, du lieu ou de l'objet décrit. Quatre-vingt-deux
  * portraits officiels ivoiriens viennent de sites du programme gouv.ci sous
- * licence ouverte, et cinq portraits choisis sur Commons. Chaque entrée
+ * licence ouverte, et six portraits choisis sur Commons. Chaque entrée
  * garde son fichier d'origine, sa page de description, sa licence et son
  * auteur, affichés sous l'image dans l'application (ENF-UX-04).
  *
@@ -3594,6 +3594,15 @@ return [
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
         'page' => 'https://agriculture.gouv.ci/anciens-ministres',
+    ],
+
+    'lamine-fadiga' => [
+        'width' => 1497,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/d/d6/MLF02.jpg',
+        'alt' => 'Photographie de Lamine Fadiga.',
+        'credit' => 'Konon2',
+        'license' => 'CC BY-SA 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:MLF02.jpg',
     ],
 
     'lancine-gon-coulibaly' => [

@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\File;
  * Le jeu de données (`database/data/article-images.php`) a été constitué à
  * partir de Wikimedia Commons — image de tête de l'article Wikipédia quand
  * elle existe, sinon photographie du sujet — et de quatre-vingt-deux portraits
- * officiels ivoiriens publiés sous licence ouverte gouv.ci, complétés par cinq
+ * officiels ivoiriens publiés sous licence ouverte gouv.ci, complétés par six
  * portraits Commons choisis à la main. Chaque entrée porte l'URL,
  * le texte alternatif, l'auteur, la licence et la page de description, que
  * l'application affiche sous l'image.
