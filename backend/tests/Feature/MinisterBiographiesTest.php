@@ -94,16 +94,66 @@ it('porte les crédits des portraits officiels sous licence ouverte gouv.ci', fu
         fn (array $image) => ($image['license'] ?? null) === 'Licence ouverte gouv.ci',
     );
 
-    expect($officiels)->toHaveCount(30);
+    expect($officiels)->toHaveCount(82);
 
     foreach ($officiels as $slug => $image) {
         expect($image['credit'])->toBe('Pôle de production photographique des services gouvernementaux')
             ->and($image['url'])->toStartWith('https://ivoirepedia.alwaysdata.net/images/portraits/')
             ->and($image['page'])->toContain('.gouv.ci/');
+
+        $relative = substr($image['url'], strlen('https://ivoirepedia.alwaysdata.net/'));
+        expect(public_path($relative))->toBeFile();
     }
 
     expect($images['yacouba-hien-sie']['license'])->toBe('Licence ouverte gouv.ci')
-        ->and($images['lancine-gon-coulibaly']['credit'])->toBe('Pôle de production photographique des services gouvernementaux');
+        ->and($images['lancine-gon-coulibaly']['credit'])->toBe('Pôle de production photographique des services gouvernementaux')
+        ->and($images['philippe-dakpa-legre']['credit'])->toBe('Pôle de production photographique des services gouvernementaux')
+        ->and($images['philippe-dakpa-legre']['page'])->toBe('https://www.gouv.ci/ancien-gouvernement/25')
+        ->and($images['charles-bauza-donwahi']['license'])->toBe('Licence ouverte gouv.ci');
+});
+
+it('porte les crédits et licences des 57 nouveaux portraits vérifiés', function () {
+    $images = require database_path('data/article-images.php');
+    $nouveaux = [
+        'philippe-dakpa-legre', 'gnenema-mamadou-coulibaly', 'souleymane-coty-diakite',
+        'abdoulaye-kone', 'emile-guirieoulou', 'karim-fadiga', 'jacques-andoh', 'boniface-britto',
+        'emilienne-boby', 'kone-dramane', 'lia-bi-douayoua', 'angele-boka',
+        'abdoulaye-coulibaly', 'bamba-morifere', 'daniel-anipo', 'koffi-luc',
+        'm-boua-christophe', 'timite-ahmed', 'vincent-lohoues', 'norbert-anet-kablan',
+        'jean-lorougnon-guede', 'charles-bauza-donwahi', 'claire-therese-elisabeth-grah',
+        'oumar-diarra', 'vanie-bi-tra', 'vincent-pierre-lokrou', 'alexis-thierry-lebbe',
+        'antoine-brou-tanoh', 'loua-diomande', 'ferdinand-kacou-angora',
+        'alassane-salif-n-diaye', 'joel-n-guessan', 'alcide-kacou', 'cisse-ibrahima',
+        'marthe-biley-achi-brou', 'michel-gueu', 'ouattara-gnonzie',
+        'gohorey-houga-bi', 'benjamin-atse-yapo', 'albert-aggrey', 'loma-cisse-matto',
+        'kouame-secre-richard', 'patrice-kouame', 'yao-nicolas-kouassi-akon',
+        'nicolas-kouandi-angba', 'gilles-laubhouet', 'amoakon-edjampan-thiemele',
+        'etienne-ahin', 'alphonse-yao-kouma', 'mohamed-diawara', 'camille-gris',
+        'adou-kouadio', 'djikalou-saint-cyr', 'michel-badia-yoro', 'sama-damalan-henri-cesar',
+        'jean-michel-moulod', 'auguste-severin-miremont',
+    ];
+
+    expect($nouveaux)->toHaveCount(57);
+
+    foreach ($nouveaux as $slug) {
+        expect($images)->toHaveKey($slug);
+        $image = $images[$slug];
+        expect($image['alt'])->not->toBe('')
+            ->and($image['credit'])->not->toBe('')
+            ->and($image['license'])->not->toBe('')
+            ->and($image['page'])->toStartWith('https://');
+    }
+
+    expect($images['alcide-kacou']['credit'])->toBe('Hugo van Gelderen / Anefo')
+        ->and($images['alcide-kacou']['license'])->toBe('CC0')
+        ->and($images['cisse-ibrahima']['credit'])->toBe('Miensah02')
+        ->and($images['cisse-ibrahima']['license'])->toBe('CC BY 4.0')
+        ->and($images['marthe-biley-achi-brou']['credit'])->toBe('Aristidek5maya')
+        ->and($images['marthe-biley-achi-brou']['license'])->toBe('CC0')
+        ->and($images['michel-gueu']['credit'])->toBe('suis')
+        ->and($images['michel-gueu']['license'])->toBe('CC0')
+        ->and($images['ouattara-gnonzie']['credit'])->toBe('Kouakou Love')
+        ->and($images['ouattara-gnonzie']['license'])->toBe('CC0');
 });
 
 it('reste idempotent quand on le relance', function () {

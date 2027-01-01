@@ -5,9 +5,9 @@
  *
  * La plupart viennent de Wikimedia Commons : l'image de tête de l'article
  * Wikipédia francophone correspondant quand elle existe, sinon une
- * photographie du sujet, du lieu ou de l'objet décrit. Trente portraits
- * officiels ivoiriens viennent de sites du programme gouv.ci sous licence
- * ouverte. Chaque entrée
+ * photographie du sujet, du lieu ou de l'objet décrit. Quatre-vingt-deux
+ * portraits officiels ivoiriens viennent de sites du programme gouv.ci sous
+ * licence ouverte, et cinq portraits choisis sur Commons. Chaque entrée
  * garde son fichier d'origine, sa page de description, sa licence et son
  * auteur, affichés sous l'image dans l'application (ENF-UX-04).
  *
@@ -1085,6 +1085,24 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Abdel_Aziz_Thiam.jpg',
     ],
 
+    'abdoulaye-coulibaly' => [
+        'width' => 455,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/abdoulaye-coulibaly.jpg',
+        'alt' => 'Photographie d’Abdoulaye Coulibaly.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.entretienroutier.gouv.ci/anciens-ministres',
+    ],
+
+    'abdoulaye-kone' => [
+        'width' => 198,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/abdoulaye-kone.jpg',
+        'alt' => 'Photographie d’Abdoulaye Koné.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.plan.gouv.ci/anciens-ministres',
+    ],
+
     'abdoulaye-sawadogo' => [
         'width' => 1222,
         'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/abdoulaye-sawadogo.jpg',
@@ -1229,6 +1247,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Kouam%C3%A9_Adjoua_Flore.jpg',
     ],
 
+    'adou-kouadio' => [
+        'width' => 231,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/adou-kouadio.jpg',
+        'alt' => 'Photographie d’Adou Kouadio.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.commerce.gouv.ci/anciens-ministres',
+    ],
+
     'adrienne-koutouan' => [
         'width' => 1429,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Adrienne_Koutouan.jpg/1280px-Adrienne_Koutouan.jpg',
@@ -1328,6 +1355,24 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Alain_Tailly_01.jpg',
     ],
 
+    'alassane-salif-n-diaye' => [
+        'width' => 720,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/alassane-salif-n-diaye.jpg',
+        'alt' => 'Photographie d’Alassane Salif N\'Diaye.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://culture.gouv.ci/anciens-ministres',
+    ],
+
+    'albert-aggrey' => [
+        'width' => 76,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/albert-aggrey.jpg',
+        'alt' => 'Photographie d’Albert Aggrey.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.gouv.ci/ancien-gouvernement/12',
+    ],
+
     'albert-flinde' => [
         'width' => 1760,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Albert_Flind%C3%A9.jpg/1280px-Albert_Flind%C3%A9.jpg',
@@ -1373,6 +1418,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:L%E2%80%99Ambassadeur_Alcide_Dj%C3%A9dj%C3%A9.jpg',
     ],
 
+    'alcide-kacou' => [
+        'width' => 1224,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/d/dd/Aankomst_op_Schiphol_van_minister_Aleide_Kacou_van_Ivoorkust_met_echtgenote_en_N%2C_Bestanddeelnr_915-7276_%28cropped%29.jpg',
+        'alt' => 'Photographie d’Alcide Kacou.',
+        'credit' => 'Hugo van Gelderen / Anefo',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Aankomst_op_Schiphol_van_minister_Aleide_Kacou_van_Ivoorkust_met_echtgenote_en_N,_Bestanddeelnr_915-7276_(cropped).jpg',
+    ],
+
     'alexis-ecrivaine' => [
         'width' => 741,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Viviane_Monteomo_2.jpg',
@@ -1380,6 +1434,15 @@ return [
         'credit' => 'Kahoutoure',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Viviane_Monteomo_2.jpg',
+    ],
+
+    'alexis-thierry-lebbe' => [
+        'width' => 1280,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/alexis-thierry-lebbe.jpg',
+        'alt' => 'Photographie d’Alexis Thierry Lebbé.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://communication.gouv.ci/anciens-ministres',
     ],
 
     'ally-coulibaly' => [
@@ -1407,6 +1470,15 @@ return [
         'credit' => 'Ruth Emmanuella',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Alphonse_Douati_(2).jpg',
+    ],
+
+    'alphonse-yao-kouma' => [
+        'width' => 191,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/alphonse-yao-kouma.jpg',
+        'alt' => 'Photographie d’Alphonse Yao Kouma.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://emploi.gouv.ci/anciens-ministres',
     ],
 
     'amad-diallo' => [
@@ -1499,6 +1571,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Amedee_Pierre.jpg',
     ],
 
+    'amoakon-edjampan-thiemele' => [
+        'width' => 231,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/amoakon-edjampan-thiemele.jpg',
+        'alt' => 'Photographie d’Amoakon Edjampan Thiémélé.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.commerce.gouv.ci/anciens-ministres',
+    ],
+
     'amy-toungara' => [
         'width' => 4144,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Amy_Toungara.jpg/1280px-Amy_Toungara.jpg',
@@ -1544,6 +1625,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Ange_Freddy_photo.jpg',
     ],
 
+    'angele-boka' => [
+        'width' => 240,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/angele-boka.jpg',
+        'alt' => 'Photographie d’Angèle Boka.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://environnement.gouv.ci/anciens-ministres',
+    ],
+
     'angele-gnonsoa' => [
         'width' => 2336,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Ang%C3%A8le_Gnonsoa_%281%29.jpg/1280px-Ang%C3%A8le_Gnonsoa_%281%29.jpg',
@@ -1569,6 +1659,15 @@ return [
         'credit' => 'ACPascal81',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Anne_D%C3%A9sir%C3%A9e_Ouloto_02.jpg',
+    ],
+
+    'antoine-brou-tanoh' => [
+        'width' => 682,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/antoine-brou-tanoh.jpg',
+        'alt' => 'Photographie d’Antoine Brou Tanoh.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://environnement.gouv.ci/anciens-ministres',
     ],
 
     'anzata-ouattara' => [
@@ -1652,6 +1751,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Assita_Sidib%C3%A9.jpg',
     ],
 
+    'auguste-severin-miremont' => [
+        'width' => 1280,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/auguste-severin-miremont.jpg',
+        'alt' => 'Photographie d’Auguste Séverin Miremont.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://communication.gouv.ci/anciens-ministres',
+    ],
+
     'augustin-komoe-kouadio' => [
         'width' => 2256,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Augustin_Komo%C3%A9_Kouadio_%282%29.jpg/1280px-Augustin_Komo%C3%A9_Kouadio_%282%29.jpg',
@@ -1724,6 +1832,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Bamba_Mamadou.jpg',
     ],
 
+    'bamba-morifere' => [
+        'width' => 592,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/bamba-morifere.jpg',
+        'alt' => 'Photographie de Bamba Moriféré.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://emploi.gouv.ci/anciens-ministres',
+    ],
+
     'belmonde-dogo' => [
         'width' => 3150,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Belmonde_Dogo%2C_FEMUA_2025-02.jpg/1280px-Belmonde_Dogo%2C_FEMUA_2025-02.jpg',
@@ -1740,6 +1857,15 @@ return [
         'credit' => 'Erik van Leeuwen, attribution: Erik van Leeuwen (bron: Wikipedia).',
         'license' => 'GFDL',
         'page' => 'https://commons.wikimedia.org/wiki/File:Ben_Youssef_M%C3%A9it%C3%A9_2016_(cropped).jpg',
+    ],
+
+    'benjamin-atse-yapo' => [
+        'width' => 62,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/benjamin-atse-yapo.jpg',
+        'alt' => 'Photographie de Benjamin Atsé Yapo.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.gouv.ci/ancien-gouvernement/6',
     ],
 
     'bernard-dadier' => [
@@ -1796,6 +1922,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Bonaventure_Kalou.jpg',
     ],
 
+    'boniface-britto' => [
+        'width' => 474,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/boniface-britto.jpg',
+        'alt' => 'Photographie de Boniface Britto.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.plan.gouv.ci/anciens-ministres',
+    ],
+
     'boris-anselme-takoue' => [
         'width' => 3840,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Boris_Anselme_Takou%C3%A9.jpg/1280px-Boris_Anselme_Takou%C3%A9.jpg',
@@ -1850,6 +1985,15 @@ return [
         'page' => 'https://diplomatie.gouv.ci/anciens-ministres',
     ],
 
+    'camille-gris' => [
+        'width' => 137,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/camille-gris.jpg',
+        'alt' => 'Photographie de Camille Gris.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://emploi.gouv.ci/anciens-ministres',
+    ],
+
     'celeslin-doh-serey' => [
         'width' => 2496,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Serey_Doh_Celeslin.jpg/1280px-Serey_Doh_Celeslin.jpg',
@@ -1893,6 +2037,15 @@ return [
         'credit' => 'IvoireTv music',
         'license' => 'CC BY 3.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Chantal_Taiba_2024_(cropped).jpg',
+    ],
+
+    'charles-bauza-donwahi' => [
+        'width' => 1280,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/charles-bauza-donwahi.jpg',
+        'alt' => 'Photographie de Charles Bauza Donwahi.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://agriculture.gouv.ci/anciens-ministres',
     ],
 
     'charles-ble-goude' => [
@@ -1965,6 +2118,24 @@ return [
         'credit' => 'Aristidek5maya',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Christine_Nebout_Adjobi.jpg',
+    ],
+
+    'cisse-ibrahima' => [
+        'width' => 1519,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/5/56/Ibrahim_Bacongo_Ciss%C3%A9_1.jpg',
+        'alt' => 'Photographie de Cissé Ibrahima.',
+        'credit' => 'Miensah02',
+        'license' => 'CC BY 4.0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Ibrahim_Bacongo_Ciss%C3%A9_1.jpg',
+    ],
+
+    'claire-therese-elisabeth-grah' => [
+        'width' => 480,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/claire-therese-elisabeth-grah.jpg',
+        'alt' => 'Photographie de Claire Thérèse Elisabeth Grah.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.famille.gouv.ci/anciens-ministres',
     ],
 
     'claude-isaac-de' => [
@@ -2055,6 +2226,15 @@ return [
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
         'page' => 'https://www.environnement.gouv.ci/anciens-ministres',
+    ],
+
+    'daniel-anipo' => [
+        'width' => 231,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/daniel-anipo.jpg',
+        'alt' => 'Photographie de Daniel Anipo.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.commerce.gouv.ci/anciens-ministres',
     ],
 
     'daniel-cheick-bamba' => [
@@ -2165,6 +2345,15 @@ return [
         'page' => 'https://www.gouv.ci/gouvernement',
     ],
 
+    'djikalou-saint-cyr' => [
+        'width' => 231,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/djikalou-saint-cyr.jpg',
+        'alt' => 'Photographie de Djikalou Saint-Cyr.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.commerce.gouv.ci/anciens-ministres',
+    ],
+
     'dobet-gnahore' => [
         'width' => 3168,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Dobet_gnahore_cumbucha.jpg/1280px-Dobet_gnahore_cumbucha.jpg',
@@ -2226,6 +2415,24 @@ return [
         'credit' => 'Palmolley',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Emile_Constant_Bombet.jpg',
+    ],
+
+    'emile-guirieoulou' => [
+        'width' => 400,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/emile-guirieoulou.jpg',
+        'alt' => 'Photographie de Émile Guiriéoulou.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://emploi.gouv.ci/anciens-ministres',
+    ],
+
+    'emilienne-boby' => [
+        'width' => 500,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/emilienne-boby.jpg',
+        'alt' => 'Photographie de Émilienne Boby.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.famille.gouv.ci/anciens-ministres',
     ],
 
     'emma-lohoues' => [
@@ -2318,6 +2525,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Essy.jpg',
     ],
 
+    'etienne-ahin' => [
+        'width' => 137,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/etienne-ahin.jpg',
+        'alt' => 'Photographie de Étienne Ahin.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://emploi.gouv.ci/anciens-ministres',
+    ],
+
     'eugene-aouele-aka' => [
         'width' => 3840,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Eug%C3%A8ne_Aou%C3%A9l%C3%A9_Aka_02.jpg/1280px-Eug%C3%A8ne_Aou%C3%A9l%C3%A9_Aka_02.jpg',
@@ -2397,6 +2613,15 @@ return [
         'credit' => 'AZIMIE',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:F%C3%A9lix_Mi%C3%A9zan_Anobl%C3%A9_1.jpg',
+    ],
+
+    'ferdinand-kacou-angora' => [
+        'width' => 231,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/ferdinand-kacou-angora.jpg',
+        'alt' => 'Photographie de Ferdinand Kacou Angora.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.commerce.gouv.ci/anciens-ministres',
     ],
 
     'fidele-sarassoro' => [
@@ -2633,6 +2858,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Gilbert_Marie_N%27gbo_Ak%C3%A9_(1).jpg',
     ],
 
+    'gilles-laubhouet' => [
+        'width' => 474,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/gilles-laubhouet.jpg',
+        'alt' => 'Photographie de Gilles Laubhouet.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.plan.gouv.ci/anciens-ministres',
+    ],
+
     'gilles-yapi-yapo' => [
         'width' => 330,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/3d/Gilles_Yapi_Yapo_2007.jpg',
@@ -2667,6 +2901,24 @@ return [
         'credit' => 'RTI CHAINE',
         'license' => 'CC BY 3.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Gnamien_Konan_-_2014_(cropped).png',
+    ],
+
+    'gnenema-mamadou-coulibaly' => [
+        'width' => 350,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/gnenema-mamadou-coulibaly.jpg',
+        'alt' => 'Photographie de Gnénéma Mamadou Coulibaly.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.gouv.ci/ancien-gouvernement/13',
+    ],
+
+    'gohorey-houga-bi' => [
+        'width' => 62,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/gohorey-houga-bi.jpg',
+        'alt' => 'Photographie de Gohorey Houga Bi.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.gouv.ci/ancien-gouvernement/6',
     ],
 
     'guillaume-soro' => [
@@ -2894,6 +3146,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Jacqueline_Oble_01.jpg',
     ],
 
+    'jacques-andoh' => [
+        'width' => 206,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/jacques-andoh.jpg',
+        'alt' => 'Photographie de Jacques Andoh.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://environnement.gouv.ci/anciens-ministres',
+    ],
+
     'jacques-assahore-konan' => [
         'width' => 602,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/5/52/Konan_Jacques_Assahor%C3%A9_-_2023_%28cropped%29.jpg',
@@ -2966,6 +3227,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Jean_Konan_Banny.jpg',
     ],
 
+    'jean-lorougnon-guede' => [
+        'width' => 350,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/jean-lorougnon-guede.jpg',
+        'alt' => 'Photographie de Jean Lorougnon Guédé.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://enseignement.gouv.ci/anciens-ministres',
+    ],
+
     'jean-louis-billon' => [
         'width' => 539,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/f/f7/Jean-Louis_Billon_World_Economic_Forum_Afrique_2011_cropped.jpg',
@@ -3018,6 +3288,15 @@ return [
         'credit' => 'Bryan Berlin',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Jean-Michael_Seri_Cote_D%27Ivoire_v_Ecuador_14_June_2026-62.jpg',
+    ],
+
+    'jean-michel-moulod' => [
+        'width' => 400,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/jean-michel-moulod.jpg',
+        'alt' => 'Photographie de Jean Michel Moulod.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.entretienroutier.gouv.ci/anciens-ministres',
     ],
 
     'jean-philippe-gbamin' => [
@@ -3081,6 +3360,15 @@ return [
         'credit' => 'S. Plaine',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Entrainement_SRFC_Dinan_20150902_-_J%C3%A9r%C3%A9mie_Boga_(cropped).JPG',
+    ],
+
+    'joel-n-guessan' => [
+        'width' => 62,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/joel-n-guessan.gif',
+        'alt' => 'Photographie de Joël N’Guessan.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.gouv.ci/ancien-gouvernement/1',
     ],
 
     'joel-tiehi' => [
@@ -3191,6 +3479,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Kanga_Akal%C3%A9.png',
     ],
 
+    'karim-fadiga' => [
+        'width' => 180,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/karim-fadiga.jpg',
+        'alt' => 'Photographie de Karim Fadiga.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://environnement.gouv.ci/anciens-ministres',
+    ],
+
     'kerozen-dj' => [
         'width' => 787,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/6/6b/Kerozen_DJ_01.jpg',
@@ -3207,6 +3504,15 @@ return [
         'credit' => 'DJATINK20',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Kobenan_Kouassi_Adjoumani_3.jpg',
+    ],
+
+    'koffi-luc' => [
+        'width' => 363,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/koffi-luc.jpg',
+        'alt' => 'Photographie de Koffi Luc.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://agriculture.gouv.ci/anciens-ministres',
     ],
 
     'koffi-n-guessan' => [
@@ -3227,6 +3533,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Kolo_Toure_8932.JPG',
     ],
 
+    'kone-dramane' => [
+        'width' => 183,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/kone-dramane.jpg',
+        'alt' => 'Photographie de Koné Dramane.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://culture.gouv.ci/anciens-ministres',
+    ],
+
     'kouadio-konan-bertin' => [
         'width' => 1877,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Kouadio_Konan_Bertin_2016_%28cropped%29.jpg/1280px-Kouadio_Konan_Bertin_2016_%28cropped%29.jpg',
@@ -3234,6 +3549,15 @@ return [
         'credit' => 'Nicolas Pinault (VOA)',
         'license' => 'Public domain',
         'page' => 'https://commons.wikimedia.org/wiki/File:Kouadio_Konan_Bertin_2016_(cropped).jpg',
+    ],
+
+    'kouame-secre-richard' => [
+        'width' => 270,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/kouame-secre-richard.jpg',
+        'alt' => 'Photographie de Kouamé Sécré Richard.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://web.tourisme.gouv.ci/anciens-ministres',
     ],
 
     'lacina-traore' => [
@@ -3371,6 +3695,33 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Levy_Niamkey_02.jpg',
     ],
 
+    'lia-bi-douayoua' => [
+        'width' => 1280,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/lia-bi-douayoua.jpg',
+        'alt' => 'Photographie de Lia Bi Douayoua.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://communication.gouv.ci/anciens-ministres',
+    ],
+
+    'loma-cisse-matto' => [
+        'width' => 76,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/loma-cisse-matto.jpg',
+        'alt' => 'Photographie de Loma Cissé Matto.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.gouv.ci/ancien-gouvernement/12',
+    ],
+
+    'loua-diomande' => [
+        'width' => 1280,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/loua-diomande.jpg',
+        'alt' => 'Photographie de Loua Diomandé.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://communication.gouv.ci/anciens-ministres',
+    ],
+
     'louis-andre-dacoury-tabley' => [
         'width' => 830,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/c/c5/LouisDakouryTabley.jpg',
@@ -3387,6 +3738,15 @@ return [
         'credit' => 'Itraore86',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Louis_Kouakou-Habonouan.jpg',
+    ],
+
+    'm-boua-christophe' => [
+        'width' => 1200,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/m-boua-christophe.jpg',
+        'alt' => 'Photographie de M’Boua Christophe.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://diplomatie.gouv.ci/anciens-ministres',
     ],
 
     'maboula-soumahoro' => [
@@ -3560,6 +3920,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Marie_Rose_Guiraud_(2).png',
     ],
 
+    'marthe-biley-achi-brou' => [
+        'width' => 2727,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/2/2a/Marthe_Solange_Achy_Brou.jpg',
+        'alt' => 'Photographie de Marthe Biley Achi Brou.',
+        'credit' => 'Aristidek5maya',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Marthe_Solange_Achy_Brou.jpg',
+    ],
+
     'marthe-solange-achy-brou' => [
         'width' => 2727,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Marthe_Solange_Achy_Brou.jpg/1280px-Marthe_Solange_Achy_Brou.jpg',
@@ -3695,6 +4064,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Amani_Nguessan_Michel.JPG',
     ],
 
+    'michel-badia-yoro' => [
+        'width' => 350,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/michel-badia-yoro.jpg',
+        'alt' => 'Photographie de Michel Badia Yoro.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.entretienroutier.gouv.ci/anciens-ministres',
+    ],
+
     'michel-bohiri' => [
         'width' => 2000,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/BOHIRI_MICHEL.jpg/1280px-BOHIRI_MICHEL.jpg',
@@ -3722,6 +4100,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Michel_Gohou_(cropped).jpg',
     ],
 
+    'michel-gueu' => [
+        'width' => 364,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Photo_M_Gueu.jpg',
+        'alt' => 'Photographie de Michel Gueu.',
+        'credit' => 'suis',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Photo_M_Gueu.jpg',
+    ],
+
     'michel-kodjo' => [
         'width' => 598,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/8/8e/Michel_Kodjo.jpg',
@@ -3747,6 +4134,15 @@ return [
         'credit' => 'All-Pro Reels',
         'license' => 'CC BY-SA 2.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Mo_Bamba_rebound_(cropped).jpg',
+    ],
+
+    'mohamed-diawara' => [
+        'width' => 365,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/mohamed-diawara.jpg',
+        'alt' => 'Photographie de Mohamed Diawara.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.plan.gouv.ci/anciens-ministres',
     ],
 
     'mohamed-lamine-fadika' => [
@@ -3866,6 +4262,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Niamien_N%27Goran_2.jpg',
     ],
 
+    'nicolas-kouandi-angba' => [
+        'width' => 231,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/nicolas-kouandi-angba.jpg',
+        'alt' => 'Photographie de Nicolas Kouandi Angba.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.commerce.gouv.ci/anciens-ministres',
+    ],
+
     'nicolas-pepe' => [
         'width' => 3333,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Nicolas_Pepe_Cote_D%27Ivoire_v_Ecuador_14_June_2026-30.jpg/1280px-Nicolas_Pepe_Cote_D%27Ivoire_v_Ecuador_14_June_2026-30.jpg',
@@ -3893,6 +4298,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:NinaKpaho_(2).jpg',
     ],
 
+    'norbert-anet-kablan' => [
+        'width' => 270,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/norbert-anet-kablan.jpg',
+        'alt' => 'Photographie de Norbert Anet Kablan.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://web.tourisme.gouv.ci/anciens-ministres',
+    ],
+
     'odilon-kossounou' => [
         'width' => 3333,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Odilon_Kossounou_Cote_D%27Ivoire_v_Ecuador_14_June_2026-57.jpg/1280px-Odilon_Kossounou_Cote_D%27Ivoire_v_Ecuador_14_June_2026-57.jpg',
@@ -3902,6 +4316,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Odilon_Kossounou_Cote_D%27Ivoire_v_Ecuador_14_June_2026-57.jpg',
     ],
 
+    'ouattara-gnonzie' => [
+        'width' => 1824,
+        'url' => 'https://upload.wikimedia.org/wikipedia/commons/0/00/Ouattara_Gnonzi%C3%A9_02.jpg',
+        'alt' => 'Photographie d’Ouattara Gnonzié.',
+        'credit' => 'Kouakou Love',
+        'license' => 'CC0',
+        'page' => 'https://commons.wikimedia.org/wiki/File:Ouattara_Gnonzi%C3%A9_02.jpg',
+    ],
+
     'oumar-diakite' => [
         'width' => 583,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Diakite_asse_sr_2425.png',
@@ -3909,6 +4332,15 @@ return [
         'credit' => 'Paté kroute',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Diakite_asse_sr_2425.png',
+    ],
+
+    'oumar-diarra' => [
+        'width' => 474,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/oumar-diarra.jpg',
+        'alt' => 'Photographie d’Oumar Diarra.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.plan.gouv.ci/anciens-ministres',
     ],
 
     'ousmane-diomande' => [
@@ -3945,6 +4377,15 @@ return [
         'credit' => 'Zenman',
         'license' => 'CC BY-SA 3.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Pascal_Affi_N%27Guessan_en_2008.jpg',
+    ],
+
+    'patrice-kouame' => [
+        'width' => 183,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/patrice-kouame.jpg',
+        'alt' => 'Photographie de Patrice Kouamé.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://emploi.gouv.ci/anciens-ministres',
     ],
 
     'patrick-achi' => [
@@ -4017,6 +4458,15 @@ return [
         'credit' => 'N\'KPOME',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Paulette_Badjo_Ezouehu.jpg',
+    ],
+
+    'philippe-dakpa-legre' => [
+        'width' => 350,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/philippe-dakpa-legre.jpg',
+        'alt' => 'Photographie de Philippe Dakpa Legré.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.gouv.ci/ancien-gouvernement/25',
     ],
 
     'philippe-lacote' => [
@@ -4188,6 +4638,15 @@ return [
         'credit' => '--Steindy (talk) 15:40, 29 August 2019 (UTC)',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Hertha_BSC_vs._West_Ham_United_20190731_(044).jpg',
+    ],
+
+    'sama-damalan-henri-cesar' => [
+        'width' => 1280,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/sama-damalan-henri-cesar.jpg',
+        'alt' => 'Photographie de Sama Damalan Henri César.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://communication.gouv.ci/anciens-ministres',
     ],
 
     'sansan-kambile' => [
@@ -4388,6 +4847,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Sol_Bamba_8915.JPG',
     ],
 
+    'souleymane-coty-diakite' => [
+        'width' => 1280,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/souleymane-coty-diakite.jpg',
+        'alt' => 'Photographie de Souleymane Coty Diakité.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://communication.gouv.ci/anciens-ministres',
+    ],
+
     'souleymane-diarrassouba' => [
         'width' => 4239,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Head_of_the_Ivorian_Delegation_to_the_12th_World_Trade_Organization_Ministerial_Conference_Souleymane_Diarrassouba.jpg/1280px-Head_of_the_Ivorian_Delegation_to_the_12th_World_Trade_Organization_Ministerial_Conference_Souleymane_Diarrassouba.jpg',
@@ -4514,6 +4982,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Tiken_Jah_Fakoly_Paris_2011.jpg',
     ],
 
+    'timite-ahmed' => [
+        'width' => 1280,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/timite-ahmed.jpg',
+        'alt' => 'Photographie de Timité Ahmed.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://agriculture.gouv.ci/anciens-ministres',
+    ],
+
     'timite-bassori' => [
         'width' => 2000,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/TIMITE_BASSORI.jpg/1280px-TIMITE_BASSORI.jpg',
@@ -4550,6 +5027,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Valerie_oka_(cropped).jpg',
     ],
 
+    'vanie-bi-tra' => [
+        'width' => 137,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/vanie-bi-tra.jpg',
+        'alt' => 'Photographie de Vanié Bi Tra.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://emploi.gouv.ci/anciens-ministres',
+    ],
+
     'venance-konan' => [
         'width' => 3006,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Venance_Konan.jpg/1280px-Venance_Konan.jpg',
@@ -4584,6 +5070,24 @@ return [
         'credit' => 'Aristidek5maya',
         'license' => 'CC0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Victorine_Wodi%C3%A9_01.jpg',
+    ],
+
+    'vincent-lohoues' => [
+        'width' => 1040,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/vincent-lohoues.jpg',
+        'alt' => 'Photographie de Vincent Lohoues.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://environnement.gouv.ci/anciens-ministres',
+    ],
+
+    'vincent-pierre-lokrou' => [
+        'width' => 1000,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/vincent-pierre-lokrou.jpg',
+        'alt' => 'Photographie de Vincent Pierre Lokrou.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://agriculture.gouv.ci/anciens-ministres',
     ],
 
     'vincent-toh-bi-irie' => [
@@ -4674,6 +5178,15 @@ return [
         'credit' => 'Yannick Bouvard',
         'license' => 'CC BY-SA 3.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Yannick_Sagbo.JPG',
+    ],
+
+    'yao-nicolas-kouassi-akon' => [
+        'width' => 231,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/yao-nicolas-kouassi-akon.jpg',
+        'alt' => 'Photographie d’Yao Nicolas Kouassi Akon.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://www.commerce.gouv.ci/anciens-ministres',
     ],
 
     'yapo-calice' => [
