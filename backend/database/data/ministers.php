@@ -5964,11 +5964,13 @@ return [
             ['p', 'Les fonctions ministérielles de CISSE Ibrahima sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'CISSE Ibrahima a été ministre de l\'enseignement supérieur et de la recherche scientifique dans les gouvernements formés le 28 décembre 2005 et le 1 juin 2011.'],
             ['p', 'CISSE Ibrahima a été ministre de l’Enseignement Supérieur dans le gouvernement formé le 16 septembre 2006.'],
+            ['p', 'CISSE Ibrahima figure comme ministre de l’Enseignement supérieur et de la Recherche scientifique dans le 9 ème Gouvernement de la 2 ème Republique (Charles Konan BANNY), formé le 16 septembre 2006, selon la page « Historique des gouvernements » du portail officiel du Gouvernement de Côte d’Ivoire.'],
         ],
         'bibliography' => [
             ['title' => '8ème Gouvernement de la 2ème République (Formé le 28 décembre 2005)', 'publisher' => 'Abidjan.net', 'year' => 2005, 'url' => 'https://business.abidjan.net/gouvernement/26-8eme-gouvernement-de-la-2eme-republique-forme-le-28-decembre-2005'],
             ['title' => '9ème Gouvernement de la 2ème République (Formé le 16 Septembre 2006)', 'publisher' => 'Abidjan.net', 'year' => 2006, 'url' => 'https://business.abidjan.net/gouvernement/27-9eme-gouvernement-de-la-2eme-republique-forme-le-16-septembre-2006'],
             ['title' => '13ème Gouvernement de la 2ème République (Guillaume K. SORO)', 'publisher' => 'Abidjan.net', 'year' => 2011, 'url' => 'https://business.abidjan.net/gouvernement/2-13eme-gouvernement-de-la-2eme-republique-guillaume-k-soro'],
+            ['title' => '9 ème Gouvernement de la 2 ème Republique (Charles Konan BANNY)', 'publisher' => 'Portail officiel du Gouvernement de Côte d’Ivoire', 'year' => 2006, 'url' => 'https://www.gouv.ci/ancien-gouvernement/1'],
         ],
     ],
     [
@@ -6130,10 +6132,12 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Albert Aggrey sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Albert Aggrey a été ministre auprès du Président de la République, chargé des Relations avec les Institutions de la République dans les gouvernements formés le 13 mars 2012 et le 13 mai 2015.'],
+            ['p', 'Albert Aggrey figure comme ministre auprès du Président de la République, chargé des Relations avec les Institutions de la République dans le 14ème Gouvernement de la Deuxième République (Jeannot Kouadio-Ahoussou), formé le 13 mars 2012, selon la page « Historique des gouvernements » du portail officiel du Gouvernement de Côte d’Ivoire.'],
         ],
         'bibliography' => [
             ['title' => '14è Gouvernement de la 2ème République (Jeannot AHOUSSOU KOUADIO)', 'publisher' => 'Abidjan.net', 'year' => 2012, 'url' => 'https://business.abidjan.net/gouvernement/37-14e-gouvernement-de-la-2eme-republique-jeannot-ahoussou-kouadio'],
             ['title' => '15è Gouvernement de la 2ème République de Daniel Kablan Duncan ( Réaménagement du 13 mai 2015)', 'publisher' => 'Abidjan.net', 'year' => 2015, 'url' => 'https://business.abidjan.net/gouvernement/41-15e-gouvernement-de-la-2eme-republique-de-daniel-kablan-duncan-reamenagement-du-13-mai-2015'],
+            ['title' => '14ème Gouvernement de la Deuxième République(Jeannot KOUADIO-AHOUSSOU)', 'publisher' => 'Portail officiel du Gouvernement de Côte d’Ivoire', 'year' => 2012, 'url' => 'https://www.gouv.ci/ancien-gouvernement/12'],
         ],
     ],
     [
@@ -6609,10 +6613,12 @@ return [
             ['p', 'Les fonctions ministérielles de Benjamin Atsé Yapo sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Benjamin Atsé Yapo a été ministre de l\'Enseignement Technique et de la Formation Professionnelle dans le gouvernement formé le 4 mars 2010.'],
             ['p', 'Benjamin Atsé Yapo a été ministre de la Construction et de l\'Urbanisme dans le gouvernement formé le 7 décembre 2010.'],
+            ['p', 'Benjamin Atsé Yapo figure comme ministre de l’Enseignement technique et de la Formation professionnelle dans le 11ème Gouvernement de la 2ème République, formé le 4 mars 2010, selon la page « Historique des gouvernements » du portail officiel du Gouvernement de Côte d’Ivoire.'],
         ],
         'bibliography' => [
             ['title' => '11ème Gouvernement de la 2ème République (Formé le 4 mars 2010)', 'publisher' => 'Abidjan.net', 'year' => 2010, 'url' => 'https://business.abidjan.net/gouvernement/45-11eme-gouvernement-de-la-2eme-republique-forme-le-4-mars-2010'],
             ['title' => 'Gouvernement Aké N’Gbo (Annulé par l’ordonnance n°2011-007 du 14 avril 2011)', 'publisher' => 'Abidjan.net', 'year' => 2010, 'url' => 'https://business.abidjan.net/gouvernement/43-gouvernement-ake-ngbo-annule-par-lordonnance-n2011-007-du-14-avril-2011'],
+            ['title' => '11ème Gouvernement de la 2ème République (Complet)', 'publisher' => 'Portail officiel du Gouvernement de Côte d’Ivoire', 'year' => 2010, 'url' => 'https://www.gouv.ci/ancien-gouvernement/6'],
         ],
     ],
     [
@@ -6989,10 +6995,12 @@ return [
             ['p', 'Les fonctions ministérielles de Émile Guiriéoulou sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Émile Guiriéoulou a été ministre de la Fonction Publique et de l\'Emploi dans le gouvernement formé le 4 mars 2010.'],
             ['p', 'Émile Guiriéoulou a été ministre de l\'Intérieur dans le gouvernement formé le 7 décembre 2010.'],
+            ['p', 'Émile Guiriéoulou figure comme ministre de la Fonction publique et de l’Emploi dans le 11ème Gouvernement de la 2ème République, formé le 4 mars 2010, selon la page « Historique des gouvernements » du portail officiel du Gouvernement de Côte d’Ivoire.'],
         ],
         'bibliography' => [
             ['title' => '11ème Gouvernement de la 2ème République (Formé le 4 mars 2010)', 'publisher' => 'Abidjan.net', 'year' => 2010, 'url' => 'https://business.abidjan.net/gouvernement/45-11eme-gouvernement-de-la-2eme-republique-forme-le-4-mars-2010'],
             ['title' => 'Gouvernement Aké N’Gbo (Annulé par l’ordonnance n°2011-007 du 14 avril 2011)', 'publisher' => 'Abidjan.net', 'year' => 2010, 'url' => 'https://business.abidjan.net/gouvernement/43-gouvernement-ake-ngbo-annule-par-lordonnance-n2011-007-du-14-avril-2011'],
+            ['title' => '11ème Gouvernement de la 2ème République (Complet)', 'publisher' => 'Portail officiel du Gouvernement de Côte d’Ivoire', 'year' => 2010, 'url' => 'https://www.gouv.ci/ancien-gouvernement/6'],
         ],
     ],
     [
@@ -7152,6 +7160,7 @@ return [
             ['p', 'Gnénéma Mamadou Coulibaly a été ministre chargé des Droits de l`Homme et des Libertés publiques dans le gouvernement formé le 1 juin 2011.'],
             ['p', 'Gnénéma Mamadou Coulibaly a été ministre des Droits de l’Homme et des Libertés Publiques dans le gouvernement formé le 13 mars 2012.'],
             ['p', 'Gnénéma Mamadou Coulibaly a été garde des Sceaux, ministre de la Justice, des droits de l\'homme et des libertés publiques dans 4 gouvernements formés entre le 21 novembre 2012 et le 13 mai 2015.'],
+            ['p', 'Gnénéma Mamadou Coulibaly figure comme ministre chargé des Droits de l’Homme et des Libertés publiques dans le 14ème Gouvernement de la Deuxième République (Jeannot Kouadio-Ahoussou), formé le 13 mars 2012, selon la page « Historique des gouvernements » du portail officiel du Gouvernement de Côte d’Ivoire.'],
         ],
         'bibliography' => [
             ['title' => '13ème Gouvernement de la 2ème République (Guillaume K. SORO)', 'publisher' => 'Abidjan.net', 'year' => 2011, 'url' => 'https://business.abidjan.net/gouvernement/2-13eme-gouvernement-de-la-2eme-republique-guillaume-k-soro'],
@@ -7160,6 +7169,7 @@ return [
             ['title' => '15è Gouvernement de la 2ème République de Daniel Kablan Duncan ( Réaménagement du 19 novembre 2013)', 'publisher' => 'Abidjan.net', 'year' => 2013, 'url' => 'https://business.abidjan.net/gouvernement/39-15e-gouvernement-de-la-2eme-republique-de-daniel-kablan-duncan-reamenagement-du-19-novembre-2013'],
             ['title' => '15è Gouvernement de la 2ème République de Daniel Kablan Duncan ( Réaménagement du 12 mars 2014)', 'publisher' => 'Abidjan.net', 'year' => 2014, 'url' => 'https://business.abidjan.net/gouvernement/40-15e-gouvernement-de-la-2eme-republique-de-daniel-kablan-duncan-reamenagement-du-12-mars-2014'],
             ['title' => '15è Gouvernement de la 2ème République de Daniel Kablan Duncan ( Réaménagement du 13 mai 2015)', 'publisher' => 'Abidjan.net', 'year' => 2015, 'url' => 'https://business.abidjan.net/gouvernement/41-15e-gouvernement-de-la-2eme-republique-de-daniel-kablan-duncan-reamenagement-du-13-mai-2015'],
+            ['title' => '14ème Gouvernement de la Deuxième République(Jeannot KOUADIO-AHOUSSOU)', 'publisher' => 'Portail officiel du Gouvernement de Côte d’Ivoire', 'year' => 2012, 'url' => 'https://www.gouv.ci/ancien-gouvernement/12'],
         ],
     ],
     [
@@ -7195,9 +7205,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Gohorey Houga Bi sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Gohorey Houga Bi a été ministre des Nouvelles Technologies de l\'Information et de la Communication dans le gouvernement formé le 4 mars 2010.'],
+            ['p', 'Gohorey Houga Bi figure comme ministre des Nouvelles Technologies de l’Information et de la Communication dans le 11ème Gouvernement de la 2ème République, formé le 4 mars 2010, selon la page « Historique des gouvernements » du portail officiel du Gouvernement de Côte d’Ivoire.'],
         ],
         'bibliography' => [
             ['title' => '11ème Gouvernement de la 2ème République (Formé le 4 mars 2010)', 'publisher' => 'Abidjan.net', 'year' => 2010, 'url' => 'https://business.abidjan.net/gouvernement/45-11eme-gouvernement-de-la-2eme-republique-forme-le-4-mars-2010'],
+            ['title' => '11ème Gouvernement de la 2ème République (Complet)', 'publisher' => 'Portail officiel du Gouvernement de Côte d’Ivoire', 'year' => 2010, 'url' => 'https://www.gouv.ci/ancien-gouvernement/6'],
         ],
     ],
     [
@@ -7399,9 +7411,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Joël N’Guessan sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Joël N’Guessan a été ministre des Droits de l’Homme dans le gouvernement formé le 16 septembre 2006.'],
+            ['p', 'Joël N’Guessan, écrit Joel K. N’GUESSAN sur la page, figure comme ministre des Droits de l’Homme dans le 9 ème Gouvernement de la 2 ème Republique (Charles Konan BANNY), formé le 16 septembre 2006, selon la page « Historique des gouvernements » du portail officiel du Gouvernement de Côte d’Ivoire.'],
         ],
         'bibliography' => [
             ['title' => '9ème Gouvernement de la 2ème République (Formé le 16 Septembre 2006)', 'publisher' => 'Abidjan.net', 'year' => 2006, 'url' => 'https://business.abidjan.net/gouvernement/27-9eme-gouvernement-de-la-2eme-republique-forme-le-16-septembre-2006'],
+            ['title' => '9 ème Gouvernement de la 2 ème Republique (Charles Konan BANNY)', 'publisher' => 'Portail officiel du Gouvernement de Côte d’Ivoire', 'year' => 2006, 'url' => 'https://www.gouv.ci/ancien-gouvernement/1'],
         ],
     ],
     [
@@ -7695,9 +7709,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Loma Cissé Matto sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Loma Cissé Matto a été ministre délégué auprès du Premier Ministre, Garde des Sceaux, ministre de la Justice, chargé de la Justice dans le gouvernement formé le 13 mars 2012.'],
+            ['p', 'Loma Cissé Matto figure comme ministre délégué auprès du Premier ministre, Garde des sceaux, ministre de la Justice, chargé de la Justice dans le 14ème Gouvernement de la Deuxième République (Jeannot Kouadio-Ahoussou), formé le 13 mars 2012, selon la page « Historique des gouvernements » du portail officiel du Gouvernement de Côte d’Ivoire.'],
         ],
         'bibliography' => [
             ['title' => '14è Gouvernement de la 2ème République (Jeannot AHOUSSOU KOUADIO)', 'publisher' => 'Abidjan.net', 'year' => 2012, 'url' => 'https://business.abidjan.net/gouvernement/37-14e-gouvernement-de-la-2eme-republique-jeannot-ahoussou-kouadio'],
+            ['title' => '14ème Gouvernement de la Deuxième République(Jeannot KOUADIO-AHOUSSOU)', 'publisher' => 'Portail officiel du Gouvernement de Côte d’Ivoire', 'year' => 2012, 'url' => 'https://www.gouv.ci/ancien-gouvernement/12'],
         ],
     ],
     [
@@ -8191,6 +8207,8 @@ return [
             ['p', 'Les fonctions ministérielles de Philippe Dakpa Legré sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Philippe Dakpa Legré a été ministre des Sports et Loisirs dans les gouvernements formés le 1 juin 2011 et le 13 mars 2012.'],
             ['p', 'Philippe Dakpa Legré a été ministre chargé des affaires maritimes dans les gouvernements formés le 13 mai 2020, le 3 août 2020 et le 2 février 2021.'],
+            ['p', 'Philippe Dakpa Legré figure comme ministre des Sports et Loisirs, sous le nom de Philippe Legré, dans le 14ème Gouvernement de la Deuxième République (Jeannot Kouadio-Ahoussou), formé le 13 mars 2012, selon la page « Historique des gouvernements » du portail officiel du Gouvernement de Côte d’Ivoire.'],
+            ['p', 'Philippe Dakpa Legré figure comme ministre chargé des Affaires maritimes dans le réaménagement du gouvernement du 13 mai 2020 (Amadou Gon Coulibaly), selon la page « Historique des gouvernements » du portail officiel du Gouvernement de Côte d’Ivoire.'],
         ],
         'bibliography' => [
             ['title' => '13ème Gouvernement de la 2ème République (Guillaume K. SORO)', 'publisher' => 'Abidjan.net', 'year' => 2011, 'url' => 'https://business.abidjan.net/gouvernement/2-13eme-gouvernement-de-la-2eme-republique-guillaume-k-soro'],
@@ -8198,6 +8216,8 @@ return [
             ['title' => '3ème Gouvernement de la 3ième République de Côte d`Ivoire de Amadou GON ( Réaménagement du 13 Mai 2020)', 'publisher' => 'Abidjan.net', 'year' => 2020, 'url' => 'https://business.abidjan.net/gouvernement/51-3eme-gouvernement-de-la-3ieme-republique-de-cote-divoire-de-amadou-gon-reamenagement-du-13-mai-2020'],
             ['title' => '3ième République de la Côte d`Ivoire de Hamed Bakayoko (Réaménagement du 08 Août 2020)', 'publisher' => 'Abidjan.net', 'year' => 2020, 'url' => 'https://business.abidjan.net/gouvernement/52-3ieme-republique-de-la-cote-divoire-de-hamed-bakayoko-reamenagement-du-08-aout-2020'],
             ['title' => '3e gouvernement de la 3e République de Côte d’Ivoire de Hamed Bakayoko (Réaménagement du mardi 15 décembre 2020)', 'publisher' => 'Abidjan.net', 'year' => 2021, 'url' => 'https://business.abidjan.net/gouvernement/53-3e-gouvernement-de-la-3e-republique-de-cote-divoire-de-hamed-bakayoko-reamenagement-du-mardi-15-decembre-2020'],
+            ['title' => '14ème Gouvernement de la Deuxième République(Jeannot KOUADIO-AHOUSSOU)', 'publisher' => 'Portail officiel du Gouvernement de Côte d’Ivoire', 'year' => 2012, 'url' => 'https://www.gouv.ci/ancien-gouvernement/12'],
+            ['title' => 'REAMENAGEMENT AU SEIN DU GOUVERVEMENT ( AMADOU GON COULIBALY )', 'publisher' => 'Portail officiel du Gouvernement de Côte d’Ivoire', 'year' => 2020, 'url' => 'https://www.gouv.ci/ancien-gouvernement/23'],
         ],
     ],
     [

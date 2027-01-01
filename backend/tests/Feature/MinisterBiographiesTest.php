@@ -390,6 +390,68 @@ it('enrichit 9 autres notices courtes depuis les pages officielles', function ()
     }
 });
 
+it('enrichit 9 notices courtes depuis l’historique officiel des gouvernements', function () {
+    $this->seed(CategorySeeder::class);
+    $this->seed(PersonalitiesSeeder::class);
+
+    $sources = [
+        'cisse-ibrahima' => [
+            ['9 ème Gouvernement de la 2 ème Republique (Charles Konan BANNY)', 'https://www.gouv.ci/ancien-gouvernement/1', 2006],
+        ],
+        'joel-n-guessan' => [
+            ['9 ème Gouvernement de la 2 ème Republique (Charles Konan BANNY)', 'https://www.gouv.ci/ancien-gouvernement/1', 2006],
+        ],
+        'benjamin-atse-yapo' => [
+            ['11ème Gouvernement de la 2ème République (Complet)', 'https://www.gouv.ci/ancien-gouvernement/6', 2010],
+        ],
+        'emile-guirieoulou' => [
+            ['11ème Gouvernement de la 2ème République (Complet)', 'https://www.gouv.ci/ancien-gouvernement/6', 2010],
+        ],
+        'gohorey-houga-bi' => [
+            ['11ème Gouvernement de la 2ème République (Complet)', 'https://www.gouv.ci/ancien-gouvernement/6', 2010],
+        ],
+        'albert-aggrey' => [
+            ['14ème Gouvernement de la Deuxième République(Jeannot KOUADIO-AHOUSSOU)', 'https://www.gouv.ci/ancien-gouvernement/12', 2012],
+        ],
+        'loma-cisse-matto' => [
+            ['14ème Gouvernement de la Deuxième République(Jeannot KOUADIO-AHOUSSOU)', 'https://www.gouv.ci/ancien-gouvernement/12', 2012],
+        ],
+        'gnenema-mamadou-coulibaly' => [
+            ['14ème Gouvernement de la Deuxième République(Jeannot KOUADIO-AHOUSSOU)', 'https://www.gouv.ci/ancien-gouvernement/12', 2012],
+        ],
+        'philippe-dakpa-legre' => [
+            ['14ème Gouvernement de la Deuxième République(Jeannot KOUADIO-AHOUSSOU)', 'https://www.gouv.ci/ancien-gouvernement/12', 2012],
+            ['REAMENAGEMENT AU SEIN DU GOUVERVEMENT ( AMADOU GON COULIBALY )', 'https://www.gouv.ci/ancien-gouvernement/23', 2020],
+        ],
+    ];
+
+    $entries = collect(ministersData())->keyBy('slug');
+
+    expect($sources)->toHaveCount(9);
+
+    foreach ($sources as $slug => $citations) {
+        $entry = $entries[$slug];
+        $article = Article::query()->where('slug', $slug)->firstOrFail();
+        $urls = $article->references()->pluck('url')->all();
+        $paragraphs = collect($entry['blocks'])->where(0, 'p')->pluck(1);
+
+        expect($paragraphs->contains(fn (string $text) => str_contains($text, 'Historique des gouvernements')))->toBeTrue()
+            ->and($article->plainText())->toContain('Historique des gouvernements');
+
+        foreach ($citations as [$title, $url, $year]) {
+            $citation = collect($entry['bibliography'])->firstWhere('url', $url);
+
+            expect($citation)->not->toBeNull()
+                ->and($citation['title'])->toBe($title)
+                ->and($citation['publisher'])->toBe('Portail officiel du Gouvernement de Côte d’Ivoire')
+                ->and($citation['year'])->toBe($year)
+                ->and($urls)->toContain($url);
+        }
+
+        expect($article->references()->where('url', 'like', '%wikipedia.org%')->exists())->toBeFalse();
+    }
+});
+
 it('reste idempotent quand on le relance', function () {
     $this->seed(CategorySeeder::class);
     $this->seed(PersonalitiesSeeder::class);
