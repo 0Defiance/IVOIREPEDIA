@@ -4,7 +4,7 @@
 >
 > **Complément local :** [`INSTALLATION.md`](INSTALLATION.md). **État réel :** [`SUIVI_DEVELOPPEMENT.md`](SUIVI_DEVELOPPEMENT.md).
 >
-> **Version :** 2.10 · **Dernière mise à jour :** 12 décembre 2026
+> **Version :** 2.11 · **Dernière mise à jour :** 1er janvier 2027
 >
 > **Convention de lecture** : `ivoirepedia` désigne l'identifiant du compte Alwaysdata. S'il diffère, remplacer cette valeur partout (hôtes, bases, chemins) — le raisonnement ne change pas.
 
@@ -436,6 +436,21 @@ php artisan config:cache && php artisan route:cache && php artisan view:cache
 > les caches avant de les reconstruire évite cette panne silencieuse.
 
 **Site Flutter (racine de `backend/public/`)** : le build Flutter ne contient **aucun** `.htaccess`. Celui du dépôt, `backend/public/.htaccess`, est versionné et reste la seule source de vérité pour la racine : il répartit les requêtes entre Laravel (`/api`, `/admin`, `/articles/{slug}`, `/sitemap.xml`) et `index.html`, et fixe les en-têtes de cache et de compression. L'extraction du `tar` du build dans `~/ivoirepedia/backend/public` ne le touche pas ; après un envoi, vérifier qu'il est toujours là : `ls -a ~/ivoirepedia/backend/public | grep htaccess` (le build n'apporte ni ne remplace ce fichier).
+
+### 5.1 Travail à distance via GitHub
+
+Le dépôt GitHub (`origin/main`) est le point de rendez-vous quand le poste de travail n'est pas disponible :
+
+1. **Poste indisponible** : les modifications de fichiers se font sur GitHub (fichiers du dépôt). Chaque changement reste soumis à la règle des trois points d'`AGENTS.md`. Les tests et contrôles backend ou Flutter se lancent dès que le poste revient.
+2. **Retour du poste** : avant tout nouveau travail, remettre le local au niveau du distant et vérifier l'état :
+
+```bash
+git fetch origin
+git pull --ff-only
+```
+
+3. **Après chaque contrôle réussi** : commit Conventional Commits en anglais, puis `git push origin main` — le dépôt local, le dépôt distant et le serveur restent au même niveau d'information.
+4. **Déploiement** : le serveur se met à jour par `git pull --ff-only` (§5) au commit poussé, puis par les commandes `php artisan` nécessaires (`articles:attach-images --force` pour les images). Quand le poste est disponible, vérifier que le serveur, le local et `origin/main` affichent le même commit (`git log --oneline -1`).
 
 ---
 
