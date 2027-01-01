@@ -439,14 +439,19 @@ php artisan config:cache && php artisan route:cache && php artisan view:cache
 
 ### 5.1 Travail à distance via GitHub
 
-Le dépôt GitHub (`origin/main`) est le point de rendez-vous quand le poste de travail n'est pas disponible :
+Le dépôt GitHub (`origin/main`) est le point de rendez-vous quand le poste de travail n'est pas disponible.
 
-1. **Poste indisponible** : les modifications de fichiers se font sur GitHub (fichiers du dépôt). Chaque changement reste soumis à la règle des trois points d'`AGENTS.md`. Les tests et contrôles backend ou Flutter se lancent dès que le poste revient.
+**Possible sans le poste** (par la connexion GitHub) : lire les fichiers du dépôt, modifier ou créer des fichiers texte (code, tests, données JSON/PHP, documentation), commiter sur `main` avec un message Conventional Commits, ouvrir ou commenter une PR, suivre les commits et les checks GitHub.
+
+**Impossible sans le poste** : lancer `composer test`, `composer format:check`, `composer analyse`, `dart format`, `flutter analyze`, `flutter test` ou un build Flutter ; se connecter en SSH au serveur pour déployer ; ajouter des fichiers binaires (images) ; lire ou pousser des fichiers locaux non commités (`.env`, `.deploy/`, build Flutter).
+
+1. **Poste indisponible** : les modifications de fichiers texte se font sur GitHub. Chaque changement reste soumis à la règle des trois points d'`AGENTS.md` ; les contrôles se lancent dès que le poste revient, avant d'annoncer que c'est fait.
 2. **Retour du poste** : avant tout nouveau travail, remettre le local au niveau du distant et vérifier l'état :
 
 ```bash
 git fetch origin
 git pull --ff-only
+git status --short
 ```
 
 3. **Après chaque contrôle réussi** : commit Conventional Commits en anglais, puis `git push origin main` — le dépôt local, le dépôt distant et le serveur restent au même niveau d'information.
