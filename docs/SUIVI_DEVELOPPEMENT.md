@@ -18,7 +18,11 @@
 
 **Vérifié, local** : test ciblé `MinisterBiographiesTest` → **7 tests (3 366 assertions)** ; `php artisan test --compact` → **383 tests (13 483 assertions)** ; `composer format:check` → 266 fichiers ; `composer analyse` → aucune erreur. `php -l database/data/article-images.php` → aucune erreur ; le diff de `article-images.php` n'ajoute que les 7 blocs et change la ligne de commentaire « quatre-vingt-deux » en « quatre-vingt-neuf ». Aucun fichier de `app/` n'a changé : les contrôles Flutter n'ont pas été relancés.
 
-**Reste** : le rendu dans le navigateur n'a pas été regardé ; 86 ministres restent sans portrait libre vérifié.
+**Déploiement** : le serveur est passé de `5fd6cd7` à **`b95b394`** (`git pull --ff-only`, `composer install --no-dev --optimize-autoloader`, `migrate --force` → « Nothing to migrate », `optimize:clear`, caches, puis `articles:attach-images --force` → les 7 lignes « ✓ slug : Licence ouverte gouv.ci (Pôle de production photographique des services gouvernementaux) », **7 article(s) illustré(s), 601 déjà à jour**). La production compte **825 articles publiés dont 608 illustrés**, **291 ministres dont 205 illustrés**, **89 articles** sous licence `Licence ouverte gouv.ci` et **89** avec le crédit exact.
+
+**Vérifié, production** : l'API des **7 slugs** répond 200 avec l'URL locale `https://ivoirepedia.alwaysdata.net/images/portraits/<slug>.jpg`, le crédit « Pôle de production photographique des services gouvernementaux », la licence « Licence ouverte gouv.ci », la page source (`web.transports.gouv.ci/anciens-ministres` pour les six, `environnement.gouv.ci/anciens-ministres` pour Zohin Honoré) et le texte alternatif attendu (dont « Photographie de Safiatou Ba N’Daw. » et « Photographie d’Ange François Barry Battesti. ») ; les 7 fichiers répondent 200 en `image/jpeg` avec `Access-Control-Allow-Origin: *` ; la page pré-rendue `/articles/safiatou-ba-n-daw` porte `og:image` et `og:image:alt` sur ce portrait.
+
+**Reste** : le rendu dans le navigateur n'a pas été regardé ; 86 ministres restent sans portrait libre vérifié. Le portrait de Duon Sadia (« Dion Sadia » sur `culture.gouv.ci`) reste à confirmer avant ajout.
 
 ---
 
