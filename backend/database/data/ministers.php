@@ -5916,10 +5916,12 @@ return [
             ['p', 'Les fonctions ministérielles de Auguste Séverin Miremont sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Auguste Séverin Miremont a été ministre de la Communication dans le gouvernement formé le 16 octobre 1989.'],
             ['p', 'Auguste Séverin Miremont a été ministre de la Communication, Porte-parole du Gouvernement dans le gouvernement formé le 30 novembre 1990.'],
+            ['p', 'Auguste Séverin Miremont a été ministre de la Communication d’octobre 1989 à décembre 1993, selon la page « Anciens ministres » du ministère de la Communication, Porte-Parole du Gouvernement.'],
         ],
         'bibliography' => [
             ['title' => '15ème Gouvernement de la République de Côte d’Ivoire 16 Octobre 1989', 'publisher' => 'Abidjan.net', 'year' => 1989, 'url' => 'https://business.abidjan.net/gouvernement/23-15eme-gouvernement-de-la-republique-de-cote-divoire-16-octobre-1989'],
             ['title' => '16ème Gouvernement de la République de Côte d’Ivoire 30 Novembre 1990', 'publisher' => 'Abidjan.net', 'year' => 1990, 'url' => 'https://business.abidjan.net/gouvernement/24-16eme-gouvernement-de-la-republique-de-cote-divoire-30-novembre-1990'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de la Communication, Porte-Parole du Gouvernement', 'year' => null, 'url' => 'https://communication.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6036,12 +6038,14 @@ return [
             ['p', 'Les fonctions ministérielles de Assoa Adou sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Assoa Adou a été ministre de la Construction et de l’Urbanisme dans les gouvernements formés le 27 octobre 2000 et le 24 janvier 2001.'],
             ['p', 'Assoa Adou a été ministre des Eaux et Forêts dans les gouvernements formés le 5 août 2002 et le 13 mars 2003.'],
+            ['p', 'Assoa Adou a été ministre des Eaux et Forêts d’août 2002 à décembre 2005, selon la page « Présentation » du ministère des Eaux et Forêts.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement du 27 Octobre 2000', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/31-gouvernement-du-27-octobre-2000'],
             ['title' => '1er Gouvernement de la Deuxième République (Formé le 24 Janvier 2001)', 'publisher' => 'Abidjan.net', 'year' => 2001, 'url' => 'https://business.abidjan.net/gouvernement/36-1er-gouvernement-de-la-deuxieme-republique-forme-le-24-janvier-2001'],
             ['title' => 'Gouvernement Affi N’Guessan (Formé le 05 Août 2002)', 'publisher' => 'Abidjan.net', 'year' => 2002, 'url' => 'https://business.abidjan.net/gouvernement/30-gouvernement-affi-nguessan-forme-le-05-aout-2002'],
             ['title' => 'Gouvernement Diarra (Formé le 13 Mars 2003)', 'publisher' => 'Abidjan.net', 'year' => 2003, 'url' => 'https://business.abidjan.net/gouvernement/29-gouvernement-diarra-forme-le-13-mars-2003'],
+            ['title' => 'Présentation', 'publisher' => 'Ministère des Eaux et Forêts', 'year' => null, 'url' => 'https://eauxetforets.gouv.ci/ministere/presentation'],
         ],
     ],
     [
@@ -6334,9 +6338,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Amoakon Edjampan Thiémélé sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Amoakon Edjampan Thiémélé a été ministre du Commerce dans le gouvernement formé le 2 février 1981.'],
+            ['p', 'Amoakon Edjampan Thiémélé a été ministre du Commerce de 1981 à 1983, selon la page « Anciens ministres » du ministère du Commerce, de l’Industrie et de l’Artisanat.'],
         ],
         'bibliography' => [
             ['title' => '12ème Gouvernement de la République de Côte d’Ivoire 02 Février 1981', 'publisher' => 'Abidjan.net', 'year' => 1981, 'url' => 'https://business.abidjan.net/gouvernement/19-12eme-gouvernement-de-la-republique-de-cote-divoire-02-fevrier-1981'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Commerce, de l’Industrie et de l’Artisanat', 'year' => null, 'url' => 'https://commerce.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6353,9 +6359,13 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Jacques Andoh sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Jacques Andoh a été ministre de l\'Environnement et des eaux et forêts dans le gouvernement formé le 28 décembre 2005.'],
+            ['p', 'Jacques Andoh a été ministre des Eaux et Forêts en décembre 2005, selon la page « Présentation » du ministère des Eaux et Forêts.'],
+            ['p', 'Jacques Andoh a été ministre de l’Environnement en 2005 et 2006, selon la page « Anciens ministres » du ministère de l’Environnement et de la Transition Écologique.'],
         ],
         'bibliography' => [
             ['title' => '8ème Gouvernement de la 2ème République (Formé le 28 décembre 2005)', 'publisher' => 'Abidjan.net', 'year' => 2005, 'url' => 'https://business.abidjan.net/gouvernement/26-8eme-gouvernement-de-la-2eme-republique-forme-le-28-decembre-2005'],
+            ['title' => 'Présentation', 'publisher' => 'Ministère des Eaux et Forêts', 'year' => null, 'url' => 'https://eauxetforets.gouv.ci/ministere/presentation'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de l’Environnement et de la Transition Écologique', 'year' => null, 'url' => 'https://environnement.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6404,9 +6414,13 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Daniel Anipo sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Daniel Anipo a été ministre du Commerce, de l’Industrie et du Tourisme dans le gouvernement formé le 4 janvier 2000.'],
+            ['p', 'Daniel Anipo a été ministre du Commerce de 1999 à 2000, selon la page « Anciens ministres » du ministère du Commerce, de l’Industrie et de l’Artisanat.'],
+            ['p', 'Daniel Anipo a été ministre du Commerce en charge du Tourisme de janvier à février 2000, selon la page « Anciens ministres » du ministère du Tourisme et des Loisirs.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement Robert Guéï (Formé le 04 Janvier 2000)', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/33-gouvernement-robert-guei-forme-le-04-janvier-2000'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Commerce, de l’Industrie et de l’Artisanat', 'year' => null, 'url' => 'https://commerce.gouv.ci/anciens-ministres'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Tourisme et des Loisirs', 'year' => null, 'url' => 'https://web.tourisme.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6741,9 +6755,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Christian Lohourignon Zagoté sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Christian Lohourignon Zagoté a été ministre des Eaux et Forêts dans le gouvernement formé le 2 février 1981.'],
+            ['p', 'Christian Lohourignon Zagoté a été ministre des Eaux et Forêts de 1981 à 1983, selon la page « Présentation » du ministère des Eaux et Forêts.'],
         ],
         'bibliography' => [
             ['title' => '12ème Gouvernement de la République de Côte d’Ivoire 02 Février 1981', 'publisher' => 'Abidjan.net', 'year' => 1981, 'url' => 'https://business.abidjan.net/gouvernement/19-12eme-gouvernement-de-la-republique-de-cote-divoire-02-fevrier-1981'],
+            ['title' => 'Présentation', 'publisher' => 'Ministère des Eaux et Forêts', 'year' => null, 'url' => 'https://eauxetforets.gouv.ci/ministere/presentation'],
         ],
     ],
     [
@@ -7480,11 +7496,13 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Théodore Koffi Attobra sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Théodore Koffi Attobra a été ministre des Eaux et forêts dans les gouvernements formés le 4 mars 1976, le 27 juillet 1977 et le 16 février 1978.'],
+            ['p', 'Théodore Koffi Attobra a été ministre des Eaux et Forêts en 1971, 1974, 1976, 1977 et 1978, selon la page « Présentation » du ministère des Eaux et Forêts.'],
         ],
         'bibliography' => [
             ['title' => '9ème Gouvernement de la République de Côte d’Ivoire 04 Mars 1976', 'publisher' => 'Abidjan.net', 'year' => 1976, 'url' => 'https://business.abidjan.net/gouvernement/16-9eme-gouvernement-de-la-republique-de-cote-divoire-04-mars-1976'],
             ['title' => '10ème Gouvernement de la République de Côte d’Ivoire 27 Juillet 1977', 'publisher' => 'Abidjan.net', 'year' => 1977, 'url' => 'https://business.abidjan.net/gouvernement/17-10eme-gouvernement-de-la-republique-de-cote-divoire-27-juillet-1977'],
             ['title' => '11ème Gouvernement de la République de Côte d’Ivoire 16 Fevrier 1978', 'publisher' => 'Abidjan.net', 'year' => 1978, 'url' => 'https://business.abidjan.net/gouvernement/18-11eme-gouvernement-de-la-republique-de-cote-divoire-16-fevrier-1978'],
+            ['title' => 'Présentation', 'publisher' => 'Ministère des Eaux et Forêts', 'year' => null, 'url' => 'https://eauxetforets.gouv.ci/ministere/presentation'],
         ],
     ],
     [
@@ -7749,9 +7767,13 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Zohin Honoré sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Zohin Honoré a été ministre de la Construction et de l’Environnement dans le gouvernement formé le 18 mai 2000.'],
+            ['p', 'Zohin Honoré a été ministre de l’Environnement et du Cadre de Vie de 1999 à 2000, selon la page « Anciens ministres » du ministère de l’Environnement et de la Transition Écologique.'],
+            ['p', 'La page « Présentation » du ministère des Eaux et Forêts cite Zohin Honoré parmi les ministres des Eaux et Forêts en 2000.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement du 18 Mai 2000', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/32-gouvernement-du-18-mai-2000'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de l’Environnement et de la Transition Écologique', 'year' => null, 'url' => 'https://environnement.gouv.ci/anciens-ministres'],
+            ['title' => 'Présentation', 'publisher' => 'Ministère des Eaux et Forêts', 'year' => null, 'url' => 'https://eauxetforets.gouv.ci/ministere/presentation'],
         ],
     ],
     [
@@ -8377,9 +8399,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de François Dacoury-Tabley sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'François Dacoury-Tabley a été ministre de la Protection de la nature dans le gouvernement formé le 4 mars 1976.'],
+            ['p', 'La page « Présentation » du ministère des Eaux et Forêts cite François Dacoury-Tabley parmi les ministres des Eaux et Forêts en 1976.'],
         ],
         'bibliography' => [
             ['title' => '9ème Gouvernement de la République de Côte d’Ivoire 04 Mars 1976', 'publisher' => 'Abidjan.net', 'year' => 1976, 'url' => 'https://business.abidjan.net/gouvernement/16-9eme-gouvernement-de-la-republique-de-cote-divoire-04-mars-1976'],
+            ['title' => 'Présentation', 'publisher' => 'Ministère des Eaux et Forêts', 'year' => null, 'url' => 'https://eauxetforets.gouv.ci/ministere/presentation'],
         ],
     ],
     [

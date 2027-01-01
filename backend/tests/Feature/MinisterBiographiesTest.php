@@ -327,6 +327,69 @@ it('enrichit 43 notices courtes à partir des pages officielles des ministères'
         ->toContain('https://web.tourisme.gouv.ci/anciens-ministres');
 });
 
+it('enrichit 9 autres notices courtes depuis les pages officielles', function () {
+    $this->seed(CategorySeeder::class);
+    $this->seed(PersonalitiesSeeder::class);
+
+    $sources = [
+        'auguste-severin-miremont' => [
+            ['Anciens ministres', 'https://communication.gouv.ci/anciens-ministres'],
+        ],
+        'amoakon-edjampan-thiemele' => [
+            ['Anciens ministres', 'https://commerce.gouv.ci/anciens-ministres'],
+        ],
+        'daniel-anipo' => [
+            ['Anciens ministres', 'https://commerce.gouv.ci/anciens-ministres'],
+            ['Anciens ministres', 'https://web.tourisme.gouv.ci/anciens-ministres'],
+        ],
+        'jacques-andoh' => [
+            ['Présentation', 'https://eauxetforets.gouv.ci/ministere/presentation'],
+            ['Anciens ministres', 'https://environnement.gouv.ci/anciens-ministres'],
+        ],
+        'assoa-adou' => [
+            ['Présentation', 'https://eauxetforets.gouv.ci/ministere/presentation'],
+        ],
+        'zohin-honore' => [
+            ['Anciens ministres', 'https://environnement.gouv.ci/anciens-ministres'],
+            ['Présentation', 'https://eauxetforets.gouv.ci/ministere/presentation'],
+        ],
+        'theodore-koffi-attobra' => [
+            ['Présentation', 'https://eauxetforets.gouv.ci/ministere/presentation'],
+        ],
+        'christian-lohourignon-zagote' => [
+            ['Présentation', 'https://eauxetforets.gouv.ci/ministere/presentation'],
+        ],
+        'francois-dacoury-tabley' => [
+            ['Présentation', 'https://eauxetforets.gouv.ci/ministere/presentation'],
+        ],
+    ];
+
+    $entries = collect(ministersData())->keyBy('slug');
+
+    expect($sources)->toHaveCount(9);
+
+    foreach ($sources as $slug => $citations) {
+        $entry = $entries[$slug];
+        $article = Article::query()->where('slug', $slug)->firstOrFail();
+        $urls = $article->references()->pluck('url')->all();
+        $paragraphs = collect($entry['blocks'])->where(0, 'p')->pluck(1);
+
+        foreach ($citations as [$title, $url]) {
+            $citation = collect($entry['bibliography'])->firstWhere('url', $url);
+
+            expect($citation)->not->toBeNull()
+                ->and($citation['title'])->toBe($title)
+                ->and($citation['year'] ?? null)->toBeNull()
+                ->and($citation['publisher'] ?? '')->not->toBe('')
+                ->and($urls)->toContain($url)
+                ->and($paragraphs->contains(fn (string $text) => str_contains($text, $title)))->toBeTrue()
+                ->and($article->plainText())->toContain($title);
+        }
+
+        expect($article->references()->where('url', 'like', '%wikipedia.org%')->exists())->toBeFalse();
+    }
+});
+
 it('reste idempotent quand on le relance', function () {
     $this->seed(CategorySeeder::class);
     $this->seed(PersonalitiesSeeder::class);
