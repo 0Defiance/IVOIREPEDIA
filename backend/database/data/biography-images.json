@@ -495,6 +495,14 @@
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9_Silver_Konan_2.jpg"
   },
+  "ange-francois-barry-battesti": {
+    "url": "https://ivoirepedia.alwaysdata.net/images/portraits/ange-francois-barry-battesti.jpg",
+    "width": 1102,
+    "alt": "Photographie d’Ange François Barry Battesti.",
+    "credit": "Pôle de production photographique des services gouvernementaux",
+    "license": "Licence ouverte gouv.ci",
+    "page": "https://web.transports.gouv.ci/anciens-ministres"
+  },
   "ange-freddy": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Ange_Freddy_photo.jpg/1280px-Ange_Freddy_photo.jpg",
     "width": 2304,
@@ -550,6 +558,14 @@
     "credit": "Koneines",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Anzata_Ouattara_2.jpg"
+  },
+  "aoussou-koffi": {
+    "url": "https://ivoirepedia.alwaysdata.net/images/portraits/aoussou-koffi.jpg",
+    "width": 1280,
+    "alt": "Photographie d’Aoussou Koffi.",
+    "credit": "Pôle de production photographique des services gouvernementaux",
+    "license": "Licence ouverte gouv.ci",
+    "page": "https://web.transports.gouv.ci/anciens-ministres"
   },
   "arouna-kone": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Arouna_Kone_8963.JPG",
@@ -1086,6 +1102,14 @@
     "credit": "Pôle de production photographique des services gouvernementaux",
     "license": "Licence ouverte gouv.ci",
     "page": "https://agriculture.gouv.ci/anciens-ministres"
+  },
+  "desire-boni": {
+    "url": "https://ivoirepedia.alwaysdata.net/images/portraits/desire-boni.jpg",
+    "width": 1280,
+    "alt": "Photographie de Désiré Boni.",
+    "credit": "Pôle de production photographique des services gouvernementaux",
+    "license": "Licence ouverte gouv.ci",
+    "page": "https://web.transports.gouv.ci/anciens-ministres"
   },
   "desire-tagro": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/DesireTagro.jpg",
@@ -1662,6 +1686,14 @@
     "credit": "Pôle de production photographique des services gouvernementaux",
     "license": "Licence ouverte gouv.ci",
     "page": "https://www.gouv.ci/ancien-gouvernement/6"
+  },
+  "grah-kadji": {
+    "url": "https://ivoirepedia.alwaysdata.net/images/portraits/grah-kadji.jpg",
+    "width": 1280,
+    "alt": "Photographie de Grah Kadji.",
+    "credit": "Pôle de production photographique des services gouvernementaux",
+    "license": "Licence ouverte gouv.ci",
+    "page": "https://web.transports.gouv.ci/anciens-ministres"
   },
   "guillaume-soro": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Guillaume_Soro%2C_Paris_Oct._2020.jpg/1280px-Guillaume_Soro%2C_Paris_Oct._2020.jpg",
@@ -3207,6 +3239,14 @@
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:NC_Courage_vs_Washington_Spirit_(Oct_2025)_08.jpg"
   },
+  "safiatou-ba-n-daw": {
+    "url": "https://ivoirepedia.alwaysdata.net/images/portraits/safiatou-ba-n-daw.jpg",
+    "width": 1280,
+    "alt": "Photographie de Safiatou Ba N’Daw.",
+    "credit": "Pôle de production photographique des services gouvernementaux",
+    "license": "Licence ouverte gouv.ci",
+    "page": "https://web.transports.gouv.ci/anciens-ministres"
+  },
   "saliou-toure": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Saliou_Tour%C3%A9.png",
     "alt": "Photographie de Saliou Touré.",
@@ -3567,6 +3607,14 @@
     "license": "CC BY 2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Valerie_oka_(cropped).jpg"
   },
+  "vamoussa-bamba": {
+    "url": "https://ivoirepedia.alwaysdata.net/images/portraits/vamoussa-bamba.jpg",
+    "width": 1280,
+    "alt": "Photographie de Vamoussa Bamba.",
+    "credit": "Pôle de production photographique des services gouvernementaux",
+    "license": "Licence ouverte gouv.ci",
+    "page": "https://web.transports.gouv.ci/anciens-ministres"
+  },
   "vanie-bi-tra": {
     "url": "https://ivoirepedia.alwaysdata.net/images/portraits/vanie-bi-tra.jpg",
     "width": 137,
@@ -3798,5 +3846,13 @@
     "credit": "Aristidek5maya",
     "license": "CC BY 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Z%C3%A9mogo_Fofana.jpg"
+  },
+  "zohin-honore": {
+    "url": "https://ivoirepedia.alwaysdata.net/images/portraits/zohin-honore.jpg",
+    "width": 240,
+    "alt": "Photographie de Zohin Honoré.",
+    "credit": "Pôle de production photographique des services gouvernementaux",
+    "license": "Licence ouverte gouv.ci",
+    "page": "https://environnement.gouv.ci/anciens-ministres"
   }
 }

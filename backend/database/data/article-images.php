@@ -5,7 +5,7 @@
  *
  * La plupart viennent de Wikimedia Commons : l'image de tête de l'article
  * Wikipédia francophone correspondant quand elle existe, sinon une
- * photographie du sujet, du lieu ou de l'objet décrit. Quatre-vingt-deux
+ * photographie du sujet, du lieu ou de l'objet décrit. Quatre-vingt-neuf
  * portraits officiels ivoiriens viennent de sites du programme gouv.ci sous
  * licence ouverte, et six portraits choisis sur Commons. Chaque entrée
  * garde son fichier d'origine, sa page de description, sa licence et son
@@ -1616,6 +1616,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Andr%C3%A9_Silver_Konan_2.jpg',
     ],
 
+    'ange-francois-barry-battesti' => [
+        'width' => 1102,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/ange-francois-barry-battesti.jpg',
+        'alt' => 'Photographie d’Ange François Barry Battesti.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://web.transports.gouv.ci/anciens-ministres',
+    ],
+
     'ange-freddy' => [
         'width' => 2304,
         'url' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Ange_Freddy_photo.jpg/1280px-Ange_Freddy_photo.jpg',
@@ -1677,6 +1686,15 @@ return [
         'credit' => 'Koneines',
         'license' => 'CC BY-SA 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Anzata_Ouattara_2.jpg',
+    ],
+
+    'aoussou-koffi' => [
+        'width' => 1280,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/aoussou-koffi.jpg',
+        'alt' => 'Photographie d’Aoussou Koffi.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://web.transports.gouv.ci/anciens-ministres',
     ],
 
     'arouna-kone' => [
@@ -2280,6 +2298,15 @@ return [
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
         'page' => 'https://agriculture.gouv.ci/anciens-ministres',
+    ],
+
+    'desire-boni' => [
+        'width' => 1280,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/desire-boni.jpg',
+        'alt' => 'Photographie de Désiré Boni.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://web.transports.gouv.ci/anciens-ministres',
     ],
 
     'desire-tagro' => [
@@ -2919,6 +2946,15 @@ return [
         'credit' => 'Pôle de production photographique des services gouvernementaux',
         'license' => 'Licence ouverte gouv.ci',
         'page' => 'https://www.gouv.ci/ancien-gouvernement/6',
+    ],
+
+    'grah-kadji' => [
+        'width' => 1280,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/grah-kadji.jpg',
+        'alt' => 'Photographie de Grah Kadji.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://web.transports.gouv.ci/anciens-ministres',
     ],
 
     'guillaume-soro' => [
@@ -4631,6 +4667,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:NC_Courage_vs_Washington_Spirit_(Oct_2025)_08.jpg',
     ],
 
+    'safiatou-ba-n-daw' => [
+        'width' => 1280,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/safiatou-ba-n-daw.jpg',
+        'alt' => 'Photographie de Safiatou Ba N’Daw.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://web.transports.gouv.ci/anciens-ministres',
+    ],
+
     'saliou-toure' => [
         'width' => 1185,
         'url' => 'https://upload.wikimedia.org/wikipedia/commons/f/f9/Saliou_Tour%C3%A9.png',
@@ -5036,6 +5081,15 @@ return [
         'page' => 'https://commons.wikimedia.org/wiki/File:Valerie_oka_(cropped).jpg',
     ],
 
+    'vamoussa-bamba' => [
+        'width' => 1280,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/vamoussa-bamba.jpg',
+        'alt' => 'Photographie de Vamoussa Bamba.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://web.transports.gouv.ci/anciens-ministres',
+    ],
+
     'vanie-bi-tra' => [
         'width' => 137,
         'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/vanie-bi-tra.jpg',
@@ -5295,6 +5349,15 @@ return [
         'credit' => 'Aristidek5maya',
         'license' => 'CC BY 4.0',
         'page' => 'https://commons.wikimedia.org/wiki/File:Z%C3%A9mogo_Fofana.jpg',
+    ],
+
+    'zohin-honore' => [
+        'width' => 240,
+        'url' => 'https://ivoirepedia.alwaysdata.net/images/portraits/zohin-honore.jpg',
+        'alt' => 'Photographie de Zohin Honoré.',
+        'credit' => 'Pôle de production photographique des services gouvernementaux',
+        'license' => 'Licence ouverte gouv.ci',
+        'page' => 'https://environnement.gouv.ci/anciens-ministres',
     ],
 
 ];

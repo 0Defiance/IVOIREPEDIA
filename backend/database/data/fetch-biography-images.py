@@ -11,7 +11,7 @@ son auteur et sa page de description depuis Commons.
 L'image n'est gardée que si Commons fournit une licence, une adresse et une
 page de description : une image sans mention de licence est écartée. Trois
 personnes dont la notice n'a pas d'image de tête reçoivent un portrait choisi
-à la main dans `EXTRA_FILES`. Quatre-vingt-deux portraits officiels ivoiriens publiés
+à la main dans `EXTRA_FILES`. Quatre-vingt-neuf portraits officiels ivoiriens publiés
 sous licence ouverte gouv.ci sont figés dans `GOUV_CI_PORTRAITS`, et six
 portraits Commons choisis à la main dans `COMMONS_PORTRAITS`.
 
@@ -358,6 +358,14 @@ GOUV_CI_PORTRAITS.update({
         "license": GOUV_CI_LICENSE,
         "page": "https://www.commerce.gouv.ci/anciens-ministres",
     },
+    "ange-francois-barry-battesti": {
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/ange-francois-barry-battesti.jpg",
+        "width": 1102,
+        "alt": "Photographie d’Ange François Barry Battesti.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://web.transports.gouv.ci/anciens-ministres",
+    },
     "angele-boka": {
         "url": "https://ivoirepedia.alwaysdata.net/images/portraits/angele-boka.jpg",
         "width": 240,
@@ -373,6 +381,14 @@ GOUV_CI_PORTRAITS.update({
         "credit": GOUV_CI_CREDIT,
         "license": GOUV_CI_LICENSE,
         "page": "https://environnement.gouv.ci/anciens-ministres",
+    },
+    "aoussou-koffi": {
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/aoussou-koffi.jpg",
+        "width": 1280,
+        "alt": "Photographie d’Aoussou Koffi.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://web.transports.gouv.ci/anciens-ministres",
     },
     "auguste-severin-miremont": {
         "url": "https://ivoirepedia.alwaysdata.net/images/portraits/auguste-severin-miremont.jpg",
@@ -438,6 +454,14 @@ GOUV_CI_PORTRAITS.update({
         "license": GOUV_CI_LICENSE,
         "page": "https://www.commerce.gouv.ci/anciens-ministres",
     },
+    "desire-boni": {
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/desire-boni.jpg",
+        "width": 1280,
+        "alt": "Photographie de Désiré Boni.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://web.transports.gouv.ci/anciens-ministres",
+    },
     "djikalou-saint-cyr": {
         "url": "https://ivoirepedia.alwaysdata.net/images/portraits/djikalou-saint-cyr.jpg",
         "width": 231,
@@ -485,6 +509,14 @@ GOUV_CI_PORTRAITS.update({
         "credit": GOUV_CI_CREDIT,
         "license": GOUV_CI_LICENSE,
         "page": "https://www.plan.gouv.ci/anciens-ministres",
+    },
+    "grah-kadji": {
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/grah-kadji.jpg",
+        "width": 1280,
+        "alt": "Photographie de Grah Kadji.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://web.transports.gouv.ci/anciens-ministres",
     },
     "gnenema-mamadou-coulibaly": {
         "url": "https://ivoirepedia.alwaysdata.net/images/portraits/gnenema-mamadou-coulibaly.jpg",
@@ -654,6 +686,14 @@ GOUV_CI_PORTRAITS.update({
         "license": GOUV_CI_LICENSE,
         "page": "https://www.gouv.ci/ancien-gouvernement/25",
     },
+    "safiatou-ba-n-daw": {
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/safiatou-ba-n-daw.jpg",
+        "width": 1280,
+        "alt": "Photographie de Safiatou Ba N’Daw.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://web.transports.gouv.ci/anciens-ministres",
+    },
     "sama-damalan-henri-cesar": {
         "url": "https://ivoirepedia.alwaysdata.net/images/portraits/sama-damalan-henri-cesar.jpg",
         "width": 1280,
@@ -677,6 +717,14 @@ GOUV_CI_PORTRAITS.update({
         "credit": GOUV_CI_CREDIT,
         "license": GOUV_CI_LICENSE,
         "page": "https://agriculture.gouv.ci/anciens-ministres",
+    },
+    "vamoussa-bamba": {
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/vamoussa-bamba.jpg",
+        "width": 1280,
+        "alt": "Photographie de Vamoussa Bamba.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://web.transports.gouv.ci/anciens-ministres",
     },
     "vanie-bi-tra": {
         "url": "https://ivoirepedia.alwaysdata.net/images/portraits/vanie-bi-tra.jpg",
@@ -709,6 +757,14 @@ GOUV_CI_PORTRAITS.update({
         "credit": GOUV_CI_CREDIT,
         "license": GOUV_CI_LICENSE,
         "page": "https://www.commerce.gouv.ci/anciens-ministres",
+    },
+    "zohin-honore": {
+        "url": "https://ivoirepedia.alwaysdata.net/images/portraits/zohin-honore.jpg",
+        "width": 240,
+        "alt": "Photographie de Zohin Honoré.",
+        "credit": GOUV_CI_CREDIT,
+        "license": GOUV_CI_LICENSE,
+        "page": "https://environnement.gouv.ci/anciens-ministres",
     },
 })
 

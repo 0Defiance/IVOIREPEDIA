@@ -94,7 +94,7 @@ it('porte les crédits des portraits officiels sous licence ouverte gouv.ci', fu
         fn (array $image) => ($image['license'] ?? null) === 'Licence ouverte gouv.ci',
     );
 
-    expect($officiels)->toHaveCount(82);
+    expect($officiels)->toHaveCount(89);
 
     foreach ($officiels as $slug => $image) {
         expect($image['credit'])->toBe('Pôle de production photographique des services gouvernementaux')
@@ -112,7 +112,7 @@ it('porte les crédits des portraits officiels sous licence ouverte gouv.ci', fu
         ->and($images['charles-bauza-donwahi']['license'])->toBe('Licence ouverte gouv.ci');
 });
 
-it('porte les crédits et licences des 58 nouveaux portraits vérifiés', function () {
+it('porte les crédits et licences des 65 nouveaux portraits vérifiés', function () {
     $images = require database_path('data/article-images.php');
     $nouveaux = [
         'philippe-dakpa-legre', 'gnenema-mamadou-coulibaly', 'souleymane-coty-diakite',
@@ -131,9 +131,11 @@ it('porte les crédits et licences des 58 nouveaux portraits vérifiés', functi
         'etienne-ahin', 'alphonse-yao-kouma', 'mohamed-diawara', 'camille-gris',
         'adou-kouadio', 'djikalou-saint-cyr', 'michel-badia-yoro', 'sama-damalan-henri-cesar',
         'jean-michel-moulod', 'auguste-severin-miremont', 'lamine-fadiga',
+        'ange-francois-barry-battesti', 'aoussou-koffi', 'desire-boni', 'grah-kadji',
+        'safiatou-ba-n-daw', 'vamoussa-bamba', 'zohin-honore',
     ];
 
-    expect($nouveaux)->toHaveCount(58);
+    expect($nouveaux)->toHaveCount(65);
 
     foreach ($nouveaux as $slug) {
         expect($images)->toHaveKey($slug);
@@ -157,6 +159,23 @@ it('porte les crédits et licences des 58 nouveaux portraits vérifiés', functi
         ->and($images['lamine-fadiga']['credit'])->toBe('Konon2')
         ->and($images['lamine-fadiga']['license'])->toBe('CC BY-SA 4.0')
         ->and($images['lamine-fadiga']['page'])->toBe('https://commons.wikimedia.org/wiki/File:MLF02.jpg');
+
+    foreach ([
+        'ange-francois-barry-battesti', 'aoussou-koffi', 'desire-boni', 'grah-kadji',
+        'safiatou-ba-n-daw', 'vamoussa-bamba',
+    ] as $slug) {
+        expect($images[$slug]['credit'])->toBe('Pôle de production photographique des services gouvernementaux')
+            ->and($images[$slug]['license'])->toBe('Licence ouverte gouv.ci')
+            ->and($images[$slug]['page'])->toBe('https://web.transports.gouv.ci/anciens-ministres')
+            ->and($images[$slug]['url'])->toBe('https://ivoirepedia.alwaysdata.net/images/portraits/'.$slug.'.jpg');
+    }
+
+    expect($images['zohin-honore']['credit'])->toBe('Pôle de production photographique des services gouvernementaux')
+        ->and($images['zohin-honore']['license'])->toBe('Licence ouverte gouv.ci')
+        ->and($images['zohin-honore']['page'])->toBe('https://environnement.gouv.ci/anciens-ministres')
+        ->and($images['zohin-honore']['url'])->toBe('https://ivoirepedia.alwaysdata.net/images/portraits/zohin-honore.jpg')
+        ->and($images['safiatou-ba-n-daw']['alt'])->toBe('Photographie de Safiatou Ba N’Daw.')
+        ->and($images['ange-francois-barry-battesti']['alt'])->toBe('Photographie d’Ange François Barry Battesti.');
 });
 
 it('reste idempotent quand on le relance', function () {
