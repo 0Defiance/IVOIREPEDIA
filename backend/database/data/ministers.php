@@ -5845,6 +5845,7 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Mohamed Diawara sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Mohamed Diawara a été ministre du Plan dans 6 gouvernements formés entre le 21 janvier 1966 et le 4 mars 1976.'],
+            ['p', 'Mohamed Diawara a été ministre délégué au Plan puis ministre du Plan de janvier 1966 à juillet 1977, selon la page « Anciens ministres » du ministère du Plan et du Développement.'],
         ],
         'bibliography' => [
             ['title' => '4ème Gouvernement de la République de Côte d’Ivoire 21 Janvier 1966', 'publisher' => 'Abidjan.net', 'year' => 1966, 'url' => 'https://business.abidjan.net/gouvernement/11-4eme-gouvernement-de-la-republique-de-cote-divoire-21-janvier-1966'],
@@ -5853,6 +5854,7 @@ return [
             ['title' => '7ème Gouvernement de la République de Côte d’Ivoire 08 Juin 1971', 'publisher' => 'Abidjan.net', 'year' => 1971, 'url' => 'https://business.abidjan.net/gouvernement/14-7eme-gouvernement-de-la-republique-de-cote-divoire-08-juin-1971'],
             ['title' => '8ème Gouvernement de la République de Côte d’Ivoire 24 Juillet 1974', 'publisher' => 'Abidjan.net', 'year' => 1974, 'url' => 'https://business.abidjan.net/gouvernement/15-8eme-gouvernement-de-la-republique-de-cote-divoire-24-juillet-1974'],
             ['title' => '9ème Gouvernement de la République de Côte d’Ivoire 04 Mars 1976', 'publisher' => 'Abidjan.net', 'year' => 1976, 'url' => 'https://business.abidjan.net/gouvernement/16-9eme-gouvernement-de-la-republique-de-cote-divoire-04-mars-1976'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Plan et du Développement', 'year' => null, 'url' => 'https://plan.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -5870,10 +5872,12 @@ return [
             ['p', 'Les fonctions ministérielles de Oumar Diarra sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Oumar Diarra a été ministre du Plan dans le gouvernement formé le 10 juillet 1986.'],
             ['p', 'Oumar Diarra a été ministre de l’Industrie et Plan dans le gouvernement formé le 16 octobre 1989.'],
+            ['p', 'Oumar Diarra a été ministre du Plan de juillet 1986 à octobre 1989, puis ministre de l’Industrie et du Plan d’octobre 1989 à novembre 1990, selon la page « Anciens ministres » du ministère du Plan et du Développement.'],
         ],
         'bibliography' => [
             ['title' => '14ème Gouvernement de la République de Côte d’Ivoire 10 Juillet 1986', 'publisher' => 'Abidjan.net', 'year' => 1986, 'url' => 'https://business.abidjan.net/gouvernement/21-14eme-gouvernement-de-la-republique-de-cote-divoire-10-juillet-1986'],
             ['title' => '15ème Gouvernement de la République de Côte d’Ivoire 16 Octobre 1989', 'publisher' => 'Abidjan.net', 'year' => 1989, 'url' => 'https://business.abidjan.net/gouvernement/23-15eme-gouvernement-de-la-republique-de-cote-divoire-16-octobre-1989'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Plan et du Développement', 'year' => null, 'url' => 'https://plan.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -5890,9 +5894,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Patrice Kouamé sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Patrice Kouamé a été ministre de l’Emploi et de la Fonction publique dans le gouvernement formé le 30 novembre 1990.'],
+            ['p', 'La page « Anciens ministres » du ministère de l’Emploi et de la Protection Sociale et de la Formation Professionnelle situe ses fonctions de 1990 à 1993.'],
         ],
         'bibliography' => [
             ['title' => '16ème Gouvernement de la République de Côte d’Ivoire 30 Novembre 1990', 'publisher' => 'Abidjan.net', 'year' => 1990, 'url' => 'https://business.abidjan.net/gouvernement/24-16eme-gouvernement-de-la-republique-de-cote-divoire-30-novembre-1990'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de l’Emploi et de la Protection Sociale et de la Formation Professionnelle', 'year' => null, 'url' => 'https://emploi.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -5979,6 +5985,7 @@ return [
             ['p', 'Abdoulaye Koné a été ministre du Budget dans le gouvernement formé le 4 mars 1976.'],
             ['p', 'Abdoulaye Koné a été ministre de l’Économie, des Finances et du Plan dans les gouvernements formés le 27 juillet 1977, le 16 février 1978 et le 2 février 1981.'],
             ['p', 'Abdoulaye Koné a été ministre de l’Économie et des Finances dans les gouvernements formés le 18 novembre 1983 et le 10 juillet 1986.'],
+            ['p', 'Abdoulaye Koné a été ministre de l’Économie, des Finances et du Plan de juillet 1977 à octobre 1983, selon la page « Anciens ministres » du ministère du Plan et du Développement.'],
         ],
         'bibliography' => [
             ['title' => '9ème Gouvernement de la République de Côte d’Ivoire 04 Mars 1976', 'publisher' => 'Abidjan.net', 'year' => 1976, 'url' => 'https://business.abidjan.net/gouvernement/16-9eme-gouvernement-de-la-republique-de-cote-divoire-04-mars-1976'],
@@ -5987,6 +5994,7 @@ return [
             ['title' => '12ème Gouvernement de la République de Côte d’Ivoire 02 Février 1981', 'publisher' => 'Abidjan.net', 'year' => 1981, 'url' => 'https://business.abidjan.net/gouvernement/19-12eme-gouvernement-de-la-republique-de-cote-divoire-02-fevrier-1981'],
             ['title' => '13ème Gouvernement de la République de Côte d’Ivoire 18 Novembre 1983', 'publisher' => 'Abidjan.net', 'year' => 1983, 'url' => 'https://business.abidjan.net/gouvernement/20-13eme-gouvernement-de-la-republique-de-cote-divoire-18-novembre-1983'],
             ['title' => '14ème Gouvernement de la République de Côte d’Ivoire 10 Juillet 1986', 'publisher' => 'Abidjan.net', 'year' => 1986, 'url' => 'https://business.abidjan.net/gouvernement/21-14eme-gouvernement-de-la-republique-de-cote-divoire-10-juillet-1986'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Plan et du Développement', 'year' => null, 'url' => 'https://plan.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6050,10 +6058,12 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Adou Kouadio sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Adou Kouadio a été ministre de la Promotion du Commerce Intérieur dans les gouvernements formés le 11 août 1998 et le 10 août 1999.'],
+            ['p', 'Adou Kouadio a été ministre du Commerce intérieur de 1998 à 1999, selon la page « Anciens ministres » du ministère du Commerce, de l’Industrie et de l’Artisanat.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement du 11 Août 1998', 'publisher' => 'Abidjan.net', 'year' => 1998, 'url' => 'https://business.abidjan.net/gouvernement/35-gouvernement-du-11-aout-1998'],
             ['title' => 'Gouvernement du 10 Août 1999', 'publisher' => 'Abidjan.net', 'year' => 1999, 'url' => 'https://business.abidjan.net/gouvernement/34-gouvernement-du-10-aout-1999'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Commerce, de l’Industrie et de l’Artisanat', 'year' => null, 'url' => 'https://commerce.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6071,6 +6081,7 @@ return [
             ['p', 'Les fonctions ministérielles de Étienne Ahin sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Étienne Ahin a été ministre de la Jeunesse, Education populaire et Sports dans 5 gouvernements formés entre le 5 janvier 1970 et le 27 juillet 1977.'],
             ['p', 'Étienne Ahin a été ministre des Affaires sociales dans le gouvernement formé le 16 février 1978.'],
+            ['p', 'La page « Anciens ministres » du ministère de l’Emploi et de la Protection Sociale et de la Formation Professionnelle situe ses fonctions de 1978 à 1981.'],
         ],
         'bibliography' => [
             ['title' => '6ème Gouvernement de la République de Côte d’Ivoire 05 Janvier 1970', 'publisher' => 'Abidjan.net', 'year' => 1970, 'url' => 'https://business.abidjan.net/gouvernement/13-6eme-gouvernement-de-la-republique-de-cote-divoire-05-janvier-1970'],
@@ -6079,6 +6090,7 @@ return [
             ['title' => '9ème Gouvernement de la République de Côte d’Ivoire 04 Mars 1976', 'publisher' => 'Abidjan.net', 'year' => 1976, 'url' => 'https://business.abidjan.net/gouvernement/16-9eme-gouvernement-de-la-republique-de-cote-divoire-04-mars-1976'],
             ['title' => '10ème Gouvernement de la République de Côte d’Ivoire 27 Juillet 1977', 'publisher' => 'Abidjan.net', 'year' => 1977, 'url' => 'https://business.abidjan.net/gouvernement/17-10eme-gouvernement-de-la-republique-de-cote-divoire-27-juillet-1977'],
             ['title' => '11ème Gouvernement de la République de Côte d’Ivoire 16 Fevrier 1978', 'publisher' => 'Abidjan.net', 'year' => 1978, 'url' => 'https://business.abidjan.net/gouvernement/18-11eme-gouvernement-de-la-republique-de-cote-divoire-16-fevrier-1978'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de l’Emploi et de la Protection Sociale et de la Formation Professionnelle', 'year' => null, 'url' => 'https://emploi.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6136,6 +6148,7 @@ return [
             ['p', 'Vanié Bi Tra a été ministre du Travail et des Affaires sociales dans les gouvernements formés le 5 janvier 1970, le 8 juin 1971 et le 24 juillet 1974.'],
             ['p', 'Vanié Bi Tra a été ministre des Travail dans les gouvernements formés le 4 mars 1976 et le 16 octobre 1989.'],
             ['p', 'Vanié Bi Tra a été ministre du Travail et Ivoirisation des cadres dans 5 gouvernements formés entre le 27 juillet 1977 et le 10 juillet 1986.'],
+            ['p', 'La page « Anciens ministres » du ministère de l’Emploi et de la Protection Sociale et de la Formation Professionnelle situe ses fonctions de 1970 à 1990.'],
         ],
         'bibliography' => [
             ['title' => '6ème Gouvernement de la République de Côte d’Ivoire 05 Janvier 1970', 'publisher' => 'Abidjan.net', 'year' => 1970, 'url' => 'https://business.abidjan.net/gouvernement/13-6eme-gouvernement-de-la-republique-de-cote-divoire-05-janvier-1970'],
@@ -6148,6 +6161,7 @@ return [
             ['title' => '13ème Gouvernement de la République de Côte d’Ivoire 18 Novembre 1983', 'publisher' => 'Abidjan.net', 'year' => 1983, 'url' => 'https://business.abidjan.net/gouvernement/20-13eme-gouvernement-de-la-republique-de-cote-divoire-18-novembre-1983'],
             ['title' => '14ème Gouvernement de la République de Côte d’Ivoire 10 Juillet 1986', 'publisher' => 'Abidjan.net', 'year' => 1986, 'url' => 'https://business.abidjan.net/gouvernement/21-14eme-gouvernement-de-la-republique-de-cote-divoire-10-juillet-1986'],
             ['title' => '15ème Gouvernement de la République de Côte d’Ivoire 16 Octobre 1989', 'publisher' => 'Abidjan.net', 'year' => 1989, 'url' => 'https://business.abidjan.net/gouvernement/23-15eme-gouvernement-de-la-republique-de-cote-divoire-16-octobre-1989'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de l’Emploi et de la Protection Sociale et de la Formation Professionnelle', 'year' => null, 'url' => 'https://emploi.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6167,12 +6181,14 @@ return [
             ['p', 'Alcide Kacou a été ministre des Travaux publics, Construction, transports, Postes et Télécommunications dans le gouvernement formé le 10 septembre 1963.'],
             ['p', 'Alcide Kacou a été ministre des Travaux publics et Transports dans le gouvernement formé le 21 janvier 1966.'],
             ['p', 'Alcide Kacou a été ministre des Travaux publics et des Transports dans le gouvernement formé le 23 septembre 1968.'],
+            ['p', 'Alcide Kacou a été ministre des Travaux publics, des Transports, des Postes et Télécommunications, selon la page « Anciens ministres » du ministère du Transport et des Affaires Maritimes.'],
         ],
         'bibliography' => [
             ['title' => '1er Gouvernement de la République de Côte d’Ivoire 03 Janvier 1961', 'publisher' => 'Abidjan.net', 'year' => 1961, 'url' => 'https://business.abidjan.net/gouvernement/7-1er-gouvernement-de-la-republique-de-cote-divoire-03-janvier-1961'],
             ['title' => '3ème Gouvernement de la République de Côte d’Ivoire 10 Septembre 1963', 'publisher' => 'Abidjan.net', 'year' => 1963, 'url' => 'https://business.abidjan.net/gouvernement/10-3eme-gouvernement-de-la-republique-de-cote-divoire-10-septembre-1963'],
             ['title' => '4ème Gouvernement de la République de Côte d’Ivoire 21 Janvier 1966', 'publisher' => 'Abidjan.net', 'year' => 1966, 'url' => 'https://business.abidjan.net/gouvernement/11-4eme-gouvernement-de-la-republique-de-cote-divoire-21-janvier-1966'],
             ['title' => '5ème Gouvernement de la République de Côte d’Ivoire 23 Septembre 1968', 'publisher' => 'Abidjan.net', 'year' => 1968, 'url' => 'https://business.abidjan.net/gouvernement/12-5eme-gouvernement-de-la-republique-de-cote-divoire-23-septembre-1968'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Transport et des Affaires Maritimes', 'year' => null, 'url' => 'https://web.transports.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6192,6 +6208,7 @@ return [
             ['p', 'Alexis Thierry Lebbé a été ministre de la Construction et de l’Urbanisme dans 4 gouvernements formés entre le 5 janvier 1970 et le 4 mars 1976.'],
             ['p', 'Alexis Thierry Lebbé a été ministre de l’Intérieur dans le gouvernement formé le 16 février 1978.'],
             ['p', 'Alexis Thierry Lebbé a été ministre d’État Auprès du Président de la République dans le gouvernement formé le 2 février 1981.'],
+            ['p', 'Alexis Thierry Lebbé a été ministre de la Communication d’août 1964 à mars 1965, selon la page « Anciens ministres » du ministère de la Communication, Porte-Parole du Gouvernement.'],
         ],
         'bibliography' => [
             ['title' => '4ème Gouvernement de la République de Côte d’Ivoire 21 Janvier 1966', 'publisher' => 'Abidjan.net', 'year' => 1966, 'url' => 'https://business.abidjan.net/gouvernement/11-4eme-gouvernement-de-la-republique-de-cote-divoire-21-janvier-1966'],
@@ -6202,6 +6219,7 @@ return [
             ['title' => '9ème Gouvernement de la République de Côte d’Ivoire 04 Mars 1976', 'publisher' => 'Abidjan.net', 'year' => 1976, 'url' => 'https://business.abidjan.net/gouvernement/16-9eme-gouvernement-de-la-republique-de-cote-divoire-04-mars-1976'],
             ['title' => '11ème Gouvernement de la République de Côte d’Ivoire 16 Fevrier 1978', 'publisher' => 'Abidjan.net', 'year' => 1978, 'url' => 'https://business.abidjan.net/gouvernement/18-11eme-gouvernement-de-la-republique-de-cote-divoire-16-fevrier-1978'],
             ['title' => '12ème Gouvernement de la République de Côte d’Ivoire 02 Février 1981', 'publisher' => 'Abidjan.net', 'year' => 1981, 'url' => 'https://business.abidjan.net/gouvernement/19-12eme-gouvernement-de-la-republique-de-cote-divoire-02-fevrier-1981'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de la Communication, Porte-Parole du Gouvernement', 'year' => null, 'url' => 'https://communication.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6256,9 +6274,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Alphonse Yao Kouma sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Alphonse Yao Kouma a été ministre des Affaires sociales dans le gouvernement formé le 4 mars 1976.'],
+            ['p', 'La page « Anciens ministres » du ministère de l’Emploi et de la Protection Sociale et de la Formation Professionnelle situe ses fonctions de 1976 à 1977.'],
         ],
         'bibliography' => [
             ['title' => '9ème Gouvernement de la République de Côte d’Ivoire 04 Mars 1976', 'publisher' => 'Abidjan.net', 'year' => 1976, 'url' => 'https://business.abidjan.net/gouvernement/16-9eme-gouvernement-de-la-republique-de-cote-divoire-04-mars-1976'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de l’Emploi et de la Protection Sociale et de la Formation Professionnelle', 'year' => null, 'url' => 'https://emploi.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6354,6 +6374,7 @@ return [
             ['p', 'Ange François Barry Battesti a été ministre de l’Enseignement technique et de la Formation professionnelle dans 8 gouvernements formés entre le 5 janvier 1970 et le 16 octobre 1989.'],
             ['p', 'Ange François Barry Battesti a été ministre de l’Enseignement technique et de laFormation professionnelle dans le gouvernement formé le 27 juillet 1977.'],
             ['p', 'Ange François Barry Battesti a été ministre des Travaux publics, de la Construction, des Postes et Télécommunications dans le gouvernement formé le 18 novembre 1983.'],
+            ['p', 'Ange François Barry Battesti a été ministre des Travaux publics, de la Construction, des Postes et Télécommunications, selon la page « Anciens ministres » du ministère du Transport et des Affaires Maritimes.'],
         ],
         'bibliography' => [
             ['title' => '6ème Gouvernement de la République de Côte d’Ivoire 05 Janvier 1970', 'publisher' => 'Abidjan.net', 'year' => 1970, 'url' => 'https://business.abidjan.net/gouvernement/13-6eme-gouvernement-de-la-republique-de-cote-divoire-05-janvier-1970'],
@@ -6366,6 +6387,7 @@ return [
             ['title' => '13ème Gouvernement de la République de Côte d’Ivoire 18 Novembre 1983', 'publisher' => 'Abidjan.net', 'year' => 1983, 'url' => 'https://business.abidjan.net/gouvernement/20-13eme-gouvernement-de-la-republique-de-cote-divoire-18-novembre-1983'],
             ['title' => '14ème Gouvernement de la République de Côte d’Ivoire 10 Juillet 1986', 'publisher' => 'Abidjan.net', 'year' => 1986, 'url' => 'https://business.abidjan.net/gouvernement/21-14eme-gouvernement-de-la-republique-de-cote-divoire-10-juillet-1986'],
             ['title' => '15ème Gouvernement de la République de Côte d’Ivoire 16 Octobre 1989', 'publisher' => 'Abidjan.net', 'year' => 1989, 'url' => 'https://business.abidjan.net/gouvernement/23-15eme-gouvernement-de-la-republique-de-cote-divoire-16-octobre-1989'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Transport et des Affaires Maritimes', 'year' => null, 'url' => 'https://web.transports.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6401,9 +6423,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Antoine Brou Tanoh sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Antoine Brou Tanoh a été ministre de l’Environnement dans le gouvernement formé le 2 février 1981.'],
+            ['p', 'Antoine Brou Tanoh a été ministre de l’Environnement de 1981 à 1983, selon la page « Anciens ministres » du ministère de l’Environnement et de la Transition Écologique.'],
         ],
         'bibliography' => [
             ['title' => '12ème Gouvernement de la République de Côte d’Ivoire 02 Février 1981', 'publisher' => 'Abidjan.net', 'year' => 1981, 'url' => 'https://business.abidjan.net/gouvernement/19-12eme-gouvernement-de-la-republique-de-cote-divoire-02-fevrier-1981'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de l’Environnement et de la Transition Écologique', 'year' => null, 'url' => 'https://environnement.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6420,9 +6444,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Aoussou Koffi sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Aoussou Koffi a été ministre des Travaux publics et des Transports dans le gouvernement formé le 10 juillet 1986.'],
+            ['p', 'Aoussou Koffi a été ministre des Travaux publics et des Transports, selon la page « Anciens ministres » du ministère du Transport et des Affaires Maritimes.'],
         ],
         'bibliography' => [
             ['title' => '14ème Gouvernement de la République de Côte d’Ivoire 10 Juillet 1986', 'publisher' => 'Abidjan.net', 'year' => 1986, 'url' => 'https://business.abidjan.net/gouvernement/21-14eme-gouvernement-de-la-republique-de-cote-divoire-10-juillet-1986'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Transport et des Affaires Maritimes', 'year' => null, 'url' => 'https://web.transports.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6460,9 +6486,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Michel Badia Yoro sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Michel Badia Yoro a été ministre des Infrastructures dans le gouvernement formé le 18 mai 2000.'],
+            ['p', 'Michel Badia Yoro a été ministre des Infrastructures économiques, des Postes et des Télécommunications de mai 2000 à octobre 2000, selon la page « Anciens ministres » du ministère des Infrastructures et de l’Entretien Routier.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement du 18 Mai 2000', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/32-gouvernement-du-18-mai-2000'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère des Infrastructures et de l’Entretien Routier', 'year' => null, 'url' => 'https://www.entretienroutier.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6522,11 +6550,13 @@ return [
             ['p', 'Vamoussa Bamba a été ministre de la Construction et de l’Urbanisme dans le gouvernement formé le 10 juillet 1986.'],
             ['p', 'Vamoussa Bamba a été ministre des Travaux publics, Transports, Construction et Urbanisme dans le gouvernement formé le 16 octobre 1989.'],
             ['p', 'Vamoussa Bamba a été ministre de l’Education nationale dans le gouvernement formé le 30 novembre 1990.'],
+            ['p', 'Vamoussa Bamba a été ministre des Travaux publics, des Transports, de la Construction et de l’Urbanisme, selon la page « Anciens ministres » du ministère du Transport et des Affaires Maritimes.'],
         ],
         'bibliography' => [
             ['title' => '14ème Gouvernement de la République de Côte d’Ivoire 10 Juillet 1986', 'publisher' => 'Abidjan.net', 'year' => 1986, 'url' => 'https://business.abidjan.net/gouvernement/21-14eme-gouvernement-de-la-republique-de-cote-divoire-10-juillet-1986'],
             ['title' => '15ème Gouvernement de la République de Côte d’Ivoire 16 Octobre 1989', 'publisher' => 'Abidjan.net', 'year' => 1989, 'url' => 'https://business.abidjan.net/gouvernement/23-15eme-gouvernement-de-la-republique-de-cote-divoire-16-octobre-1989'],
             ['title' => '16ème Gouvernement de la République de Côte d’Ivoire 30 Novembre 1990', 'publisher' => 'Abidjan.net', 'year' => 1990, 'url' => 'https://business.abidjan.net/gouvernement/24-16eme-gouvernement-de-la-republique-de-cote-divoire-30-novembre-1990'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Transport et des Affaires Maritimes', 'year' => null, 'url' => 'https://web.transports.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6604,9 +6634,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Émilienne Boby sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Émilienne Boby a été ministre de la Famille, de la Femme et de l’Enfant dans le gouvernement formé le 5 août 2002.'],
+            ['p', 'Émilienne Boby a été ministre de la Famille, de la Femme et de l’Enfant du 5 août 2002 au 13 mars 2003, selon la page « Anciens ministres » du ministère de la Femme, de la Famille et de l’Enfant.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement Affi N’Guessan (Formé le 05 Août 2002)', 'publisher' => 'Abidjan.net', 'year' => 2002, 'url' => 'https://business.abidjan.net/gouvernement/30-gouvernement-affi-nguessan-forme-le-05-aout-2002'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de la Femme, de la Famille et de l’Enfant', 'year' => null, 'url' => 'https://www.famille.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6624,10 +6656,12 @@ return [
             ['p', 'Les fonctions ministérielles de Angèle Boka sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Angèle Boka a été ministre de l’Environnement, de l’Eau et de la Forêt dans le gouvernement formé le 27 octobre 2000.'],
             ['p', 'Angèle Boka a été ministres des Eaux et Forêts dans le gouvernement formé le 24 janvier 2001.'],
+            ['p', 'Angèle Boka a été ministre de l’Environnement, des Eaux et Forêts en 2001, selon la page « Anciens ministres » du ministère de l’Environnement et de la Transition Écologique.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement du 27 Octobre 2000', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/31-gouvernement-du-27-octobre-2000'],
             ['title' => '1er Gouvernement de la Deuxième République (Formé le 24 Janvier 2001)', 'publisher' => 'Abidjan.net', 'year' => 2001, 'url' => 'https://business.abidjan.net/gouvernement/36-1er-gouvernement-de-la-deuxieme-republique-forme-le-24-janvier-2001'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de l’Environnement et de la Transition Écologique', 'year' => null, 'url' => 'https://environnement.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6644,9 +6678,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Boniface Britto sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Boniface Britto a été ministre du Plan et du Développement dans le gouvernement formé le 13 mars 2003.'],
+            ['p', 'Boniface Britto a été ministre du Plan et du Développement de mars 2003 à avril 2007, selon la page « Anciens ministres » du ministère du Plan et du Développement.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement Diarra (Formé le 13 Mars 2003)', 'publisher' => 'Abidjan.net', 'year' => 2003, 'url' => 'https://business.abidjan.net/gouvernement/29-gouvernement-diarra-forme-le-13-mars-2003'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Plan et du Développement', 'year' => null, 'url' => 'https://plan.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6663,9 +6699,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Camille Gris sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Camille Gris a été ministre du Travail et des Affaires sociales dans le gouvernement formé le 3 janvier 1961.'],
+            ['p', 'La page « Anciens ministres » du ministère de l’Emploi et de la Protection Sociale et de la Formation Professionnelle situe ses fonctions de 1961 à 1963.'],
         ],
         'bibliography' => [
             ['title' => '1er Gouvernement de la République de Côte d’Ivoire 03 Janvier 1961', 'publisher' => 'Abidjan.net', 'year' => 1961, 'url' => 'https://business.abidjan.net/gouvernement/7-1er-gouvernement-de-la-republique-de-cote-divoire-03-janvier-1961'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de l’Emploi et de la Protection Sociale et de la Formation Professionnelle', 'year' => null, 'url' => 'https://emploi.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6682,9 +6720,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Djikalou Saint-Cyr sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Djikalou Saint-Cyr a été ministre du Commerce dans le gouvernement formé le 18 mai 2000.'],
+            ['p', 'Djikalou Saint-Cyr a été ministre du Commerce de mai 2000 à octobre 2000, selon la page « Anciens ministres » du ministère du Commerce, de l’Industrie et de l’Artisanat.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement du 18 Mai 2000', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/32-gouvernement-du-18-mai-2000'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Commerce, de l’Industrie et de l’Artisanat', 'year' => null, 'url' => 'https://commerce.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6739,9 +6779,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Claire Thérèse Elisabeth Grah sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Claire Thérèse Elisabeth Grah a été ministre de la Promotion de la Femme dans le gouvernement formé le 30 novembre 1990.'],
+            ['p', 'Claire Thérèse Elisabeth Grah a été ministre de la Promotion de la Femme du 30 novembre 1990 au 15 décembre 1993, selon la page « Anciens ministres » du ministère de la Femme, de la Famille et de l’Enfant.'],
         ],
         'bibliography' => [
             ['title' => '16ème Gouvernement de la République de Côte d’Ivoire 30 Novembre 1990', 'publisher' => 'Abidjan.net', 'year' => 1990, 'url' => 'https://business.abidjan.net/gouvernement/24-16eme-gouvernement-de-la-republique-de-cote-divoire-30-novembre-1990'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de la Femme, de la Famille et de l’Enfant', 'year' => null, 'url' => 'https://www.famille.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6836,10 +6878,12 @@ return [
             ['p', 'Les fonctions ministérielles de Abdoulaye Coulibaly sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Abdoulaye Coulibaly a été ministre d’État Chargé des Infrastructures et des Transports dans le gouvernement formé le 4 janvier 2000.'],
             ['p', 'Abdoulaye Coulibaly a été ministre d’État Chargé des Transports dans le gouvernement formé le 18 mai 2000.'],
+            ['p', 'Abdoulaye Coulibaly a été ministre d’État chargé des Transports, selon la page « Anciens ministres » du ministère du Transport et des Affaires Maritimes.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement Robert Guéï (Formé le 04 Janvier 2000)', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/33-gouvernement-robert-guei-forme-le-04-janvier-2000'],
             ['title' => 'Gouvernement du 18 Mai 2000', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/32-gouvernement-du-18-mai-2000'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Transport et des Affaires Maritimes', 'year' => null, 'url' => 'https://web.transports.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6857,6 +6901,7 @@ return [
             ['p', 'Les fonctions ministérielles de Duon Sadia sont établies par les compositions des gouvernements cités en bibliographie et par les pages des anciens ministres et de l’historique du ministère de la Culture et de la Francophonie.'],
             ['p', 'Duon Sadia a été ministre du Tourisme dans les gouvernements formés le 2 février 1981, le 18 novembre 1983 et le 10 juillet 1986.'],
             ['p', 'Duon Sadia a été ministre de la Culture de 1988 à 1989, selon la page de l’historique du ministère de la Culture et de la Francophonie.'],
+            ['p', 'Duon Sadia a été ministre du Tourisme de février 1981 à juillet 1986, selon la page « Anciens ministres » du ministère du Tourisme et des Loisirs.'],
         ],
         'bibliography' => [
             ['title' => '12ème Gouvernement de la République de Côte d’Ivoire 02 Février 1981', 'publisher' => 'Abidjan.net', 'year' => 1981, 'url' => 'https://business.abidjan.net/gouvernement/19-12eme-gouvernement-de-la-republique-de-cote-divoire-02-fevrier-1981'],
@@ -6864,6 +6909,7 @@ return [
             ['title' => '14ème Gouvernement de la République de Côte d’Ivoire 10 Juillet 1986', 'publisher' => 'Abidjan.net', 'year' => 1986, 'url' => 'https://business.abidjan.net/gouvernement/21-14eme-gouvernement-de-la-republique-de-cote-divoire-10-juillet-1986'],
             ['title' => 'Anciens ministres', 'publisher' => 'Ministère de la Culture et de la Francophonie', 'year' => null, 'url' => 'https://www.culture.gouv.ci/anciens-ministres'],
             ['title' => 'Historique', 'publisher' => 'Ministère de la Culture et de la Francophonie', 'year' => null, 'url' => 'https://culture.gouv.ci/historique/'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Tourisme et des Loisirs', 'year' => null, 'url' => 'https://web.tourisme.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6882,6 +6928,7 @@ return [
             ['p', 'Désiré Boni a été ministre des Travaux publics et des Transports dans les gouvernements formés le 24 juillet 1974 et le 4 mars 1976.'],
             ['p', 'Désiré Boni a été ministre des Travaux publics, Transports, Construction et Urbanisme dans les gouvernements formés le 27 juillet 1977 et le 16 février 1978.'],
             ['p', 'Désiré Boni a été ministre des Travaux publics et du Transport dans le gouvernement formé le 2 février 1981.'],
+            ['p', 'Désiré Boni a été ministre des Travaux publics et des Transports, selon la page « Anciens ministres » du ministère du Transport et des Affaires Maritimes.'],
         ],
         'bibliography' => [
             ['title' => '8ème Gouvernement de la République de Côte d’Ivoire 24 Juillet 1974', 'publisher' => 'Abidjan.net', 'year' => 1974, 'url' => 'https://business.abidjan.net/gouvernement/15-8eme-gouvernement-de-la-republique-de-cote-divoire-24-juillet-1974'],
@@ -6889,6 +6936,7 @@ return [
             ['title' => '10ème Gouvernement de la République de Côte d’Ivoire 27 Juillet 1977', 'publisher' => 'Abidjan.net', 'year' => 1977, 'url' => 'https://business.abidjan.net/gouvernement/17-10eme-gouvernement-de-la-republique-de-cote-divoire-27-juillet-1977'],
             ['title' => '11ème Gouvernement de la République de Côte d’Ivoire 16 Fevrier 1978', 'publisher' => 'Abidjan.net', 'year' => 1978, 'url' => 'https://business.abidjan.net/gouvernement/18-11eme-gouvernement-de-la-republique-de-cote-divoire-16-fevrier-1978'],
             ['title' => '12ème Gouvernement de la République de Côte d’Ivoire 02 Février 1981', 'publisher' => 'Abidjan.net', 'year' => 1981, 'url' => 'https://business.abidjan.net/gouvernement/19-12eme-gouvernement-de-la-republique-de-cote-divoire-02-fevrier-1981'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Transport et des Affaires Maritimes', 'year' => null, 'url' => 'https://web.transports.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -7027,9 +7075,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Gilles Laubhouet sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Gilles Laubhouet a été ministre du Développement rural dans le gouvernement formé le 10 juillet 1986.'],
+            ['p', 'Gilles Laubhouet a été ministre du Développement rural de novembre 1983 à octobre 1989, selon la page « Anciens ministres » du ministère du Plan et du Développement.'],
         ],
         'bibliography' => [
             ['title' => '14ème Gouvernement de la République de Côte d’Ivoire 10 Juillet 1986', 'publisher' => 'Abidjan.net', 'year' => 1986, 'url' => 'https://business.abidjan.net/gouvernement/21-14eme-gouvernement-de-la-republique-de-cote-divoire-10-juillet-1986'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Plan et du Développement', 'year' => null, 'url' => 'https://plan.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -7149,10 +7199,12 @@ return [
             ['p', 'Les fonctions ministérielles de Grah Kadji sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Grah Kadji a été ministre des Travaux publics et des Transports dans le gouvernement formé le 5 janvier 1970.'],
             ['p', 'Grah Kadji a été ministre des Travaux publics et du Transport dans le gouvernement formé le 8 juin 1971.'],
+            ['p', 'Grah Kadji a été ministre des Travaux publics et des Transports, selon la page « Anciens ministres » du ministère du Transport et des Affaires Maritimes.'],
         ],
         'bibliography' => [
             ['title' => '6ème Gouvernement de la République de Côte d’Ivoire 05 Janvier 1970', 'publisher' => 'Abidjan.net', 'year' => 1970, 'url' => 'https://business.abidjan.net/gouvernement/13-6eme-gouvernement-de-la-republique-de-cote-divoire-05-janvier-1970'],
             ['title' => '7ème Gouvernement de la République de Côte d’Ivoire 08 Juin 1971', 'publisher' => 'Abidjan.net', 'year' => 1971, 'url' => 'https://business.abidjan.net/gouvernement/14-7eme-gouvernement-de-la-republique-de-cote-divoire-08-juin-1971'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Transport et des Affaires Maritimes', 'year' => null, 'url' => 'https://web.transports.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -7271,10 +7323,12 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Jean Michel Moulod sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Jean Michel Moulod a été ministre des Infrastructures Economiques dans les gouvernements formés le 11 août 1998 et le 10 août 1999.'],
+            ['p', 'Jean Michel Moulod a été ministre de l’Équipement et des Télécommunications d’août 1998 à janvier 2000, selon la page « Anciens ministres » du ministère des Infrastructures et de l’Entretien Routier.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement du 11 Août 1998', 'publisher' => 'Abidjan.net', 'year' => 1998, 'url' => 'https://business.abidjan.net/gouvernement/35-gouvernement-du-11-aout-1998'],
             ['title' => 'Gouvernement du 10 Août 1999', 'publisher' => 'Abidjan.net', 'year' => 1999, 'url' => 'https://business.abidjan.net/gouvernement/34-gouvernement-du-10-aout-1999'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère des Infrastructures et de l’Entretien Routier', 'year' => null, 'url' => 'https://www.entretienroutier.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -7386,9 +7440,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Karim Fadiga sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Karim Fadiga a été ministre de l\'Environnement, des Eaux et Forets dans le gouvernement formé le 4 mars 2010.'],
+            ['p', 'Karim Fadiga a été ministre de l’Environnement, des Eaux et Forêts de mars à novembre 2010, selon la page « Anciens ministres » du ministère de l’Environnement et de la Transition Écologique.'],
         ],
         'bibliography' => [
             ['title' => '11ème Gouvernement de la 2ème République (Formé le 4 mars 2010)', 'publisher' => 'Abidjan.net', 'year' => 2010, 'url' => 'https://business.abidjan.net/gouvernement/45-11eme-gouvernement-de-la-2eme-republique-forme-le-4-mars-2010'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de l’Environnement et de la Transition Écologique', 'year' => null, 'url' => 'https://environnement.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -7468,9 +7524,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Koffi Luc sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Koffi Luc a été ministre de l’Agriculture et des Ressources animales dans le gouvernement formé le 4 janvier 2000.'],
+            ['p', 'Koffi Luc a été ministre de l’Agriculture et des Ressources animales du 4 janvier 2000 à mai 2000, selon la page « Anciens ministres » du ministère de l’Agriculture, du Développement Rural et des Productions Vivrières.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement Robert Guéï (Formé le 04 Janvier 2000)', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/33-gouvernement-robert-guei-forme-le-04-janvier-2000'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de l’Agriculture, du Développement Rural et des Productions Vivrières', 'year' => null, 'url' => 'https://agriculture.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -7489,11 +7547,13 @@ return [
             ['p', 'Koné Dramane a été ministre de la Culture et de la Communication dans le gouvernement formé le 27 octobre 2000.'],
             ['p', 'Koné Dramane a été ministre de la Culture et Francophonie dans le gouvernement formé le 24 janvier 2001.'],
             ['p', 'Koné Dramane a été ministre de la Culture et de la Francophonie dans le gouvernement formé le 5 août 2002.'],
+            ['p', 'Koné Dramane a été ministre de la Culture et de la Francophonie d’octobre 2000 à mars 2003, selon la page « Anciens ministres » du ministère de la Culture et de la Francophonie.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement du 27 Octobre 2000', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/31-gouvernement-du-27-octobre-2000'],
             ['title' => '1er Gouvernement de la Deuxième République (Formé le 24 Janvier 2001)', 'publisher' => 'Abidjan.net', 'year' => 2001, 'url' => 'https://business.abidjan.net/gouvernement/36-1er-gouvernement-de-la-deuxieme-republique-forme-le-24-janvier-2001'],
             ['title' => 'Gouvernement Affi N’Guessan (Formé le 05 Août 2002)', 'publisher' => 'Abidjan.net', 'year' => 2002, 'url' => 'https://business.abidjan.net/gouvernement/30-gouvernement-affi-nguessan-forme-le-05-aout-2002'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de la Culture et de la Francophonie', 'year' => null, 'url' => 'https://www.culture.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -7510,9 +7570,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Kouamé Sécré Richard sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Kouamé Sécré Richard a été ministre du Tourisme et de l\'Artisanat dans le gouvernement formé le 7 décembre 2010.'],
+            ['p', 'Kouamé Sécré Richard a été ministre du Tourisme et de l’Artisanat de décembre 2010 à avril 2011, selon la page « Anciens ministres » du ministère du Tourisme et des Loisirs.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement Aké N’Gbo (Annulé par l’ordonnance n°2011-007 du 14 avril 2011)', 'publisher' => 'Abidjan.net', 'year' => 2010, 'url' => 'https://business.abidjan.net/gouvernement/43-gouvernement-ake-ngbo-annule-par-lordonnance-n2011-007-du-14-avril-2011'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Tourisme et des Loisirs', 'year' => null, 'url' => 'https://web.tourisme.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -7593,10 +7655,12 @@ return [
             ['p', 'Les fonctions ministérielles de Lia Bi Douayoua sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Lia Bi Douayoua a été ministre de la Communication et des Nouvelles Technologies de l’Information dans le gouvernement formé le 24 janvier 2001.'],
             ['p', 'Lia Bi Douayoua a été ministre des Nouvelles Technologies de l’Information et des Télécommunications dans le gouvernement formé le 5 août 2002.'],
+            ['p', 'Lia Bi Douayoua a été ministre de la Communication de janvier 2001 à août 2002, selon la page « Anciens ministres » du ministère de la Communication, Porte-Parole du Gouvernement.'],
         ],
         'bibliography' => [
             ['title' => '1er Gouvernement de la Deuxième République (Formé le 24 Janvier 2001)', 'publisher' => 'Abidjan.net', 'year' => 2001, 'url' => 'https://business.abidjan.net/gouvernement/36-1er-gouvernement-de-la-deuxieme-republique-forme-le-24-janvier-2001'],
             ['title' => 'Gouvernement Affi N’Guessan (Formé le 05 Août 2002)', 'publisher' => 'Abidjan.net', 'year' => 2002, 'url' => 'https://business.abidjan.net/gouvernement/30-gouvernement-affi-nguessan-forme-le-05-aout-2002'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de la Communication, Porte-Parole du Gouvernement', 'year' => null, 'url' => 'https://communication.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -7655,6 +7719,8 @@ return [
             ['p', 'Loua Diomandé a été ministre du Tourisme dans le gouvernement formé le 5 janvier 1970.'],
             ['p', 'Loua Diomandé a été ministre Chargé des Relations avec l’Assemblée nationale dans le gouvernement formé le 24 juillet 1974.'],
             ['p', 'Loua Diomandé a été ministre d’État dans le gouvernement formé le 4 mars 1976.'],
+            ['p', 'Loua Diomandé a été ministre de la Communication d’octobre 1963 à août 1964, selon la page « Anciens ministres » du ministère de la Communication, Porte-Parole du Gouvernement.'],
+            ['p', 'Loua Diomandé a été ministre d’État, ministre du Tourisme de janvier 1970 à juin 1971, selon la page « Anciens ministres » du ministère du Tourisme et des Loisirs.'],
         ],
         'bibliography' => [
             ['title' => '1er Gouvernement de la République de Côte d’Ivoire 03 Janvier 1961', 'publisher' => 'Abidjan.net', 'year' => 1961, 'url' => 'https://business.abidjan.net/gouvernement/7-1er-gouvernement-de-la-republique-de-cote-divoire-03-janvier-1961'],
@@ -7665,6 +7731,8 @@ return [
             ['title' => '6ème Gouvernement de la République de Côte d’Ivoire 05 Janvier 1970', 'publisher' => 'Abidjan.net', 'year' => 1970, 'url' => 'https://business.abidjan.net/gouvernement/13-6eme-gouvernement-de-la-republique-de-cote-divoire-05-janvier-1970'],
             ['title' => '8ème Gouvernement de la République de Côte d’Ivoire 24 Juillet 1974', 'publisher' => 'Abidjan.net', 'year' => 1974, 'url' => 'https://business.abidjan.net/gouvernement/15-8eme-gouvernement-de-la-republique-de-cote-divoire-24-juillet-1974'],
             ['title' => '9ème Gouvernement de la République de Côte d’Ivoire 04 Mars 1976', 'publisher' => 'Abidjan.net', 'year' => 1976, 'url' => 'https://business.abidjan.net/gouvernement/16-9eme-gouvernement-de-la-republique-de-cote-divoire-04-mars-1976'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de la Communication, Porte-Parole du Gouvernement', 'year' => null, 'url' => 'https://communication.gouv.ci/anciens-ministres'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Tourisme et des Loisirs', 'year' => null, 'url' => 'https://web.tourisme.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -7838,9 +7906,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de M’Boua Christophe sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'M’Boua Christophe a été ministre des Relations Extérieures dans le gouvernement formé le 4 janvier 2000.'],
+            ['p', 'M’Boua Christophe a été ministre des Affaires étrangères de janvier à mars 2000, selon la page « Anciens ministres » du ministère des Affaires étrangères et de la Coopération internationale.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement Robert Guéï (Formé le 04 Janvier 2000)', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/33-gouvernement-robert-guei-forme-le-04-janvier-2000'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère des Affaires étrangères et de la Coopération internationale', 'year' => null, 'url' => 'https://diplomatie.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -7895,11 +7965,13 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Nicolas Kouandi Angba sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Nicolas Kouandi Angba a été ministre du Commerce dans les gouvernements formés le 18 novembre 1983, le 10 juillet 1986 et le 16 octobre 1989.'],
+            ['p', 'Nicolas Kouandi Angba a été ministre du Commerce de 1983 à 1990, selon la page « Anciens ministres » du ministère du Commerce, de l’Industrie et de l’Artisanat.'],
         ],
         'bibliography' => [
             ['title' => '13ème Gouvernement de la République de Côte d’Ivoire 18 Novembre 1983', 'publisher' => 'Abidjan.net', 'year' => 1983, 'url' => 'https://business.abidjan.net/gouvernement/20-13eme-gouvernement-de-la-republique-de-cote-divoire-18-novembre-1983'],
             ['title' => '14ème Gouvernement de la République de Côte d’Ivoire 10 Juillet 1986', 'publisher' => 'Abidjan.net', 'year' => 1986, 'url' => 'https://business.abidjan.net/gouvernement/21-14eme-gouvernement-de-la-republique-de-cote-divoire-10-juillet-1986'],
             ['title' => '15ème Gouvernement de la République de Côte d’Ivoire 16 Octobre 1989', 'publisher' => 'Abidjan.net', 'year' => 1989, 'url' => 'https://business.abidjan.net/gouvernement/23-15eme-gouvernement-de-la-republique-de-cote-divoire-16-octobre-1989'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Commerce, de l’Industrie et de l’Artisanat', 'year' => null, 'url' => 'https://commerce.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -7917,10 +7989,12 @@ return [
             ['p', 'Les fonctions ministérielles de Norbert Anet Kablan sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Norbert Anet Kablan a été ministre du Tourisme et de l’Artisanat dans le gouvernement formé le 11 août 1998.'],
             ['p', 'Norbert Anet Kablan a été ministre de l’Education nationale et de la Formation de Base dans le gouvernement formé le 10 août 1999.'],
+            ['p', 'Norbert Anet Kablan a été ministre du Tourisme et de l’Artisanat d’août 1998 à août 1999, selon la page « Anciens ministres » du ministère du Tourisme et des Loisirs.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement du 11 Août 1998', 'publisher' => 'Abidjan.net', 'year' => 1998, 'url' => 'https://business.abidjan.net/gouvernement/35-gouvernement-du-11-aout-1998'],
             ['title' => 'Gouvernement du 10 Août 1999', 'publisher' => 'Abidjan.net', 'year' => 1999, 'url' => 'https://business.abidjan.net/gouvernement/34-gouvernement-du-10-aout-1999'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Tourisme et des Loisirs', 'year' => null, 'url' => 'https://web.tourisme.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -8175,10 +8249,12 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Safiatou Ba N’Daw sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Safiatou Ba N’Daw a été ministre de l’Energie dans les gouvernements formés le 11 août 1998 et le 10 août 1999.'],
+            ['p', 'Safiatou Ba N’Daw a été ministre délégué auprès du ministre des Infrastructures économiques chargé de l’Énergie et des Transports, selon la page « Anciens ministres » du ministère du Transport et des Affaires Maritimes.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement du 11 Août 1998', 'publisher' => 'Abidjan.net', 'year' => 1998, 'url' => 'https://business.abidjan.net/gouvernement/35-gouvernement-du-11-aout-1998'],
             ['title' => 'Gouvernement du 10 Août 1999', 'publisher' => 'Abidjan.net', 'year' => 1999, 'url' => 'https://business.abidjan.net/gouvernement/34-gouvernement-du-10-aout-1999'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Transport et des Affaires Maritimes', 'year' => null, 'url' => 'https://web.transports.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -8195,9 +8271,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Sama Damalan Henri César sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Sama Damalan Henri César a été ministre de la Communication dans le gouvernement formé le 18 mai 2000.'],
+            ['p', 'Sama Damalan Henri César a été ministre de la Communication de mars à octobre 2000, selon la page « Anciens ministres » du ministère de la Communication, Porte-Parole du Gouvernement.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement du 18 Mai 2000', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/32-gouvernement-du-18-mai-2000'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de la Communication, Porte-Parole du Gouvernement', 'year' => null, 'url' => 'https://communication.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -8277,10 +8355,12 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Souleymane Coty Diakité sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Souleymane Coty Diakité a été ministre de la Communication dans les gouvernements formés le 1 juin 2011 et le 13 mars 2012.'],
+            ['p', 'Souleymane Coty Diakité a été ministre de la Communication de juin 2011 à novembre 2012, selon la page « Anciens ministres » du ministère de la Communication, Porte-Parole du Gouvernement.'],
         ],
         'bibliography' => [
             ['title' => '13ème Gouvernement de la 2ème République (Guillaume K. SORO)', 'publisher' => 'Abidjan.net', 'year' => 2011, 'url' => 'https://business.abidjan.net/gouvernement/2-13eme-gouvernement-de-la-2eme-republique-guillaume-k-soro'],
             ['title' => '14è Gouvernement de la 2ème République (Jeannot AHOUSSOU KOUADIO)', 'publisher' => 'Abidjan.net', 'year' => 2012, 'url' => 'https://business.abidjan.net/gouvernement/37-14e-gouvernement-de-la-2eme-republique-jeannot-ahoussou-kouadio'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de la Communication, Porte-Parole du Gouvernement', 'year' => null, 'url' => 'https://communication.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -8335,9 +8415,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Timité Ahmed sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Timité Ahmed a été ministre de l’Agriculture et des Ressources animales dans le gouvernement formé le 18 mai 2000.'],
+            ['p', 'Timité Ahmed a été ministre de l’Agriculture de mai à octobre 2000, selon la page « Anciens ministres » du ministère de l’Agriculture, du Développement Rural et des Productions Vivrières.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement du 18 Mai 2000', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/32-gouvernement-du-18-mai-2000'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de l’Agriculture, du Développement Rural et des Productions Vivrières', 'year' => null, 'url' => 'https://agriculture.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -8392,9 +8474,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Vincent Lohoues sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Vincent Lohoues a été ministre de la Construction et de l’Environnement dans le gouvernement formé le 4 janvier 2000.'],
+            ['p', 'Vincent Lohoues a été ministre de l’Environnement en 2000, selon la page « Anciens ministres » du ministère de l’Environnement et de la Transition Écologique.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement Robert Guéï (Formé le 04 Janvier 2000)', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/33-gouvernement-robert-guei-forme-le-04-janvier-2000'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de l’Environnement et de la Transition Écologique', 'year' => null, 'url' => 'https://environnement.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -8432,10 +8516,12 @@ return [
             ['p', 'Les fonctions ministérielles de Vincent Pierre Lokrou sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Vincent Pierre Lokrou a été ministre des Eaux et Forêts dans le gouvernement formé le 10 juillet 1986.'],
             ['p', 'Vincent Pierre Lokrou a été ministre de l’Agriculture et des eaux et Forêts dans le gouvernement formé le 16 octobre 1989.'],
+            ['p', 'Vincent Pierre Lokrou a été ministre de l’Agriculture et des Eaux et Forêts de 1989 à 1990, selon la page « Anciens ministres » du ministère de l’Agriculture, du Développement Rural et des Productions Vivrières.'],
         ],
         'bibliography' => [
             ['title' => '14ème Gouvernement de la République de Côte d’Ivoire 10 Juillet 1986', 'publisher' => 'Abidjan.net', 'year' => 1986, 'url' => 'https://business.abidjan.net/gouvernement/21-14eme-gouvernement-de-la-republique-de-cote-divoire-10-juillet-1986'],
             ['title' => '15ème Gouvernement de la République de Côte d’Ivoire 16 Octobre 1989', 'publisher' => 'Abidjan.net', 'year' => 1989, 'url' => 'https://business.abidjan.net/gouvernement/23-15eme-gouvernement-de-la-republique-de-cote-divoire-16-octobre-1989'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère de l’Agriculture, du Développement Rural et des Productions Vivrières', 'year' => null, 'url' => 'https://agriculture.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -8472,9 +8558,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Yao Nicolas Kouassi Akon sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Yao Nicolas Kouassi Akon a été ministre des Postes et Télécommunications dans le gouvernement formé le 30 novembre 1990.'],
+            ['p', 'Yao Nicolas Kouassi Akon a été ministre du Commerce de 1996 à 1998, selon la page « Anciens ministres » du ministère du Commerce, de l’Industrie et de l’Artisanat.'],
         ],
         'bibliography' => [
             ['title' => '16ème Gouvernement de la République de Côte d’Ivoire 30 Novembre 1990', 'publisher' => 'Abidjan.net', 'year' => 1990, 'url' => 'https://business.abidjan.net/gouvernement/24-16eme-gouvernement-de-la-republique-de-cote-divoire-30-novembre-1990'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Commerce, de l’Industrie et de l’Artisanat', 'year' => null, 'url' => 'https://commerce.gouv.ci/anciens-ministres'],
         ],
     ],
 ];

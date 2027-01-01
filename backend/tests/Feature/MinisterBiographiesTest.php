@@ -248,6 +248,85 @@ it('situe Duon Sadia au Tourisme puis à la Culture', function () {
         ->toContain('https://www.culture.gouv.ci/anciens-ministres');
 });
 
+it('enrichit 43 notices courtes à partir des pages officielles des ministères', function () {
+    $this->seed(CategorySeeder::class);
+    $this->seed(PersonalitiesSeeder::class);
+
+    $sources = [
+        'mohamed-diawara' => 'https://plan.gouv.ci/anciens-ministres',
+        'oumar-diarra' => 'https://plan.gouv.ci/anciens-ministres',
+        'abdoulaye-kone' => 'https://plan.gouv.ci/anciens-ministres',
+        'boniface-britto' => 'https://plan.gouv.ci/anciens-ministres',
+        'gilles-laubhouet' => 'https://plan.gouv.ci/anciens-ministres',
+        'patrice-kouame' => 'https://emploi.gouv.ci/anciens-ministres',
+        'etienne-ahin' => 'https://emploi.gouv.ci/anciens-ministres',
+        'vanie-bi-tra' => 'https://emploi.gouv.ci/anciens-ministres',
+        'alphonse-yao-kouma' => 'https://emploi.gouv.ci/anciens-ministres',
+        'camille-gris' => 'https://emploi.gouv.ci/anciens-ministres',
+        'adou-kouadio' => 'https://commerce.gouv.ci/anciens-ministres',
+        'djikalou-saint-cyr' => 'https://commerce.gouv.ci/anciens-ministres',
+        'nicolas-kouandi-angba' => 'https://commerce.gouv.ci/anciens-ministres',
+        'yao-nicolas-kouassi-akon' => 'https://commerce.gouv.ci/anciens-ministres',
+        'alcide-kacou' => 'https://web.transports.gouv.ci/anciens-ministres',
+        'ange-francois-barry-battesti' => 'https://web.transports.gouv.ci/anciens-ministres',
+        'aoussou-koffi' => 'https://web.transports.gouv.ci/anciens-ministres',
+        'vamoussa-bamba' => 'https://web.transports.gouv.ci/anciens-ministres',
+        'abdoulaye-coulibaly' => 'https://web.transports.gouv.ci/anciens-ministres',
+        'desire-boni' => 'https://web.transports.gouv.ci/anciens-ministres',
+        'grah-kadji' => 'https://web.transports.gouv.ci/anciens-ministres',
+        'safiatou-ba-n-daw' => 'https://web.transports.gouv.ci/anciens-ministres',
+        'alexis-thierry-lebbe' => 'https://communication.gouv.ci/anciens-ministres',
+        'lia-bi-douayoua' => 'https://communication.gouv.ci/anciens-ministres',
+        'loua-diomande' => 'https://communication.gouv.ci/anciens-ministres',
+        'sama-damalan-henri-cesar' => 'https://communication.gouv.ci/anciens-ministres',
+        'souleymane-coty-diakite' => 'https://communication.gouv.ci/anciens-ministres',
+        'antoine-brou-tanoh' => 'https://environnement.gouv.ci/anciens-ministres',
+        'angele-boka' => 'https://environnement.gouv.ci/anciens-ministres',
+        'karim-fadiga' => 'https://environnement.gouv.ci/anciens-ministres',
+        'vincent-lohoues' => 'https://environnement.gouv.ci/anciens-ministres',
+        'emilienne-boby' => 'https://www.famille.gouv.ci/anciens-ministres',
+        'claire-therese-elisabeth-grah' => 'https://www.famille.gouv.ci/anciens-ministres',
+        'michel-badia-yoro' => 'https://www.entretienroutier.gouv.ci/anciens-ministres',
+        'jean-michel-moulod' => 'https://www.entretienroutier.gouv.ci/anciens-ministres',
+        'duon-sadia' => 'https://web.tourisme.gouv.ci/anciens-ministres',
+        'kouame-secre-richard' => 'https://web.tourisme.gouv.ci/anciens-ministres',
+        'norbert-anet-kablan' => 'https://web.tourisme.gouv.ci/anciens-ministres',
+        'kone-dramane' => 'https://www.culture.gouv.ci/anciens-ministres',
+        'koffi-luc' => 'https://agriculture.gouv.ci/anciens-ministres',
+        'timite-ahmed' => 'https://agriculture.gouv.ci/anciens-ministres',
+        'vincent-pierre-lokrou' => 'https://agriculture.gouv.ci/anciens-ministres',
+        'm-boua-christophe' => 'https://diplomatie.gouv.ci/anciens-ministres',
+    ];
+
+    $entries = collect(ministersData())->keyBy('slug');
+
+    expect($sources)->toHaveCount(43);
+
+    foreach ($sources as $slug => $url) {
+        $entry = $entries[$slug];
+        $citation = collect($entry['bibliography'])->firstWhere('url', $url);
+        $blocks = collect($entry['blocks']);
+
+        expect($citation)->not->toBeNull()
+            ->and($citation['title'])->toBe('Anciens ministres')
+            ->and($citation['year'] ?? null)->toBeNull()
+            ->and($citation['publisher'] ?? '')->not->toBe('')
+            ->and($blocks->contains(fn (array $block) => $block[0] === 'p' && str_contains($block[1], 'Anciens ministres')))->toBeTrue();
+
+        $article = Article::query()->where('slug', $slug)->firstOrFail();
+
+        expect($article->plainText())->toContain('Anciens ministres')
+            ->and($article->references()->pluck('url')->all())->toContain($url)
+            ->and($article->references()->where('url', 'like', '%wikipedia.org%')->exists())->toBeFalse();
+    }
+
+    $loua = Article::query()->where('slug', 'loua-diomande')->firstOrFail();
+
+    expect($loua->references()->pluck('url')->all())
+        ->toContain('https://communication.gouv.ci/anciens-ministres')
+        ->toContain('https://web.tourisme.gouv.ci/anciens-ministres');
+});
+
 it('reste idempotent quand on le relance', function () {
     $this->seed(CategorySeeder::class);
     $this->seed(PersonalitiesSeeder::class);
