@@ -178,6 +178,59 @@ it('porte les crédits et licences des 65 nouveaux portraits vérifiés', functi
         ->and($images['ange-francois-barry-battesti']['alt'])->toBe('Photographie d’Ange François Barry Battesti.');
 });
 
+it('garde biography-images.json et article-images.php d’accord et chaque portrait sur disque', function () {
+    $biographies = json_decode(
+        file_get_contents(database_path('data/biography-images.json')),
+        true,
+        flags: JSON_THROW_ON_ERROR,
+    );
+    $images = require database_path('data/article-images.php');
+
+    // `build-article-images.py` donne la priorité à `CHOICES` : les biographies
+    // dont le slug y figure gardent l'entrée choisie à la main.
+    $script = file_get_contents(database_path('data/build-article-images.py'));
+    preg_match('/^CHOICES = \{(.*?)^\}/ms', $script, $block);
+    preg_match_all('/^    "([a-z0-9-]+)": \(/m', $block[1] ?? '', $matches);
+    $choices = $matches[1];
+
+    expect($biographies)->toHaveCount(482)
+        ->and($choices)->not->toBeEmpty();
+
+    foreach ($biographies as $slug => $entry) {
+        expect($images)->toHaveKey($slug);
+
+        foreach (['url', 'alt', 'credit', 'license', 'page'] as $key) {
+            expect($entry[$key] ?? '')->not->toBe('');
+        }
+
+        if (in_array($slug, $choices, true)) {
+            continue;
+        }
+
+        foreach (['url', 'alt', 'credit', 'license', 'page'] as $key) {
+            expect($images[$slug][$key])->toBe($entry[$key]);
+        }
+
+        if (isset($entry['width'])) {
+            expect((int) ($images[$slug]['width'] ?? 0))->toBe((int) $entry['width']);
+        }
+    }
+
+    expect(array_values(array_diff(array_keys($images), array_keys($biographies), $choices)))->toBe([]);
+
+    $portraits = array_filter(
+        $images,
+        fn (array $image) => str_contains($image['url'], '/images/portraits/'),
+    );
+
+    expect($portraits)->toHaveCount(89);
+
+    foreach ($portraits as $image) {
+        $relative = substr($image['url'], strlen('https://ivoirepedia.alwaysdata.net/'));
+        expect(public_path($relative))->toBeFile();
+    }
+});
+
 it('reste idempotent quand on le relance', function () {
     $this->seed(CategorySeeder::class);
     $this->seed(PersonalitiesSeeder::class);
