@@ -24,7 +24,7 @@
 
 **Protocole distant** : ajouté au §5.1 de `docs/DEPLOIEMENT.md` — travail par GitHub quand le poste est indisponible, `git pull --ff-only` au retour, puis vérification que local, `origin/main` et serveur sont au même commit.
 
-**Reste** : 94 ministres restent sans portrait libre vérifié ; le rendu navigateur des nouvelles fiches n'a pas été regardé.
+**Reste** : 94 ministres restent sans portrait libre vérifié ; le rendu navigateur des nouvelles fiches n'a pas été regardé. Recherche lancée le 1er janvier 2027 sur ces 94 fiches : 18 ont une notice Wikipédia mais aucune image de tête, et une recherche Commons par nom ne renvoie aucun portrait (seulement des homonymes : rue, audio, documents).
 
 ---
 
