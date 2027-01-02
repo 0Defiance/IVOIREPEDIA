@@ -5938,6 +5938,7 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Dicoh Garba sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Dicoh Garba a été ministre de la Production animale dans 7 gouvernements formés entre le 5 janvier 1970 et le 2 février 1981.'],
+            ['p', 'Le décret n° 73-257 du 15 juin 1973, publié au Journal officiel du 2 août 1973, charge M. Ange Barry-Battesti, ministre de l’Enseignement technique et de la Formation professionnelle, de l’intérim du ministère de la Production animale pendant l’absence de M. Dicoh Garba, à compter du 22 juin 1973.'],
         ],
         'bibliography' => [
             ['title' => '6ème Gouvernement de la République de Côte d’Ivoire 05 Janvier 1970', 'publisher' => 'Abidjan.net', 'year' => 1970, 'url' => 'https://business.abidjan.net/gouvernement/13-6eme-gouvernement-de-la-republique-de-cote-divoire-05-janvier-1970'],
@@ -5947,6 +5948,7 @@ return [
             ['title' => '10ème Gouvernement de la République de Côte d’Ivoire 27 Juillet 1977', 'publisher' => 'Abidjan.net', 'year' => 1977, 'url' => 'https://business.abidjan.net/gouvernement/17-10eme-gouvernement-de-la-republique-de-cote-divoire-27-juillet-1977'],
             ['title' => '11ème Gouvernement de la République de Côte d’Ivoire 16 Fevrier 1978', 'publisher' => 'Abidjan.net', 'year' => 1978, 'url' => 'https://business.abidjan.net/gouvernement/18-11eme-gouvernement-de-la-republique-de-cote-divoire-16-fevrier-1978'],
             ['title' => '12ème Gouvernement de la République de Côte d’Ivoire 02 Février 1981', 'publisher' => 'Abidjan.net', 'year' => 1981, 'url' => 'https://business.abidjan.net/gouvernement/19-12eme-gouvernement-de-la-republique-de-cote-divoire-02-fevrier-1981'],
+            ['title' => 'Décret n° 73-257 du 15 juin 1973', 'publisher' => 'Journal officiel de la République de Côte d’Ivoire', 'year' => 1973, 'url' => 'http://65.52.131.71/bndgtcp/opac_css/daril/5%20PR%20CAB.pdf'],
         ],
     ],
     [
@@ -6113,9 +6115,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Alain Cocauthrey sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Alain Cocauthrey a été ministre de l’Industrie et de la Promotion du Secteur Privé dans le gouvernement formé le 24 janvier 2001.'],
+            ['p', 'Un arrêté n° 001 du 8 janvier 2002 portant agrément d’exportateur de café et de cacao pour la campagne 2001/2002, diffusé par la Direction générale des Douanes, vise le décret n° 2001-42 du 24 janvier 2001 portant nomination des membres du Gouvernement et porte la signature d’Alain Cocauthrey comme ministre de l’Industrie et de la Promotion du Secteur Privé.'],
         ],
         'bibliography' => [
             ['title' => '1er Gouvernement de la Deuxième République (Formé le 24 Janvier 2001)', 'publisher' => 'Abidjan.net', 'year' => 2001, 'url' => 'https://business.abidjan.net/gouvernement/36-1er-gouvernement-de-la-deuxieme-republique-forme-le-24-janvier-2001'],
+            ['title' => 'Arrêté n° 001 du 8 janvier 2002 portant agrément d’exportateur de café et de cacao pour la campagne 2001/2002', 'publisher' => 'Direction générale des Douanes', 'year' => 2002, 'url' => 'https://www.douanes.ci/sites/default/files/base_documentaire/3357.pdf'],
         ],
     ],
     [
@@ -6520,17 +6524,21 @@ return [
         'death' => null,
         'deathPlace' => null,
         'occupations' => ['Personnalité politique'],
-        'summary' => 'Odette Bako, personnalité politique ivoirienne, a occupé plusieurs fonctions ministérielles entre le 27 octobre 2000 et le 5 août 2002, notamment comme ministre du Tourisme et de de l’Artisanat.',
+        'summary' => 'Odette Bako, personnalité politique ivoirienne, a occupé plusieurs fonctions ministérielles entre le 27 octobre 2000 et le 5 août 2002, notamment comme ministre du Tourisme et de l’Artisanat.',
         'blocks' => [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Odette Bako sont établies par les compositions des gouvernements cités en bibliographie.'],
-            ['p', 'Odette Bako a été ministre du Tourisme et de de l’Artisanat dans les gouvernements formés le 27 octobre 2000 et le 24 janvier 2001.'],
+            ['p', 'Odette Bako a été ministre du Tourisme et de l’Artisanat dans les gouvernements formés le 27 octobre 2000 et le 24 janvier 2001.'],
             ['p', 'Odette Bako a été ministre du Commerce Intérieur dans le gouvernement formé le 5 août 2002.'],
+            ['p', 'Le décret n° 2000-784 du 27 octobre 2000 portant nomination des membres du Gouvernement, publié au Journal officiel du 6 novembre 2000, désigne « Mme LIKIKOUET, née BAKO Odette » comme ministre du Tourisme et de l’Artisanat.'],
+            ['p', 'La page « Anciens ministres » du ministère du Tourisme et des Loisirs indique qu’Odette Sauyet-Likikouet a été ministre du Tourisme et de l’Artisanat d’octobre 2000 à août 2002.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement du 27 Octobre 2000', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/31-gouvernement-du-27-octobre-2000'],
             ['title' => '1er Gouvernement de la Deuxième République (Formé le 24 Janvier 2001)', 'publisher' => 'Abidjan.net', 'year' => 2001, 'url' => 'https://business.abidjan.net/gouvernement/36-1er-gouvernement-de-la-deuxieme-republique-forme-le-24-janvier-2001'],
             ['title' => 'Gouvernement Affi N’Guessan (Formé le 05 Août 2002)', 'publisher' => 'Abidjan.net', 'year' => 2002, 'url' => 'https://business.abidjan.net/gouvernement/30-gouvernement-affi-nguessan-forme-le-05-aout-2002'],
+            ['title' => 'Décret n° 2000-784 du 27 octobre 2000 portant nomination des membres du Gouvernement', 'publisher' => 'Journal officiel de la République de Côte d’Ivoire', 'year' => 2000, 'url' => 'http://65.52.131.71/bndgtcp/opac_css/daril/2000-801.pdf'],
+            ['title' => 'Anciens ministres', 'publisher' => 'Ministère du Tourisme et des Loisirs', 'year' => null, 'url' => 'https://web.tourisme.gouv.ci/anciens-ministres'],
         ],
     ],
     [
@@ -6782,9 +6790,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Christophe Gboho sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Christophe Gboho a été ministre de la Production animale dans le gouvernement formé le 16 octobre 1989.'],
+            ['p', 'Le décret n° 89-1009 du 16 octobre 1989 portant nomination des membres du Gouvernement, publié au Journal officiel du 26 octobre 1989, désigne M. Christophe Gboho comme ministre de la Production animale.'],
         ],
         'bibliography' => [
             ['title' => '15ème Gouvernement de la République de Côte d’Ivoire 16 Octobre 1989', 'publisher' => 'Abidjan.net', 'year' => 1989, 'url' => 'https://business.abidjan.net/gouvernement/23-15eme-gouvernement-de-la-republique-de-cote-divoire-16-octobre-1989'],
+            ['title' => 'Décret n° 89-1009 du 16 octobre 1989 portant nomination des membres du Gouvernement', 'publisher' => 'Journal officiel de la République de Côte d’Ivoire', 'year' => 1989, 'url' => 'http://65.52.131.71/bndgtcp/opac_css/daril/255%20AE%20COOP.pdf'],
         ],
     ],
     [
@@ -6860,9 +6870,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Daouda Thiam sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Daouda Thiam a été ministre des Mines et de l’Energie dans le gouvernement formé le 4 janvier 2000.'],
+            ['p', 'Le trombinoscope du ministère des Mines, des Pétroles et des Énergies mentionne Daouda Thiam comme ministre pour la période 1999 - 2000.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement Robert Guéï (Formé le 04 Janvier 2000)', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/33-gouvernement-robert-guei-forme-le-04-janvier-2000'],
+            ['title' => 'Trombinoscope', 'publisher' => 'Ministère Mines, Pétroles et Energies', 'year' => null, 'url' => 'https://energie.gouv.ci/apropos/trombinoscope'],
         ],
     ],
     [
@@ -6879,10 +6891,12 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de David Kolou Bi Youan sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'David Kolou Bi Youan a été ministre délégué auprès du Ministre d’État, ministre de l’Agriculture et Ressources animales, chargé de la production animale dans les gouvernements formés le 11 août 1998 et le 10 août 1999.'],
+            ['p', 'L’arrêté interministériel n° 19 MDPA.IMPCI.MEF. du 6 juillet 1999, publié au Journal officiel du 19 août 1999, porte la signature de David Kolou-bi-Youan, ministre délégué auprès du ministre de l’Agriculture et des Ressources animales, chargé de la Production animale.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement du 11 Août 1998', 'publisher' => 'Abidjan.net', 'year' => 1998, 'url' => 'https://business.abidjan.net/gouvernement/35-gouvernement-du-11-aout-1998'],
             ['title' => 'Gouvernement du 10 Août 1999', 'publisher' => 'Abidjan.net', 'year' => 1999, 'url' => 'https://business.abidjan.net/gouvernement/34-gouvernement-du-10-aout-1999'],
+            ['title' => 'Arrêté interministériel n° 19 MDPA.IMPCI.MEF. du 6 juillet 1999', 'publisher' => 'Journal officiel de la République de Côte d’Ivoire', 'year' => 1999, 'url' => 'http://65.52.131.71/bndgtcp/opac_css/daril/19%20MDPA-MPCI-MEF.pdf'],
         ],
     ],
     [
@@ -7018,6 +7032,7 @@ return [
             ['p', 'Les fonctions ministérielles de Émile Kéï Boguinard sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Émile Kéï Boguinard a été ministre de la Fonction publique dans 4 gouvernements formés entre le 4 mars 1976 et le 2 février 1981.'],
             ['p', 'Émile Kéï Boguinard a été ministre d’État dans les gouvernements formés le 10 juillet 1986 et le 16 octobre 1989.'],
+            ['p', 'Le décret n° 89-1009 du 16 octobre 1989 portant nomination des membres du Gouvernement, publié au Journal officiel du 26 octobre 1989, désigne M. Emile Kei Boguinard comme ministre d’État.'],
         ],
         'bibliography' => [
             ['title' => '9ème Gouvernement de la République de Côte d’Ivoire 04 Mars 1976', 'publisher' => 'Abidjan.net', 'year' => 1976, 'url' => 'https://business.abidjan.net/gouvernement/16-9eme-gouvernement-de-la-republique-de-cote-divoire-04-mars-1976'],
@@ -7026,6 +7041,7 @@ return [
             ['title' => '12ème Gouvernement de la République de Côte d’Ivoire 02 Février 1981', 'publisher' => 'Abidjan.net', 'year' => 1981, 'url' => 'https://business.abidjan.net/gouvernement/19-12eme-gouvernement-de-la-republique-de-cote-divoire-02-fevrier-1981'],
             ['title' => '14ème Gouvernement de la République de Côte d’Ivoire 10 Juillet 1986', 'publisher' => 'Abidjan.net', 'year' => 1986, 'url' => 'https://business.abidjan.net/gouvernement/21-14eme-gouvernement-de-la-republique-de-cote-divoire-10-juillet-1986'],
             ['title' => '15ème Gouvernement de la République de Côte d’Ivoire 16 Octobre 1989', 'publisher' => 'Abidjan.net', 'year' => 1989, 'url' => 'https://business.abidjan.net/gouvernement/23-15eme-gouvernement-de-la-republique-de-cote-divoire-16-octobre-1989'],
+            ['title' => 'Décret n° 89-1009 du 16 octobre 1989 portant nomination des membres du Gouvernement', 'publisher' => 'Journal officiel de la République de Côte d’Ivoire', 'year' => 1989, 'url' => 'http://65.52.131.71/bndgtcp/opac_css/daril/255%20AE%20COOP.pdf'],
         ],
     ],
     [
@@ -7310,10 +7326,12 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Jean Baptiste Ayayé Aman sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Jean Baptiste Ayayé Aman a été ministre délégué auprès du Ministre de l’Économie et des Finances, chargé du Budget dans les gouvernements formés le 11 août 1998 et le 10 août 1999.'],
+            ['p', 'La page « Historique du ministère » du ministère de l’Économie et des Finances indique que, sous le mandat de M. Niamien N’Goran, décembre 1993 - décembre 1999, un ministre délégué chargé du Budget, M. Aman Ayayé J.R, lui est associé en 1998.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement du 11 Août 1998', 'publisher' => 'Abidjan.net', 'year' => 1998, 'url' => 'https://business.abidjan.net/gouvernement/35-gouvernement-du-11-aout-1998'],
             ['title' => 'Gouvernement du 10 Août 1999', 'publisher' => 'Abidjan.net', 'year' => 1999, 'url' => 'https://business.abidjan.net/gouvernement/34-gouvernement-du-10-aout-1999'],
+            ['title' => 'Historique du ministère', 'publisher' => 'Ministère de l’Économie et des Finances', 'year' => null, 'url' => 'https://finances.gouv.ci/nos-missions/historique'],
         ],
     ],
     [
@@ -7331,10 +7349,12 @@ return [
             ['p', 'Les fonctions ministérielles de Jean Brou Kouakou sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Jean Brou Kouakou a été ministre de la Justice et des Droits de l’Homme dans le gouvernement formé le 11 août 1998.'],
             ['p', 'Jean Brou Kouakou a été garde des sceaux, ministre de la Justice dans le gouvernement formé le 10 août 1999.'],
+            ['p', 'La page « Anciens ministres de la justice » du ministère de la Justice et des Droits de l’Homme indique que M. Kouakou Brou Jean a été ministre de la Justice du 10 août 1996 au 24 décembre 1999.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement du 11 Août 1998', 'publisher' => 'Abidjan.net', 'year' => 1998, 'url' => 'https://business.abidjan.net/gouvernement/35-gouvernement-du-11-aout-1998'],
             ['title' => 'Gouvernement du 10 Août 1999', 'publisher' => 'Abidjan.net', 'year' => 1999, 'url' => 'https://business.abidjan.net/gouvernement/34-gouvernement-du-10-aout-1999'],
+            ['title' => 'Anciens ministres de la justice', 'publisher' => 'Ministère de la Justice et des Droits de l’Homme', 'year' => null, 'url' => 'https://www.justice.ci/anciens-ministres-de-la-justice/'],
         ],
     ],
     [
@@ -7432,9 +7452,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Kacou Aoulou sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Kacou Aoulou a été ministre de la Construction et d\'Urbanisme dans le gouvernement formé le 3 janvier 1961.'],
+            ['p', 'Le décret n° 61-14 du 3 janvier 1961 portant nomination des membres du Gouvernement, publié au Journal officiel du 5 janvier 1961, désigne M. Kacou Aoulou comme ministre de la Construction et de l’Urbanisme.'],
         ],
         'bibliography' => [
             ['title' => '1er Gouvernement de la République de Côte d’Ivoire 03 Janvier 1961', 'publisher' => 'Abidjan.net', 'year' => 1961, 'url' => 'https://business.abidjan.net/gouvernement/7-1er-gouvernement-de-la-republique-de-cote-divoire-03-janvier-1961'],
+            ['title' => 'Décret n° 61-14 du 3 janvier 1961 portant nomination des membres du Gouvernement', 'publisher' => 'Journal officiel de la République de Côte d’Ivoire', 'year' => 1961, 'url' => 'http://65.52.131.71/bndgtcp/opac_css/daril/61-4.pdf'],
         ],
     ],
     [
@@ -7665,11 +7687,13 @@ return [
             ['p', 'Lazéni Coulibaly a été ministre de la Santé publique et de la Population dans le gouvernement formé le 2 février 1981.'],
             ['p', 'Lazéni Coulibaly a été garde des sceaux, ministre de la Justice dans le gouvernement formé le 18 novembre 1983.'],
             ['p', 'Lazéni Coulibaly a été ministre d’État dans le gouvernement formé le 10 juillet 1986.'],
+            ['p', 'La page « Anciens ministres de la justice » du ministère de la Justice et des Droits de l’Homme indique que M. Lazéni N P Coulibaly a été ministre de la Justice du 18 novembre 1983 au 10 juillet 1986.'],
         ],
         'bibliography' => [
             ['title' => '12ème Gouvernement de la République de Côte d’Ivoire 02 Février 1981', 'publisher' => 'Abidjan.net', 'year' => 1981, 'url' => 'https://business.abidjan.net/gouvernement/19-12eme-gouvernement-de-la-republique-de-cote-divoire-02-fevrier-1981'],
             ['title' => '13ème Gouvernement de la République de Côte d’Ivoire 18 Novembre 1983', 'publisher' => 'Abidjan.net', 'year' => 1983, 'url' => 'https://business.abidjan.net/gouvernement/20-13eme-gouvernement-de-la-republique-de-cote-divoire-18-novembre-1983'],
             ['title' => '14ème Gouvernement de la République de Côte d’Ivoire 10 Juillet 1986', 'publisher' => 'Abidjan.net', 'year' => 1986, 'url' => 'https://business.abidjan.net/gouvernement/21-14eme-gouvernement-de-la-republique-de-cote-divoire-10-juillet-1986'],
+            ['title' => 'Anciens ministres de la justice', 'publisher' => 'Ministère de la Justice et des Droits de l’Homme', 'year' => null, 'url' => 'https://www.justice.ci/anciens-ministres-de-la-justice/'],
         ],
     ],
     [
@@ -8049,10 +8073,14 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Noël Némin sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Noël Némin a été garde des sceaux, ministre de la Justice dans les gouvernements formés le 10 juillet 1986 et le 16 octobre 1989.'],
+            ['p', 'La page « Anciens ministres de la justice » du ministère de la Justice et des Droits de l’Homme indique que Me Noël Nemin a été ministre de la Justice du 10 juillet 1986 au 30 novembre 1990.'],
+            ['p', 'Le décret n° 89-1009 du 16 octobre 1989 portant nomination des membres du Gouvernement, publié au Journal officiel du 26 octobre 1989, le désigne comme garde des Sceaux, ministre de la Justice.'],
         ],
         'bibliography' => [
             ['title' => '14ème Gouvernement de la République de Côte d’Ivoire 10 Juillet 1986', 'publisher' => 'Abidjan.net', 'year' => 1986, 'url' => 'https://business.abidjan.net/gouvernement/21-14eme-gouvernement-de-la-republique-de-cote-divoire-10-juillet-1986'],
             ['title' => '15ème Gouvernement de la République de Côte d’Ivoire 16 Octobre 1989', 'publisher' => 'Abidjan.net', 'year' => 1989, 'url' => 'https://business.abidjan.net/gouvernement/23-15eme-gouvernement-de-la-republique-de-cote-divoire-16-octobre-1989'],
+            ['title' => 'Anciens ministres de la justice', 'publisher' => 'Ministère de la Justice et des Droits de l’Homme', 'year' => null, 'url' => 'https://www.justice.ci/anciens-ministres-de-la-justice/'],
+            ['title' => 'Décret n° 89-1009 du 16 octobre 1989 portant nomination des membres du Gouvernement', 'publisher' => 'Journal officiel de la République de Côte d’Ivoire', 'year' => 1989, 'url' => 'http://65.52.131.71/bndgtcp/opac_css/daril/255%20AE%20COOP.pdf'],
         ],
     ],
     [
@@ -8069,10 +8097,12 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de N’Gatta Essy sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'N’Gatta Essy a été garde des sceaux, ministre de la Justice dans les gouvernements formés le 4 janvier 2000 et le 18 mai 2000.'],
+            ['p', 'La page « Anciens ministres de la justice » du ministère de la Justice et des Droits de l’Homme indique que Me Essy N’gatta a été ministre de la Justice du 4 janvier 2000 au 22 septembre 2000.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement Robert Guéï (Formé le 04 Janvier 2000)', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/33-gouvernement-robert-guei-forme-le-04-janvier-2000'],
             ['title' => 'Gouvernement du 18 Mai 2000', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/32-gouvernement-du-18-mai-2000'],
+            ['title' => 'Anciens ministres de la justice', 'publisher' => 'Ministère de la Justice et des Droits de l’Homme', 'year' => null, 'url' => 'https://www.justice.ci/anciens-ministres-de-la-justice/'],
         ],
     ],
     [
@@ -8089,9 +8119,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de N’Golo Coulibaly sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'N’Golo Coulibaly a été ministre de l’Économie et des Finances dans le gouvernement formé le 4 janvier 2000.'],
+            ['p', 'La page « Historique du ministère » du ministère de l’Économie et des Finances indique que M. N’golo Coulibaly a été ministre de l’Économie et des Finances de janvier 2000 à mai 2000, et que le département du Budget était dirigé par M. Mamadou Koulibaly.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement Robert Guéï (Formé le 04 Janvier 2000)', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/33-gouvernement-robert-guei-forme-le-04-janvier-2000'],
+            ['title' => 'Historique du ministère', 'publisher' => 'Ministère de l’Économie et des Finances', 'year' => null, 'url' => 'https://finances.gouv.ci/nos-missions/historique'],
         ],
     ],
     [
@@ -8499,9 +8531,11 @@ return [
             ['h2', 'Carrière ministérielle'],
             ['p', 'Les fonctions ministérielles de Moussa Touré sont établies par les compositions des gouvernements cités en bibliographie.'],
             ['p', 'Moussa Touré a été ministre des Mines et de l’Energie dans le gouvernement formé le 18 mai 2000.'],
+            ['p', 'Le trombinoscope du ministère des Mines, des Pétroles et des Énergies mentionne Moussa Touré comme ministre pour la période 1999 - 2000.'],
         ],
         'bibliography' => [
             ['title' => 'Gouvernement du 18 Mai 2000', 'publisher' => 'Abidjan.net', 'year' => 2000, 'url' => 'https://business.abidjan.net/gouvernement/32-gouvernement-du-18-mai-2000'],
+            ['title' => 'Trombinoscope', 'publisher' => 'Ministère Mines, Pétroles et Energies', 'year' => null, 'url' => 'https://energie.gouv.ci/apropos/trombinoscope'],
         ],
     ],
     [

@@ -452,6 +452,64 @@ it('enrichit 9 notices courtes depuis l’historique officiel des gouvernements'
     }
 });
 
+it('enrichit 15 notices courtes depuis les pages ministérielles et le Journal officiel', function () {
+    $this->seed(CategorySeeder::class);
+    $this->seed(PersonalitiesSeeder::class);
+
+    $justice = ['Anciens ministres de la justice', 'Ministère de la Justice et des Droits de l’Homme', null, 'https://www.justice.ci/anciens-ministres-de-la-justice/'];
+    $finances = ['Historique du ministère', 'Ministère de l’Économie et des Finances', null, 'https://finances.gouv.ci/nos-missions/historique'];
+    $energie = ['Trombinoscope', 'Ministère Mines, Pétroles et Energies', null, 'https://energie.gouv.ci/apropos/trombinoscope'];
+    $tourisme = ['Anciens ministres', 'Ministère du Tourisme et des Loisirs', null, 'https://web.tourisme.gouv.ci/anciens-ministres'];
+    $jo = 'Journal officiel de la République de Côte d’Ivoire';
+    $d1989 = ['Décret n° 89-1009 du 16 octobre 1989 portant nomination des membres du Gouvernement', $jo, 1989, 'http://65.52.131.71/bndgtcp/opac_css/daril/255%20AE%20COOP.pdf'];
+
+    $sources = [
+        'noel-nemin' => ['Me Noël Nemin', [$justice, $d1989]],
+        'n-gatta-essy' => ['Me Essy N’gatta', [$justice]],
+        'jean-brou-kouakou' => ['Kouakou Brou Jean', [$justice]],
+        'lazeni-coulibaly' => ['Lazéni N P Coulibaly', [$justice]],
+        'daouda-thiam' => ['Daouda Thiam', [$energie]],
+        'moussa-toure' => ['Moussa Touré', [$energie]],
+        'n-golo-coulibaly' => ['N’golo Coulibaly', [$finances]],
+        'jean-baptiste-ayaye-aman' => ['Aman Ayayé J.R', [$finances]],
+        'kacou-aoulou' => ['Kacou Aoulou', [['Décret n° 61-14 du 3 janvier 1961 portant nomination des membres du Gouvernement', $jo, 1961, 'http://65.52.131.71/bndgtcp/opac_css/daril/61-4.pdf']]],
+        'christophe-gboho' => ['Christophe Gboho', [$d1989]],
+        'emile-kei-boguinard' => ['Emile Kei Boguinard', [$d1989]],
+        'dicoh-garba' => ['Dicoh Garba', [['Décret n° 73-257 du 15 juin 1973', $jo, 1973, 'http://65.52.131.71/bndgtcp/opac_css/daril/5%20PR%20CAB.pdf']]],
+        'david-kolou-bi-youan' => ['David Kolou-bi-Youan', [['Arrêté interministériel n° 19 MDPA.IMPCI.MEF. du 6 juillet 1999', $jo, 1999, 'http://65.52.131.71/bndgtcp/opac_css/daril/19%20MDPA-MPCI-MEF.pdf']]],
+        'odette-bako' => ['Mme LIKIKOUET, née BAKO Odette', [['Décret n° 2000-784 du 27 octobre 2000 portant nomination des membres du Gouvernement', $jo, 2000, 'http://65.52.131.71/bndgtcp/opac_css/daril/2000-801.pdf'], $tourisme]],
+        'alain-cocauthrey' => ['Alain Cocauthrey', [['Arrêté n° 001 du 8 janvier 2002 portant agrément d’exportateur de café et de cacao pour la campagne 2001/2002', 'Direction générale des Douanes', 2002, 'https://www.douanes.ci/sites/default/files/base_documentaire/3357.pdf']]],
+    ];
+
+    $entries = collect(ministersData())->keyBy('slug');
+
+    expect($sources)->toHaveCount(15);
+
+    foreach ($sources as $slug => [$marker, $citations]) {
+        $entry = $entries[$slug];
+        $article = Article::query()->where('slug', $slug)->firstOrFail();
+        $urls = $article->references()->pluck('url')->all();
+        $paragraphs = collect($entry['blocks'])->where(0, 'p')->pluck(1);
+
+        expect($paragraphs->contains(fn (string $text) => str_contains($text, $marker)))->toBeTrue()
+            ->and($article->plainText())->toContain($marker);
+
+        foreach ($citations as [$title, $publisher, $year, $url]) {
+            $citation = collect($entry['bibliography'])->firstWhere('url', $url);
+
+            expect($citation)->not->toBeNull()
+                ->and($citation['title'])->toBe($title)
+                ->and($citation['publisher'])->toBe($publisher)
+                ->and($citation['year'])->toBe($year)
+                ->and($urls)->toContain($url);
+        }
+
+        expect($article->references()->where('url', 'like', '%wikipedia.org%')->exists())->toBeFalse();
+    }
+
+    expect(collect($entries['odette-bako']['blocks'])->where(0, 'p')->pluck(1)->implode(' '))->not->toContain('de de l’Artisanat');
+});
+
 it('reste idempotent quand on le relance', function () {
     $this->seed(CategorySeeder::class);
     $this->seed(PersonalitiesSeeder::class);
